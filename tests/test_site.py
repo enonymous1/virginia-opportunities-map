@@ -383,6 +383,8 @@ def test_glossary_coverage_and_banned_jargon():
         "EPI": "epi-budget",
         "BLS": "bls",
         "FIPS": "fips",
+        "CBP": "cbp",
+        "WARN": "warn",
     }
     for abbr, key in covered.items():
         if re.search(rf"\b{abbr}\b", ui):
@@ -424,6 +426,91 @@ def test_glossary_coverage_and_banned_jargon():
     # Definitions accordion renders from the same object.
     assert 'id="glossary-list"' in index
     assert "GLOSSARY_ORDER.map" in app
+
+
+def test_acronyms_expanded_and_no_fake_buttons():
+    """Clarity pass guard (2026-12-12): no acronym stands bare at
+    first appearance in any dynamic state, and nothing that is
+    not clickable looks like a button.
+
+    Dynamic states matter: switching metric can make an acronym
+    the first one on screen, so every metric's basis source line
+    (vintage) and definition must carry a plain descriptor or
+    the official expansion beside each acronym it uses. The
+    glossary term (popover + Definitions list) carries the
+    official expansion for each covered acronym. Documented
+    exceptions: download filenames (qcew_locality.csv etc. are
+    file names, each described in plain words beside the link)
+    and acronyms repeated after an expansion in the same panel.
+    """
+    import json
+
+    # acronym -> phrases that count as defining it at point of use
+    defining = {
+        "QCEW": ("federal job", "Quarterly Census of Employment and Wages"),
+        "LAUS": ("resident", "Local Area Unemployment Statistics"),
+        "ACS": ("resident survey", "American Community Survey"),
+        "OEWS": (
+            "pay by occupation",
+            "pay-by-occupation",
+            "Occupational Employment and Wage Statistics",
+        ),
+        "LWDA": ("workforce region", "Local Workforce Development Area"),
+        "LODES": ("Census job flows", "Origin-Destination"),
+        "BEA": ("Bureau of Economic Analysis",),
+        "EPI": ("Economic Policy Institute",),
+        "BLS": ("Bureau of Labor Statistics",),
+        "CBP": ("County Business Patterns",),
+        "WARN": ("Worker Adjustment and Retraining Notification",),
+        "FIPS": ("federal ID", "Federal Information Processing Standards"),
+    }
+    data = json.loads(read("data/site_data.json"))
+    for metric_id, metric in data["metrics"].items():
+        for field in ("vintage", "definition", "basis"):
+            text = metric[field]
+            for abbr, phrases in defining.items():
+                if re.search(rf"\b{abbr}\b", text):
+                    assert any(ph.lower() in text.lower() for ph in phrases), (
+                        metric_id,
+                        field,
+                        abbr,
+                        text,
+                    )
+    # Glossary terms carry the official expansions.
+    glossary = _glossary()["glossary"]
+    for key, expansion in (
+        ("qcew", "Quarterly Census of Employment and Wages"),
+        ("laus", "Local Area Unemployment Statistics"),
+        ("oews", "Occupational Employment and Wage Statistics"),
+        ("acs", "American Community Survey"),
+        ("bea", "Bureau of Economic Analysis"),
+        ("bls", "Bureau of Labor Statistics"),
+        ("epi-budget", "Economic Policy Institute"),
+        ("lwda", "Local Workforce Development Area"),
+        ("cbp", "County Business Patterns"),
+        ("warn", "Worker Adjustment and Retraining Notification"),
+    ):
+        assert expansion in glossary[key]["term"], key
+    # Jobs-per-100 and federal-share readings stay explicit.
+    jobs = data["metrics"]["jobs_per_100"]["definition"]
+    assert "48 = 48 jobs here per 100 resident workers" in jobs
+    assert "working or actively looking" in jobs
+    federal = data["metrics"]["federal_share"]["definition"]
+    assert "contractors count as private" in federal
+    assert "uniformed military" in federal
+    # Basis line is a plain label, never the old pill tag; legend
+    # tags and the explorer badge carry no pill border/fill.
+    app = read("assets/js/app.js")
+    assert "Counted where:" in app
+    assert "basis-tag" not in app
+    css = read("assets/css/site.css")
+    assert ".basis-tag" not in css
+    legend_tag = re.search(r"\.legend-tag \{([^}]*)\}", css).group(1)
+    assert "border" not in legend_tag and "999px" not in legend_tag
+    # Selects: custom caret inset with room for text under it.
+    assert "appearance: none" in css
+    assert "background-position: right 0.75rem center" in css
+    assert css.count("padding-right: 2.3rem") >= 3
 
 
 def test_chart_data_honesty():

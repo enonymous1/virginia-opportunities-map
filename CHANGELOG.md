@@ -6,6 +6,25 @@ Semantic Versioning where the project is versioned.
 
 ## [Unreleased]
 
+### Changed
+
+- Clarity pass on the map card: the bordered "Place of work"
+  pill (which looked like a button and was not one) is now a
+  plain "Counted where:" label, and legend Compare/Selected
+  tags and the explorer badge lost their pill borders too.
+  Selects use a custom caret inset from the right edge with
+  padding so text never underlaps it. Every metric's source
+  line and definition now expands its acronyms at point of
+  use (federal job count (QCEW), resident survey (ACS), and
+  so on; official expansions in the glossary), "resident
+  workers" is defined where jobs-per-100 first appears with a
+  worked reading (48 = 48 jobs here per 100 resident
+  workers), and the federal-share definition states that
+  contractors count as private and uniformed military jobs
+  are generally not in the count. Card region reserves were
+  re-measured for the longer copy; map top and card height
+  stay constant across perspectives/metrics in both fonts.
+
 ### Fixed
 
 - Methodology nav link now opens the Methodology accordion

@@ -15,16 +15,17 @@ shorter than the viewport -- so the bottom rule slipped the
 pill to Sources. Geometrically that landing is identical to a
 manual scroll to the bottom, so app.js locks the pill to the
 clicked section until the reader scrolls away from the
-landing, and drops the trigger to 36% of viewport height in
+landing, and drops the trigger to 29% of viewport height in
 the last viewportful. The tall-viewport scenario below is the
 regression test: cold/repeated/from-Sources Methodology clicks
 settle on Methodology, manual bottom is Sources, and scrolling
 up from the bottom through Methodology lights Methodology.
-36% (not the original 40%) is the centre of the measured
-window at 1920x1080 -- explainers heading at viewport top 364
-after up-300 from the Methodology landing, Sources heading at
-412 (DejaVu, the CI font) after up-300 from the bottom; 40%
-= 432 failed the second case in CI only (2026-12-12). The
+29% is inside the measured window at 1920x1080 (2026-12-12
+clarity pass, Methodology accordion opening + longer Sources
+list): explainers heading at viewport top 26 after up-300
+from the Methodology landing, Sources heading at 338
+(DejaVu, the CI font; 388 locally) after up-300 from the
+bottom; the earlier 36% = 389 failed the second case. The
 tall scenario asserts >= 15px clearance on both sides of the
 trigger so font drift is caught before it flips a pill.
 
@@ -237,7 +238,7 @@ class Probe:
                 self.expect_open(f"{name} click {label}", state, label.lower())
         # Boundary scrolls: heading just below the trigger line
         # keeps the previous pill; just past it flips. Within the
-        # last viewportful the trigger drops to 36% of viewport
+        # last viewportful the trigger drops to 29% of viewport
         # height (tail headings cannot reach the header line).
         for index in range(1, len(NAV)):
             label, section = NAV[index]
@@ -245,7 +246,7 @@ class Probe:
             state = self.state()
             trigger = state["headerBottom"] + 20
             doc_top = state["tops"][section]["docTop"]
-            tail_trigger = max(trigger, height * 0.36)
+            tail_trigger = max(trigger, height * 0.29)
             if state["maxScroll"] - (doc_top - tail_trigger) < height:
                 trigger = tail_trigger
             self.ev(f"scrollTo(0, {doc_top - trigger - 40})")
@@ -324,7 +325,7 @@ class Probe:
         # bottom is Sources, up again is Methodology, and
         # clicking Methodology from there (hash already
         # #methodology) re-locks it.
-        trigger = height * 0.36
+        trigger = height * 0.29
         self.ev("scrollTo(0, scrollY - 300)")
         state = self.settle()
         self.expect(f"{name} manual scroll up 300", state, "Methodology")

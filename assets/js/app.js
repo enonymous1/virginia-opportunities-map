@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-09";
+  var VERSION = "20261212-10";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -147,7 +147,10 @@
       full: "Jobs covered by unemployment insurance, counted at the " +
         "workplace (federal job count, QCEW). Excludes most " +
         "self-employment, informal work, and some agricultural and " +
-        "domestic work. Average weekly pay is total covered payroll " +
+        "domestic work. Federal civilian jobs are covered; " +
+        "uniformed military jobs generally are not, and federal " +
+        "contractors count under their private employer. Average " +
+        "weekly pay is total covered payroll " +
         "divided by average covered jobs, divided by weeks \u2014 a " +
         "mean that includes part-time jobs and bonuses." },
     "mean": { term: "Mean (average)", anchor: "def-mean",
@@ -156,7 +159,10 @@
     "median": { term: "Median (typical)", anchor: "def-median",
       gloss: "The middle worker: half earn more, half earn less." },
     "labor-force": { term: "Labor force", anchor: "def-labor-force",
-      gloss: "Residents who are working or actively looking for work." },
+      gloss: "Residents who are working or actively looking for " +
+        "work \u2014 the \u201Cresident workers\u201D in jobs-per-100. " +
+        "Retired people, students, and others not looking are not " +
+        "in it." },
     "independent-city": { term: "Independent city",
       anchor: "def-independent-city",
       gloss: "A city that is not part of any county and runs its own " +
@@ -164,7 +170,7 @@
     "locality": { term: "Locality", anchor: "def-locality",
       gloss: "A county or an independent city \u2014 Virginia has " +
         "133 of them." },
-    "lwda": { term: "Workforce region (LWDA)", anchor: "def-lwda",
+    "lwda": { term: "LWDA \u2014 Local Workforce Development Area", anchor: "def-lwda",
       gloss: "Local Workforce Development Area \u2014 one of " +
         "Virginia\u2019s 14 workforce regions, grouping nearby " +
         "localities for job programs and planning.",
@@ -177,9 +183,9 @@
         "estimates." },
     "metro-area": { term: "Metro / nonmetro area",
       anchor: "def-metro-area",
-      gloss: "A metropolitan area (a city plus its commuting " +
-        "suburbs) as the federal government draws it; nonmetro areas " +
-        "are the rural remainder." },
+      gloss: "A metropolitan statistical area (a city plus its " +
+        "commuting suburbs) as the federal government draws it; " +
+        "nonmetro areas are the rural remainder." },
     "suppressed": { term: "Withheld / not published",
       anchor: "def-suppressed",
       gloss: "Withheld because publishing it could reveal one " +
@@ -224,7 +230,7 @@
       gloss: "The middle half of workers runs from the 25th to the " +
         "75th percentile: a quarter earn less than the first number, " +
         "a quarter earn more than the second." },
-    "epi-budget": { term: "EPI one-adult budget",
+    "epi-budget": { term: "EPI \u2014 Economic Policy Institute one-adult budget",
       anchor: "def-epi-budget",
       gloss: "What one adult needs to earn in this locality for a " +
         "modest but adequate living \u2014 housing, food, transport, " +
@@ -239,31 +245,39 @@
         "never blended. See \u201CWhy the pay numbers disagree.\u201D" },
     "jobs-per-100": { term: "Jobs here per 100 resident workers",
       anchor: "def-jobs-per-100",
-      gloss: "Covered jobs located here for every 100 residents in " +
-        "the labor force. 100 is the balance point.",
+      gloss: "Covered jobs located here for every 100 resident " +
+        "workers (residents working or actively looking for work). " +
+        "48 means 48 jobs here per 100 resident workers; 100 is " +
+        "the balance point.",
       full: "Covered jobs located in the locality divided by the " +
-        "resident labor force (yearly average), times 100. Above " +
-        "100 means the locality hosts more covered jobs than it has " +
-        "resident workers (a job center); well below 100 means most " +
+        "resident labor force (residents working or actively " +
+        "looking for work; yearly average), times 100. Above 100 " +
+        "means more covered jobs here than resident workers (net " +
+        "in-commuting, a job center); well below 100 means most " +
         "residents work elsewhere (a bedroom locality). The job " +
-        "count is covered jobs, not all jobs." },
-    "qcew": { term: "QCEW (federal job count)", anchor: "def-qcew",
-      gloss: "The federal count of jobs covered by unemployment " +
+        "count is covered jobs, not all jobs: most self-employment " +
+        "and military jobs are excluded." },
+    "qcew": { term: "QCEW \u2014 Quarterly Census of Employment and Wages",
+      anchor: "def-qcew",
+      gloss: "The federal job count: jobs covered by unemployment " +
         "insurance, from employer tax records \u2014 the source " +
         "for jobs and average pay where the job sits." },
-    "laus": { term: "LAUS (resident unemployment)", anchor: "def-laus",
-      gloss: "The federal-state program that estimates each " +
-        "locality\u2019s unemployment rate for people who live there.",
+    "laus": { term: "LAUS \u2014 Local Area Unemployment Statistics",
+      anchor: "def-laus",
+      gloss: "The federal-state resident unemployment program that " +
+        "estimates each locality\u2019s labor force and " +
+        "unemployment rate for people who live there.",
       full: "Share of the resident labor force without a job and " +
         "looking, by place of residence. County figures are not " +
         "seasonally adjusted, so the headline is the yearly average " +
         "and the change from a year ago; the latest month is an " +
         "early estimate that will be revised. A missing month is " +
         "shown as a gap, never filled in." },
-    "oews": { term: "OEWS (pay by occupation)", anchor: "def-oews",
-      gloss: "The federal survey of pay by occupation; published " +
+    "oews": { term: "OEWS \u2014 Occupational Employment and Wage Statistics",
+      anchor: "def-oews",
+      gloss: "The federal pay-by-occupation survey; published " +
         "for regions, not individual counties." },
-    "acs": { term: "ACS (resident survey)", anchor: "def-acs",
+    "acs": { term: "ACS \u2014 American Community Survey", anchor: "def-acs",
       gloss: "The Census Bureau\u2019s ongoing survey of residents " +
         "\u2014 earnings, education, commuting \u2014 combined " +
         "over five years for small places.",
@@ -274,7 +288,8 @@
         "Survey unemployment (ACS) asks about one survey week and " +
         "is never mixed into the resident unemployment series " +
         "(LAUS)." },
-    "lodes": { term: "LODES (Census job flows)", anchor: "def-lodes",
+    "lodes": { term: "LODES \u2014 Census job flows (Longitudinal Employer-Household Dynamics Origin-Destination Employment Statistics)",
+      anchor: "def-lodes",
       gloss: "Census job-flow data built from unemployment-" +
         "insurance records, showing where residents work and where " +
         "local workers live.",
@@ -286,7 +301,7 @@
         "locality hosts. The top pay tier is jobs paying more than " +
         "$3,333 a month; that cutoff is fixed in dollars, so " +
         "compare tiers within a year, not across years." },
-    "bea": { term: "BEA combined area", anchor: "def-bea",
+    "bea": { term: "BEA \u2014 Bureau of Economic Analysis", anchor: "def-bea",
       gloss: "The federal Bureau of Economic Analysis publishes " +
         "income for 105 areas, so some neighboring localities are " +
         "combined and reported together \u2014 never split apart " +
@@ -297,12 +312,23 @@
         "so the panel always names the combined area (for example " +
         "a county plus its independent city) and never draws them " +
         "as a 133-locality layer." },
-    "bls": { term: "BLS", anchor: "def-bls",
+    "bls": { term: "BLS \u2014 Bureau of Labor Statistics", anchor: "def-bls",
       gloss: "The U.S. Bureau of Labor Statistics, the federal " +
         "agency behind most job and pay numbers here." },
-    "fips": { term: "FIPS code", anchor: "def-fips",
+    "fips": { term: "FIPS \u2014 Federal Information Processing Standards code",
+      anchor: "def-fips",
       gloss: "The federal ID number for a county or city " +
-        "(Virginia\u2019s all start with 51)." }
+        "(Virginia\u2019s all start with 51)." },
+    "cbp": { term: "CBP \u2014 County Business Patterns", anchor: "def-cbp",
+      gloss: "The Census Bureau\u2019s count of workplaces by size " +
+        "class, used here only as panel context for how concentrated " +
+        "local employment is." },
+    "warn": { term: "WARN \u2014 Worker Adjustment and Retraining Notification",
+      anchor: "def-warn",
+      gloss: "Federal law requiring large employers to give advance " +
+        "notice of mass layoffs and plant closings; Virginia Works " +
+        "publishes the notices. This site links out to them rather " +
+        "than republishing counts." }
   };
   var GLOSSARY_ORDER = ["covered-jobs", "mean", "median",
     "labor-force", "independent-city", "locality", "lwda",
@@ -310,7 +336,7 @@
     "seasonally-adjusted", "replacements", "per-capita",
     "transfer-receipts", "percentile", "epi-budget",
     "jobs-per-100", "qcew", "laus", "oews", "acs", "lodes", "bea",
-    "bls", "fips"];
+    "bls", "fips", "cbp", "warn"];
   /* Dotted term-button markup for JS-rendered text. The label is
      escaped here; callers pass plain text, never HTML. */
   function termButton(key, label) {
@@ -840,28 +866,42 @@
     });
     renderAreaLabels();
     renderLegend();
-    /* Definition / counted-where / data-period line. The tag
-       already names
-       the perspective basis, so the detail after the label only
-       adds what the tag does not say (no "Place of work \u00B7
-       label \u00B7 Place of work" repetition, and the area variant
-       names the system once). */
-    var tag = PERSPECTIVES[state.perspective].basis;
+    /* Counted-where / gloss / source line above the map. Plain
+       bold label, never a pill: the old bordered tag looked like
+       a button and was not one (2026-12-12 clarity pass). The
+       metric label is not repeated (the select shows it); the
+       space goes to a short plain gloss where the metric needs
+       one and to the expanded source name, so no acronym stands
+       bare at first appearance in any metric state. */
+    var countedWhere = {
+      workplace: "place of work",
+      residence: "place of residence",
+      area: "wider region"
+    }[state.perspective];
+    if (meta.basis && / vs |flow/.test(meta.basis)) {
+      countedWhere = meta.basis.charAt(0).toLowerCase() +
+        meta.basis.slice(1);
+    }
     var basisDetail = "";
     if (state.perspective === "area") {
       basisDetail = state.metric === "area_median_wage"
         ? (state.areaSystem === "msa"
             ? "metro/nonmetro areas (Virginia part where labeled)"
-            : "workforce regions (LWDA)")
-        : "LWDA only (no metro projection)";
-    } else if (meta.basis && meta.basis !== tag) {
-      basisDetail = meta.basis;
+            : "workforce regions (LWDA = Local Workforce " +
+              "Development Areas)")
+        : "workforce regions only (LWDA = Local Workforce " +
+          "Development Areas; no metro projection)";
+    } else if (state.metric === "jobs_per_100") {
+      basisDetail = "resident workers = working or looking";
+    } else if (state.metric === "federal_share") {
+      basisDetail = "employer is the federal government; " +
+        "contractors count as private";
     }
     $("basis-line").innerHTML =
-      '<span class="basis-tag">' + esc(tag) +
-      "</span> " + esc(meta.label) +
+      '<strong class="basis-label">Counted where:</strong> ' +
+      esc(countedWhere) +
       (basisDetail ? " \u00B7 " + esc(basisDetail) : "") +
-      (meta.period ? " \u00B7 " + esc(meta.period) : "") +
+      (meta.period ? " \u00B7 Source: " + esc(meta.period) : "") +
       (meta.unit ? " \u00B7 " + esc(meta.unit) : "");
     /* First "covered" in the definition line is a term-button;
        the rest of the line stays plain escaped text. */
@@ -1242,7 +1282,8 @@
         model.markers.some(function (m) { return m.ratio === null; })) {
       return "";
     }
-    var caption = "Each marker is that pay divided by the EPI " +
+    var caption = "Each marker is that pay divided by the " +
+      "Economic Policy Institute (EPI) " +
       "one-adult budget for " + loc.name + " (" +
       fmtValue(model.budget, "currency") +
       " = 1.00\u00D7). The two markers measure different " +
@@ -1609,7 +1650,8 @@
     var name = bea.name || "combined area";
     var segs = stackModel(model.segments);
     var caption = "Shares of personal income in " + name +
-      " (BEA combined area" + periodOf("bea") + "), named as " +
+      " (Bureau of Economic Analysis, BEA, combined area" +
+      periodOf("bea") + "), named as " +
       "published and never split into a locality-only figure. " +
       "Dividends, interest and rent is the computed remainder " +
       "(100% minus the other two). Self-employment and " +
@@ -2392,7 +2434,7 @@
     var beaName = bea.name || (loc.bea && loc.bea.name) || "combined area";
     var members = loc.bea && num(loc.bea.member_count);
     html += '<div class="detail-block"><h4>Where residents\u2019 ' +
-      "income comes from (BEA area)</h4>" + kv([
+      "income comes from (Bureau of Economic Analysis, BEA, area)</h4>" + kv([
       [{ html: termButton("bea", "Combined area") },
         esc(beaName) + (members && members > 1
           ? " (" + members + " localities combined and reported " +
@@ -2484,7 +2526,7 @@
         "Place of work (federal job count, QCEW)",
         function (l) { return fmtInt(get(l.workplace, "employment")); }],
       ["Resident labor force (working or looking for work)",
-        "Place of residence (LAUS)",
+        "Place of residence (resident labor force, LAUS)",
         function (l) { return fmtInt(get(l.residence, "labor_force")); }],
       ["Typical (median) earnings \u00B1 margin of error",
         "Place of residence (resident survey, ACS)",
@@ -2504,7 +2546,7 @@
         function (l) {
           return fmtValue(get(l.commute, "wage_tier_gap_pp"), "pp_signed");
         }],
-      ["Workforce region (LWDA)", "Region",
+      ["Workforce region (LWDA = Local Workforce Development Area)", "Region",
         function (l) { return l.lwda ? l.lwda.name : "\u2014"; }],
       ["Metro/nonmetro area", "Region",
         function (l) {
@@ -2521,21 +2563,21 @@
         function (l) {
           return fmtValue(get(l.area, "msa_median_wage"), "currency");
         }],
-      ["EPI one-adult budget", "Residence locality (EPI budget)",
+      ["Economic Policy Institute (EPI) one-adult budget", "Residence locality (EPI budget)",
         function (l) {
           return fmtValue(get(l.pay_vs_make_it, "epi_budget"), "currency");
         }],
       ["Pay ratio: average pay per local job \u00F7 budget",
-        "Place of work \u00F7 residence budget (mean \u00F7 EPI)",
+        "Place of work \u00F7 residence budget (mean pay \u00F7 EPI budget)",
         function (l) {
           return fmtValue(get(l.pay_vs_make_it, "ratio_qcew_mean"), "ratio");
         }],
       ["Pay ratio: region typical pay \u00F7 budget",
-        "Region \u00F7 residence budget (median \u00F7 EPI)",
+        "Region \u00F7 residence budget (median pay \u00F7 EPI budget)",
         function (l) {
           return fmtValue(get(l.pay_vs_make_it, "ratio_oews_median"), "ratio");
         }],
-      ["Combined income area (BEA)", "Combined area (BEA)",
+      ["Combined income area (Bureau of Economic Analysis, BEA)", "Combined area (BEA)",
         function (l) { return get(l.bea, "name") ||
           (l.bea && l.bea.name) || "\u2014"; }],
       ["Per-capita personal income (average per person)",
@@ -2570,23 +2612,28 @@
     var v = meta.vintages || {};
     /* [key, source name, plain freshness label] */
     var order = [["qcew",
-        "U.S. Bureau of Labor Statistics (BLS) QCEW \u2014 covered " +
-        "jobs and average pay (place of work)", "jobs & pay"],
-      ["laus", "BLS LAUS \u2014 resident labor force and unemployment",
+        "U.S. Bureau of Labor Statistics (BLS) Quarterly Census " +
+        "of Employment and Wages (QCEW) \u2014 covered jobs and " +
+        "average pay (place of work)", "jobs & pay"],
+      ["laus", "BLS Local Area Unemployment Statistics (LAUS) " +
+        "\u2014 resident labor force and unemployment",
         "unemployment"],
-      ["acs", "Census ACS 5-year \u2014 resident earnings and " +
-        "characteristics", "resident survey"],
-      ["lodes", "Census job flows (LODES) \u2014 commuting",
-        "commute flows"],
-      ["oews", "BLS OEWS via Virginia Works \u2014 pay by " +
-        "occupation and region", "occupation pay"],
+      ["acs", "Census American Community Survey (ACS) 5-year " +
+        "\u2014 resident earnings and characteristics",
+        "resident survey"],
+      ["lodes", "Census job flows (Longitudinal Employer-" +
+        "Household Dynamics Origin-Destination Employment " +
+        "Statistics, LODES) \u2014 commuting", "commute flows"],
+      ["oews", "BLS Occupational Employment and Wage Statistics " +
+        "(OEWS) via Virginia Works \u2014 pay by occupation and " +
+        "region", "occupation pay"],
       ["projections", "Virginia Works projections \u2014 growth " +
         "and published openings", "projections"],
       ["bea", "Bureau of Economic Analysis (BEA) \u2014 " +
         "combined-area personal income", "income"],
-      ["cbp", "Census County Business Patterns \u2014 workplace " +
-        "size", "workplace size"],
-      ["epi", "Economic Policy Institute. 2026. Family Budget " +
+      ["cbp", "Census County Business Patterns (CBP) \u2014 " +
+        "workplace size", "workplace size"],
+      ["epi", "Economic Policy Institute (EPI). 2026. Family Budget " +
         "Calculator \u2014 one-adult budgets (CC BY-NC-SA 4.0)",
         "one-adult budget"]];
     var items = order.filter(function (o) { return v[o[0]]; })
@@ -2626,9 +2673,9 @@
       "typical (median) pay in its workforce region, typical " +
       "earnings of its residents, and the two pay-vs-budget " +
       "ratios.</caption><thead><tr><th>Locality</th>" +
-      "<th>Average pay per local job, mean (QCEW)</th>" +
-      "<th>Region typical pay, median (OEWS, named region)</th>" +
-      "<th>Resident typical earnings, median (ACS)</th>" +
+      "<th>Average pay per local job, mean (federal job count, QCEW)</th>" +
+      "<th>Region typical pay, median (pay by occupation, OEWS, named region)</th>" +
+      "<th>Resident typical earnings, median (resident survey, ACS)</th>" +
       "<th>Ratio: average \u00F7 budget</th>" +
       "<th>Ratio: region typical \u00F7 budget</th></tr></thead>" +
       "<tbody>" +
@@ -3027,15 +3074,18 @@
     $("explorer-body").hidden = false;
     buildExplorerMap();
     var systemLabel = state.explorerSystem === "msa"
-      ? "metro/nonmetro areas" : "workforce regions (LWDA)";
+      ? "metro/nonmetro areas"
+      : "workforce regions (LWDA = Local Workforce Development Areas)";
     /* Plain data period from the site build, not the explorer
        payload's internal source-file label. */
     var period = (state.data.meta.vintages || {}).oews || "";
     $("explorer-title").textContent = occ.title + " (" + occ.code + ")";
     $("explorer-badge").hidden = !occ.high_demand;
     $("explorer-basis").innerHTML =
-      '<span class="basis-tag">Region</span> ' +
-      esc(systemLabel) + (period ? " \u00B7 " + esc(String(period)) : "") +
+      '<strong class="basis-label">Counted where:</strong> region ' +
+      "\u00B7 " + esc(systemLabel) +
+      (period ? " \u00B7 Source: pay by occupation (OEWS), " +
+        esc(String(period)) : "") +
       " \u00B7 " + (state.explorerMeasure === "median"
         ? "typical (median) yearly pay" : "jobs") +
       ". Region figures, not locality figures.";
@@ -3148,7 +3198,8 @@
       proj += " Per-region change is in the table.";
     } else if (state.explorerSystem === "msa") {
       proj += " Region-level projections are published by " +
-        "workforce region (LWDA), not by metro area \u2014 switch " +
+        "workforce region (LWDA = Local Workforce Development " +
+          "Area), not by metro area \u2014 switch " +
         "the region system to see them.";
     }
     $("explorer-proj").textContent = proj;
@@ -3308,19 +3359,19 @@
      from the landing position (>8px), which releases the lock
      and hands back to scroll math. And within the last
      viewportful, where tail headings can never reach the
-     header trigger line, the trigger drops to 36% of the
+     header trigger line, the trigger drops to 29% of the
      viewport height so scrolling up from the bottom through
-     Methodology lights Methodology, not Occupations. 36% is
-     the centre of the measured window at 1920x1080: after
-     scrolling up 300px from the Methodology landing the
-     explainers heading sits at viewport top 364 (both the
-     local font and DejaVu Sans, the GitHub Actions
-     system-ui), so the trigger must be >= 364; after
-     scrolling up 300px from the bottom the Sources heading
-     sits at 412 with DejaVu (463 locally), so it must be
-     < 412. 40% (432) failed the second case in CI only
-     (2026-12-12); 36% is 389, leaving ~24px clearance on
-     both sides under DejaVu and more locally. */
+     Methodology lights Methodology, not Sources. Measured
+     window at 1920x1080 (2026-12-12 clarity pass, after the
+     Methodology accordion started opening and the Sources
+     list grew): after scrolling up 300px from the Methodology
+     landing the explainers heading sits at viewport top 26
+     (both the local font and DejaVu Sans, the GitHub Actions
+     system-ui), and after scrolling up 300px from the bottom
+     the Sources heading sits at 338 with DejaVu (388 locally),
+     so the trigger must be < 338 with clearance. The earlier
+     36% (389) failed that second case; 29% is 313, leaving
+     25px clearance under DejaVu and 75px locally. */
   var SPY_SECTIONS = ["map-section", "detail-card", "compare-section",
                       "explorer-section", "explainers", "sources"];
   /* The Methodology nav link targets the #methodology details
@@ -3380,9 +3431,9 @@
     if (maxScroll > 0 && maxScroll - window.scrollY <
         window.innerHeight) {
       /* Last viewportful: tail headings may never reach the
-         header line, so read at 36% of the viewport (see
+         header line, so read at 29% of the viewport (see
          the measured-window note above). */
-      trigger = Math.max(trigger, window.innerHeight * 0.36);
+      trigger = Math.max(trigger, window.innerHeight * 0.29);
     }
     var current = SPY_SECTIONS[0];
     SPY_SECTIONS.forEach(function (id) {
@@ -3836,7 +3887,8 @@
         }
       } else if (params.has("area-system")) {
         notices.push("We couldn\u2019t find a region system called \u201C" +
-          areaSystem + "\u201D \u2014 showing workforce regions (LWDA) " +
+          areaSystem + "\u201D \u2014 showing workforce regions " +
+          "(LWDA = Local Workforce Development Areas) " +
           "instead.");
       }
       var explorerSystem = params.get("explorer-system");

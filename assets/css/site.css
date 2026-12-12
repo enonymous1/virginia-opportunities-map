@@ -514,15 +514,14 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
   border-color: var(--selected-stroke); border-style: solid;
   background: var(--surface); font-weight: 700;
 }
+/* Legend tags are labels, not buttons: bold text only, no
+   pill border/fill that invites a click. */
 .legend-tag {
-  font-size: 0.68rem; font-weight: 700; line-height: 1.5;
-  border: 1px solid currentColor; border-radius: 999px;
-  padding: 0 0.35rem; white-space: nowrap;
+  font-size: 0.68rem; font-weight: 750; line-height: 1.5;
+  white-space: nowrap; text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
-.legend-tag-selected {
-  background: var(--selected-stroke); border-color: var(--selected-stroke);
-  color: var(--bg);
-}
+.legend-tag-selected { color: var(--selected-stroke); }
 .zoom-controls { display: flex; gap: 0.35rem; }
 .zoom-controls button, .accordion-tools button, .detail-actions button {
   font: inherit; cursor: pointer; color: var(--text);
@@ -770,10 +769,9 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   font-size: 1.18rem; line-height: 1.25; margin: 0 0 0.4rem;
 }
 .basis-line { font-size: 0.9rem; color: var(--text); margin: 0.25rem 0; }
-.basis-line .basis-tag {
-  font-weight: 700; border: 1px solid currentColor; border-radius: 999px;
-  padding: 0 0.45rem; font-size: 0.78rem; white-space: nowrap;
-}
+/* Plain label, not a pill: the bordered tag read as a button
+   and was not clickable (2026-12-12 clarity pass). */
+.basis-line .basis-label { font-weight: 700; color: var(--muted); }
 #va-map path.ghost, #explorer-map path.ghost {
   fill: var(--ghost); stroke: var(--ghost-stroke); stroke-width: 0.7;
 }
@@ -821,9 +819,8 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 .ratio-card .ratio-value { font-size: 1.6rem; font-weight: 750; }
 .ratio-card p { margin: 0.25rem 0; color: var(--muted); font-size: 0.9rem; }
 .badge {
-  display: inline-block; font-size: 0.78rem; font-weight: 700;
-  border: 1px solid var(--accent); color: var(--accent);
-  border-radius: 999px; padding: 0.05rem 0.55rem; vertical-align: middle;
+  display: inline-block; font-size: 0.82rem; font-weight: 700;
+  color: var(--accent); vertical-align: middle;
 }
 /* Dotted term-buttons + one shared definition popover. The
    button inherits surrounding text so lines do not grow; padding
@@ -1322,14 +1319,17 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 .map-card .search-control { flex: 1 1 14rem; }
 #area-system-control { flex: 0 1 auto; }
 #area-system-control .segmented button { white-space: nowrap; }
-.definition-lines { min-height: 1.4em; }
+/* Basis reserves 2 lines: expanded source names wrap the
+   longest basis lines (area projections) at desktop width
+   (2026-12-12 clarity pass, measured both fonts). */
+.definition-lines { min-height: 2.8em; }
 #basis-line {
   display: block; font-size: 0.9rem; line-height: 1.4; margin: 0;
 }
 .legend { min-height: 3.65rem; align-content: flex-start; }
 #metric-definition {
   display: block; font-size: 0.9rem; line-height: 1.4;
-  margin: 0.35rem 0 0; min-height: 2.8em; max-width: 62rem;
+  margin: 0.35rem 0 0; min-height: 5.6em; max-width: 62rem;
 }
 #metric-definition::before { content: none; }
 .ghost-caption { min-height: 1.5em; }
@@ -1346,7 +1346,7 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   #perspective-definition { min-height: 2.8em; }
   .definition-lines { min-height: 2.8em; }
   .legend { min-height: 5.5rem; }
-  #metric-definition { min-height: 4.2em; }
+  #metric-definition { min-height: 7em; }
   #metric-chart .chart-title { min-height: 3.1em; }
   #metric-chart .chart-caption { min-height: calc(3 * 1.55em); }
 }
@@ -1368,16 +1368,17 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
     flex: 1 1 0; font-size: 0.78rem; padding: 0.35rem 0.3rem;
     min-height: 2.5rem;
   }
-  /* Basis wraps to at most 3 lines at 390px (measured, both
-     fonts); em here is the .79rem basis size, not the root. */
+  /* Basis wraps to at most 4 lines at 390px (measured, both
+     fonts, after the clarity-pass source expansions); em here
+     is the .79rem basis size, not the root. */
   .definition-lines {
-    font-size: 0.79rem; min-height: calc(3 * 1.28em + 2px);
+    font-size: 0.79rem; min-height: calc(4 * 1.28em + 2px);
   }
   #basis-line { font-size: 0.79rem; line-height: 1.28; }
   .legend { min-height: 7.7rem; }
   #metric-definition {
     font-size: 0.85rem; line-height: 1.35;
-    min-height: calc(6 * 1.35em);
+    min-height: calc(10 * 1.35em);
   }
   .ghost-caption { min-height: calc(3 * 1.5em); }
   #metric-chart .chart-title { min-height: calc(3 * 1.55em); }
@@ -1389,4 +1390,32 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   }
   #metric-chart .hist-legend li { min-width: 0; overflow-wrap: anywhere; }
   #metric-chart .chart-caption { min-height: calc(6 * 1.55em); }
+}
+
+/* --- Select caret inset (2026-12-12 clarity pass) ---
+   Native select carets sat flush against the right border
+   (the map-card padding shorthand left 0.55rem, and the
+   platform caret hugs the edge). Every select now uses the
+   same custom chevron, inset 0.75rem from the right edge,
+   with 2.3rem of right padding so text never underlaps it.
+   Chevron color follows the muted token per theme. The
+   occupation datalist input gets the same right padding for
+   its native indicator; the locality combobox already
+   reserves 2.9rem for its clear button. */
+.control select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 2.3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235b6470' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.85rem 0.57rem;
+}
+html[data-theme="dark"] .control select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%239aa7b5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.map-card .control select { padding-right: 2.3rem; }
+.occupation-search input { padding-right: 2.3rem; }
+@media (max-width: 40rem) {
+  .control select, .map-card .control select { padding-right: 2.3rem; }
+  .legend-tag { padding: 0; }
 }

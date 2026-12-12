@@ -47,11 +47,13 @@ METRIC_ROWS = {
         "$/week",
         "currency_week",
         [750, 900, 1050, 1250, 1500],
-        "Mean (average) pay per covered job located here (federal job "
-        "count, QCEW; place of work; includes part-time jobs and "
-        "bonuses). A mean, not the typical job.",
+        "Average (mean) pay per covered job located here: total "
+        "covered payroll divided by covered jobs (federal job count "
+        "-- Quarterly Census of Employment and Wages, QCEW; 2025 "
+        "annual). Includes part-time jobs and bonuses, so it is not "
+        "the typical job.",
         "Place of work",
-        "QCEW 2025 annual",
+        "federal job count (QCEW), 2025 annual",
         False,
         None,
     ),
@@ -61,12 +63,16 @@ METRIC_ROWS = {
         "jobs/100",
         "number1",
         [40, 60, 80, 100, 130],
-        "Covered jobs located here (QCEW 2025) per 100 residents in "
-        "the labor force (LAUS 2025). Above 100: a job center "
-        "importing commuters. Below: a bedroom locality. Excludes "
-        "self-employed and military jobs.",
-        "Jobs here / resident workers",
-        "QCEW + LAUS 2025",
+        "Covered jobs here per 100 resident workers (residents "
+        "working or actively looking). Reading: 48 = 48 jobs here "
+        "per 100 resident workers; over 100 = more jobs than "
+        "resident workers (net in-commuting); well below 100 = "
+        "most residents work elsewhere. Jobs: federal job count "
+        "(QCEW) 2025 average; resident workers: Local Area "
+        "Unemployment Statistics (LAUS) 2025 yearly average (11 "
+        "months). Excludes most self-employment and military jobs.",
+        "Place of work vs residence",
+        "federal jobs (QCEW) + resident workers (LAUS), 2025",
         False,
         None,
     ),
@@ -76,11 +82,12 @@ METRIC_ROWS = {
         "%",
         "pct_signed",
         [-10, -5, 0, 5, 10],
-        "Change in covered jobs located here, QCEW annual average 2020 "
-        "to 2025. 2020 is the pandemic trough; see the panel for 1- and "
-        "10-year growth.",
+        "Percent change in covered jobs located here, 2020 to 2025 "
+        "annual averages (federal job count, QCEW). Reading: +5% "
+        "means 5% more covered jobs here than in 2020, the pandemic "
+        "trough; see the panel for 1- and 10-year growth.",
         "Place of work",
-        "QCEW 2020-2025",
+        "federal job count (QCEW), 2020-2025",
         True,
         0,
     ),
@@ -90,10 +97,15 @@ METRIC_ROWS = {
         "%",
         "pct",
         [1, 3, 6, 10, 20],
-        "Federal government share of covered jobs located here (QCEW). "
-        "State, local, and private shares are in the panel.",
+        "Share of covered jobs located here whose employer is the "
+        "federal government (federal job count, QCEW, 2025 annual). "
+        "Reading: 10% means 1 in 10 covered jobs here is a federal "
+        "job. Federal contractors count as private employers, not "
+        "federal, and uniformed military jobs are generally not in "
+        "this count. State, local, and private shares are in the "
+        "panel.",
         "Place of work",
-        "QCEW 2025 annual",
+        "federal job count (QCEW), 2025 annual",
         False,
         None,
     ),
@@ -103,13 +115,15 @@ METRIC_ROWS = {
         "ratio",
         "ratio",
         [0.7, 0.85, 1.0, 1.15, 1.3],
-        "Average pay per job located here vs a basic one-adult "
-        "budget: QCEW mean annual pay per covered job (2025, incl. "
-        "part-time and bonuses) divided by the EPI budget (2025 "
-        "dollars). 1.00x = pay equals budget; 0.79x = 79%. A mean, "
-        "not the typical job.",
+        "Average pay per job located here divided by a basic "
+        "one-adult budget for living here: mean annual pay per "
+        "covered job (federal job count, QCEW, 2025, including "
+        "part-time jobs and bonuses) divided by the Economic "
+        "Policy Institute (EPI) budget (2025 dollars). Reading: "
+        "1.00x means pay equals the budget; 0.79x means pay covers "
+        "79% of it. A mean, not the typical job.",
         "Place of work vs residence budget",
-        "QCEW 2025 / EPI 2026 (2025 dollars)",
+        "federal job count (QCEW) 2025 / Economic Policy Institute (EPI) 2026 (2025 dollars)",
         True,
         1,
     ),
@@ -119,13 +133,16 @@ METRIC_ROWS = {
         "%",
         "pct",
         [2.5, 3, 3.5, 4.5, 6],
-        "Unemployment rate for people who live here (LAUS), 2025 "
-        "yearly average over 11 months (October 2025 missing in the "
-        "federal shutdown). Not seasonally adjusted; the panel "
-        "shows the latest preliminary (early-estimate) month and "
-        "the year-ago change.",
+        "Share of resident workers (working or actively looking) "
+        "who are without a job and looking, counted where they live "
+        "(resident unemployment program -- Local Area Unemployment "
+        "Statistics, LAUS). 2025 yearly average over 11 months "
+        "(October 2025 missing in the federal shutdown). Not "
+        "seasonally adjusted (not corrected for seasonal swings); "
+        "the panel shows the latest preliminary (early-estimate) "
+        "month and the year-ago change.",
         "Place of residence",
-        "LAUS 2025 yearly average (11 months)",
+        "resident unemployment (LAUS), 2025 yearly average (11 months)",
         False,
         None,
     ),
@@ -135,12 +152,13 @@ METRIC_ROWS = {
         "$/year",
         "currency",
         [38000, 45000, 55000, 70000, 90000],
-        "Median earnings of workers who live here (ACS 2024 5-year, "
-        "all workers including part-time). The median is the middle "
-        "worker: half earn more, half earn less. Margins of error "
-        "are in the panel.",
+        "Typical (median) earnings of workers who live here, "
+        "wherever their job is: the middle worker, half earning "
+        "more and half less (resident survey -- American Community "
+        "Survey, ACS, 2024 5-year; all workers including part-time). "
+        "Margins of error (uncertainty ranges) are in the panel.",
         "Place of residence",
-        "ACS 2024 5-year",
+        "resident survey (ACS), 2024 5-year",
         False,
         None,
     ),
@@ -151,11 +169,13 @@ METRIC_ROWS = {
         "pct",
         [45, 52, 58, 63, 68],
         "Share of residents age 16 and older who are working or "
-        "actively looking for work (ACS 2024 5-year). Low values "
-        "often mean an older population, not necessarily a weak "
-        "labor market.",
+        "actively looking for work (resident survey -- American "
+        "Community Survey, ACS, 2024 5-year). The rest are mostly "
+        "retired, in school, caregiving, or not looking, so low "
+        "values often mean an older population, not necessarily a "
+        "weak labor market.",
         "Place of residence",
-        "ACS 2024 5-year",
+        "resident survey (ACS), 2024 5-year",
         False,
         None,
     ),
@@ -165,9 +185,11 @@ METRIC_ROWS = {
         "%",
         "pct",
         [15, 22, 30, 40, 52],
-        "Share of residents age 25 and older with a bachelor's degree or higher (ACS 2024 5-year).",
+        "Share of residents age 25 and older whose highest "
+        "education is a bachelor's degree or higher (resident "
+        "survey -- American Community Survey, ACS, 2024 5-year).",
         "Place of residence",
-        "ACS 2024 5-year",
+        "resident survey (ACS), 2024 5-year",
         False,
         None,
     ),
@@ -177,11 +199,15 @@ METRIC_ROWS = {
         "%",
         "pct",
         [15, 25, 35, 45, 55],
-        "Share of residents with jobs whose job is in the same "
-        "locality (Census job flows, LODES 2024; jobs, not people; "
-        "self-employed excluded).",
+        "Share of residents with covered jobs whose job is in "
+        "their home locality (Census job flows -- Longitudinal "
+        "Employer-Household Dynamics Origin-Destination Employment "
+        "Statistics, LODES, 2024). Reading: 25% means a quarter of "
+        "resident job-holders work in the home locality and the "
+        "rest commute out. Jobs, not people; self-employment "
+        "excluded.",
         "Residence to workplace flow",
-        "LODES 2024",
+        "Census job flows (LODES), 2024",
         False,
         None,
     ),
@@ -191,10 +217,12 @@ METRIC_ROWS = {
         "minutes",
         "minutes",
         [20, 24, 28, 32, 37],
-        "Average (mean) travel time to work for residents who "
-        "commute (ACS 2024 5-year; work-from-home share in the panel).",
+        "Average (mean) one-way travel time to work for residents "
+        "who travel to a workplace (resident survey -- American "
+        "Community Survey, ACS, 2024 5-year). People who work from "
+        "home are not in this average; their share is in the panel.",
         "Place of residence",
-        "ACS 2024 5-year",
+        "resident survey (ACS), 2024 5-year",
         False,
         None,
     ),
@@ -204,11 +232,14 @@ METRIC_ROWS = {
         "$/year",
         "currency",
         [44000, 50000, 58000, 70000, 85000],
-        "Median yearly pay, all occupations, in the named region "
-        "(OEWS, May 2025) -- a region figure, not a locality figure. "
-        "Workforce-region figures are modeled by Virginia Works.",
+        "Typical (median) yearly pay across all occupations in "
+        "the named wider region -- the middle worker, half earning "
+        "more and half less (pay-by-occupation survey -- "
+        "Occupational Employment and Wage Statistics, OEWS, May "
+        "2025). A region figure, not a locality figure; "
+        "workforce-region figures are modeled by Virginia Works.",
         "Region (named area)",
-        "OEWS May 2025",
+        "pay by occupation (OEWS), May 2025",
         False,
         None,
     ),
@@ -218,12 +249,14 @@ METRIC_ROWS = {
         "%",
         "pct_signed",
         [-2, 0, 2, 4, 6],
-        "Projected job change 2022-2032 for the workforce region "
-        "(Virginia Works long-term projections). Projections are "
-        "published by workforce region only, not by locality or "
-        "metro area.",
+        "Projected percent change in jobs in the workforce "
+        "region (Local Workforce Development Area, LWDA) from 2022 "
+        "to 2032 (Virginia Works long-term projections). Reading: "
+        "+5% means 5% more jobs in the region in 2032 than in "
+        "2022, if the projection holds. Published by workforce "
+        "region only, not by locality or metro area.",
         "Workforce region (LWDA)",
-        "Projections 2022-2032",
+        "Virginia Works projections, 2022-2032",
         True,
         0,
     ),
@@ -233,12 +266,15 @@ METRIC_ROWS = {
         "openings/1,000",
         "number1",
         [90, 105, 115, 125, 140],
-        "Projected openings each year per 1,000 jobs today "
-        "(2022-2032, all occupations, workforce region). Most "
-        "replace people who leave (retire/switch); only some are "
-        "new jobs.",
+        "Projected job openings each year for every 1,000 jobs "
+        "in the workforce region (Local Workforce Development "
+        "Area, LWDA), 2022-2032, all occupations (Virginia Works "
+        "projections). Reading: 120 means about 120 openings a "
+        "year per 1,000 jobs. Most replace people who leave "
+        "(retire or switch occupations); only some are new jobs "
+        "from growth.",
         "Workforce region (LWDA)",
-        "Projections 2022-2032",
+        "Virginia Works projections, 2022-2032",
         False,
         None,
     ),
