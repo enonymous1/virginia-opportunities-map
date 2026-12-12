@@ -85,7 +85,7 @@ Spotsylvania + Fredericksburg area (BEA CAINC, 2025). Any single
   per covered job (place of work; includes part-time jobs and bonuses).
 - The statewide OEWS median annual wage for all occupations was
   **$55,690** in May 2025 (mean $74,040/year).
-- Initial page payload is **246,017 bytes gzip** for HTML, CSS,
+- Initial page payload is **245,745 bytes gzip** for HTML, CSS,
   JavaScript, site data, and map geometry; the occupation explorer's
   lazy-loaded data adds **259,883 bytes gzip** only when opened.
 <!-- /GENERATED:stats -->
@@ -155,22 +155,17 @@ human review. See [docs/updating-data.md](docs/updating-data.md).
 
 ## Themes
 
-The header picker has two groups: **Mode** (Light / Dark / Auto)
-and **Palette** — five palettes, each with a light and a dark
-variant, previewable live from the picker (swatches show the
-palette's background, surface, and accent for the current mode).
-Every palette's text, muted, and accent-text colors meet WCAG AA
+The header picker sets the **mode** — Light / Dark / Auto (Auto
+follows the OS live; the stored value is the mode, never the
+resolved theme). The palette is fixed **Slate** in both modes
+(owner's pick, 2026-12-12; the earlier five-palette picker was
+removed, and a stored palette choice from before is cleared on
+load). Slate's text, muted, and accent-text colors meet WCAG AA
 contrast (at least 4.5:1) on its background, surface, and accent
 in both modes; a test computes the ratios from the CSS tokens.
-Forest is this site's default palette.
-
-| Palette | Light accent | Dark accent |
-| --- | --- | --- |
-| Slate | `#0b5cad` | `#4da3e8` |
-| Ocean | `#0e7490` | `#38bdf8` |
-| Forest (default) | `#2f7d32` | `#7bc96f` |
-| Ember | `#b45309` | `#f59e0b` |
-| Plum | `#7e22ce` | `#c084fc` |
+The choropleth ramp is theme-aware green in both modes,
+independent of the UI tokens. Accents: `#0b5cad` (light),
+`#4da3e8` (dark).
 
 ## Local development
 
@@ -268,7 +263,7 @@ index.html                 map page
 404.html                   not-found page
 assets/css/site.css        styles, theming, scrollbars, ramps
 assets/js/app.js           map application
-assets/js/theme-picker.js  mode + palette picker
+assets/js/theme-picker.js  Light/Dark/Auto mode picker (fixed Slate)
 data/                      canonical CSVs, generated JSON, licenses
 tools/                     stdlib-only Python tools
 tests/                     pytest guards

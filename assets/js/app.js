@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-04";
+  var VERSION = "20261212-05";
   var PERSPECTIVES = {
     workplace: {
       label: "Jobs located here",
@@ -876,8 +876,11 @@
     $("perspective-lede").textContent =
       PERSPECTIVES[state.perspective].lede;
     document.querySelectorAll("[data-perspective]").forEach(function (b) {
-      b.setAttribute("aria-pressed",
-        b.dataset.perspective === state.perspective ? "true" : "false");
+      var active = b.dataset.perspective === state.perspective;
+      b.setAttribute("aria-checked", active ? "true" : "false");
+      /* Roving tabindex: the checked radio is the group's one
+         tab stop; arrows move within the group. */
+      b.tabIndex = active ? 0 : -1;
     });
     syncAreaToggles();
     /* The area-system toggle only changes the median-wage layer;
@@ -898,8 +901,8 @@
      Every chart is a figure with role="img" and an aria-label
      carrying the takeaway numbers; the kv rows / data tables
      stay in place, so charts supplement, never replace, exact
-     values. Colors come from the palette/ramp CSS variables, so
-     dark/light and all five palettes work unchanged. Updates
+     values. Colors come from the Slate/ramp CSS variables, so
+     dark and light work unchanged. Updates
      are instant swaps (no transitions to reduce). The pure
      *Model functions are exported for the chart-honesty guard
      tests, which recompute from the shipped data. ---- */
@@ -3292,9 +3295,34 @@
     $("metric-select").addEventListener("change", function (e) {
       state.metric = e.target.value; refresh();
     });
-    document.querySelectorAll("[data-perspective]").forEach(function (b) {
+    var perspectiveButtons = Array.prototype.slice.call(
+      document.querySelectorAll("[data-perspective]"));
+    perspectiveButtons.forEach(function (b, index) {
       b.addEventListener("click", function () {
         setPerspective(b.dataset.perspective);
+      });
+      /* Radiogroup keyboard pattern: arrows/Home/End move and
+         select, wrapping at the ends. */
+      b.addEventListener("keydown", function (event) {
+        var next = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          next = perspectiveButtons[
+            (index + 1) % perspectiveButtons.length];
+        } else if (event.key === "ArrowLeft" ||
+                   event.key === "ArrowUp") {
+          next = perspectiveButtons[
+            (index - 1 + perspectiveButtons.length) %
+              perspectiveButtons.length];
+        } else if (event.key === "Home") {
+          next = perspectiveButtons[0];
+        } else if (event.key === "End") {
+          next = perspectiveButtons[perspectiveButtons.length - 1];
+        }
+        if (next) {
+          event.preventDefault();
+          setPerspective(next.dataset.perspective);
+          next.focus();
+        }
       });
     });
     document.querySelectorAll("[data-area-system]").forEach(function (b) {

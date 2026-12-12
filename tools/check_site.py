@@ -122,20 +122,19 @@ def check_pages(root: Path, errors: list[str]) -> None:
             "data-theme-picker-menu",
             'role="menuitemradio"',
             "data-theme-mode",
-            "data-palette",
-            "data-palette-option",
             "prefers-color-scheme: dark",
         ]:
             if marker not in text:
                 errors.append(f"{name}: missing theme marker {marker!r}")
-        if text.count('role="menuitemradio"') != 8:
-            errors.append(f"{name}: expected 8 menuitemradio options (3 modes + 5 palettes)")
+        # Palette is fixed Slate (2026-12-12): mode options only,
+        # no palette picker markup may come back.
+        if text.count('role="menuitemradio"') != 3:
+            errors.append(f"{name}: expected 3 menuitemradio options (modes only)")
         for mode in ["light", "dark", "auto"]:
             if f'data-theme-option="{mode}"' not in text:
                 errors.append(f"{name}: missing theme option {mode!r}")
-        for palette in ["slate", "ocean", "forest", "ember", "plum"]:
-            if f'data-palette-option="{palette}"' not in text:
-                errors.append(f"{name}: missing palette option {palette!r}")
+        if "data-palette" in text:
+            errors.append(f"{name}: palette picker markup present (Slate is fixed)")
         for ref in ASSET_REF.findall(text):
             if _is_external(ref):
                 errors.append(f"{name}: external asset reference {ref!r}")

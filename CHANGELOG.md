@@ -6,6 +6,17 @@ Semantic Versioning where the project is versioned.
 
 ## [Unreleased]
 
+### Changed
+
+- Navbar is a right-aligned joined pill group hugging the theme
+  button (AdminLTE/Bootstrap nav-pills pattern adapted to the
+  site's own CSS), sibling-map links separated by a divider with
+  an external mark; the perspective toggle is a joined
+  button-group radiogroup with arrow-key navigation.
+- Palette fixed to Slate: the five-palette picker was removed
+  (Light/Dark/Auto remains), and a stored palette choice from
+  before is cleared on load.
+
 ## 1.0.0 - 2026-12-11
 
 ### Added

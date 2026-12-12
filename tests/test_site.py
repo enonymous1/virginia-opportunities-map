@@ -20,21 +20,64 @@ def test_check_site_passes():
 
 
 def test_both_pages_carry_theme_picker():
+    """Mode picker only: the palette is fixed Slate (owner's pick
+    2026-12-12), so no palette options or data-palette anywhere."""
     for name in ("index.html", "404.html"):
         text = read(name)
         assert "data-theme-picker" in text, name
-        assert text.count('role="menuitemradio"') == 8, name
-        for palette in ("slate", "ocean", "forest", "ember", "plum"):
-            assert f'data-palette-option="{palette}"' in text, name
-        assert 'data-palette="forest"' in text, name  # Forest default (D1)
+        assert text.count('role="menuitemradio"') == 3, name
+        assert "data-palette" not in text, name
+        assert "Forest" not in text, name
+    css = read("assets/css/site.css")
+    assert "data-palette" not in css
+    assert ".palette-" not in css
 
 
-def test_prepaint_stores_mode_and_forest_default():
+def test_prepaint_stores_mode_and_drops_legacy_palette():
+    """Stored-palette migration: a returning visitor with another
+    palette stored lands on Slate because both pages' pre-paint
+    scripts (and theme-picker.js) remove the legacy key and
+    nothing reads it back."""
     for name in ("index.html", "404.html"):
         text = read(name)
         assert "virginia-opportunities-map-theme-mode" in text, name
-        assert "virginia-opportunities-map-theme-palette" in text, name
-        assert '"forest"' in text, name
+        assert 'removeItem("virginia-opportunities-map-theme-palette")' in text, name
+        assert 'getItem("virginia-opportunities-map-theme-palette")' not in text, name
+    picker = read("assets/js/theme-picker.js")
+    assert "removeItem(LEGACY_PALETTE_STORAGE_KEY)" in picker
+    assert "getItem(LEGACY_PALETTE_STORAGE_KEY)" not in picker
+    assert "data-palette" not in picker
+
+
+def test_nav_right_aligned_segmented_and_perspective_radiogroup():
+    """Navbar/perspective structure (2026-12-12): nav group is
+    right-aligned against the theme button, sibling links are
+    marked external behind a divider, and the perspective
+    control is a radiogroup with roving tabindex + arrow keys.
+    Pixel alignment is measured by the browser probes."""
+    index = read("index.html")
+    css = read("assets/css/site.css")
+    app = read("assets/js/app.js")
+    # Brand no longer pushes; the nav group pulls itself right.
+    brand_block = css.split(".brand {", 1)[1].split("}", 1)[0]
+    assert "margin-right: auto" not in brand_block
+    nav_block = css.split(".site-nav {", 1)[1].split("}", 1)[0]
+    assert "margin-left: auto" in nav_block
+    assert "border-radius: 999px" in nav_block  # joined pill group
+    assert 'class="nav-external nav-external-first"' in index
+    assert index.count('class="nav-external"') == 1
+    assert ".site-nav a.nav-external-first::before" in css  # divider
+    # Perspective radiogroup semantics in markup and JS.
+    assert 'role="radiogroup"' in index
+    assert index.count('role="radio"') == 3
+    assert 'data-perspective="workplace" aria-checked="true" tabindex="0"' in index
+    assert "aria-checked" in app and "b.tabIndex = active ? 0 : -1" in app
+    for key in ("ArrowRight", "ArrowLeft", "Home", "End"):
+        assert key in app, key
+    # Joined button-group geometry: square inner corners.
+    assert ".perspective-control button:first-child" in css
+    assert "border-radius: 999px 0 0 999px" in css
+    assert "margin-left: -1px" in css
 
 
 def test_no_external_assets():
@@ -84,12 +127,17 @@ def _contrast(foreground, background):
     return (lighter + 0.05) / (darker + 0.05)
 
 
-def test_palette_tokens_aa_contrast():
+def test_slate_tokens_aa_contrast():
+    """Fixed Slate palette: exactly the light and dark token
+    blocks (the ramp blocks carry no text tokens and are keyed
+    the same way, so select blocks that define --text)."""
     css = read("assets/css/site.css")
-    blocks = re.findall(
-        r'html\[data-palette="(\w+)"\]\[data-theme="(\w+)"\]\s*\{(.*?)\}', css, flags=re.S
-    )
-    assert len(blocks) == 10, f"{len(blocks)} palette/theme blocks"
+    blocks = [
+        (theme, body)
+        for theme, body in re.findall(r'html\[data-theme="(\w+)"\]\s*\{(.*?)\}', css, flags=re.S)
+        if "--text:" in body
+    ]
+    assert [theme for theme, _ in blocks] == ["light", "dark"], blocks
     pairs = (
         ("--text", "--bg"),
         ("--text", "--surface"),
@@ -99,14 +147,14 @@ def test_palette_tokens_aa_contrast():
         ("--accent", "--surface"),
         ("--accent-text", "--accent"),
     )
-    for palette, theme, body in blocks:
+    for theme, body in blocks:
         tokens = dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})", body))
         for fg, bg in pairs:
             # No silent skip: every pair's tokens must be present.
-            assert fg in tokens, (palette, theme, fg)
-            assert bg in tokens, (palette, theme, bg)
+            assert fg in tokens, (theme, fg)
+            assert bg in tokens, (theme, bg)
             ratio = _contrast(tokens[fg], tokens[bg])
-            assert ratio >= 4.5, (palette, theme, fg, bg, ratio)
+            assert ratio >= 4.5, (theme, fg, bg, ratio)
 
 
 def test_pages_workflow_split_jobs():
