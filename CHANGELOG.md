@@ -8,6 +8,14 @@ Semantic Versioning where the project is versioned.
 
 ### Fixed
 
+- Methodology nav link now opens the Methodology accordion
+  (it pointed at the section heading and opened nothing,
+  while Sources opened its accordion). The scrollspy pill
+  still covers the whole Definitions/methodology/sources
+  block, and `#explainers` deep links still land on the
+  heading. Guarded by `tools/check_scrollspy.py`, which now
+  asserts the target accordion is open after nav clicks and
+  hash loads.
 - Nav scrollspy pill now reflects the section on screen:
   clicking Methodology or Locality no longer leaves the
   previous pill lit, Sources can light (it was missing from

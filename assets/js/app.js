@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-08";
+  var VERSION = "20261212-09";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -3323,6 +3323,16 @@
      both sides under DejaVu and more locally. */
   var SPY_SECTIONS = ["map-section", "detail-card", "compare-section",
                       "explorer-section", "explainers", "sources"];
+  /* The Methodology nav link targets the #methodology details
+     (so the click opens that accordion, parity with Sources),
+     while the spy section is the whole #explainers block: the
+     pill stays Methodology anywhere in Definitions/methodology,
+     open or closed. #explainers deep links still land on the
+     section heading and light the same pill. */
+  var SPY_NAV = { explainers: "methodology" };
+  function spyIndex(id) {
+    return SPY_SECTIONS.indexOf(id === "methodology" ? "explainers" : id);
+  }
   /* Click intent: {id, y, waiting}. y is the landing scrollY;
      waiting is true while a below-explorer jump waits for the
      lazy occupation data (a reader scroll then cancels it). */
@@ -3330,7 +3340,7 @@
   function setActiveNav(id) {
     document.querySelectorAll('.site-nav a[href^="#"]')
       .forEach(function (a) {
-        if (a.getAttribute("href") === "#" + id) {
+        if (a.getAttribute("href") === "#" + (SPY_NAV[id] || id)) {
           a.setAttribute("aria-current", "true");
         } else {
           a.removeAttribute("aria-current");
@@ -3401,8 +3411,8 @@
     if (!el) { return; }
     lockScrollspy(id);
     openDetailsFor(el);
-    var belowExplorer = SPY_SECTIONS.indexOf(id) >
-      SPY_SECTIONS.indexOf("explorer-section");
+    var belowExplorer = spyIndex(id) >
+      spyIndex("explorer-section");
     if (belowExplorer && !state.occData) {
       spyIntent.waiting = true;
       loadExplorer().then(function () {
@@ -3420,7 +3430,9 @@
   function restoreHashTarget() {
     var id = location.hash.slice(1);
     if (!id || !$(id)) { spyIntent = null; updateScrollspy(); return; }
-    if (SPY_SECTIONS.indexOf(id) !== -1) { goToSection(id); return; }
+    if (SPY_SECTIONS.indexOf(id) !== -1 || id === "methodology") {
+      goToSection(id); return;
+    }
     spyIntent = null;
     openDetailsFor($(id));
     $(id).scrollIntoView();
