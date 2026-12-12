@@ -1,0 +1,30 @@
+{
+  "commit": "d60a6c5fff020b4f178c1323bceacaccd6c5a9d1",
+  "captured_at": "2026-12-12T03:08:54.283933+00:00",
+  "shots": [
+    {
+      "file": "desktop-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark"
+    },
+    {
+      "file": "desktop-light.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    {
+      "file": "mobile-dark.png",
+      "width": 390,
+      "height": 844,
+      "theme": "dark"
+    },
+    {
+      "file": "mobile-light.png",
+      "width": 390,
+      "height": 844,
+      "theme": "light"
+    }
+  ]
+}
