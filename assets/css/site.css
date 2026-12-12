@@ -1297,3 +1297,93 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 @media print {
   .chart { break-inside: avoid; }
 }
+
+/* --- Card-jump fix (2026-12-12): sectioned card regions ---
+   Switching perspective/metric used to resize the card: the
+   area description wrapped an extra line, the region-system
+   control appeared as an extra controls row (on mobile it sat
+   between metric and search in DOM order, forcing three grid
+   rows), definition text wrapped 2-10 lines, the legend took
+   1-5 rows, and the ghost caption/histogram came and went.
+   Measured map-top spread before: desktop 440-566px, mobile
+   588-898px (DejaVu). Each varying region now reserves its
+   measured maximum height (in lines, so wider fonts keep the
+   same line count), the basis line stays above the map, and
+   the longer metric definition moved below it. The ghost ring
+   now draws on every layer (same frame; values only where
+   published), so its caption is always present too.
+   Guard: tools/check_card_stability.py. */
+.perspective-heading { min-height: 1.25em; }
+#perspective-definition { min-height: 1.4em; }
+.map-card .control:first-child { flex: 1 1 20rem; }
+.map-card .search-control { flex: 1 1 14rem; }
+#area-system-control { flex: 0 1 auto; }
+#area-system-control .segmented button { white-space: nowrap; }
+.definition-lines { min-height: 1.4em; }
+#basis-line {
+  display: block; font-size: 0.9rem; line-height: 1.4; margin: 0;
+}
+.legend { min-height: 3.65rem; align-content: flex-start; }
+#metric-definition {
+  display: block; font-size: 0.9rem; line-height: 1.4;
+  margin: 0.35rem 0 0; min-height: 2.8em; max-width: 62rem;
+}
+#metric-definition::before { content: none; }
+.ghost-caption { min-height: 1.5em; }
+#metric-chart .chart-title { min-height: 1.55em; }
+#metric-chart .hist-legend {
+  min-height: calc(2 * 1.55em + 0.25rem); align-content: flex-start;
+}
+#metric-chart .chart-caption { min-height: calc(2 * 1.55em); }
+@media (max-width: 70rem) and (min-width: 40.01rem) {
+  /* Intermediate widths: controls wrap to two rows and text
+     regions take one more line; reserve for that instead of
+     jumping when the region-system control appears. */
+  .map-card .controls { min-height: calc(2 * 2.5rem + 0.6rem); }
+  #perspective-definition { min-height: 2.8em; }
+  .definition-lines { min-height: 2.8em; }
+  .legend { min-height: 5.5rem; }
+  #metric-definition { min-height: 4.2em; }
+  #metric-chart .chart-title { min-height: 3.1em; }
+  #metric-chart .chart-caption { min-height: calc(3 * 1.55em); }
+}
+@media (max-width: 40rem) {
+  #perspective-definition { min-height: 3.9em; }
+  /* Metric + search stay on row 1 (search is placed, not DOM
+     order); the region-system row below is compact (label
+     inline) and its height is always reserved. */
+  .map-card .controls {
+    min-height: 6.55rem; align-content: start;
+  }
+  .map-card .search-control { grid-column: 2; grid-row: 1; }
+  #area-system-control {
+    grid-column: 1 / -1; grid-row: 2;
+    flex-direction: row; align-items: center; gap: 0.5rem;
+  }
+  #area-system-control .segmented { flex: 1; }
+  #area-system-control .segmented button {
+    flex: 1 1 0; font-size: 0.78rem; padding: 0.35rem 0.3rem;
+    min-height: 2.5rem;
+  }
+  /* Basis wraps to at most 3 lines at 390px (measured, both
+     fonts); em here is the .79rem basis size, not the root. */
+  .definition-lines {
+    font-size: 0.79rem; min-height: calc(3 * 1.28em + 2px);
+  }
+  #basis-line { font-size: 0.79rem; line-height: 1.28; }
+  .legend { min-height: 7.7rem; }
+  #metric-definition {
+    font-size: 0.85rem; line-height: 1.35;
+    min-height: calc(6 * 1.35em);
+  }
+  .ghost-caption { min-height: calc(3 * 1.5em); }
+  #metric-chart .chart-title { min-height: calc(3 * 1.55em); }
+  #metric-chart .hist-legend {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* Chips wrap to two lines each in the 2-column grid:
+       measured max 130.4px = 6 caption lines + gap. */
+    min-height: calc(6 * 1.55em + 0.25rem);
+  }
+  #metric-chart .hist-legend li { min-width: 0; overflow-wrap: anywhere; }
+  #metric-chart .chart-caption { min-height: calc(6 * 1.55em); }
+}

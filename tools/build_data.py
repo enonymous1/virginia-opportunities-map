@@ -62,9 +62,8 @@ METRIC_ROWS = {
         "number1",
         [40, 60, 80, 100, 130],
         "Covered jobs located here (QCEW 2025) per 100 residents in "
-        "the labor force (working or looking for work; LAUS 2025 "
-        "annual average). Above 100: a job center importing commuters. "
-        "Below: a bedroom locality exporting them. The count excludes "
+        "the labor force (LAUS 2025). Above 100: a job center "
+        "importing commuters. Below: a bedroom locality. Excludes "
         "self-employed and military jobs.",
         "Jobs here / resident workers",
         "QCEW + LAUS 2025",
@@ -104,12 +103,11 @@ METRIC_ROWS = {
         "ratio",
         "ratio",
         [0.7, 0.85, 1.0, 1.15, 1.3],
-        "Average pay per job located here compared with a basic "
-        "one-adult budget: QCEW mean annual pay per covered job "
-        "(2025, place of work, includes part-time jobs and bonuses) "
-        "divided by the EPI one-adult budget (2025 dollars). 1.00x "
-        "means pay equals the budget; 0.79x means pay covers 79% of "
-        "it. A mean, not the typical job.",
+        "Average pay per job located here vs a basic one-adult "
+        "budget: QCEW mean annual pay per covered job (2025, incl. "
+        "part-time and bonuses) divided by the EPI budget (2025 "
+        "dollars). 1.00x = pay equals budget; 0.79x = 79%. A mean, "
+        "not the typical job.",
         "Place of work vs residence budget",
         "QCEW 2025 / EPI 2026 (2025 dollars)",
         True,
@@ -122,12 +120,10 @@ METRIC_ROWS = {
         "pct",
         [2.5, 3, 3.5, 4.5, 6],
         "Unemployment rate for people who live here (LAUS), 2025 "
-        "yearly average over 11 months: October 2025 is missing "
-        "(federal government shutdown). County figures are not "
-        "seasonally adjusted (not corrected for normal seasonal "
-        "swings); the panel shows the latest month, marked "
-        "preliminary (an early estimate that will be revised), and "
-        "the change from a year ago.",
+        "yearly average over 11 months (October 2025 missing in the "
+        "federal shutdown). Not seasonally adjusted; the panel "
+        "shows the latest preliminary (early-estimate) month and "
+        "the year-ago change.",
         "Place of residence",
         "LAUS 2025 yearly average (11 months)",
         False,
@@ -208,10 +204,9 @@ METRIC_ROWS = {
         "$/year",
         "currency",
         [44000, 50000, 58000, 70000, 85000],
-        "Median yearly pay for all occupations in the named region "
+        "Median yearly pay, all occupations, in the named region "
         "(OEWS, May 2025) -- a region figure, not a locality figure. "
-        "The median is the middle worker. Workforce-region figures "
-        "are modeled by Virginia Works, not direct federal estimates.",
+        "Workforce-region figures are modeled by Virginia Works.",
         "Region (named area)",
         "OEWS May 2025",
         False,
@@ -238,10 +233,10 @@ METRIC_ROWS = {
         "openings/1,000",
         "number1",
         [90, 105, 115, 125, 140],
-        "Projected openings each year for every 1,000 jobs that exist "
-        "today (2022-2032, all occupations, by workforce region). "
-        "Most openings replace people who leave an occupation "
-        "(retire or switch fields); only some are brand-new jobs.",
+        "Projected openings each year per 1,000 jobs today "
+        "(2022-2032, all occupations, workforce region). Most "
+        "replace people who leave (retire/switch); only some are "
+        "new jobs.",
         "Workforce region (LWDA)",
         "Projections 2022-2032",
         False,

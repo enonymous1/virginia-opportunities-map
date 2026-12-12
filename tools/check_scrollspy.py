@@ -1,6 +1,6 @@
 """Assert the nav scrollspy pill reflects the section on screen.
 
-Regression guard for the 2026-12-12 scrollspy bug: clicking
+Regression guard for the 2026-12-12 scrollspy bugs: clicking
 Methodology (or Locality) left the previous pill lit, Sources
 could never light (it was missing from the spy list), and a cold
 click below the lazy-loaded occupation explorer landed short
@@ -9,10 +9,22 @@ anchor jump. The fix is deterministic scroll math in app.js
 (last section past a trigger line under the sticky header,
 Sources at page bottom, cold clicks wait for the explorer).
 
+Second bug, same day: at tall viewports (1920x1080 and up) the
+Methodology landing clamps to max scroll -- the page tail is
+shorter than the viewport -- so the bottom rule slipped the
+pill to Sources. Geometrically that landing is identical to a
+manual scroll to the bottom, so app.js locks the pill to the
+clicked section until the reader scrolls away from the
+landing, and drops the trigger to 40% of viewport height in
+the last viewportful. The tall-viewport scenario below is the
+regression test: cold/repeated/from-Sources Methodology clicks
+settle on Methodology, manual bottom is Sources, and scrolling
+up from the bottom through Methodology lights Methodology.
+
 Method mirrors check_map_fold.py: stage _site, serve locally,
-drive headless Chrome over the DevTools pipe at exact desktop
-and mobile viewports, click every nav item, scroll across each
-section boundary, and load hash deep links.
+drive headless Chrome over the DevTools pipe at exact desktop,
+mobile, and tall viewports, click every nav item, scroll across
+each section boundary, and load hash deep links.
 
 Usage (single line, PowerShell-safe):
     python tools/check_scrollspy.py
@@ -190,13 +202,18 @@ class Probe:
             state = self.click_nav(label)
             self.expect(f"{name} click {label}", state, label)
         # Boundary scrolls: heading just below the trigger line
-        # keeps the previous pill; just past it flips.
+        # keeps the previous pill; just past it flips. Within the
+        # last viewportful the trigger drops to 40% of viewport
+        # height (tail headings cannot reach the header line).
         for index in range(1, len(NAV)):
             label, section = NAV[index]
             previous = NAV[index - 1][0]
             state = self.state()
             trigger = state["headerBottom"] + 20
             doc_top = state["tops"][section]["docTop"]
+            tail_trigger = max(trigger, height * 0.4)
+            if state["maxScroll"] - (doc_top - tail_trigger) < height:
+                trigger = tail_trigger
             self.ev(f"scrollTo(0, {doc_top - trigger - 40})")
             state = self.settle()
             self.expect(f"{name} scroll above {label}", state, previous)
@@ -234,12 +251,72 @@ class Probe:
                 f"per perspective ({len(seen)} variants)"
             )
 
+    def run_tall_viewport(self, name: str, width: int, height: int) -> None:
+        # The Methodology->Sources slip: the landing clamps to
+        # max scroll, so click intent (not geometry) must keep
+        # Methodology lit, while a manual scroll to the same
+        # bottom position lights Sources.
+        state = self.navigate(width, height, "?compare=spotsylvania-county,arlington-county")
+        self.expect(f"{name} load", state, "Map")
+        state = self.click_nav("Methodology")
+        self.expect(f"{name} cold click Methodology", state, "Methodology")
+        print(
+            f"check_scrollspy: {name} methodology landing scrollY="
+            f"{state['scrollY']} maxScroll={state['maxScroll']} "
+            f"explainersTop={state['tops']['explainers']['top']} "
+            f"sourcesTop={state['tops']['sources']['top']}"
+        )
+        state = self.click_nav("Methodology")
+        self.expect(f"{name} repeated click Methodology", state, "Methodology")
+        state = self.click_nav("Sources")
+        self.expect(f"{name} click Sources", state, "Sources")
+        state = self.click_nav("Methodology")
+        self.expect(f"{name} click Methodology from Sources", state, "Methodology")
+        # Manual scroll: up through Methodology is Methodology
+        # (this also releases the click lock; at tall-1440 the
+        # Methodology landing IS the bottom, so a no-op scroll
+        # to the bottom there correctly changes nothing), then
+        # bottom is Sources, up again is Methodology, and
+        # clicking Methodology from there (hash already
+        # #explainers) re-locks it.
+        self.ev("scrollTo(0, scrollY - 300)")
+        self.expect(f"{name} manual scroll up 300", self.settle(), "Methodology")
+        self.ev("scrollTo(0, document.documentElement.scrollHeight)")
+        self.expect(f"{name} manual scroll bottom", self.settle(), "Sources")
+        self.ev("scrollTo(0, scrollY - 300)")
+        self.expect(f"{name} manual scroll up from bottom", self.settle(), "Methodology")
+        state = self.click_nav("Methodology")
+        self.expect(f"{name} click Methodology after manual scroll", state, "Methodology")
+        # Accordion states: expand all, then the same clicks.
+        self.ev("document.getElementById('expand-all').click()")
+        state = self.settle()
+        self.expect(f"{name} expand all keeps Methodology", state, "Methodology")
+        state = self.click_nav("Sources")
+        self.expect(f"{name} expand-all click Sources", state, "Sources")
+        state = self.click_nav("Methodology")
+        self.expect(f"{name} expand-all click Methodology", state, "Methodology")
+        self.ev("document.getElementById('collapse-all').click()")
+        state = self.settle()
+        self.expect(f"{name} collapse all keeps Methodology", state, "Methodology")
+        # Cold click on Occupations: the explorer render grows
+        # the page without a scroll event; the pill must not
+        # stick on the pre-render bottom rule.
+        state = self.navigate(width, height, "")
+        state = self.click_nav("Occupations")
+        self.expect(f"{name} cold click Occupations", state, "Occupations")
+        # Hash deep links at tall viewports.
+        for label, section in [("Methodology", "explainers"), ("Sources", "sources")]:
+            state = self.navigate(width, height, f"#{section}")
+            self.expect(f"{name} hash load #{section}", state, label)
+
 
 def check(root: Path, browser: str) -> list[str]:
     probe = Probe(root, browser)
     try:
         for name, width, height in VIEWPORTS:
             probe.run_viewport(name, width, height)
+        for name, width, height in [("tall-1080", 1920, 1080), ("tall-1440", 2560, 1440)]:
+            probe.run_tall_viewport(name, width, height)
         return probe.errors
     finally:
         probe.close()

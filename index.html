@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
   <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=20261212-06" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261212-06">
+  <link rel="icon" href="favicon.svg?v=20261212-07" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261212-07">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored value is the MODE
@@ -108,7 +108,7 @@
           <div class="control" id="area-system-control" hidden>
             <span id="area-system-label">Region system</span>
             <div class="segmented" role="group" aria-labelledby="area-system-label">
-              <button type="button" data-area-system="lwda" aria-pressed="true">Workforce regions (LWDA)</button>
+              <button type="button" data-area-system="lwda" aria-pressed="true">Workforce (LWDA)</button>
               <button type="button" data-area-system="msa" aria-pressed="false">Metro / nonmetro</button>
             </div>
           </div>
@@ -125,9 +125,13 @@
             </div>
           </div>
         </div>
+        <!-- Basis (counted where / source / period) stays above
+             the map in a reserved-height section; the longer
+             metric definition sits below the map, also reserved,
+             so switching perspective/metric never moves the map
+             or the card bottom (2026-12-12 card-jump fix). -->
         <div class="definition-lines">
           <p class="basis-line" id="basis-line"></p>
-          <p class="metric-definition" id="metric-definition"></p>
         </div>
         <div class="map-toolbar">
           <div class="legend" id="legend" role="group" aria-label="Map legend"></div>
@@ -142,11 +146,11 @@
                aria-label="Map of Virginia localities"></svg>
           <div class="map-tooltip" id="map-tooltip" hidden></div>
         </div>
+        <p class="metric-definition" id="metric-definition"></p>
         <p class="ghost-caption" id="ghost-caption" hidden>Grey
-          counties are outside Virginia &mdash; shown for context
-          only, and not part of any Virginia figure. Their
-          unemployment data runs one month newer (Oct 2026) than
-          Virginia&rsquo;s here (Sep 2026).</p>
+          counties: outside Virginia, context only. Their
+          unemployment data is Oct 2026; Virginia&rsquo;s here is
+          Sep 2026.</p>
         <div id="metric-chart"></div>
         <p class="map-hint">Click a locality, or Tab to it and use the arrow
           keys, then Enter. Plain scroll moves the page; Ctrl+scroll or
@@ -533,7 +537,7 @@
       not a ranking of places to work.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261212-06"></script>
-  <script src="assets/js/app.js?v=20261212-06"></script>
+  <script src="assets/js/theme-picker.js?v=20261212-07"></script>
+  <script src="assets/js/app.js?v=20261212-07"></script>
 </body>
 </html>

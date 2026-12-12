@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-06";
+  var VERSION = "20261212-07";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -36,11 +36,10 @@
     area: {
       label: "Wider region",
       basis: "Wider region",
-      heading: "The wider region around each locality",
-      description: "Typical (median) pay, projected growth, and " +
-        "openings for the wider region. Occupation pay is " +
-        "published for regions, not counties \u2014 every figure " +
-        "names its region."
+      heading: "The wider region",
+      description: "Typical (median) pay, growth, and openings " +
+        "for the wider region. Occupation pay is published by " +
+        "region, not county."
     }
   };
   /* id -> [perspective, format, diverging, midpoint]. Labels and
@@ -66,7 +65,9 @@
     openings_per_1000: ["area", "number1", false, null]
   };
   var METRIC_ORDER = Object.keys(FALLBACK);
-  var GHOST_METRICS = { weekly_wage: true, unemployment: true };
+  /* Ghost geometry draws on every layer for a consistent map
+     frame; values exist only for these two metrics. */
+  var GHOST_VALUE_METRICS = { weekly_wage: true, unemployment: true };
 
   var state = {
     data: null, bySlug: {}, paths: {}, markers: {}, ghostPaths: [],
@@ -757,7 +758,7 @@
         'aria-hidden="true"></span>not published (' + missing +
         countUnit(missing) + ")</span>";
     }
-    if (GHOST_METRICS[state.metric] && state.ghostPaths.length) {
+    if (state.ghostPaths.length) {
       html += '<span class="legend-item"><span class="swatch ghost-swatch" ' +
         'aria-hidden="true"></span>outside Virginia \u2014 context only</span>';
     }
@@ -777,8 +778,7 @@
     });
     legend.setAttribute("aria-label", "Map legend: " + meta.label +
       (notes.length ? ". " + notes.join(". ") + "." : ""));
-    $("ghost-caption").hidden =
-      !(GHOST_METRICS[state.metric] && state.ghostPaths.length);
+    $("ghost-caption").hidden = !state.ghostPaths.length;
   }
 
   function renderAreaLabels() {
@@ -817,7 +817,7 @@
   function paintMap() {
     var meta = metricMeta(state.metric);
     var nBins = meta.breaks.length + 1;
-    var showGhost = !!GHOST_METRICS[state.metric];
+    var showGhost = state.ghostPaths.length > 0;
     state.ghostPaths.forEach(function (p) {
       p.style.display = showGhost ? "" : "none";
       if (showGhost && state.ghostLabelFn) {
@@ -853,8 +853,7 @@
         ? (state.areaSystem === "msa"
             ? "metro/nonmetro areas (Virginia part where labeled)"
             : "workforce regions (LWDA)")
-        : "workforce regions (LWDA; projections are not published " +
-          "for metro areas)";
+        : "LWDA only (no metro projection)";
     } else if (meta.basis && meta.basis !== tag) {
       basisDetail = meta.basis;
     }
@@ -992,13 +991,15 @@
     return null;
   }
   function chartFigure(title, aria, body, caption, captionCls) {
-    return '<figure class="chart" role="img" aria-label="' + esc(aria) +
-      '"><figcaption class="chart-title">' + esc(title) +
-      "</figcaption>" + body +
+    /* div, not figure: role="img" is not an allowed role on
+       <figure> (axe aria-allowed-role). */
+    return '<div class="chart" role="img" aria-label="' + esc(aria) +
+      '"><p class="chart-title">' + esc(title) +
+      "</p>" + body +
       (caption ? '<p class="chart-caption' +
         (captionCls ? " " + captionCls : "") + '">' +
         esc(caption) + "</p>" : "") +
-      "</figure>";
+      "</div>";
   }
   function renderHistogram() {
     var box = $("metric-chart");
@@ -1075,30 +1076,30 @@
     }).join("");
     var notes = [];
     if (model.log) {
-      notes.push("Log scale: equal steps multiply by 10, so the " +
-        "long tail stays visible instead of crushing the rest.");
+      notes.push("Log scale: equal steps multiply by 10.");
     }
     if (model.under) {
       notes.push(model.under + " " + dist.unit + " below " +
         fmtValue(model.lo, meta.format) + " (down to " +
         fmtValue(model.min, meta.format) +
-        ") are grouped in the left bar.");
+        ") grouped in the left bar.");
     }
     if (model.over) {
       notes.push(model.over + " " + dist.unit + " above " +
         fmtValue(model.hi, meta.format) + " (up to " +
         fmtValue(model.max, meta.format) +
-        ") are grouped in the right bar.");
+        ") grouped in the right bar.");
     }
     if (model.missing) {
       notes.push(model.missing + " " + dist.unit +
         " not published and not counted.");
     }
+    /* Basis/period already sit in the basis line above the map;
+       repeating them here only made the caption wrap taller. */
     var caption = "Each bar counts " + dist.unit +
       " in that range; " + dist.label + " in all" +
       (dist.unit === "localities" ? "" :
-        ", each region counted once, not once per locality") +
-      ". " + meta.basis + (meta.period ? ", " + meta.period : "") +
+        ", each region counted once") +
       "." + (notes.length ? " " + notes.join(" ") : "");
     var aria = "Distribution of " + meta.label + " across " +
       dist.label + ": range " + fmtValue(model.min, meta.format) +
@@ -2868,6 +2869,10 @@
       var g = ghostByFips[String(p.dataset.ghostFips)] || {};
       var name = (g.name || p.dataset.ghostName) + ", " +
         (g.state || p.dataset.ghostState);
+      if (!GHOST_VALUE_METRICS[state.metric]) {
+        return name + " \u2014 outside Virginia, context only " +
+          "(no value on this layer)";
+      }
       var meta = metricMeta(state.metric);
       var v = state.metric === "unemployment"
         ? num(g.unemp_annual) : num(g.weekly_wage);
@@ -2904,8 +2909,7 @@
       var slug = e.target.dataset && e.target.dataset.slug;
       if (slug && state.bySlug[slug]) {
         tooltip.textContent = valueLabel(state.bySlug[slug]);
-      } else if (e.target.dataset && e.target.dataset.ghostFips &&
-                 GHOST_METRICS[state.metric]) {
+      } else if (e.target.dataset && e.target.dataset.ghostFips) {
         tooltip.textContent = ghostLabel(e.target);
       } else { tooltip.hidden = true; return; }
       tooltip.style.left =
@@ -3258,6 +3262,11 @@
           state.occupation = String(fallback.code);
         }
         renderExplorer();
+        /* The render grows the page by ~2,000px without a scroll
+           event; a pill computed against the pre-render height
+           (e.g. bottom-rule Sources on a cold Occupations click
+           at a tall viewport) would otherwise stick. */
+        refreshScrollspyAfterLayout();
         if (state.explorerNotice) {
           $("explorer-status").textContent = state.explorerNotice;
           state.explorerNotice = null;
@@ -3285,9 +3294,29 @@
      Sources entirely, so clicking Methodology or Locality left
      the previous pill lit (2026-12-12). Deterministic scroll
      math, rAF-throttled, replaces it; exactly one aria-current
-     at all times. Guard: tools/check_scrollspy.py. */
+     at all times. Guard: tools/check_scrollspy.py.
+
+     Two refinements for tall viewports (2026-12-12, the
+     Methodology->Sources slip): at 1920x1080 and up, the
+     Methodology landing clamps to max scroll (the tail of the
+     page is shorter than the viewport), so the bottom rule
+     forced Sources even though the reader clicked Methodology
+     -- geometrically identical to a manual scroll to the
+     bottom, so only click intent can tell them apart. A nav
+     click (or hash target) therefore locks the pill to the
+     clicked section until the reader actually scrolls away
+     from the landing position (>8px), which releases the lock
+     and hands back to scroll math. And within the last
+     viewportful, where tail headings can never reach the
+     header trigger line, the trigger drops to 40% of the
+     viewport height so scrolling up from the bottom through
+     Methodology lights Methodology, not Occupations. */
   var SPY_SECTIONS = ["map-section", "detail-card", "compare-section",
                       "explorer-section", "explainers", "sources"];
+  /* Click intent: {id, y, waiting}. y is the landing scrollY;
+     waiting is true while a below-explorer jump waits for the
+     lazy occupation data (a reader scroll then cancels it). */
+  var spyIntent = null;
   function setActiveNav(id) {
     document.querySelectorAll('.site-nav a[href^="#"]')
       .forEach(function (a) {
@@ -3298,10 +3327,42 @@
         }
       });
   }
+  function lockScrollspy(id) {
+    spyIntent = { id: id, y: window.scrollY, waiting: false };
+    setActiveNav(id);
+  }
+  function landScrollspy(id) {
+    if (spyIntent && spyIntent.id === id) {
+      spyIntent.y = window.scrollY;
+      spyIntent.waiting = false;
+    }
+    setActiveNav(id);
+  }
+  /* Layout shifts that are not reader scrolls (explorer render,
+     accordion toggle, resize clamp) must not break the lock:
+     re-anchor it at the current position, or recompute when
+     there is no lock. */
+  function refreshScrollspyAfterLayout() {
+    if (spyIntent && !spyIntent.waiting) {
+      spyIntent.y = window.scrollY;
+      setActiveNav(spyIntent.id);
+    } else if (!spyIntent) {
+      updateScrollspy();
+    }
+  }
   function updateScrollspy() {
+    if (spyIntent) { setActiveNav(spyIntent.id); return; }
     var header = document.querySelector(".site-header");
     var trigger = (header
       ? header.getBoundingClientRect().bottom : 0) + 20;
+    var maxScroll = document.documentElement.scrollHeight -
+      window.innerHeight;
+    if (maxScroll > 0 && maxScroll - window.scrollY <
+        window.innerHeight) {
+      /* Last viewportful: tail headings may never reach the
+         header line, so read at 40% of the viewport. */
+      trigger = Math.max(trigger, window.innerHeight * 0.4);
+    }
     var current = SPY_SECTIONS[0];
     SPY_SECTIONS.forEach(function (id) {
       var el = $(id);
@@ -3309,8 +3370,6 @@
         current = id;
       }
     });
-    var maxScroll = document.documentElement.scrollHeight -
-      window.innerHeight;
     if (maxScroll > 0 && window.scrollY >= maxScroll - 2) {
       current = SPY_SECTIONS[SPY_SECTIONS.length - 1];
     }
@@ -3329,26 +3388,29 @@
   function goToSection(id) {
     var el = $(id);
     if (!el) { return; }
+    lockScrollspy(id);
     openDetailsFor(el);
-    setActiveNav(id);
     var belowExplorer = SPY_SECTIONS.indexOf(id) >
       SPY_SECTIONS.indexOf("explorer-section");
     if (belowExplorer && !state.occData) {
+      spyIntent.waiting = true;
       loadExplorer().then(function () {
-        if (location.hash !== "#" + id) { return; }
+        if (!spyIntent || spyIntent.id !== id ||
+            location.hash !== "#" + id) { return; }
         openDetailsFor(el);
         el.scrollIntoView();
-        updateScrollspy();
+        landScrollspy(id);
       });
     } else {
       el.scrollIntoView();
-      updateScrollspy();
+      landScrollspy(id);
     }
   }
   function restoreHashTarget() {
     var id = location.hash.slice(1);
-    if (!id || !$(id)) { updateScrollspy(); return; }
+    if (!id || !$(id)) { spyIntent = null; updateScrollspy(); return; }
     if (SPY_SECTIONS.indexOf(id) !== -1) { goToSection(id); return; }
+    spyIntent = null;
     openDetailsFor($(id));
     $(id).scrollIntoView();
     updateScrollspy();
@@ -3602,11 +3664,16 @@
       document.querySelectorAll("details.explainer").forEach(function (d) {
         d.open = true;
       });
+      refreshScrollspyAfterLayout();
     });
     $("collapse-all").addEventListener("click", function () {
       document.querySelectorAll("details.explainer").forEach(function (d) {
         d.open = false;
       });
+      refreshScrollspyAfterLayout();
+    });
+    document.querySelectorAll("details.explainer").forEach(function (d) {
+      d.addEventListener("toggle", refreshScrollspyAfterLayout);
     });
     var printState = null;
     window.addEventListener("beforeprint", function () {
@@ -3626,21 +3693,17 @@
       .forEach(function (a) {
         a.addEventListener("click", function (e) {
           var id = a.getAttribute("href").slice(1);
-          var el = $(id);
-          openDetailsFor(el);
-          /* Light the clicked pill immediately; the scroll
-             handler keeps it honest from the landing position. */
-          setActiveNav(id);
-          var belowExplorer = SPY_SECTIONS.indexOf(id) >
-            SPY_SECTIONS.indexOf("explorer-section");
-          if (belowExplorer && !state.occData) {
-            /* Wait for the explorer render, then jump (see
-               goToSection); pushState sets the hash without the
-               browser's premature anchor jump. */
-            e.preventDefault();
+          /* Take over the jump (pushState sets the hash without
+             the browser's anchor jump): goToSection locks the
+             pill to the clicked section, waits for the explorer
+             render when the target is below it, and records the
+             landing position. A repeated click on the current
+             hash lands the same way, so it cannot slip either. */
+          e.preventDefault();
+          if (location.hash !== "#" + id) {
             history.pushState(null, "", "#" + id);
-            goToSection(id);
           }
+          goToSection(id);
         });
       });
     var spyTicking = false;
@@ -3649,12 +3712,48 @@
       spyTicking = true;
       window.requestAnimationFrame(function () {
         spyTicking = false;
+        if (spyIntent) {
+          if (Math.abs(window.scrollY - spyIntent.y) <= 8) {
+            setActiveNav(spyIntent.id);
+            return;
+          }
+          /* The reader scrolled away from the landing (or, while
+             a below-explorer jump was waiting, took over):
+             release the lock and let scroll math decide. */
+          spyIntent = null;
+        }
         updateScrollspy();
       });
     }
     window.addEventListener("scroll", queueScrollspy,
                             { passive: true });
-    window.addEventListener("resize", queueScrollspy);
+    window.addEventListener("resize", function () {
+      refreshScrollspyAfterLayout();
+      queueScrollspy();
+    });
+    /* A reader gesture while a below-explorer jump is waiting
+       cancels the pending jump instead of yanking the page
+       back after the data arrives. Gestures after landing are
+       handled by the movement check in queueScrollspy, so a
+       wheel tick at the clamped bottom changes nothing. */
+    function cancelWaitingJump() {
+      if (spyIntent && spyIntent.waiting) { spyIntent = null; }
+    }
+    window.addEventListener("wheel", cancelWaitingJump,
+                            { passive: true });
+    window.addEventListener("touchmove", cancelWaitingJump,
+                            { passive: true });
+    window.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
+                t.tagName === "SELECT" || t.isContentEditable)) {
+        return;
+      }
+      if (["PageDown", "PageUp", "Home", "End", "ArrowDown",
+           "ArrowUp", " "].indexOf(e.key) !== -1) {
+        cancelWaitingJump();
+      }
+    });
     updateScrollspy();
   }
 

@@ -270,6 +270,29 @@ def test_nav_scrollspy_and_static_hero():
     assert check_scrollspy.check(ROOT, browser) == []
 
 
+def test_map_card_does_not_jump_between_views():
+    """Measured guard (tools/check_card_stability.py): switching
+    through all perspectives x metrics (both region systems,
+    selected/compare legend tags present) keeps map top, card
+    height/bottom, SVG viewBox/bounding box, and the visible
+    45-county ghost ring constant within 1px at desktop and
+    mobile, default font and DejaVu forced. Skips only where
+    the probe cannot run."""
+    import os
+
+    import pytest
+
+    import capture_screenshots
+    import check_card_stability
+
+    if os.name != "posix":
+        pytest.skip("DevTools pipe transport is POSIX-only")
+    browser = capture_screenshots.find_browser()
+    if browser is None:
+        pytest.skip("no Chrome/Chromium available for the card probe")
+    assert check_card_stability.check(ROOT, browser) == []
+
+
 def test_hero_static_card_heading_structure():
     """Hero above the card is static; the dynamic perspective
     heading (H2) and description live inside the card."""

@@ -14,7 +14,34 @@ Semantic Versioning where the project is versioned.
   the spy list), cold clicks below the lazy-loaded occupation
   explorer wait for it before jumping, hash deep links land
   on their section, and the section hash survives URL sync.
-  Guarded by `tools/check_scrollspy.py`.
+  At tall viewports (1920×1080 and up) the Methodology
+  landing clamps to max scroll, which slipped the pill to
+  Sources; a click now locks the pill to the clicked section
+  until the reader scrolls away from the landing, and the
+  trigger line drops to 40% of viewport height in the last
+  viewportful. Guarded by `tools/check_scrollspy.py`
+  (desktop, mobile, and tall viewports).
+
+- Map card no longer jumps when switching perspective or
+  metric: each card region (description, controls, basis
+  line, legend, metric definition below the map, ghost
+  caption, histogram title/legend/caption) reserves its
+  measured maximum height, and the longest copy was trimmed
+  where it saved a whole line. Map top and card height are
+  constant across all 3 perspectives × 14 metrics at desktop
+  and mobile, default font and DejaVu. Guarded by
+  `tools/check_card_stability.py`.
+- Wider region now uses the same map frame as the other
+  perspectives: the 45-county ghost ring of bordering
+  out-of-state counties draws grey on every layer (it was
+  previously limited to the weekly-wage and unemployment
+  layers, so the area view appeared to float on a different
+  map). Ghost values are still claimed only where published;
+  other layers label the ring "outside Virginia, context
+  only (no value on this layer)".
+- Charts render as `div role="img"` instead of
+  `figure role="img"` (not an allowed role on `figure`;
+  axe `aria-allowed-role`).
 
 ### Changed
 
