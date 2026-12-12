@@ -279,7 +279,10 @@
         if (b < 0) { missing += 1; } else { counts[b] = (counts[b] || 0) + 1; }
       });
     }
-    var countUnit = state.perspective === "area" ? " areas" : "";
+    function countUnit(n) {
+      return state.perspective === "area"
+        ? (n === 1 ? " area" : " areas") : "";
+    }
     function binOf(slug) {
       var loc = slug && state.bySlug[slug];
       return loc ? binIndex(currentValue(loc), breaks) : -1;
@@ -316,12 +319,13 @@
       html += '<span class="' + cls + '" data-bin="' + i + '">' +
         '<span class="swatch" aria-hidden="true" style="background:' +
         rampVar(meta, i, nBins) + '"></span>' + esc(label) +
-        " (" + (counts[i] || 0) + countUnit + ")" + tags + "</span>";
+        " (" + (counts[i] || 0) + countUnit(counts[i] || 0) + ")" +
+        tags + "</span>";
     }
     if (missing) {
       html += '<span class="legend-item"><span class="swatch nodata-swatch" ' +
         'aria-hidden="true"></span>not published (' + missing +
-        countUnit + ")</span>";
+        countUnit(missing) + ")</span>";
     }
     if (GHOST_METRICS[state.metric] && state.ghostPaths.length) {
       html += '<span class="legend-item"><span class="swatch ghost-swatch" ' +
@@ -1227,7 +1231,14 @@
     if (!state.occData) { return []; }
     var fromOcc = state.occData.areas &&
       state.occData.areas[state.explorerSystem];
-    if (fromOcc && fromOcc.length) { return fromOcc; }
+    if (fromOcc && fromOcc.length) {
+      /* MSA list also carries full multi-state metros beside their
+         Virginia parts; the map/table partition is the 15 areas
+         that tile Virginia, with VA parts labeled. */
+      return fromOcc.filter(function (area) {
+        return area.partition !== false;
+      });
+    }
     return (state.data.areas &&
             state.data.areas[state.explorerSystem]) || [];
   }
@@ -1248,7 +1259,13 @@
         cell.status === "absent") {
       return { status: (cell && cell.status) || "absent" };
     }
-    return cell;
+    /* Published cells carry status "ok"; normalize it away so
+       callers can test cell.status for the not-published state. */
+    var published = {};
+    Object.keys(cell).forEach(function (key) {
+      if (key !== "status") { published[key] = cell[key]; }
+    });
+    return published;
   }
   function quantileBreaks(vals, n) {
     var s = vals.filter(function (v) { return num(v) !== null; })
