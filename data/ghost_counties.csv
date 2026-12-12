@@ -1,0 +1,46 @@
+fips,name,state,adjacency_basis,qcew_year,qcew_employment,qcew_avg_weekly_wage,laus_annual_year,laus_annual_rate,laus_latest_label,laus_latest_rate,laus_latest_preliminary
+11001,District of Columbia,DC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,741567,2479,2025,6.3,Oct 2026,5.0,1
+21013,Bell County,KY,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,8318,844,2025,6.2,Oct 2026,5.2,1
+21095,Harlan County,KY,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,6247,839,2025,6.8,Oct 2026,5.7,1
+21133,Letcher County,KY,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,4130,904,2025,5.7,Oct 2026,4.3,1
+21195,Pike County,KY,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,20166,1022,2025,6.2,Oct 2026,5.4,1
+24017,Charles County,MD,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,43545,1188,2025,4.2,Oct 2026,4.0,1
+24021,Frederick County,MD,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,106962,1361,2025,3.5,Oct 2026,3.3,1
+24031,Montgomery County,MD,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,456358,1853,2025,3.7,Oct 2026,3.4,1
+24033,Prince George's County,MD,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,328137,1465,2025,4.4,Oct 2026,4.1,1
+24039,Somerset County,MD,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,7051,1158,2025,4.8,Oct 2026,4.4,1
+24043,Washington County,MD,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,66110,1140,2025,4.3,Oct 2026,3.8,1
+24047,Worcester County,MD,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,26246,908,2025,5.3,Oct 2026,4.0,1
+37005,Alleghany County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,3404,903,2025,3.8,Oct 2026,3.3,1
+37009,Ashe County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,7503,955,2025,3.4,Oct 2026,2.8,1
+37029,Camden County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,1198,1032,2025,3.0,Oct 2026,2.8,1
+37033,Caswell County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,2978,985,2025,3.7,Oct 2026,3.4,1
+37053,Currituck County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,7313,920,2025,2.9,Oct 2026,2.5,1
+37073,Gates County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,1428,886,2025,3.6,Oct 2026,3.1,1
+37077,Granville County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,21067,1201,2025,3.6,Oct 2026,3.2,1
+37091,Hertford County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,8390,960,2025,4.3,Oct 2026,3.5,1
+37131,Northampton County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,4699,1000,2025,5.0,Oct 2026,4.3,1
+37145,Person County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,9063,984,2025,3.5,Oct 2026,3.0,1
+37157,Rockingham County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,23947,927,2025,4.2,Oct 2026,3.6,1
+37169,Stokes County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,7553,811,2025,3.7,Oct 2026,3.3,1
+37171,Surry County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,28718,990,2025,3.5,Oct 2026,3.0,1
+37181,Vance County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,14173,928,2025,4.6,Oct 2026,4.3,1
+37185,Warren County,NC,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,2921,848,2025,4.9,Oct 2026,4.3,1
+47025,Claiborne County,TN,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,8712,939,2025,4.1,Oct 2026,3.7,1
+47067,Hancock County,TN,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,1042,708,2025,4.6,Oct 2026,5.2,1
+47073,Hawkins County,TN,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,13291,1146,2025,4.0,Oct 2026,3.8,1
+47091,Johnson County,TN,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,4187,1082,2025,5.3,Oct 2026,4.3,1
+47163,Sullivan County,TN,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,70470,1309,2025,3.5,Oct 2026,3.6,1
+54003,Berkeley County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,38558,1171,2025,3.6,Oct 2026,3.1,1
+54025,Greenbrier County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,12265,883,2025,4.3,Oct 2026,3.8,1
+54027,Hampshire County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,4248,861,2025,3.7,Oct 2026,3.2,1
+54031,Hardy County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,6072,950,2025,3.6,Oct 2026,2.7,1
+54037,Jefferson County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,17136,1222,2025,3.1,Oct 2026,2.8,1
+54047,McDowell County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,3739,1094,2025,9.9,Oct 2026,9.0,1
+54055,Mercer County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,19507,988,2025,4.4,Oct 2026,3.7,1
+54059,Mingo County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,4466,1034,2025,6.5,Oct 2026,6.1,1
+54063,Monroe County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,1882,966,2025,4.9,Oct 2026,3.5,1
+54065,Morgan County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,3110,881,2025,3.4,Oct 2026,2.9,1
+54071,Pendleton County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,1505,838,2025,3.1,Oct 2026,2.5,1
+54075,Pocahontas County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,2999,811,2025,4.9,Oct 2026,3.8,1
+54089,Summers County,WV,shares a boundary segment with a Virginia locality in Census cb_2025_us_county_500k cartographic boundary file,2025,2131,869,2025,4.6,Oct 2026,3.8,1

@@ -1,0 +1,220 @@
+{
+  "sources": {
+    "crosswalks": {
+      "name": "Locality -> LWDA / MSA-nonmetro crosswalks",
+      "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/va_xwalk.csv.gz",
+      "vintage": "LODES8 va_xwalk (2023 OMB CBSA delineation); IOWage 2025 area names",
+      "retrieved_at": "2026-12-12T03:03:11+00:00",
+      "upstream_bytes": 2927769,
+      "upstream_sha256": "3f52879e2878cc72e0b8e7e6db70d3f2a938240ee4b53155d58e8daacab10d97",
+      "extract_files": [
+        "data/crosswalk_lwda.csv",
+        "data/crosswalk_msa.csv",
+        "data/crosswalk_projections_lwda.csv",
+        "data/localities.csv (region)"
+      ],
+      "extract_rows": {
+        "lwda": 133,
+        "msa": 133,
+        "projections_map": 14
+      },
+      "license": "Census LEHD / BLS public domain; Virginia Works area names attributed",
+      "notes": "Membership: LODES xwalk cbsa + stwib per county. Names/IDs: IOWage-2025-00 area list (lwda_id/msa_id are IOWage Area codes). Nonmetro membership: BLS OEWS area definitions (bls.gov/oes/current/msa_def.htm), asserted equal to the complement of the 11 metro CBSAs. Micropolitan counties (Bluefield/Danville/Lake of the Woods/Martinsville CBSAs) sit in nonmetro areas per BLS OEWS practice. OEWS_Delineation.xlsx NOT used (stale: Bedford City, pre-2023 CBSAs incl. Buckingham/Caroline/Mathews in metros, typos). Region column source: /home/hatch/workspace/virginia-sales-tax-map/data/rates.csv.",
+      "checker_baseline": {
+        "lwda_areas": 14,
+        "msa_areas": 15,
+        "localities": 133,
+        "lwda_counts": {
+          "000441": 8,
+          "000442": 13,
+          "000443": 8,
+          "000444": 16,
+          "000455": 9,
+          "000446": 11,
+          "000447": 4,
+          "000448": 11,
+          "000449": 8,
+          "000457": 5,
+          "000451": 7,
+          "000452": 2,
+          "000453": 16,
+          "000456": 15
+        },
+        "msa_counts": {
+          "013980": 5,
+          "016820": 5,
+          "025500": 2,
+          "028700": 3,
+          "031340": 5,
+          "040060": 17,
+          "040220": 6,
+          "044420": 3,
+          "047260": 15,
+          "047900": 17,
+          "049020": 2,
+          "000003": 10,
+          "000004": 12,
+          "000002": 15,
+          "000001": 16
+        },
+        "ghost_counties": 45
+      }
+    },
+    "qcew": {
+      "name": "BLS QCEW (Quarterly Census of Employment and Wages)",
+      "url": "https://data.bls.gov/cew/data/api/{year}/a/area/{fips}.csv and /industry/10.csv",
+      "vintage": "annual 2025; quarterly 2026Q2; history 2014-2025",
+      "retrieved_at": "2026-12-12T03:00:17+00:00",
+      "upstream_bytes": 62353946,
+      "upstream_sha256": [
+        {
+          "file": "qcew_2014a_ind10.csv",
+          "bytes": 3503742,
+          "sha256": "3b0793bc5a047804899d6b6c06e9efd88491845fd4193632fdfc420df6578e13"
+        },
+        {
+          "file": "qcew_2015a_ind10.csv",
+          "bytes": 3512521,
+          "sha256": "af6a953d8fb7178baedea35985d5afadebb70953e13bca26fc95ea05d0db30af"
+        },
+        {
+          "file": "qcew_2016a_ind10.csv",
+          "bytes": 3518923,
+          "sha256": "6ce9a8d3b392410e270153b2875f26d72e2c04d91e961d941afed8d5ce97ab09"
+        },
+        {
+          "file": "qcew_2017a_ind10.csv",
+          "bytes": 3505449,
+          "sha256": "7a5c847dc154d544683583e44d32c51228ebeec7970029359c9133c3af65f23c"
+        },
+        {
+          "file": "qcew_2018a_ind10.csv",
+          "bytes": 3503453,
+          "sha256": "9c91e968679426f9bd0cc30050c44aee0145bea0a598a8b019fc07bc39e86fe6"
+        },
+        {
+          "file": "qcew_2019a_ind10.csv",
+          "bytes": 3498506,
+          "sha256": "2d65b5f60a5c5665fdac38af08bdb85c2c652c87781eb28fbfd9f78891621c7e"
+        },
+        {
+          "file": "qcew_2020a_ind10.csv",
+          "bytes": 3546346,
+          "sha256": "d76b6499fba0f4c6527133900d240b85674bd7ffc1ec96463275c043ddd0c80c"
+        },
+        {
+          "file": "qcew_2021a_ind10.csv",
+          "bytes": 3512154,
+          "sha256": "331d81786235e57217ef1498efc64d5e3abf39f1cbca1cf841ea10533920db51"
+        },
+        {
+          "file": "qcew_2022a_ind10.csv",
+          "bytes": 3543500,
+          "sha256": "9a95487df1dd1ded3f2dc712b5d19747e2aacfc30102869cd3a0b985501e739a"
+        },
+        {
+          "file": "qcew_2023a_ind10.csv",
+          "bytes": 3561704,
+          "sha256": "0115a20a201b821d29f731340976aad8fc8dac16cb6a0c13df0f7f52afe108b1"
+        },
+        {
+          "file": "qcew_2024a_ind10.csv",
+          "bytes": 3562701,
+          "sha256": "e73da8f6b2b415180b1910351327faa51183589021357535fd880f8761e12a12"
+        },
+        {
+          "file": "qcew_2025a_ind10.csv",
+          "bytes": 3273494,
+          "sha256": "5a5f89142aae74beea5b526f2e5591c7775c846968a14251b12b2c68f32071c2"
+        },
+        {
+          "file": "qcew_2026q2_ind10.csv",
+          "bytes": 3523357,
+          "sha256": "2f2784a43f22df45bfdc4ad93c598cfb462ab64f763b2c388397168420661c24"
+        }
+      ],
+      "extract_files": [
+        "data/qcew_locality.csv",
+        "data/qcew_sectors.csv",
+        "data/qcew_history.csv",
+        "data/qcew_quarterly.csv",
+        "data/ghost_counties.csv (QCEW columns)"
+      ],
+      "extract_rows": {
+        "locality": 133,
+        "sectors": 2551,
+        "history": 2148,
+        "quarterly": 133,
+        "ghost": 45
+      },
+      "license": "BLS public domain",
+      "notes": "Mean pay per covered job at place of work (includes part-time and bonuses). Sectors are private-ownership 2-digit NAICS (agglvl 74) incl. 99 Unclassified; public administration sits under government ownership, not sectors. Quarterly employment is the mean of the three monthly levels; oty_emp_pct recomputed from month-level over-the-year changes. State total exceeds the locality sum by the 51999 unknown-county row (statewide/multi-establishment reporting not assigned to a locality); locality shares and jobs-per-100 therefore use locality employment as published, never grossed up. Ghost ring: see crosswalks GHOST_BASIS.",
+      "checker_baseline": {
+        "annual_year": 2025,
+        "quarter": "2026Q2",
+        "total_suppressed": 0,
+        "ownership_suppressed": 0,
+        "sector_present": 2551,
+        "sector_suppressed": 986,
+        "state_employment": 4149424,
+        "locality_employment_sum": 3916622,
+        "unknown_county_51999_employment": 232799,
+        "unknown_county_remainder": 232802,
+        "ghost_counties": 45
+      }
+    },
+    "laus": {
+      "name": "BLS LAUS county unemployment (via Virginia CKAN; ghost via BLS API)",
+      "url": "https://data.virginia.gov/dataset/71db87d7-3ca8-42f4-8b80-aa02904d0d5d/resource/acd5877f-6891-45d1-8e98-81cf2743c477/download/bls_unemployment_by_month_county.csv",
+      "vintage": "monthly 1990-2026-09 (latest preliminary) + annual averages",
+      "retrieved_at": "2026-12-12T03:00:22+00:00",
+      "upstream_bytes": 6791830,
+      "upstream_sha256": "60485f8a52af6242580792ca7449224cfa48d3570a3626376bd2a01d10817f90",
+      "extract_files": [
+        "data/laus_monthly.csv",
+        "data/ghost_counties.csv (LAUS columns)"
+      ],
+      "extract_rows": {
+        "laus_monthly": 63441
+      },
+      "license": "BLS public domain; Virginia CKAN attribution",
+      "notes": "Not seasonally adjusted. month=13 is the annual average; the 2025 annual average is an 11-month average excluding Oct 2025 (federal lapse), emitted as explicit missing=1 rows. Refresh overwrites revised history. Ghost ring: BLS API LAUCN rate series; latest labels ['Oct 2026'].",
+      "checker_baseline": {
+        "rows": 63441,
+        "localities": 133,
+        "latest_month": "2026-09",
+        "preliminary_rows": 133,
+        "missing_rows": 133,
+        "ghost_api_files": [
+          "ghost_api_batch0.json",
+          "ghost_api_batch1.json"
+        ]
+      }
+    },
+    "boundaries": {
+      "name": "Census cartographic boundary counties (ghost ring geometry)",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_county_500k.zip",
+      "vintage": "cb_2025_us_county_500k (2025, 1:500,000)",
+      "retrieved_at": "2026-12-12T03:00:28+00:00",
+      "upstream_bytes": 11758981,
+      "upstream_sha256": "aa976c00b181939755d0da757f4c7c2dc0103c3b3b4530fb2a91c2bb62fc777c",
+      "extract_files": [
+        "data/ghost_paths.json"
+      ],
+      "extract_rows": {
+        "ghost_paths": 45
+      },
+      "license": "Census Bureau public domain with acknowledgment",
+      "notes": "Adjacency = shared boundary segment with a Virginia locality in this file (water boundaries included as drawn; e.g. Charles/Prince George's MD across the Potomac). Projection: sibling Albers (37/39.5 parallels, origin 37.8, meridian -78.5), scale/offset derived from virginia-localities.geojson; regenerated VA bboxes match map_paths.json with max error 0.00px. Simplify tolerance 0.0015 deg, same as Virginia geojson.",
+      "checker_baseline": {
+        "ghost_counties": 45,
+        "va_localities": 133,
+        "va_bbox_max_error_px": 0.0,
+        "view_box": [
+          960,
+          510
+        ]
+      }
+    }
+  }
+}

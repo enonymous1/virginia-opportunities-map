@@ -1,0 +1,2552 @@
+fips,sector_code,sector_name,employment,avg_weekly_wage,suppressed
+51001,11,"Agriculture, forestry, fishing and hunting",199,1199,0
+51001,22,Utilities,,,1
+51001,23,Construction,352,1109,0
+51001,31-33,Manufacturing,3229,1038,0
+51001,42,Wholesale trade,168,1204,0
+51001,44-45,Retail trade,1175,632,0
+51001,48-49,Transportation and warehousing,,,1
+51001,51,Information,96,1259,0
+51001,52,Finance and insurance,199,1537,0
+51001,53,Real estate and rental and leasing,151,823,0
+51001,54,"Professional, scientific, and technical services",905,1680,0
+51001,55,Management of companies and enterprises,,,1
+51001,56,Administrative and waste management services,,,1
+51001,61,Educational services,,,1
+51001,62,Health care and social assistance,,,1
+51001,71,"Arts, entertainment, and recreation",173,480,0
+51001,72,Accommodation and food services,1337,475,0
+51001,81,Other services (except public administration),287,780,0
+51001,99,Unclassified,15,889,0
+51003,11,"Agriculture, forestry, fishing and hunting",719,735,0
+51003,21,"Mining, quarrying, and oil and gas extraction",43,1773,0
+51003,22,Utilities,24,2601,0
+51003,23,Construction,2283,1424,0
+51003,31-33,Manufacturing,2430,1480,0
+51003,42,Wholesale trade,678,2070,0
+51003,44-45,Retail trade,5481,885,0
+51003,48-49,Transportation and warehousing,825,1022,0
+51003,51,Information,822,2357,0
+51003,52,Finance and insurance,1043,2949,0
+51003,53,Real estate and rental and leasing,1139,1217,0
+51003,54,"Professional, scientific, and technical services",4038,2134,0
+51003,55,Management of companies and enterprises,1234,1804,0
+51003,56,Administrative and waste management services,2127,971,0
+51003,61,Educational services,1096,1106,0
+51003,62,Health care and social assistance,8447,1276,0
+51003,71,"Arts, entertainment, and recreation",1783,669,0
+51003,72,Accommodation and food services,4520,594,0
+51003,81,Other services (except public administration),1862,1298,0
+51003,99,Unclassified,118,1086,0
+51005,11,"Agriculture, forestry, fishing and hunting",,,1
+51005,21,"Mining, quarrying, and oil and gas extraction",,,1
+51005,22,Utilities,,,1
+51005,23,Construction,,,1
+51005,31-33,Manufacturing,339,1287,0
+51005,42,Wholesale trade,,,1
+51005,44-45,Retail trade,240,653,0
+51005,48-49,Transportation and warehousing,91,1211,0
+51005,51,Information,,,1
+51005,52,Finance and insurance,,,1
+51005,53,Real estate and rental and leasing,,,1
+51005,54,"Professional, scientific, and technical services",77,1471,0
+51005,55,Management of companies and enterprises,,,1
+51005,56,Administrative and waste management services,,,1
+51005,61,Educational services,69,738,0
+51005,62,Health care and social assistance,830,928,0
+51005,71,"Arts, entertainment, and recreation",,,1
+51005,72,Accommodation and food services,,,1
+51005,81,Other services (except public administration),119,801,0
+51005,99,Unclassified,,,1
+51007,11,"Agriculture, forestry, fishing and hunting",,,1
+51007,21,"Mining, quarrying, and oil and gas extraction",,,1
+51007,22,Utilities,,,1
+51007,23,Construction,445,1169,0
+51007,31-33,Manufacturing,212,1146,0
+51007,42,Wholesale trade,117,1003,0
+51007,44-45,Retail trade,211,608,0
+51007,48-49,Transportation and warehousing,,,1
+51007,51,Information,,,1
+51007,52,Finance and insurance,32,1177,0
+51007,53,Real estate and rental and leasing,,,1
+51007,54,"Professional, scientific, and technical services",101,968,0
+51007,55,Management of companies and enterprises,,,1
+51007,56,Administrative and waste management services,,,1
+51007,61,Educational services,,,1
+51007,62,Health care and social assistance,,,1
+51007,71,"Arts, entertainment, and recreation",,,1
+51007,72,Accommodation and food services,,,1
+51007,81,Other services (except public administration),90,813,0
+51007,99,Unclassified,,,1
+51009,11,"Agriculture, forestry, fishing and hunting",,,1
+51009,23,Construction,,,1
+51009,31-33,Manufacturing,1386,1473,0
+51009,42,Wholesale trade,132,1025,0
+51009,44-45,Retail trade,1074,628,0
+51009,48-49,Transportation and warehousing,127,1081,0
+51009,51,Information,,,1
+51009,52,Finance and insurance,109,1194,0
+51009,53,Real estate and rental and leasing,20,876,0
+51009,54,"Professional, scientific, and technical services",188,1289,0
+51009,55,Management of companies and enterprises,,,1
+51009,56,Administrative and waste management services,,,1
+51009,61,Educational services,,,1
+51009,62,Health care and social assistance,,,1
+51009,71,"Arts, entertainment, and recreation",80,570,0
+51009,72,Accommodation and food services,641,444,0
+51009,81,Other services (except public administration),174,671,0
+51009,99,Unclassified,,,1
+51011,11,"Agriculture, forestry, fishing and hunting",,,1
+51011,21,"Mining, quarrying, and oil and gas extraction",,,1
+51011,22,Utilities,,,1
+51011,23,Construction,424,1128,0
+51011,31-33,Manufacturing,98,923,0
+51011,42,Wholesale trade,50,1014,0
+51011,44-45,Retail trade,669,622,0
+51011,48-49,Transportation and warehousing,,,1
+51011,51,Information,,,1
+51011,52,Finance and insurance,52,1184,0
+51011,53,Real estate and rental and leasing,,,1
+51011,54,"Professional, scientific, and technical services",,,1
+51011,55,Management of companies and enterprises,,,1
+51011,56,Administrative and waste management services,53,872,0
+51011,61,Educational services,,,1
+51011,62,Health care and social assistance,,,1
+51011,71,"Arts, entertainment, and recreation",70,387,0
+51011,72,Accommodation and food services,335,378,0
+51011,81,Other services (except public administration),170,892,0
+51011,99,Unclassified,,,1
+51013,11,"Agriculture, forestry, fishing and hunting",,,1
+51013,21,"Mining, quarrying, and oil and gas extraction",,,1
+51013,22,Utilities,412,7419,0
+51013,23,Construction,2202,2437,0
+51013,31-33,Manufacturing,,,1
+51013,42,Wholesale trade,1362,4335,0
+51013,44-45,Retail trade,7419,971,0
+51013,48-49,Transportation and warehousing,11007,2444,0
+51013,51,Information,,,1
+51013,52,Finance and insurance,3150,4375,0
+51013,53,Real estate and rental and leasing,4114,2169,0
+51013,54,"Professional, scientific, and technical services",48150,3249,0
+51013,55,Management of companies and enterprises,7881,5788,0
+51013,56,Administrative and waste management services,6985,1289,0
+51013,61,Educational services,3601,1354,0
+51013,62,Health care and social assistance,11165,1596,0
+51013,71,"Arts, entertainment, and recreation",2945,670,0
+51013,72,Accommodation and food services,14791,744,0
+51013,81,Other services (except public administration),10580,2245,0
+51013,99,Unclassified,,,1
+51015,11,"Agriculture, forestry, fishing and hunting",,,1
+51015,21,"Mining, quarrying, and oil and gas extraction",,,1
+51015,22,Utilities,,,1
+51015,23,Construction,2146,1307,0
+51015,31-33,Manufacturing,6744,1471,0
+51015,42,Wholesale trade,,,1
+51015,44-45,Retail trade,2115,905,0
+51015,48-49,Transportation and warehousing,4327,961,0
+51015,51,Information,57,1479,0
+51015,52,Finance and insurance,330,1574,0
+51015,53,Real estate and rental and leasing,213,1067,0
+51015,54,"Professional, scientific, and technical services",467,1015,0
+51015,55,Management of companies and enterprises,70,1765,0
+51015,56,Administrative and waste management services,1300,1010,0
+51015,61,Educational services,542,924,0
+51015,62,Health care and social assistance,4675,1486,0
+51015,71,"Arts, entertainment, and recreation",76,460,0
+51015,72,Accommodation and food services,1542,464,0
+51015,81,Other services (except public administration),399,947,0
+51015,99,Unclassified,45,859,0
+51017,11,"Agriculture, forestry, fishing and hunting",,,1
+51017,22,Utilities,,,1
+51017,23,Construction,,,1
+51017,31-33,Manufacturing,,,1
+51017,42,Wholesale trade,,,1
+51017,44-45,Retail trade,53,503,0
+51017,48-49,Transportation and warehousing,,,1
+51017,51,Information,,,1
+51017,52,Finance and insurance,,,1
+51017,53,Real estate and rental and leasing,,,1
+51017,54,"Professional, scientific, and technical services",125,3948,0
+51017,55,Management of companies and enterprises,,,1
+51017,56,Administrative and waste management services,,,1
+51017,61,Educational services,,,1
+51017,62,Health care and social assistance,,,1
+51017,71,"Arts, entertainment, and recreation",,,1
+51017,72,Accommodation and food services,,,1
+51017,81,Other services (except public administration),38,897,0
+51017,99,Unclassified,,,1
+51019,11,"Agriculture, forestry, fishing and hunting",,,1
+51019,21,"Mining, quarrying, and oil and gas extraction",,,1
+51019,22,Utilities,,,1
+51019,23,Construction,1336,1199,0
+51019,31-33,Manufacturing,1859,1296,0
+51019,42,Wholesale trade,708,1484,0
+51019,44-45,Retail trade,2547,693,0
+51019,48-49,Transportation and warehousing,,,1
+51019,51,Information,69,1869,0
+51019,52,Finance and insurance,446,1711,0
+51019,53,Real estate and rental and leasing,437,1181,0
+51019,54,"Professional, scientific, and technical services",1068,1205,0
+51019,55,Management of companies and enterprises,240,982,0
+51019,56,Administrative and waste management services,941,746,0
+51019,61,Educational services,212,668,0
+51019,62,Health care and social assistance,2453,1027,0
+51019,71,"Arts, entertainment, and recreation",390,475,0
+51019,72,Accommodation and food services,1568,415,0
+51019,81,Other services (except public administration),963,835,0
+51019,99,Unclassified,70,949,0
+51021,11,"Agriculture, forestry, fishing and hunting",,,1
+51021,21,"Mining, quarrying, and oil and gas extraction",,,1
+51021,23,Construction,,,1
+51021,31-33,Manufacturing,722,1546,0
+51021,42,Wholesale trade,,,1
+51021,44-45,Retail trade,120,546,0
+51021,48-49,Transportation and warehousing,,,1
+51021,52,Finance and insurance,,,1
+51021,54,"Professional, scientific, and technical services",63,2368,0
+51021,56,Administrative and waste management services,84,634,0
+51021,61,Educational services,,,1
+51021,62,Health care and social assistance,,,1
+51021,71,"Arts, entertainment, and recreation",,,1
+51021,72,Accommodation and food services,,,1
+51021,81,Other services (except public administration),32,678,0
+51021,99,Unclassified,,,1
+51023,11,"Agriculture, forestry, fishing and hunting",,,1
+51023,21,"Mining, quarrying, and oil and gas extraction",,,1
+51023,22,Utilities,13,1257,0
+51023,23,Construction,713,1286,0
+51023,31-33,Manufacturing,2288,1402,0
+51023,42,Wholesale trade,1759,1516,0
+51023,44-45,Retail trade,781,672,0
+51023,48-49,Transportation and warehousing,920,828,0
+51023,51,Information,26,3912,0
+51023,52,Finance and insurance,194,1441,0
+51023,53,Real estate and rental and leasing,105,962,0
+51023,54,"Professional, scientific, and technical services",290,1440,0
+51023,55,Management of companies and enterprises,153,2705,0
+51023,56,Administrative and waste management services,900,794,0
+51023,61,Educational services,,,1
+51023,62,Health care and social assistance,,,1
+51023,71,"Arts, entertainment, and recreation",25,547,0
+51023,72,Accommodation and food services,926,443,0
+51023,81,Other services (except public administration),216,1038,0
+51023,99,Unclassified,38,488,0
+51025,11,"Agriculture, forestry, fishing and hunting",,,1
+51025,21,"Mining, quarrying, and oil and gas extraction",,,1
+51025,22,Utilities,,,1
+51025,23,Construction,196,1515,0
+51025,31-33,Manufacturing,261,1138,0
+51025,42,Wholesale trade,,,1
+51025,44-45,Retail trade,245,562,0
+51025,48-49,Transportation and warehousing,166,1039,0
+51025,51,Information,,,1
+51025,52,Finance and insurance,108,2232,0
+51025,53,Real estate and rental and leasing,9,1336,0
+51025,54,"Professional, scientific, and technical services",,,1
+51025,55,Management of companies and enterprises,,,1
+51025,56,Administrative and waste management services,231,1065,0
+51025,61,Educational services,,,1
+51025,62,Health care and social assistance,,,1
+51025,71,"Arts, entertainment, and recreation",,,1
+51025,72,Accommodation and food services,,,1
+51025,81,Other services (except public administration),,,1
+51025,99,Unclassified,,,1
+51027,11,"Agriculture, forestry, fishing and hunting",,,1
+51027,21,"Mining, quarrying, and oil and gas extraction",,,1
+51027,22,Utilities,,,1
+51027,23,Construction,107,1175,0
+51027,31-33,Manufacturing,249,1658,0
+51027,42,Wholesale trade,187,1443,0
+51027,44-45,Retail trade,601,555,0
+51027,48-49,Transportation and warehousing,,,1
+51027,51,Information,17,653,0
+51027,52,Finance and insurance,93,1145,0
+51027,53,Real estate and rental and leasing,28,951,0
+51027,54,"Professional, scientific, and technical services",170,1298,0
+51027,55,Management of companies and enterprises,,,1
+51027,56,Administrative and waste management services,,,1
+51027,61,Educational services,166,1152,0
+51027,62,Health care and social assistance,678,1260,0
+51027,71,"Arts, entertainment, and recreation",,,1
+51027,72,Accommodation and food services,,,1
+51027,81,Other services (except public administration),120,692,0
+51027,99,Unclassified,3,759,0
+51029,11,"Agriculture, forestry, fishing and hunting",,,1
+51029,21,"Mining, quarrying, and oil and gas extraction",,,1
+51029,22,Utilities,,,1
+51029,23,Construction,184,881,0
+51029,31-33,Manufacturing,125,1076,0
+51029,42,Wholesale trade,,,1
+51029,44-45,Retail trade,250,544,0
+51029,48-49,Transportation and warehousing,101,1090,0
+51029,51,Information,,,1
+51029,52,Finance and insurance,48,1288,0
+51029,53,Real estate and rental and leasing,,,1
+51029,54,"Professional, scientific, and technical services",78,1668,0
+51029,55,Management of companies and enterprises,31,2457,0
+51029,56,Administrative and waste management services,46,682,0
+51029,61,Educational services,53,727,0
+51029,62,Health care and social assistance,463,971,0
+51029,72,Accommodation and food services,96,358,0
+51029,81,Other services (except public administration),81,1063,0
+51029,99,Unclassified,,,1
+51031,11,"Agriculture, forestry, fishing and hunting",,,1
+51031,21,"Mining, quarrying, and oil and gas extraction",,,1
+51031,22,Utilities,88,2176,0
+51031,23,Construction,1982,1284,0
+51031,31-33,Manufacturing,4663,2955,0
+51031,42,Wholesale trade,855,1335,0
+51031,44-45,Retail trade,2309,620,0
+51031,48-49,Transportation and warehousing,457,1160,0
+51031,51,Information,161,1148,0
+51031,52,Finance and insurance,422,1393,0
+51031,53,Real estate and rental and leasing,162,1181,0
+51031,54,"Professional, scientific, and technical services",584,1915,0
+51031,55,Management of companies and enterprises,96,1654,0
+51031,56,Administrative and waste management services,736,774,0
+51031,61,Educational services,,,1
+51031,62,Health care and social assistance,,,1
+51031,71,"Arts, entertainment, and recreation",180,361,0
+51031,72,Accommodation and food services,1329,416,0
+51031,81,Other services (except public administration),361,783,0
+51031,99,Unclassified,62,725,0
+51033,11,"Agriculture, forestry, fishing and hunting",,,1
+51033,21,"Mining, quarrying, and oil and gas extraction",,,1
+51033,22,Utilities,128,2431,0
+51033,23,Construction,371,1226,0
+51033,31-33,Manufacturing,,,1
+51033,42,Wholesale trade,358,1183,0
+51033,44-45,Retail trade,664,589,0
+51033,48-49,Transportation and warehousing,273,1137,0
+51033,51,Information,,,1
+51033,52,Finance and insurance,67,1356,0
+51033,53,Real estate and rental and leasing,,,1
+51033,54,"Professional, scientific, and technical services",,,1
+51033,55,Management of companies and enterprises,,,1
+51033,56,Administrative and waste management services,,,1
+51033,61,Educational services,,,1
+51033,62,Health care and social assistance,,,1
+51033,71,"Arts, entertainment, and recreation",69,751,0
+51033,72,Accommodation and food services,459,541,0
+51033,81,Other services (except public administration),313,640,0
+51033,99,Unclassified,67,1138,0
+51035,11,"Agriculture, forestry, fishing and hunting",,,1
+51035,21,"Mining, quarrying, and oil and gas extraction",,,1
+51035,22,Utilities,,,1
+51035,23,Construction,215,1111,0
+51035,31-33,Manufacturing,643,866,0
+51035,42,Wholesale trade,248,923,0
+51035,44-45,Retail trade,768,600,0
+51035,48-49,Transportation and warehousing,,,1
+51035,51,Information,6,2525,0
+51035,52,Finance and insurance,65,1024,0
+51035,53,Real estate and rental and leasing,15,1069,0
+51035,54,"Professional, scientific, and technical services",192,979,0
+51035,55,Management of companies and enterprises,,,1
+51035,56,Administrative and waste management services,,,1
+51035,61,Educational services,,,1
+51035,62,Health care and social assistance,,,1
+51035,71,"Arts, entertainment, and recreation",,,1
+51035,72,Accommodation and food services,,,1
+51035,81,Other services (except public administration),168,1029,0
+51035,99,Unclassified,32,690,0
+51036,11,"Agriculture, forestry, fishing and hunting",,,1
+51036,21,"Mining, quarrying, and oil and gas extraction",,,1
+51036,22,Utilities,,,1
+51036,23,Construction,482,1376,0
+51036,31-33,Manufacturing,132,1188,0
+51036,42,Wholesale trade,78,2115,0
+51036,44-45,Retail trade,,,1
+51036,48-49,Transportation and warehousing,497,1030,0
+51036,51,Information,,,1
+51036,52,Finance and insurance,,,1
+51036,53,Real estate and rental and leasing,,,1
+51036,54,"Professional, scientific, and technical services",,,1
+51036,55,Management of companies and enterprises,,,1
+51036,56,Administrative and waste management services,61,1050,0
+51036,61,Educational services,,,1
+51036,62,Health care and social assistance,,,1
+51036,71,"Arts, entertainment, and recreation",31,622,0
+51036,72,Accommodation and food services,49,578,0
+51036,81,Other services (except public administration),,,1
+51036,99,Unclassified,,,1
+51037,11,"Agriculture, forestry, fishing and hunting",,,1
+51037,21,"Mining, quarrying, and oil and gas extraction",,,1
+51037,23,Construction,136,1067,0
+51037,31-33,Manufacturing,457,1061,0
+51037,42,Wholesale trade,90,1648,0
+51037,44-45,Retail trade,240,787,0
+51037,48-49,Transportation and warehousing,177,1171,0
+51037,51,Information,10,2163,0
+51037,52,Finance and insurance,48,1027,0
+51037,53,Real estate and rental and leasing,8,729,0
+51037,54,"Professional, scientific, and technical services",,,1
+51037,55,Management of companies and enterprises,,,1
+51037,56,Administrative and waste management services,,,1
+51037,61,Educational services,,,1
+51037,62,Health care and social assistance,,,1
+51037,71,"Arts, entertainment, and recreation",29,883,0
+51037,72,Accommodation and food services,52,390,0
+51037,81,Other services (except public administration),37,351,0
+51037,99,Unclassified,19,990,0
+51041,11,"Agriculture, forestry, fishing and hunting",223,870,0
+51041,21,"Mining, quarrying, and oil and gas extraction",53,1710,0
+51041,22,Utilities,522,2573,0
+51041,23,Construction,11279,1554,0
+51041,31-33,Manufacturing,8900,1624,0
+51041,42,Wholesale trade,4656,1829,0
+51041,44-45,Retail trade,18635,772,0
+51041,48-49,Transportation and warehousing,12620,977,0
+51041,51,Information,1446,1544,0
+51041,52,Finance and insurance,3371,2074,0
+51041,53,Real estate and rental and leasing,1702,1377,0
+51041,54,"Professional, scientific, and technical services",8530,2350,0
+51041,55,Management of companies and enterprises,1374,2446,0
+51041,56,Administrative and waste management services,8854,979,0
+51041,61,Educational services,1657,764,0
+51041,62,Health care and social assistance,18648,1162,0
+51041,71,"Arts, entertainment, and recreation",3296,372,0
+51041,72,Accommodation and food services,13147,480,0
+51041,81,Other services (except public administration),5469,982,0
+51041,99,Unclassified,390,1131,0
+51043,11,"Agriculture, forestry, fishing and hunting",,,1
+51043,21,"Mining, quarrying, and oil and gas extraction",,,1
+51043,23,Construction,528,1275,0
+51043,31-33,Manufacturing,587,1084,0
+51043,42,Wholesale trade,100,1332,0
+51043,44-45,Retail trade,330,613,0
+51043,48-49,Transportation and warehousing,24,1667,0
+51043,51,Information,25,2093,0
+51043,52,Finance and insurance,80,1986,0
+51043,53,Real estate and rental and leasing,27,853,0
+51043,54,"Professional, scientific, and technical services",270,2060,0
+51043,55,Management of companies and enterprises,,,1
+51043,56,Administrative and waste management services,,,1
+51043,61,Educational services,298,1084,0
+51043,62,Health care and social assistance,343,850,0
+51043,71,"Arts, entertainment, and recreation",34,725,0
+51043,72,Accommodation and food services,243,486,0
+51043,81,Other services (except public administration),136,1187,0
+51043,99,Unclassified,9,1115,0
+51045,11,"Agriculture, forestry, fishing and hunting",,,1
+51045,21,"Mining, quarrying, and oil and gas extraction",,,1
+51045,22,Utilities,,,1
+51045,23,Construction,,,1
+51045,31-33,Manufacturing,,,1
+51045,42,Wholesale trade,,,1
+51045,44-45,Retail trade,106,446,0
+51045,48-49,Transportation and warehousing,,,1
+51045,51,Information,,,1
+51045,52,Finance and insurance,,,1
+51045,53,Real estate and rental and leasing,,,1
+51045,54,"Professional, scientific, and technical services",,,1
+51045,56,Administrative and waste management services,,,1
+51045,61,Educational services,,,1
+51045,62,Health care and social assistance,,,1
+51045,71,"Arts, entertainment, and recreation",,,1
+51045,72,Accommodation and food services,,,1
+51045,81,Other services (except public administration),,,1
+51045,99,Unclassified,,,1
+51047,11,"Agriculture, forestry, fishing and hunting",248,930,0
+51047,21,"Mining, quarrying, and oil and gas extraction",,,1
+51047,22,Utilities,,,1
+51047,23,Construction,,,1
+51047,31-33,Manufacturing,1175,1553,0
+51047,42,Wholesale trade,450,1258,0
+51047,44-45,Retail trade,2354,739,0
+51047,48-49,Transportation and warehousing,,,1
+51047,51,Information,,,1
+51047,52,Finance and insurance,202,1831,0
+51047,53,Real estate and rental and leasing,127,1001,0
+51047,54,"Professional, scientific, and technical services",1004,1698,0
+51047,55,Management of companies and enterprises,71,2835,0
+51047,56,Administrative and waste management services,964,790,0
+51047,61,Educational services,95,729,0
+51047,62,Health care and social assistance,2294,1149,0
+51047,71,"Arts, entertainment, and recreation",108,451,0
+51047,72,Accommodation and food services,1288,468,0
+51047,81,Other services (except public administration),947,931,0
+51047,99,Unclassified,,,1
+51049,11,"Agriculture, forestry, fishing and hunting",43,788,0
+51049,23,Construction,129,903,0
+51049,31-33,Manufacturing,144,982,0
+51049,42,Wholesale trade,35,1118,0
+51049,44-45,Retail trade,149,702,0
+51049,48-49,Transportation and warehousing,35,1034,0
+51049,51,Information,,,1
+51049,52,Finance and insurance,19,1502,0
+51049,53,Real estate and rental and leasing,,,1
+51049,54,"Professional, scientific, and technical services",117,759,0
+51049,55,Management of companies and enterprises,,,1
+51049,56,Administrative and waste management services,,,1
+51049,61,Educational services,,,1
+51049,62,Health care and social assistance,,,1
+51049,72,Accommodation and food services,40,278,0
+51049,81,Other services (except public administration),40,1042,0
+51049,99,Unclassified,,,1
+51051,11,"Agriculture, forestry, fishing and hunting",,,1
+51051,21,"Mining, quarrying, and oil and gas extraction",,,1
+51051,23,Construction,,,1
+51051,31-33,Manufacturing,,,1
+51051,42,Wholesale trade,,,1
+51051,44-45,Retail trade,364,516,0
+51051,48-49,Transportation and warehousing,,,1
+51051,51,Information,,,1
+51051,52,Finance and insurance,,,1
+51051,54,"Professional, scientific, and technical services",,,1
+51051,55,Management of companies and enterprises,,,1
+51051,56,Administrative and waste management services,80,668,0
+51051,62,Health care and social assistance,386,643,0
+51051,72,Accommodation and food services,161,384,0
+51051,81,Other services (except public administration),47,977,0
+51051,99,Unclassified,,,1
+51053,11,"Agriculture, forestry, fishing and hunting",,,1
+51053,21,"Mining, quarrying, and oil and gas extraction",,,1
+51053,22,Utilities,,,1
+51053,23,Construction,,,1
+51053,31-33,Manufacturing,792,1858,0
+51053,42,Wholesale trade,,,1
+51053,44-45,Retail trade,619,621,0
+51053,48-49,Transportation and warehousing,2331,1112,0
+51053,51,Information,,,1
+51053,52,Finance and insurance,,,1
+51053,53,Real estate and rental and leasing,,,1
+51053,54,"Professional, scientific, and technical services",72,1294,0
+51053,55,Management of companies and enterprises,60,2192,0
+51053,56,Administrative and waste management services,337,1625,0
+51053,61,Educational services,63,850,0
+51053,62,Health care and social assistance,379,744,0
+51053,71,"Arts, entertainment, and recreation",46,516,0
+51053,72,Accommodation and food services,318,432,0
+51053,81,Other services (except public administration),172,1045,0
+51053,99,Unclassified,,,1
+51057,11,"Agriculture, forestry, fishing and hunting",,,1
+51057,23,Construction,,,1
+51057,31-33,Manufacturing,284,1024,0
+51057,42,Wholesale trade,204,1222,0
+51057,44-45,Retail trade,812,731,0
+51057,48-49,Transportation and warehousing,31,866,0
+51057,51,Information,,,1
+51057,52,Finance and insurance,77,1488,0
+51057,53,Real estate and rental and leasing,31,732,0
+51057,54,"Professional, scientific, and technical services",,,1
+51057,55,Management of companies and enterprises,,,1
+51057,56,Administrative and waste management services,234,900,0
+51057,61,Educational services,,,1
+51057,62,Health care and social assistance,,,1
+51057,71,"Arts, entertainment, and recreation",26,628,0
+51057,72,Accommodation and food services,392,432,0
+51057,81,Other services (except public administration),140,791,0
+51057,99,Unclassified,,,1
+51059,11,"Agriculture, forestry, fishing and hunting",82,1101,0
+51059,21,"Mining, quarrying, and oil and gas extraction",69,2063,0
+51059,22,Utilities,1293,2693,0
+51059,23,Construction,26585,1974,0
+51059,31-33,Manufacturing,5539,1705,0
+51059,42,Wholesale trade,12114,3344,0
+51059,44-45,Retail trade,49323,990,0
+51059,48-49,Transportation and warehousing,11258,1392,0
+51059,51,Information,22130,3679,0
+51059,52,Finance and insurance,25733,3604,0
+51059,53,Real estate and rental and leasing,9430,2076,0
+51059,54,"Professional, scientific, and technical services",154154,3206,0
+51059,55,Management of companies and enterprises,24477,4195,0
+51059,56,Administrative and waste management services,45479,1783,0
+51059,61,Educational services,11050,1280,0
+51059,62,Health care and social assistance,75834,1577,0
+51059,71,"Arts, entertainment, and recreation",9797,936,0
+51059,72,Accommodation and food services,44138,679,0
+51059,81,Other services (except public administration),18903,1311,0
+51059,99,Unclassified,1101,1761,0
+51061,11,"Agriculture, forestry, fishing and hunting",,,1
+51061,21,"Mining, quarrying, and oil and gas extraction",,,1
+51061,22,Utilities,128,2504,0
+51061,23,Construction,2627,1439,0
+51061,31-33,Manufacturing,,,1
+51061,42,Wholesale trade,475,1389,0
+51061,44-45,Retail trade,2906,806,0
+51061,48-49,Transportation and warehousing,372,1334,0
+51061,51,Information,,,1
+51061,52,Finance and insurance,581,2409,0
+51061,53,Real estate and rental and leasing,218,1504,0
+51061,54,"Professional, scientific, and technical services",2322,2150,0
+51061,55,Management of companies and enterprises,,,1
+51061,56,Administrative and waste management services,,,1
+51061,61,Educational services,639,710,0
+51061,62,Health care and social assistance,2701,1155,0
+51061,71,"Arts, entertainment, and recreation",291,703,0
+51061,72,Accommodation and food services,2025,539,0
+51061,81,Other services (except public administration),1449,899,0
+51061,99,Unclassified,,,1
+51063,11,"Agriculture, forestry, fishing and hunting",,,1
+51063,21,"Mining, quarrying, and oil and gas extraction",,,1
+51063,23,Construction,,,1
+51063,31-33,Manufacturing,386,1097,0
+51063,42,Wholesale trade,32,2041,0
+51063,44-45,Retail trade,413,545,0
+51063,48-49,Transportation and warehousing,11,444,0
+51063,51,Information,,,1
+51063,52,Finance and insurance,77,1063,0
+51063,53,Real estate and rental and leasing,,,1
+51063,54,"Professional, scientific, and technical services",96,1243,0
+51063,56,Administrative and waste management services,94,801,0
+51063,61,Educational services,43,568,0
+51063,62,Health care and social assistance,922,757,0
+51063,71,"Arts, entertainment, and recreation",31,468,0
+51063,72,Accommodation and food services,262,410,0
+51063,81,Other services (except public administration),198,919,0
+51063,99,Unclassified,,,1
+51065,11,"Agriculture, forestry, fishing and hunting",,,1
+51065,21,"Mining, quarrying, and oil and gas extraction",,,1
+51065,22,Utilities,,,1
+51065,23,Construction,690,1413,0
+51065,31-33,Manufacturing,265,1013,0
+51065,42,Wholesale trade,,,1
+51065,44-45,Retail trade,406,676,0
+51065,48-49,Transportation and warehousing,63,1682,0
+51065,51,Information,59,1607,0
+51065,52,Finance and insurance,137,1584,0
+51065,53,Real estate and rental and leasing,51,1130,0
+51065,54,"Professional, scientific, and technical services",,,1
+51065,55,Management of companies and enterprises,,,1
+51065,56,Administrative and waste management services,315,1146,0
+51065,61,Educational services,168,885,0
+51065,62,Health care and social assistance,367,794,0
+51065,71,"Arts, entertainment, and recreation",24,794,0
+51065,72,Accommodation and food services,219,523,0
+51065,81,Other services (except public administration),211,775,0
+51065,99,Unclassified,24,545,0
+51067,11,"Agriculture, forestry, fishing and hunting",,,1
+51067,21,"Mining, quarrying, and oil and gas extraction",,,1
+51067,22,Utilities,,,1
+51067,23,Construction,1504,1166,0
+51067,31-33,Manufacturing,3262,1016,0
+51067,42,Wholesale trade,419,1821,0
+51067,44-45,Retail trade,1970,719,0
+51067,48-49,Transportation and warehousing,,,1
+51067,51,Information,109,2549,0
+51067,52,Finance and insurance,330,1461,0
+51067,53,Real estate and rental and leasing,93,1039,0
+51067,54,"Professional, scientific, and technical services",387,1446,0
+51067,55,Management of companies and enterprises,49,1887,0
+51067,56,Administrative and waste management services,759,858,0
+51067,61,Educational services,,,1
+51067,62,Health care and social assistance,,,1
+51067,71,"Arts, entertainment, and recreation",360,423,0
+51067,72,Accommodation and food services,1217,449,0
+51067,81,Other services (except public administration),431,783,0
+51067,99,Unclassified,62,824,0
+51069,11,"Agriculture, forestry, fishing and hunting",,,1
+51069,21,"Mining, quarrying, and oil and gas extraction",,,1
+51069,22,Utilities,,,1
+51069,23,Construction,2319,1313,0
+51069,31-33,Manufacturing,6335,1512,0
+51069,42,Wholesale trade,,,1
+51069,44-45,Retail trade,4388,821,0
+51069,48-49,Transportation and warehousing,4452,984,0
+51069,51,Information,221,1277,0
+51069,52,Finance and insurance,2954,1633,0
+51069,53,Real estate and rental and leasing,321,1139,0
+51069,54,"Professional, scientific, and technical services",1221,1712,0
+51069,55,Management of companies and enterprises,444,2540,0
+51069,56,Administrative and waste management services,1779,787,0
+51069,61,Educational services,207,474,0
+51069,62,Health care and social assistance,2071,1163,0
+51069,71,"Arts, entertainment, and recreation",406,554,0
+51069,72,Accommodation and food services,2460,508,0
+51069,81,Other services (except public administration),897,994,0
+51069,99,Unclassified,65,948,0
+51071,11,"Agriculture, forestry, fishing and hunting",,,1
+51071,21,"Mining, quarrying, and oil and gas extraction",,,1
+51071,22,Utilities,,,1
+51071,23,Construction,,,1
+51071,31-33,Manufacturing,855,1750,0
+51071,42,Wholesale trade,,,1
+51071,44-45,Retail trade,819,672,0
+51071,48-49,Transportation and warehousing,54,927,0
+51071,51,Information,,,1
+51071,52,Finance and insurance,72,1310,0
+51071,53,Real estate and rental and leasing,18,771,0
+51071,54,"Professional, scientific, and technical services",266,1812,0
+51071,55,Management of companies and enterprises,,,1
+51071,56,Administrative and waste management services,,,1
+51071,61,Educational services,,,1
+51071,62,Health care and social assistance,,,1
+51071,71,"Arts, entertainment, and recreation",26,224,0
+51071,72,Accommodation and food services,453,498,0
+51071,81,Other services (except public administration),189,1149,0
+51071,99,Unclassified,,,1
+51073,11,"Agriculture, forestry, fishing and hunting",,,1
+51073,21,"Mining, quarrying, and oil and gas extraction",,,1
+51073,22,Utilities,,,1
+51073,23,Construction,607,1213,0
+51073,31-33,Manufacturing,154,958,0
+51073,42,Wholesale trade,,,1
+51073,44-45,Retail trade,1863,694,0
+51073,48-49,Transportation and warehousing,203,832,0
+51073,51,Information,50,804,0
+51073,52,Finance and insurance,214,1353,0
+51073,53,Real estate and rental and leasing,146,834,0
+51073,54,"Professional, scientific, and technical services",,,1
+51073,55,Management of companies and enterprises,,,1
+51073,56,Administrative and waste management services,333,967,0
+51073,61,Educational services,85,921,0
+51073,62,Health care and social assistance,1740,1167,0
+51073,71,"Arts, entertainment, and recreation",92,524,0
+51073,72,Accommodation and food services,1187,477,0
+51073,81,Other services (except public administration),555,734,0
+51073,99,Unclassified,11,1139,0
+51075,11,"Agriculture, forestry, fishing and hunting",,,1
+51075,21,"Mining, quarrying, and oil and gas extraction",108,1747,0
+51075,23,Construction,1229,1774,0
+51075,31-33,Manufacturing,,,1
+51075,42,Wholesale trade,439,1684,0
+51075,44-45,Retail trade,985,1013,0
+51075,48-49,Transportation and warehousing,130,1001,0
+51075,51,Information,,,1
+51075,52,Finance and insurance,,,1
+51075,53,Real estate and rental and leasing,,,1
+51075,54,"Professional, scientific, and technical services",426,1771,0
+51075,55,Management of companies and enterprises,2029,3254,0
+51075,56,Administrative and waste management services,629,1004,0
+51075,61,Educational services,127,847,0
+51075,62,Health care and social assistance,968,1185,0
+51075,71,"Arts, entertainment, and recreation",682,629,0
+51075,72,Accommodation and food services,668,597,0
+51075,81,Other services (except public administration),388,1453,0
+51075,99,Unclassified,,,1
+51077,11,"Agriculture, forestry, fishing and hunting",84,787,0
+51077,21,"Mining, quarrying, and oil and gas extraction",,,1
+51077,22,Utilities,,,1
+51077,23,Construction,,,1
+51077,31-33,Manufacturing,354,908,0
+51077,42,Wholesale trade,32,933,0
+51077,44-45,Retail trade,232,469,0
+51077,48-49,Transportation and warehousing,,,1
+51077,51,Information,,,1
+51077,52,Finance and insurance,98,1393,0
+51077,53,Real estate and rental and leasing,10,1601,0
+51077,54,"Professional, scientific, and technical services",,,1
+51077,55,Management of companies and enterprises,,,1
+51077,56,Administrative and waste management services,,,1
+51077,61,Educational services,,,1
+51077,62,Health care and social assistance,,,1
+51077,71,"Arts, entertainment, and recreation",,,1
+51077,72,Accommodation and food services,,,1
+51077,81,Other services (except public administration),,,1
+51077,99,Unclassified,,,1
+51079,11,"Agriculture, forestry, fishing and hunting",,,1
+51079,21,"Mining, quarrying, and oil and gas extraction",,,1
+51079,22,Utilities,,,1
+51079,23,Construction,306,1027,0
+51079,31-33,Manufacturing,44,966,0
+51079,42,Wholesale trade,,,1
+51079,44-45,Retail trade,792,615,0
+51079,48-49,Transportation and warehousing,,,1
+51079,51,Information,15,1884,0
+51079,52,Finance and insurance,90,1432,0
+51079,53,Real estate and rental and leasing,34,758,0
+51079,54,"Professional, scientific, and technical services",165,1563,0
+51079,56,Administrative and waste management services,202,731,0
+51079,61,Educational services,,,1
+51079,62,Health care and social assistance,,,1
+51079,71,"Arts, entertainment, and recreation",52,430,0
+51079,72,Accommodation and food services,422,469,0
+51079,81,Other services (except public administration),170,790,0
+51079,99,Unclassified,15,880,0
+51081,11,"Agriculture, forestry, fishing and hunting",,,1
+51081,21,"Mining, quarrying, and oil and gas extraction",,,1
+51081,22,Utilities,,,1
+51081,23,Construction,122,1686,0
+51081,31-33,Manufacturing,560,1243,0
+51081,42,Wholesale trade,,,1
+51081,44-45,Retail trade,243,667,0
+51081,48-49,Transportation and warehousing,196,814,0
+51081,51,Information,,,1
+51081,52,Finance and insurance,,,1
+51081,53,Real estate and rental and leasing,,,1
+51081,54,"Professional, scientific, and technical services",,,1
+51081,55,Management of companies and enterprises,,,1
+51081,56,Administrative and waste management services,86,1726,0
+51081,61,Educational services,,,1
+51081,62,Health care and social assistance,,,1
+51081,71,"Arts, entertainment, and recreation",,,1
+51081,72,Accommodation and food services,,,1
+51081,81,Other services (except public administration),,,1
+51081,99,Unclassified,,,1
+51083,11,"Agriculture, forestry, fishing and hunting",,,1
+51083,21,"Mining, quarrying, and oil and gas extraction",,,1
+51083,22,Utilities,,,1
+51083,23,Construction,849,1433,0
+51083,31-33,Manufacturing,1961,1346,0
+51083,42,Wholesale trade,,,1
+51083,44-45,Retail trade,1231,606,0
+51083,48-49,Transportation and warehousing,1013,1023,0
+51083,51,Information,43,2519,0
+51083,52,Finance and insurance,174,2025,0
+51083,53,Real estate and rental and leasing,58,703,0
+51083,54,"Professional, scientific, and technical services",241,1358,0
+51083,55,Management of companies and enterprises,35,2559,0
+51083,56,Administrative and waste management services,224,781,0
+51083,61,Educational services,,,1
+51083,62,Health care and social assistance,,,1
+51083,71,"Arts, entertainment, and recreation",308,518,0
+51083,72,Accommodation and food services,858,417,0
+51083,81,Other services (except public administration),307,749,0
+51083,99,Unclassified,35,586,0
+51085,11,"Agriculture, forestry, fishing and hunting",,,1
+51085,21,"Mining, quarrying, and oil and gas extraction",,,1
+51085,22,Utilities,,,1
+51085,23,Construction,6494,1529,0
+51085,31-33,Manufacturing,3445,1440,0
+51085,42,Wholesale trade,,,1
+51085,44-45,Retail trade,7726,886,0
+51085,48-49,Transportation and warehousing,,,1
+51085,51,Information,408,956,0
+51085,52,Finance and insurance,792,1891,0
+51085,53,Real estate and rental and leasing,765,1219,0
+51085,54,"Professional, scientific, and technical services",2419,1778,0
+51085,55,Management of companies and enterprises,444,2309,0
+51085,56,Administrative and waste management services,3904,863,0
+51085,61,Educational services,892,935,0
+51085,62,Health care and social assistance,6777,1298,0
+51085,71,"Arts, entertainment, and recreation",2197,592,0
+51085,72,Accommodation and food services,4026,486,0
+51085,81,Other services (except public administration),1736,1021,0
+51085,99,Unclassified,138,1102,0
+51087,11,"Agriculture, forestry, fishing and hunting",,,1
+51087,21,"Mining, quarrying, and oil and gas extraction",,,1
+51087,22,Utilities,596,2354,0
+51087,23,Construction,12217,1659,0
+51087,31-33,Manufacturing,,,1
+51087,42,Wholesale trade,7040,1877,0
+51087,44-45,Retail trade,20303,793,0
+51087,48-49,Transportation and warehousing,8872,874,0
+51087,51,Information,,,1
+51087,52,Finance and insurance,11148,2749,0
+51087,53,Real estate and rental and leasing,4751,1774,0
+51087,54,"Professional, scientific, and technical services",20287,2009,0
+51087,55,Management of companies and enterprises,7839,2675,0
+51087,56,Administrative and waste management services,13788,1076,0
+51087,61,Educational services,2829,833,0
+51087,62,Health care and social assistance,27489,1291,0
+51087,71,"Arts, entertainment, and recreation",3737,459,0
+51087,72,Accommodation and food services,15178,534,0
+51087,81,Other services (except public administration),6126,1017,0
+51087,99,Unclassified,,,1
+51089,11,"Agriculture, forestry, fishing and hunting",,,1
+51089,21,"Mining, quarrying, and oil and gas extraction",,,1
+51089,22,Utilities,,,1
+51089,23,Construction,437,1028,0
+51089,31-33,Manufacturing,4230,1100,0
+51089,42,Wholesale trade,,,1
+51089,44-45,Retail trade,1933,651,0
+51089,48-49,Transportation and warehousing,1044,948,0
+51089,51,Information,179,1636,0
+51089,52,Finance and insurance,193,1190,0
+51089,53,Real estate and rental and leasing,75,797,0
+51089,54,"Professional, scientific, and technical services",,,1
+51089,55,Management of companies and enterprises,,,1
+51089,56,Administrative and waste management services,891,571,0
+51089,61,Educational services,69,576,0
+51089,62,Health care and social assistance,1699,781,0
+51089,71,"Arts, entertainment, and recreation",88,777,0
+51089,72,Accommodation and food services,863,413,0
+51089,81,Other services (except public administration),390,686,0
+51089,99,Unclassified,19,678,0
+51091,11,"Agriculture, forestry, fishing and hunting",,,1
+51091,23,Construction,47,650,0
+51091,31-33,Manufacturing,,,1
+51091,42,Wholesale trade,,,1
+51091,44-45,Retail trade,,,1
+51091,48-49,Transportation and warehousing,,,1
+51091,51,Information,108,1390,0
+51091,52,Finance and insurance,,,1
+51091,53,Real estate and rental and leasing,,,1
+51091,54,"Professional, scientific, and technical services",25,2198,0
+51091,56,Administrative and waste management services,16,496,0
+51091,61,Educational services,,,1
+51091,62,Health care and social assistance,,,1
+51091,72,Accommodation and food services,,,1
+51091,81,Other services (except public administration),,,1
+51091,99,Unclassified,,,1
+51093,11,"Agriculture, forestry, fishing and hunting",,,1
+51093,21,"Mining, quarrying, and oil and gas extraction",,,1
+51093,22,Utilities,,,1
+51093,23,Construction,539,1236,0
+51093,31-33,Manufacturing,1730,1384,0
+51093,42,Wholesale trade,,,1
+51093,44-45,Retail trade,1159,552,0
+51093,48-49,Transportation and warehousing,375,1063,0
+51093,51,Information,11,1170,0
+51093,52,Finance and insurance,156,1380,0
+51093,53,Real estate and rental and leasing,97,948,0
+51093,54,"Professional, scientific, and technical services",289,1353,0
+51093,55,Management of companies and enterprises,375,6537,0
+51093,56,Administrative and waste management services,315,1018,0
+51093,61,Educational services,,,1
+51093,62,Health care and social assistance,,,1
+51093,71,"Arts, entertainment, and recreation",180,298,0
+51093,72,Accommodation and food services,1111,462,0
+51093,81,Other services (except public administration),327,951,0
+51093,99,Unclassified,35,705,0
+51095,11,"Agriculture, forestry, fishing and hunting",,,1
+51095,21,"Mining, quarrying, and oil and gas extraction",,,1
+51095,22,Utilities,,,1
+51095,23,Construction,1650,1410,0
+51095,31-33,Manufacturing,1677,1723,0
+51095,42,Wholesale trade,,,1
+51095,44-45,Retail trade,3622,605,0
+51095,48-49,Transportation and warehousing,1175,1007,0
+51095,51,Information,160,1601,0
+51095,52,Finance and insurance,555,2431,0
+51095,53,Real estate and rental and leasing,869,1348,0
+51095,54,"Professional, scientific, and technical services",1675,1572,0
+51095,55,Management of companies and enterprises,224,2527,0
+51095,56,Administrative and waste management services,1388,1054,0
+51095,61,Educational services,253,619,0
+51095,62,Health care and social assistance,4634,1135,0
+51095,71,"Arts, entertainment, and recreation",3006,429,0
+51095,72,Accommodation and food services,3047,589,0
+51095,81,Other services (except public administration),992,891,0
+51095,99,Unclassified,73,953,0
+51097,11,"Agriculture, forestry, fishing and hunting",86,904,0
+51097,22,Utilities,,,1
+51097,23,Construction,142,1148,0
+51097,31-33,Manufacturing,47,1139,0
+51097,42,Wholesale trade,,,1
+51097,44-45,Retail trade,,,1
+51097,48-49,Transportation and warehousing,77,1129,0
+51097,51,Information,,,1
+51097,52,Finance and insurance,,,1
+51097,53,Real estate and rental and leasing,,,1
+51097,54,"Professional, scientific, and technical services",98,1894,0
+51097,56,Administrative and waste management services,70,1353,0
+51097,61,Educational services,,,1
+51097,62,Health care and social assistance,,,1
+51097,71,"Arts, entertainment, and recreation",,,1
+51097,72,Accommodation and food services,,,1
+51097,81,Other services (except public administration),,,1
+51097,99,Unclassified,,,1
+51099,11,"Agriculture, forestry, fishing and hunting",,,1
+51099,21,"Mining, quarrying, and oil and gas extraction",,,1
+51099,23,Construction,381,1130,0
+51099,31-33,Manufacturing,,,1
+51099,42,Wholesale trade,120,1104,0
+51099,44-45,Retail trade,926,662,0
+51099,48-49,Transportation and warehousing,69,1233,0
+51099,51,Information,,,1
+51099,52,Finance and insurance,90,1350,0
+51099,53,Real estate and rental and leasing,46,975,0
+51099,54,"Professional, scientific, and technical services",3014,2162,0
+51099,55,Management of companies and enterprises,,,1
+51099,56,Administrative and waste management services,,,1
+51099,61,Educational services,,,1
+51099,62,Health care and social assistance,,,1
+51099,71,"Arts, entertainment, and recreation",69,386,0
+51099,72,Accommodation and food services,603,435,0
+51099,81,Other services (except public administration),271,575,0
+51099,99,Unclassified,,,1
+51101,11,"Agriculture, forestry, fishing and hunting",61,1128,0
+51101,21,"Mining, quarrying, and oil and gas extraction",,,1
+51101,22,Utilities,,,1
+51101,23,Construction,,,1
+51101,31-33,Manufacturing,775,1878,0
+51101,42,Wholesale trade,,,1
+51101,44-45,Retail trade,429,605,0
+51101,48-49,Transportation and warehousing,383,1780,0
+51101,51,Information,,,1
+51101,52,Finance and insurance,105,1181,0
+51101,53,Real estate and rental and leasing,25,959,0
+51101,54,"Professional, scientific, and technical services",108,1306,0
+51101,56,Administrative and waste management services,162,755,0
+51101,61,Educational services,,,1
+51101,62,Health care and social assistance,,,1
+51101,71,"Arts, entertainment, and recreation",68,322,0
+51101,72,Accommodation and food services,321,379,0
+51101,81,Other services (except public administration),195,795,0
+51101,99,Unclassified,,,1
+51103,11,"Agriculture, forestry, fishing and hunting",16,1321,0
+51103,22,Utilities,,,1
+51103,23,Construction,335,1159,0
+51103,31-33,Manufacturing,268,1915,0
+51103,42,Wholesale trade,,,1
+51103,44-45,Retail trade,656,671,0
+51103,48-49,Transportation and warehousing,116,1011,0
+51103,51,Information,53,712,0
+51103,52,Finance and insurance,202,2118,0
+51103,53,Real estate and rental and leasing,77,1048,0
+51103,54,"Professional, scientific, and technical services",140,1746,0
+51103,55,Management of companies and enterprises,,,1
+51103,56,Administrative and waste management services,,,1
+51103,61,Educational services,,,1
+51103,62,Health care and social assistance,,,1
+51103,71,"Arts, entertainment, and recreation",123,633,0
+51103,72,Accommodation and food services,599,595,0
+51103,81,Other services (except public administration),216,666,0
+51103,99,Unclassified,48,999,0
+51105,11,"Agriculture, forestry, fishing and hunting",24,732,0
+51105,21,"Mining, quarrying, and oil and gas extraction",64,1441,0
+51105,22,Utilities,50,1421,0
+51105,23,Construction,195,1238,0
+51105,31-33,Manufacturing,144,1075,0
+51105,42,Wholesale trade,106,1037,0
+51105,44-45,Retail trade,663,547,0
+51105,48-49,Transportation and warehousing,41,1002,0
+51105,51,Information,14,349,0
+51105,52,Finance and insurance,92,1010,0
+51105,53,Real estate and rental and leasing,29,764,0
+51105,54,"Professional, scientific, and technical services",49,792,0
+51105,55,Management of companies and enterprises,59,1263,0
+51105,56,Administrative and waste management services,91,732,0
+51105,61,Educational services,,,1
+51105,62,Health care and social assistance,,,1
+51105,71,"Arts, entertainment, and recreation",,,1
+51105,72,Accommodation and food services,,,1
+51105,81,Other services (except public administration),70,736,0
+51105,99,Unclassified,3,646,0
+51107,11,"Agriculture, forestry, fishing and hunting",,,1
+51107,21,"Mining, quarrying, and oil and gas extraction",,,1
+51107,22,Utilities,,,1
+51107,23,Construction,24260,1951,0
+51107,31-33,Manufacturing,7449,2051,0
+51107,42,Wholesale trade,,,1
+51107,44-45,Retail trade,17310,818,0
+51107,48-49,Transportation and warehousing,13340,1210,0
+51107,51,Information,7343,3396,0
+51107,52,Finance and insurance,4163,3383,0
+51107,53,Real estate and rental and leasing,2356,1744,0
+51107,54,"Professional, scientific, and technical services",25682,2604,0
+51107,55,Management of companies and enterprises,1935,2786,0
+51107,56,Administrative and waste management services,12409,1143,0
+51107,61,Educational services,3326,830,0
+51107,62,Health care and social assistance,19262,1302,0
+51107,71,"Arts, entertainment, and recreation",3928,2420,0
+51107,72,Accommodation and food services,18381,672,0
+51107,81,Other services (except public administration),6463,1080,0
+51107,99,Unclassified,486,1627,0
+51109,11,"Agriculture, forestry, fishing and hunting",,,1
+51109,21,"Mining, quarrying, and oil and gas extraction",,,1
+51109,22,Utilities,1016,2707,0
+51109,23,Construction,,,1
+51109,31-33,Manufacturing,,,1
+51109,42,Wholesale trade,,,1
+51109,44-45,Retail trade,1167,610,0
+51109,48-49,Transportation and warehousing,,,1
+51109,51,Information,,,1
+51109,52,Finance and insurance,155,1582,0
+51109,53,Real estate and rental and leasing,147,755,0
+51109,54,"Professional, scientific, and technical services",259,1853,0
+51109,55,Management of companies and enterprises,49,1187,0
+51109,56,Administrative and waste management services,460,1167,0
+51109,61,Educational services,,,1
+51109,62,Health care and social assistance,,,1
+51109,71,"Arts, entertainment, and recreation",116,703,0
+51109,72,Accommodation and food services,761,513,0
+51109,81,Other services (except public administration),232,784,0
+51109,99,Unclassified,,,1
+51111,11,"Agriculture, forestry, fishing and hunting",50,1235,0
+51111,23,Construction,110,1408,0
+51111,31-33,Manufacturing,291,974,0
+51111,42,Wholesale trade,48,1307,0
+51111,44-45,Retail trade,186,542,0
+51111,48-49,Transportation and warehousing,34,939,0
+51111,51,Information,,,1
+51111,52,Finance and insurance,,,1
+51111,53,Real estate and rental and leasing,,,1
+51111,54,"Professional, scientific, and technical services",41,959,0
+51111,55,Management of companies and enterprises,,,1
+51111,56,Administrative and waste management services,,,1
+51111,61,Educational services,,,1
+51111,62,Health care and social assistance,,,1
+51111,71,"Arts, entertainment, and recreation",,,1
+51111,72,Accommodation and food services,,,1
+51111,81,Other services (except public administration),54,514,0
+51111,99,Unclassified,,,1
+51113,11,"Agriculture, forestry, fishing and hunting",90,957,0
+51113,23,Construction,285,1178,0
+51113,31-33,Manufacturing,312,1161,0
+51113,42,Wholesale trade,72,1617,0
+51113,44-45,Retail trade,432,856,0
+51113,48-49,Transportation and warehousing,71,939,0
+51113,51,Information,,,1
+51113,52,Finance and insurance,67,1638,0
+51113,53,Real estate and rental and leasing,,,1
+51113,54,"Professional, scientific, and technical services",92,2021,0
+51113,55,Management of companies and enterprises,,,1
+51113,56,Administrative and waste management services,,,1
+51113,61,Educational services,,,1
+51113,62,Health care and social assistance,,,1
+51113,71,"Arts, entertainment, and recreation",10,680,0
+51113,72,Accommodation and food services,218,449,0
+51113,81,Other services (except public administration),139,767,0
+51113,99,Unclassified,,,1
+51115,11,"Agriculture, forestry, fishing and hunting",,,1
+51115,22,Utilities,,,1
+51115,23,Construction,124,1121,0
+51115,31-33,Manufacturing,,,1
+51115,42,Wholesale trade,,,1
+51115,44-45,Retail trade,189,623,0
+51115,48-49,Transportation and warehousing,33,723,0
+51115,51,Information,,,1
+51115,52,Finance and insurance,,,1
+51115,53,Real estate and rental and leasing,,,1
+51115,54,"Professional, scientific, and technical services",,,1
+51115,55,Management of companies and enterprises,,,1
+51115,56,Administrative and waste management services,55,1082,0
+51115,61,Educational services,,,1
+51115,62,Health care and social assistance,,,1
+51115,71,"Arts, entertainment, and recreation",71,539,0
+51115,72,Accommodation and food services,165,387,0
+51115,81,Other services (except public administration),67,989,0
+51115,99,Unclassified,,,1
+51117,11,"Agriculture, forestry, fishing and hunting",,,1
+51117,21,"Mining, quarrying, and oil and gas extraction",,,1
+51117,22,Utilities,118,2156,0
+51117,23,Construction,,,1
+51117,31-33,Manufacturing,789,968,0
+51117,42,Wholesale trade,1052,2139,0
+51117,44-45,Retail trade,1822,630,0
+51117,48-49,Transportation and warehousing,436,929,0
+51117,51,Information,,,1
+51117,52,Finance and insurance,185,1672,0
+51117,53,Real estate and rental and leasing,122,973,0
+51117,54,"Professional, scientific, and technical services",313,2270,0
+51117,55,Management of companies and enterprises,142,1743,0
+51117,56,Administrative and waste management services,527,944,0
+51117,61,Educational services,,,1
+51117,62,Health care and social assistance,,,1
+51117,71,"Arts, entertainment, and recreation",102,345,0
+51117,72,Accommodation and food services,1182,411,0
+51117,81,Other services (except public administration),375,644,0
+51117,99,Unclassified,,,1
+51119,11,"Agriculture, forestry, fishing and hunting",,,1
+51119,21,"Mining, quarrying, and oil and gas extraction",,,1
+51119,23,Construction,232,1163,0
+51119,31-33,Manufacturing,132,1063,0
+51119,42,Wholesale trade,70,1199,0
+51119,44-45,Retail trade,329,643,0
+51119,48-49,Transportation and warehousing,88,1510,0
+51119,51,Information,33,741,0
+51119,52,Finance and insurance,53,1688,0
+51119,53,Real estate and rental and leasing,18,596,0
+51119,54,"Professional, scientific, and technical services",95,1551,0
+51119,55,Management of companies and enterprises,,,1
+51119,56,Administrative and waste management services,,,1
+51119,61,Educational services,,,1
+51119,62,Health care and social assistance,,,1
+51119,71,"Arts, entertainment, and recreation",139,663,0
+51119,72,Accommodation and food services,344,540,0
+51119,81,Other services (except public administration),121,730,0
+51119,99,Unclassified,11,1103,0
+51121,11,"Agriculture, forestry, fishing and hunting",51,668,0
+51121,21,"Mining, quarrying, and oil and gas extraction",49,1638,0
+51121,22,Utilities,55,1622,0
+51121,23,Construction,1262,1243,0
+51121,31-33,Manufacturing,5247,1354,0
+51121,42,Wholesale trade,344,1373,0
+51121,44-45,Retail trade,4452,683,0
+51121,48-49,Transportation and warehousing,647,870,0
+51121,51,Information,156,1807,0
+51121,52,Finance and insurance,526,1603,0
+51121,53,Real estate and rental and leasing,684,1085,0
+51121,54,"Professional, scientific, and technical services",2358,1860,0
+51121,55,Management of companies and enterprises,219,1841,0
+51121,56,Administrative and waste management services,1861,897,0
+51121,61,Educational services,444,1166,0
+51121,62,Health care and social assistance,4791,1104,0
+51121,71,"Arts, entertainment, and recreation",591,383,0
+51121,72,Accommodation and food services,4275,457,0
+51121,81,Other services (except public administration),997,947,0
+51121,99,Unclassified,58,852,0
+51125,11,"Agriculture, forestry, fishing and hunting",,,1
+51125,21,"Mining, quarrying, and oil and gas extraction",,,1
+51125,22,Utilities,,,1
+51125,23,Construction,238,946,0
+51125,31-33,Manufacturing,530,823,0
+51125,42,Wholesale trade,,,1
+51125,44-45,Retail trade,273,523,0
+51125,48-49,Transportation and warehousing,52,916,0
+51125,51,Information,18,1275,0
+51125,52,Finance and insurance,56,1601,0
+51125,53,Real estate and rental and leasing,54,1068,0
+51125,54,"Professional, scientific, and technical services",,,1
+51125,55,Management of companies and enterprises,,,1
+51125,56,Administrative and waste management services,128,1155,0
+51125,61,Educational services,90,1394,0
+51125,62,Health care and social assistance,314,1071,0
+51125,71,"Arts, entertainment, and recreation",20,324,0
+51125,72,Accommodation and food services,645,677,0
+51125,81,Other services (except public administration),291,1017,0
+51125,99,Unclassified,16,1467,0
+51127,11,"Agriculture, forestry, fishing and hunting",,,1
+51127,21,"Mining, quarrying, and oil and gas extraction",,,1
+51127,22,Utilities,,,1
+51127,23,Construction,782,1588,0
+51127,31-33,Manufacturing,221,925,0
+51127,42,Wholesale trade,72,1681,0
+51127,44-45,Retail trade,589,688,0
+51127,48-49,Transportation and warehousing,,,1
+51127,51,Information,16,1996,0
+51127,52,Finance and insurance,60,1537,0
+51127,53,Real estate and rental and leasing,56,1090,0
+51127,54,"Professional, scientific, and technical services",215,1699,0
+51127,55,Management of companies and enterprises,19,1525,0
+51127,56,Administrative and waste management services,333,987,0
+51127,61,Educational services,,,1
+51127,62,Health care and social assistance,,,1
+51127,71,"Arts, entertainment, and recreation",,,1
+51127,72,Accommodation and food services,,,1
+51127,81,Other services (except public administration),192,984,0
+51127,99,Unclassified,8,1189,0
+51131,11,"Agriculture, forestry, fishing and hunting",733,889,0
+51131,22,Utilities,,,1
+51131,23,Construction,174,1041,0
+51131,31-33,Manufacturing,287,947,0
+51131,42,Wholesale trade,35,1321,0
+51131,44-45,Retail trade,553,635,0
+51131,48-49,Transportation and warehousing,,,1
+51131,51,Information,,,1
+51131,52,Finance and insurance,56,2179,0
+51131,53,Real estate and rental and leasing,68,893,0
+51131,54,"Professional, scientific, and technical services",,,1
+51131,55,Management of companies and enterprises,,,1
+51131,56,Administrative and waste management services,61,789,0
+51131,61,Educational services,93,733,0
+51131,62,Health care and social assistance,565,840,0
+51131,71,"Arts, entertainment, and recreation",,,1
+51131,72,Accommodation and food services,,,1
+51131,81,Other services (except public administration),,,1
+51131,99,Unclassified,,,1
+51133,11,"Agriculture, forestry, fishing and hunting",153,1838,0
+51133,23,Construction,167,1472,0
+51133,31-33,Manufacturing,472,1052,0
+51133,42,Wholesale trade,33,786,0
+51133,44-45,Retail trade,283,624,0
+51133,48-49,Transportation and warehousing,42,800,0
+51133,51,Information,,,1
+51133,52,Finance and insurance,50,1027,0
+51133,53,Real estate and rental and leasing,,,1
+51133,54,"Professional, scientific, and technical services",,,1
+51133,55,Management of companies and enterprises,,,1
+51133,56,Administrative and waste management services,54,1236,0
+51133,61,Educational services,,,1
+51133,62,Health care and social assistance,,,1
+51133,71,"Arts, entertainment, and recreation",122,588,0
+51133,72,Accommodation and food services,115,493,0
+51133,81,Other services (except public administration),111,752,0
+51133,99,Unclassified,,,1
+51135,11,"Agriculture, forestry, fishing and hunting",,,1
+51135,21,"Mining, quarrying, and oil and gas extraction",,,1
+51135,22,Utilities,,,1
+51135,23,Construction,102,1244,0
+51135,31-33,Manufacturing,247,1080,0
+51135,42,Wholesale trade,141,1132,0
+51135,44-45,Retail trade,580,597,0
+51135,48-49,Transportation and warehousing,,,1
+51135,51,Information,15,713,0
+51135,52,Finance and insurance,91,1050,0
+51135,53,Real estate and rental and leasing,23,609,0
+51135,54,"Professional, scientific, and technical services",278,1623,0
+51135,55,Management of companies and enterprises,,,1
+51135,56,Administrative and waste management services,,,1
+51135,61,Educational services,,,1
+51135,62,Health care and social assistance,,,1
+51135,71,"Arts, entertainment, and recreation",,,1
+51135,72,Accommodation and food services,,,1
+51135,81,Other services (except public administration),73,802,0
+51135,99,Unclassified,19,842,0
+51137,11,"Agriculture, forestry, fishing and hunting",,,1
+51137,21,"Mining, quarrying, and oil and gas extraction",,,1
+51137,22,Utilities,,,1
+51137,23,Construction,592,1111,0
+51137,31-33,Manufacturing,1050,1429,0
+51137,42,Wholesale trade,537,1297,0
+51137,44-45,Retail trade,1289,719,0
+51137,48-49,Transportation and warehousing,,,1
+51137,51,Information,,,1
+51137,52,Finance and insurance,140,1601,0
+51137,53,Real estate and rental and leasing,,,1
+51137,54,"Professional, scientific, and technical services",,,1
+51137,55,Management of companies and enterprises,,,1
+51137,56,Administrative and waste management services,326,922,0
+51137,61,Educational services,102,518,0
+51137,62,Health care and social assistance,581,782,0
+51137,71,"Arts, entertainment, and recreation",157,488,0
+51137,72,Accommodation and food services,855,478,0
+51137,81,Other services (except public administration),491,875,0
+51137,99,Unclassified,,,1
+51139,11,"Agriculture, forestry, fishing and hunting",,,1
+51139,22,Utilities,,,1
+51139,23,Construction,,,1
+51139,31-33,Manufacturing,621,968,0
+51139,42,Wholesale trade,,,1
+51139,44-45,Retail trade,791,635,0
+51139,48-49,Transportation and warehousing,26,797,0
+51139,51,Information,,,1
+51139,52,Finance and insurance,155,1282,0
+51139,53,Real estate and rental and leasing,37,738,0
+51139,54,"Professional, scientific, and technical services",,,1
+51139,55,Management of companies and enterprises,,,1
+51139,56,Administrative and waste management services,,,1
+51139,61,Educational services,,,1
+51139,62,Health care and social assistance,,,1
+51139,71,"Arts, entertainment, and recreation",,,1
+51139,72,Accommodation and food services,,,1
+51139,81,Other services (except public administration),145,633,0
+51139,99,Unclassified,,,1
+51141,11,"Agriculture, forestry, fishing and hunting",105,751,0
+51141,22,Utilities,,,1
+51141,23,Construction,130,851,0
+51141,31-33,Manufacturing,913,920,0
+51141,42,Wholesale trade,111,915,0
+51141,44-45,Retail trade,526,664,0
+51141,48-49,Transportation and warehousing,,,1
+51141,51,Information,65,589,0
+51141,52,Finance and insurance,56,1125,0
+51141,53,Real estate and rental and leasing,13,588,0
+51141,54,"Professional, scientific, and technical services",77,672,0
+51141,56,Administrative and waste management services,44,889,0
+51141,61,Educational services,,,1
+51141,62,Health care and social assistance,,,1
+51141,71,"Arts, entertainment, and recreation",16,1706,0
+51141,72,Accommodation and food services,431,624,0
+51141,81,Other services (except public administration),81,616,0
+51141,99,Unclassified,15,1652,0
+51143,11,"Agriculture, forestry, fishing and hunting",,,1
+51143,21,"Mining, quarrying, and oil and gas extraction",,,1
+51143,22,Utilities,64,2259,0
+51143,23,Construction,1119,1240,0
+51143,31-33,Manufacturing,2294,1196,0
+51143,42,Wholesale trade,881,1347,0
+51143,44-45,Retail trade,901,592,0
+51143,48-49,Transportation and warehousing,348,1262,0
+51143,51,Information,,,1
+51143,52,Finance and insurance,142,1243,0
+51143,53,Real estate and rental and leasing,,,1
+51143,54,"Professional, scientific, and technical services",322,1331,0
+51143,55,Management of companies and enterprises,52,1599,0
+51143,56,Administrative and waste management services,317,858,0
+51143,61,Educational services,256,891,0
+51143,62,Health care and social assistance,1736,823,0
+51143,71,"Arts, entertainment, and recreation",54,539,0
+51143,72,Accommodation and food services,640,427,0
+51143,81,Other services (except public administration),393,878,0
+51143,99,Unclassified,,,1
+51145,11,"Agriculture, forestry, fishing and hunting",,,1
+51145,21,"Mining, quarrying, and oil and gas extraction",,,1
+51145,22,Utilities,,,1
+51145,23,Construction,1922,1284,0
+51145,31-33,Manufacturing,267,1393,0
+51145,42,Wholesale trade,268,1378,0
+51145,44-45,Retail trade,819,715,0
+51145,48-49,Transportation and warehousing,,,1
+51145,51,Information,17,1813,0
+51145,52,Finance and insurance,159,2060,0
+51145,53,Real estate and rental and leasing,73,1035,0
+51145,54,"Professional, scientific, and technical services",,,1
+51145,55,Management of companies and enterprises,,,1
+51145,56,Administrative and waste management services,707,1194,0
+51145,61,Educational services,162,627,0
+51145,62,Health care and social assistance,410,1075,0
+51145,71,"Arts, entertainment, and recreation",427,434,0
+51145,72,Accommodation and food services,674,464,0
+51145,81,Other services (except public administration),419,859,0
+51145,99,Unclassified,20,1078,0
+51147,11,"Agriculture, forestry, fishing and hunting",,,1
+51147,21,"Mining, quarrying, and oil and gas extraction",,,1
+51147,22,Utilities,,,1
+51147,23,Construction,457,1426,0
+51147,31-33,Manufacturing,261,896,0
+51147,42,Wholesale trade,,,1
+51147,44-45,Retail trade,1223,682,0
+51147,48-49,Transportation and warehousing,254,1222,0
+51147,51,Information,72,702,0
+51147,52,Finance and insurance,134,1555,0
+51147,53,Real estate and rental and leasing,90,896,0
+51147,54,"Professional, scientific, and technical services",124,1252,0
+51147,55,Management of companies and enterprises,77,940,0
+51147,56,Administrative and waste management services,178,634,0
+51147,61,Educational services,,,1
+51147,62,Health care and social assistance,,,1
+51147,71,"Arts, entertainment, and recreation",55,401,0
+51147,72,Accommodation and food services,1127,403,0
+51147,81,Other services (except public administration),222,663,0
+51147,99,Unclassified,40,588,0
+51149,11,"Agriculture, forestry, fishing and hunting",,,1
+51149,21,"Mining, quarrying, and oil and gas extraction",,,1
+51149,22,Utilities,,,1
+51149,23,Construction,631,984,0
+51149,31-33,Manufacturing,,,1
+51149,42,Wholesale trade,,,1
+51149,44-45,Retail trade,998,741,0
+51149,48-49,Transportation and warehousing,2747,1012,0
+51149,51,Information,,,1
+51149,52,Finance and insurance,110,1635,0
+51149,53,Real estate and rental and leasing,112,1159,0
+51149,54,"Professional, scientific, and technical services",274,1631,0
+51149,55,Management of companies and enterprises,307,1424,0
+51149,56,Administrative and waste management services,618,812,0
+51149,61,Educational services,54,1142,0
+51149,62,Health care and social assistance,787,1066,0
+51149,71,"Arts, entertainment, and recreation",121,409,0
+51149,72,Accommodation and food services,1498,617,0
+51149,81,Other services (except public administration),273,1176,0
+51149,99,Unclassified,,,1
+51153,11,"Agriculture, forestry, fishing and hunting",95,751,0
+51153,21,"Mining, quarrying, and oil and gas extraction",112,2154,0
+51153,22,Utilities,479,2501,0
+51153,23,Construction,16908,1541,0
+51153,31-33,Manufacturing,2433,1323,0
+51153,42,Wholesale trade,2951,1698,0
+51153,44-45,Retail trade,20343,756,0
+51153,48-49,Transportation and warehousing,4162,1143,0
+51153,51,Information,1069,2155,0
+51153,52,Finance and insurance,1725,1772,0
+51153,53,Real estate and rental and leasing,1868,1443,0
+51153,54,"Professional, scientific, and technical services",11112,2175,0
+51153,55,Management of companies and enterprises,746,1926,0
+51153,56,Administrative and waste management services,7131,1047,0
+51153,61,Educational services,2368,728,0
+51153,62,Health care and social assistance,18645,1150,0
+51153,71,"Arts, entertainment, and recreation",3054,576,0
+51153,72,Accommodation and food services,13685,515,0
+51153,81,Other services (except public administration),4813,932,0
+51153,99,Unclassified,347,1043,0
+51155,11,"Agriculture, forestry, fishing and hunting",,,1
+51155,21,"Mining, quarrying, and oil and gas extraction",,,1
+51155,22,Utilities,,,1
+51155,23,Construction,,,1
+51155,31-33,Manufacturing,3935,1540,0
+51155,42,Wholesale trade,,,1
+51155,44-45,Retail trade,1669,627,0
+51155,48-49,Transportation and warehousing,1300,1040,0
+51155,51,Information,,,1
+51155,52,Finance and insurance,161,1764,0
+51155,53,Real estate and rental and leasing,76,706,0
+51155,54,"Professional, scientific, and technical services",,,1
+51155,55,Management of companies and enterprises,,,1
+51155,56,Administrative and waste management services,700,655,0
+51155,61,Educational services,21,269,0
+51155,62,Health care and social assistance,1285,1009,0
+51155,71,"Arts, entertainment, and recreation",118,336,0
+51155,72,Accommodation and food services,1027,448,0
+51155,81,Other services (except public administration),387,844,0
+51155,99,Unclassified,,,1
+51157,11,"Agriculture, forestry, fishing and hunting",89,895,0
+51157,23,Construction,114,1101,0
+51157,31-33,Manufacturing,78,717,0
+51157,42,Wholesale trade,,,1
+51157,44-45,Retail trade,157,763,0
+51157,48-49,Transportation and warehousing,,,1
+51157,51,Information,59,1467,0
+51157,52,Finance and insurance,,,1
+51157,53,Real estate and rental and leasing,11,1148,0
+51157,54,"Professional, scientific, and technical services",77,1562,0
+51157,55,Management of companies and enterprises,,,1
+51157,56,Administrative and waste management services,,,1
+51157,61,Educational services,54,892,0
+51157,62,Health care and social assistance,96,904,0
+51157,71,"Arts, entertainment, and recreation",,,1
+51157,72,Accommodation and food services,,,1
+51157,81,Other services (except public administration),,,1
+51157,99,Unclassified,,,1
+51159,11,"Agriculture, forestry, fishing and hunting",,,1
+51159,22,Utilities,,,1
+51159,23,Construction,233,1716,0
+51159,31-33,Manufacturing,,,1
+51159,42,Wholesale trade,,,1
+51159,44-45,Retail trade,262,503,0
+51159,48-49,Transportation and warehousing,,,1
+51159,51,Information,,,1
+51159,52,Finance and insurance,35,1290,0
+51159,53,Real estate and rental and leasing,14,792,0
+51159,54,"Professional, scientific, and technical services",40,1537,0
+51159,56,Administrative and waste management services,56,866,0
+51159,61,Educational services,,,1
+51159,62,Health care and social assistance,,,1
+51159,71,"Arts, entertainment, and recreation",30,665,0
+51159,72,Accommodation and food services,225,389,0
+51159,81,Other services (except public administration),119,864,0
+51159,99,Unclassified,,,1
+51161,11,"Agriculture, forestry, fishing and hunting",,,1
+51161,22,Utilities,,,1
+51161,23,Construction,,,1
+51161,31-33,Manufacturing,4390,1311,0
+51161,42,Wholesale trade,,,1
+51161,44-45,Retail trade,4770,708,0
+51161,48-49,Transportation and warehousing,1367,1164,0
+51161,51,Information,,,1
+51161,52,Finance and insurance,1108,2014,0
+51161,53,Real estate and rental and leasing,461,1101,0
+51161,54,"Professional, scientific, and technical services",3002,1361,0
+51161,55,Management of companies and enterprises,639,2527,0
+51161,56,Administrative and waste management services,2396,721,0
+51161,61,Educational services,842,775,0
+51161,62,Health care and social assistance,5309,1175,0
+51161,71,"Arts, entertainment, and recreation",646,368,0
+51161,72,Accommodation and food services,3083,475,0
+51161,81,Other services (except public administration),998,797,0
+51161,99,Unclassified,,,1
+51163,11,"Agriculture, forestry, fishing and hunting",,,1
+51163,21,"Mining, quarrying, and oil and gas extraction",,,1
+51163,22,Utilities,,,1
+51163,23,Construction,455,1136,0
+51163,31-33,Manufacturing,800,1037,0
+51163,42,Wholesale trade,225,1204,0
+51163,44-45,Retail trade,1165,656,0
+51163,48-49,Transportation and warehousing,,,1
+51163,51,Information,28,2065,0
+51163,52,Finance and insurance,77,1225,0
+51163,53,Real estate and rental and leasing,110,1363,0
+51163,54,"Professional, scientific, and technical services",,,1
+51163,55,Management of companies and enterprises,,,1
+51163,56,Administrative and waste management services,,,1
+51163,61,Educational services,75,938,0
+51163,62,Health care and social assistance,610,943,0
+51163,71,"Arts, entertainment, and recreation",107,643,0
+51163,72,Accommodation and food services,622,473,0
+51163,81,Other services (except public administration),241,650,0
+51163,99,Unclassified,11,652,0
+51165,11,"Agriculture, forestry, fishing and hunting",,,1
+51165,21,"Mining, quarrying, and oil and gas extraction",,,1
+51165,22,Utilities,,,1
+51165,23,Construction,3131,1292,0
+51165,31-33,Manufacturing,6372,1304,0
+51165,42,Wholesale trade,,,1
+51165,44-45,Retail trade,2881,660,0
+51165,48-49,Transportation and warehousing,3345,1204,0
+51165,51,Information,89,1098,0
+51165,52,Finance and insurance,320,1608,0
+51165,53,Real estate and rental and leasing,598,1026,0
+51165,54,"Professional, scientific, and technical services",841,1697,0
+51165,55,Management of companies and enterprises,376,1885,0
+51165,56,Administrative and waste management services,1116,817,0
+51165,61,Educational services,630,825,0
+51165,62,Health care and social assistance,4417,1230,0
+51165,71,"Arts, entertainment, and recreation",270,382,0
+51165,72,Accommodation and food services,2463,505,0
+51165,81,Other services (except public administration),782,916,0
+51165,99,Unclassified,94,812,0
+51167,11,"Agriculture, forestry, fishing and hunting",53,1130,0
+51167,21,"Mining, quarrying, and oil and gas extraction",181,1505,0
+51167,22,Utilities,,,1
+51167,23,Construction,493,1202,0
+51167,31-33,Manufacturing,525,1052,0
+51167,42,Wholesale trade,,,1
+51167,44-45,Retail trade,750,642,0
+51167,48-49,Transportation and warehousing,133,1037,0
+51167,51,Information,,,1
+51167,52,Finance and insurance,172,1204,0
+51167,53,Real estate and rental and leasing,19,623,0
+51167,54,"Professional, scientific, and technical services",396,1413,0
+51167,55,Management of companies and enterprises,,,1
+51167,56,Administrative and waste management services,,,1
+51167,61,Educational services,,,1
+51167,62,Health care and social assistance,,,1
+51167,71,"Arts, entertainment, and recreation",,,1
+51167,72,Accommodation and food services,,,1
+51167,81,Other services (except public administration),,,1
+51167,99,Unclassified,,,1
+51169,11,"Agriculture, forestry, fishing and hunting",,,1
+51169,21,"Mining, quarrying, and oil and gas extraction",,,1
+51169,22,Utilities,,,1
+51169,23,Construction,,,1
+51169,31-33,Manufacturing,1118,1138,0
+51169,42,Wholesale trade,,,1
+51169,44-45,Retail trade,545,502,0
+51169,48-49,Transportation and warehousing,75,1423,0
+51169,51,Information,81,1615,0
+51169,52,Finance and insurance,68,1019,0
+51169,53,Real estate and rental and leasing,22,788,0
+51169,54,"Professional, scientific, and technical services",,,1
+51169,55,Management of companies and enterprises,,,1
+51169,56,Administrative and waste management services,,,1
+51169,61,Educational services,,,1
+51169,62,Health care and social assistance,,,1
+51169,71,"Arts, entertainment, and recreation",,,1
+51169,72,Accommodation and food services,,,1
+51169,81,Other services (except public administration),95,917,0
+51169,99,Unclassified,,,1
+51171,11,"Agriculture, forestry, fishing and hunting",,,1
+51171,21,"Mining, quarrying, and oil and gas extraction",,,1
+51171,22,Utilities,120,1456,0
+51171,23,Construction,667,1147,0
+51171,31-33,Manufacturing,2606,1069,0
+51171,42,Wholesale trade,336,1109,0
+51171,44-45,Retail trade,1679,661,0
+51171,48-49,Transportation and warehousing,568,1337,0
+51171,51,Information,359,2099,0
+51171,52,Finance and insurance,265,1381,0
+51171,53,Real estate and rental and leasing,64,845,0
+51171,54,"Professional, scientific, and technical services",354,1824,0
+51171,55,Management of companies and enterprises,,,1
+51171,56,Administrative and waste management services,,,1
+51171,61,Educational services,106,771,0
+51171,62,Health care and social assistance,1483,965,0
+51171,71,"Arts, entertainment, and recreation",134,636,0
+51171,72,Accommodation and food services,1209,407,0
+51171,81,Other services (except public administration),366,765,0
+51171,99,Unclassified,17,900,0
+51173,11,"Agriculture, forestry, fishing and hunting",,,1
+51173,21,"Mining, quarrying, and oil and gas extraction",,,1
+51173,22,Utilities,,,1
+51173,23,Construction,420,1283,0
+51173,31-33,Manufacturing,2977,1137,0
+51173,42,Wholesale trade,222,1669,0
+51173,44-45,Retail trade,1134,576,0
+51173,48-49,Transportation and warehousing,,,1
+51173,51,Information,5,748,0
+51173,52,Finance and insurance,88,1077,0
+51173,53,Real estate and rental and leasing,31,999,0
+51173,54,"Professional, scientific, and technical services",,,1
+51173,55,Management of companies and enterprises,,,1
+51173,56,Administrative and waste management services,688,743,0
+51173,61,Educational services,103,569,0
+51173,62,Health care and social assistance,1201,1018,0
+51173,71,"Arts, entertainment, and recreation",,,1
+51173,72,Accommodation and food services,,,1
+51173,81,Other services (except public administration),185,695,0
+51173,99,Unclassified,30,639,0
+51175,11,"Agriculture, forestry, fishing and hunting",,,1
+51175,21,"Mining, quarrying, and oil and gas extraction",,,1
+51175,22,Utilities,,,1
+51175,23,Construction,103,1198,0
+51175,31-33,Manufacturing,369,1363,0
+51175,42,Wholesale trade,335,1092,0
+51175,44-45,Retail trade,297,581,0
+51175,48-49,Transportation and warehousing,,,1
+51175,51,Information,,,1
+51175,52,Finance and insurance,,,1
+51175,53,Real estate and rental and leasing,32,688,0
+51175,54,"Professional, scientific, and technical services",114,1330,0
+51175,56,Administrative and waste management services,67,723,0
+51175,61,Educational services,,,1
+51175,62,Health care and social assistance,,,1
+51175,71,"Arts, entertainment, and recreation",,,1
+51175,72,Accommodation and food services,,,1
+51175,81,Other services (except public administration),,,1
+51175,99,Unclassified,,,1
+51177,11,"Agriculture, forestry, fishing and hunting",,,1
+51177,21,"Mining, quarrying, and oil and gas extraction",,,1
+51177,22,Utilities,,,1
+51177,23,Construction,2188,1293,0
+51177,31-33,Manufacturing,726,1221,0
+51177,42,Wholesale trade,,,1
+51177,44-45,Retail trade,7389,820,0
+51177,48-49,Transportation and warehousing,1553,1155,0
+51177,51,Information,333,1643,0
+51177,52,Finance and insurance,561,1436,0
+51177,53,Real estate and rental and leasing,563,1021,0
+51177,54,"Professional, scientific, and technical services",1942,1740,0
+51177,55,Management of companies and enterprises,452,1947,0
+51177,56,Administrative and waste management services,1876,1022,0
+51177,61,Educational services,890,1092,0
+51177,62,Health care and social assistance,4883,1071,0
+51177,71,"Arts, entertainment, and recreation",798,587,0
+51177,72,Accommodation and food services,4182,486,0
+51177,81,Other services (except public administration),1710,849,0
+51177,99,Unclassified,127,1171,0
+51179,11,"Agriculture, forestry, fishing and hunting",,,1
+51179,21,"Mining, quarrying, and oil and gas extraction",,,1
+51179,22,Utilities,,,1
+51179,23,Construction,3637,1067,0
+51179,31-33,Manufacturing,,,1
+51179,42,Wholesale trade,,,1
+51179,44-45,Retail trade,5657,729,0
+51179,48-49,Transportation and warehousing,6230,861,0
+51179,51,Information,,,1
+51179,52,Finance and insurance,2809,1607,0
+51179,53,Real estate and rental and leasing,325,1048,0
+51179,54,"Professional, scientific, and technical services",3976,2152,0
+51179,55,Management of companies and enterprises,125,1709,0
+51179,56,Administrative and waste management services,1991,995,0
+51179,61,Educational services,701,904,0
+51179,62,Health care and social assistance,4745,1028,0
+51179,71,"Arts, entertainment, and recreation",634,378,0
+51179,72,Accommodation and food services,3534,463,0
+51179,81,Other services (except public administration),1942,863,0
+51179,99,Unclassified,,,1
+51181,11,"Agriculture, forestry, fishing and hunting",,,1
+51181,22,Utilities,,,1
+51181,23,Construction,75,1466,0
+51181,31-33,Manufacturing,,,1
+51181,42,Wholesale trade,24,685,0
+51181,44-45,Retail trade,,,1
+51181,48-49,Transportation and warehousing,,,1
+51181,51,Information,,,1
+51181,52,Finance and insurance,,,1
+51181,53,Real estate and rental and leasing,,,1
+51181,54,"Professional, scientific, and technical services",,,1
+51181,55,Management of companies and enterprises,,,1
+51181,56,Administrative and waste management services,,,1
+51181,62,Health care and social assistance,,,1
+51181,71,"Arts, entertainment, and recreation",,,1
+51181,72,Accommodation and food services,,,1
+51181,81,Other services (except public administration),40,1111,0
+51181,99,Unclassified,,,1
+51183,11,"Agriculture, forestry, fishing and hunting",155,1303,0
+51183,21,"Mining, quarrying, and oil and gas extraction",26,2111,0
+51183,22,Utilities,,,1
+51183,23,Construction,112,1916,0
+51183,31-33,Manufacturing,113,1119,0
+51183,42,Wholesale trade,131,1157,0
+51183,44-45,Retail trade,338,640,0
+51183,48-49,Transportation and warehousing,,,1
+51183,51,Information,,,1
+51183,52,Finance and insurance,,,1
+51183,53,Real estate and rental and leasing,,,1
+51183,54,"Professional, scientific, and technical services",,,1
+51183,55,Management of companies and enterprises,,,1
+51183,56,Administrative and waste management services,262,1105,0
+51183,61,Educational services,,,1
+51183,62,Health care and social assistance,,,1
+51183,71,"Arts, entertainment, and recreation",,,1
+51183,72,Accommodation and food services,,,1
+51183,81,Other services (except public administration),42,795,0
+51183,99,Unclassified,,,1
+51185,11,"Agriculture, forestry, fishing and hunting",,,1
+51185,21,"Mining, quarrying, and oil and gas extraction",,,1
+51185,22,Utilities,,,1
+51185,23,Construction,,,1
+51185,31-33,Manufacturing,1044,1096,0
+51185,42,Wholesale trade,458,1120,0
+51185,44-45,Retail trade,2627,615,0
+51185,48-49,Transportation and warehousing,,,1
+51185,51,Information,,,1
+51185,52,Finance and insurance,296,1168,0
+51185,53,Real estate and rental and leasing,97,827,0
+51185,54,"Professional, scientific, and technical services",343,1078,0
+51185,55,Management of companies and enterprises,131,2197,0
+51185,56,Administrative and waste management services,307,699,0
+51185,61,Educational services,,,1
+51185,62,Health care and social assistance,,,1
+51185,71,"Arts, entertainment, and recreation",56,338,0
+51185,72,Accommodation and food services,1147,396,0
+51185,81,Other services (except public administration),371,942,0
+51185,99,Unclassified,,,1
+51187,11,"Agriculture, forestry, fishing and hunting",,,1
+51187,21,"Mining, quarrying, and oil and gas extraction",,,1
+51187,22,Utilities,,,1
+51187,23,Construction,,,1
+51187,31-33,Manufacturing,1349,1453,0
+51187,42,Wholesale trade,,,1
+51187,44-45,Retail trade,1610,687,0
+51187,48-49,Transportation and warehousing,1037,1174,0
+51187,51,Information,,,1
+51187,52,Finance and insurance,255,1366,0
+51187,53,Real estate and rental and leasing,84,1149,0
+51187,54,"Professional, scientific, and technical services",365,1623,0
+51187,55,Management of companies and enterprises,122,1000,0
+51187,56,Administrative and waste management services,687,1109,0
+51187,61,Educational services,722,808,0
+51187,62,Health care and social assistance,1513,1151,0
+51187,71,"Arts, entertainment, and recreation",222,415,0
+51187,72,Accommodation and food services,1379,498,0
+51187,81,Other services (except public administration),482,827,0
+51187,99,Unclassified,,,1
+51191,11,"Agriculture, forestry, fishing and hunting",,,1
+51191,21,"Mining, quarrying, and oil and gas extraction",,,1
+51191,22,Utilities,70,2186,0
+51191,23,Construction,884,1204,0
+51191,31-33,Manufacturing,2358,1157,0
+51191,42,Wholesale trade,633,1171,0
+51191,44-45,Retail trade,3191,684,0
+51191,48-49,Transportation and warehousing,1358,1080,0
+51191,51,Information,205,1098,0
+51191,52,Finance and insurance,440,1622,0
+51191,53,Real estate and rental and leasing,124,932,0
+51191,54,"Professional, scientific, and technical services",,,1
+51191,55,Management of companies and enterprises,,,1
+51191,56,Administrative and waste management services,674,873,0
+51191,61,Educational services,465,985,0
+51191,62,Health care and social assistance,3015,1165,0
+51191,71,"Arts, entertainment, and recreation",434,722,0
+51191,72,Accommodation and food services,1954,467,0
+51191,81,Other services (except public administration),590,775,0
+51191,99,Unclassified,128,611,0
+51193,11,"Agriculture, forestry, fishing and hunting",186,868,0
+51193,22,Utilities,,,1
+51193,23,Construction,224,1026,0
+51193,31-33,Manufacturing,210,1078,0
+51193,42,Wholesale trade,45,1174,0
+51193,44-45,Retail trade,460,564,0
+51193,48-49,Transportation and warehousing,,,1
+51193,51,Information,,,1
+51193,52,Finance and insurance,50,1118,0
+51193,53,Real estate and rental and leasing,,,1
+51193,54,"Professional, scientific, and technical services",130,2044,0
+51193,55,Management of companies and enterprises,,,1
+51193,56,Administrative and waste management services,,,1
+51193,61,Educational services,84,584,0
+51193,62,Health care and social assistance,262,879,0
+51193,71,"Arts, entertainment, and recreation",70,645,0
+51193,72,Accommodation and food services,305,501,0
+51193,81,Other services (except public administration),103,549,0
+51193,99,Unclassified,,,1
+51195,11,"Agriculture, forestry, fishing and hunting",,,1
+51195,21,"Mining, quarrying, and oil and gas extraction",,,1
+51195,22,Utilities,205,2131,0
+51195,23,Construction,243,1047,0
+51195,31-33,Manufacturing,332,957,0
+51195,42,Wholesale trade,230,1490,0
+51195,44-45,Retail trade,1672,607,0
+51195,48-49,Transportation and warehousing,153,875,0
+51195,51,Information,46,1200,0
+51195,52,Finance and insurance,208,1090,0
+51195,53,Real estate and rental and leasing,51,779,0
+51195,54,"Professional, scientific, and technical services",,,1
+51195,55,Management of companies and enterprises,,,1
+51195,56,Administrative and waste management services,680,614,0
+51195,61,Educational services,25,951,0
+51195,62,Health care and social assistance,1493,1012,0
+51195,71,"Arts, entertainment, and recreation",24,455,0
+51195,72,Accommodation and food services,957,376,0
+51195,81,Other services (except public administration),149,670,0
+51195,99,Unclassified,30,479,0
+51197,11,"Agriculture, forestry, fishing and hunting",54,566,0
+51197,21,"Mining, quarrying, and oil and gas extraction",136,1288,0
+51197,22,Utilities,,,1
+51197,23,Construction,324,1173,0
+51197,31-33,Manufacturing,2519,1250,0
+51197,42,Wholesale trade,,,1
+51197,44-45,Retail trade,1727,662,0
+51197,48-49,Transportation and warehousing,239,1199,0
+51197,51,Information,21,771,0
+51197,52,Finance and insurance,198,1267,0
+51197,53,Real estate and rental and leasing,67,885,0
+51197,54,"Professional, scientific, and technical services",189,1089,0
+51197,55,Management of companies and enterprises,11,1405,0
+51197,56,Administrative and waste management services,484,743,0
+51197,61,Educational services,,,1
+51197,62,Health care and social assistance,,,1
+51197,71,"Arts, entertainment, and recreation",90,335,0
+51197,72,Accommodation and food services,1404,449,0
+51197,81,Other services (except public administration),246,756,0
+51197,99,Unclassified,24,643,0
+51199,11,"Agriculture, forestry, fishing and hunting",14,726,0
+51199,22,Utilities,34,1899,0
+51199,23,Construction,1657,1318,0
+51199,31-33,Manufacturing,506,1424,0
+51199,42,Wholesale trade,320,1638,0
+51199,44-45,Retail trade,3444,704,0
+51199,48-49,Transportation and warehousing,332,1256,0
+51199,51,Information,30,1499,0
+51199,52,Finance and insurance,255,1595,0
+51199,53,Real estate and rental and leasing,329,1231,0
+51199,54,"Professional, scientific, and technical services",1545,1777,0
+51199,55,Management of companies and enterprises,412,1696,0
+51199,56,Administrative and waste management services,1309,1131,0
+51199,61,Educational services,288,1136,0
+51199,62,Health care and social assistance,2793,1291,0
+51199,71,"Arts, entertainment, and recreation",687,419,0
+51199,72,Accommodation and food services,3311,535,0
+51199,81,Other services (except public administration),787,838,0
+51199,99,Unclassified,75,1118,0
+51510,11,"Agriculture, forestry, fishing and hunting",,,1
+51510,22,Utilities,,,1
+51510,23,Construction,2199,1809,0
+51510,31-33,Manufacturing,,,1
+51510,42,Wholesale trade,,,1
+51510,44-45,Retail trade,6458,916,0
+51510,48-49,Transportation and warehousing,1404,1293,0
+51510,51,Information,,,1
+51510,52,Finance and insurance,1993,3474,0
+51510,53,Real estate and rental and leasing,2078,1633,0
+51510,54,"Professional, scientific, and technical services",12706,2791,0
+51510,55,Management of companies and enterprises,385,2403,0
+51510,56,Administrative and waste management services,4574,1311,0
+51510,61,Educational services,1672,1198,0
+51510,62,Health care and social assistance,8811,1412,0
+51510,71,"Arts, entertainment, and recreation",717,594,0
+51510,72,Accommodation and food services,8132,659,0
+51510,81,Other services (except public administration),8303,1868,0
+51510,99,Unclassified,,,1
+51520,21,"Mining, quarrying, and oil and gas extraction",,,1
+51520,22,Utilities,,,1
+51520,23,Construction,,,1
+51520,31-33,Manufacturing,1531,1107,0
+51520,42,Wholesale trade,,,1
+51520,44-45,Retail trade,1229,588,0
+51520,48-49,Transportation and warehousing,873,475,0
+51520,51,Information,,,1
+51520,52,Finance and insurance,270,1837,0
+51520,53,Real estate and rental and leasing,35,555,0
+51520,54,"Professional, scientific, and technical services",218,853,0
+51520,55,Management of companies and enterprises,65,2497,0
+51520,56,Administrative and waste management services,292,608,0
+51520,61,Educational services,96,844,0
+51520,62,Health care and social assistance,1142,936,0
+51520,71,"Arts, entertainment, and recreation",,,1
+51520,72,Accommodation and food services,,,1
+51520,81,Other services (except public administration),226,773,0
+51520,99,Unclassified,,,1
+51530,22,Utilities,,,1
+51530,23,Construction,,,1
+51530,31-33,Manufacturing,,,1
+51530,42,Wholesale trade,18,1865,0
+51530,44-45,Retail trade,136,615,0
+51530,48-49,Transportation and warehousing,,,1
+51530,52,Finance and insurance,19,1085,0
+51530,53,Real estate and rental and leasing,,,1
+51530,54,"Professional, scientific, and technical services",,,1
+51530,56,Administrative and waste management services,,,1
+51530,61,Educational services,,,1
+51530,62,Health care and social assistance,,,1
+51530,71,"Arts, entertainment, and recreation",,,1
+51530,72,Accommodation and food services,,,1
+51530,81,Other services (except public administration),,,1
+51530,99,Unclassified,,,1
+51540,11,"Agriculture, forestry, fishing and hunting",,,1
+51540,21,"Mining, quarrying, and oil and gas extraction",,,1
+51540,22,Utilities,,,1
+51540,23,Construction,1379,1563,0
+51540,31-33,Manufacturing,913,1138,0
+51540,42,Wholesale trade,758,1739,0
+51540,44-45,Retail trade,2782,672,0
+51540,48-49,Transportation and warehousing,,,1
+51540,51,Information,621,2758,0
+51540,52,Finance and insurance,1242,3110,0
+51540,53,Real estate and rental and leasing,576,1351,0
+51540,54,"Professional, scientific, and technical services",2941,2323,0
+51540,55,Management of companies and enterprises,538,2562,0
+51540,56,Administrative and waste management services,1920,1019,0
+51540,61,Educational services,982,1295,0
+51540,62,Health care and social assistance,3667,2207,0
+51540,71,"Arts, entertainment, and recreation",800,625,0
+51540,72,Accommodation and food services,5580,585,0
+51540,81,Other services (except public administration),1985,1237,0
+51540,99,Unclassified,102,1374,0
+51550,11,"Agriculture, forestry, fishing and hunting",63,540,0
+51550,21,"Mining, quarrying, and oil and gas extraction",60,2052,0
+51550,22,Utilities,139,2025,0
+51550,23,Construction,10024,1511,0
+51550,31-33,Manufacturing,5516,1491,0
+51550,42,Wholesale trade,3699,1717,0
+51550,44-45,Retail trade,12914,770,0
+51550,48-49,Transportation and warehousing,8159,936,0
+51550,51,Information,1824,1356,0
+51550,52,Finance and insurance,3269,1866,0
+51550,53,Real estate and rental and leasing,1520,1194,0
+51550,54,"Professional, scientific, and technical services",7068,1768,0
+51550,55,Management of companies and enterprises,2425,2154,0
+51550,56,Administrative and waste management services,6841,940,0
+51550,61,Educational services,1129,647,0
+51550,62,Health care and social assistance,11345,1109,0
+51550,71,"Arts, entertainment, and recreation",1396,382,0
+51550,72,Accommodation and food services,10079,465,0
+51550,81,Other services (except public administration),3548,1019,0
+51550,99,Unclassified,274,921,0
+51570,23,Construction,,,1
+51570,31-33,Manufacturing,,,1
+51570,42,Wholesale trade,250,1384,0
+51570,44-45,Retail trade,2647,588,0
+51570,48-49,Transportation and warehousing,27,1356,0
+51570,51,Information,,,1
+51570,52,Finance and insurance,229,1519,0
+51570,53,Real estate and rental and leasing,176,1092,0
+51570,54,"Professional, scientific, and technical services",,,1
+51570,55,Management of companies and enterprises,,,1
+51570,56,Administrative and waste management services,264,1043,0
+51570,61,Educational services,,,1
+51570,62,Health care and social assistance,,,1
+51570,71,"Arts, entertainment, and recreation",143,368,0
+51570,72,Accommodation and food services,2013,460,0
+51570,81,Other services (except public administration),418,900,0
+51570,99,Unclassified,,,1
+51580,22,Utilities,,,1
+51580,23,Construction,,,1
+51580,31-33,Manufacturing,,,1
+51580,42,Wholesale trade,41,1215,0
+51580,44-45,Retail trade,544,596,0
+51580,48-49,Transportation and warehousing,,,1
+51580,51,Information,,,1
+51580,52,Finance and insurance,88,1345,0
+51580,53,Real estate and rental and leasing,26,990,0
+51580,54,"Professional, scientific, and technical services",,,1
+51580,55,Management of companies and enterprises,,,1
+51580,56,Administrative and waste management services,53,1054,0
+51580,61,Educational services,,,1
+51580,62,Health care and social assistance,,,1
+51580,71,"Arts, entertainment, and recreation",,,1
+51580,72,Accommodation and food services,,,1
+51580,81,Other services (except public administration),114,477,0
+51580,99,Unclassified,,,1
+51590,11,"Agriculture, forestry, fishing and hunting",,,1
+51590,22,Utilities,,,1
+51590,23,Construction,,,1
+51590,31-33,Manufacturing,3341,1604,0
+51590,42,Wholesale trade,560,1420,0
+51590,44-45,Retail trade,3646,620,0
+51590,48-49,Transportation and warehousing,,,1
+51590,51,Information,,,1
+51590,52,Finance and insurance,584,1526,0
+51590,53,Real estate and rental and leasing,358,916,0
+51590,54,"Professional, scientific, and technical services",694,1374,0
+51590,55,Management of companies and enterprises,181,1324,0
+51590,56,Administrative and waste management services,1176,733,0
+51590,61,Educational services,397,723,0
+51590,62,Health care and social assistance,4669,1037,0
+51590,71,"Arts, entertainment, and recreation",122,503,0
+51590,72,Accommodation and food services,3973,581,0
+51590,81,Other services (except public administration),871,851,0
+51590,99,Unclassified,,,1
+51595,22,Utilities,,,1
+51595,23,Construction,,,1
+51595,31-33,Manufacturing,,,1
+51595,42,Wholesale trade,,,1
+51595,44-45,Retail trade,562,618,0
+51595,48-49,Transportation and warehousing,,,1
+51595,51,Information,,,1
+51595,52,Finance and insurance,44,999,0
+51595,53,Real estate and rental and leasing,23,833,0
+51595,54,"Professional, scientific, and technical services",,,1
+51595,55,Management of companies and enterprises,,,1
+51595,56,Administrative and waste management services,199,685,0
+51595,62,Health care and social assistance,860,846,0
+51595,71,"Arts, entertainment, and recreation",,,1
+51595,72,Accommodation and food services,,,1
+51595,81,Other services (except public administration),71,633,0
+51595,99,Unclassified,,,1
+51600,22,Utilities,,,1
+51600,23,Construction,,,1
+51600,31-33,Manufacturing,,,1
+51600,42,Wholesale trade,159,1828,0
+51600,44-45,Retail trade,3171,1077,0
+51600,48-49,Transportation and warehousing,,,1
+51600,51,Information,,,1
+51600,52,Finance and insurance,894,2412,0
+51600,53,Real estate and rental and leasing,240,1340,0
+51600,54,"Professional, scientific, and technical services",3499,2452,0
+51600,55,Management of companies and enterprises,193,2219,0
+51600,56,Administrative and waste management services,1870,916,0
+51600,61,Educational services,348,692,0
+51600,62,Health care and social assistance,4624,934,0
+51600,71,"Arts, entertainment, and recreation",605,522,0
+51600,72,Accommodation and food services,3361,688,0
+51600,81,Other services (except public administration),928,1004,0
+51600,99,Unclassified,,,1
+51610,23,Construction,476,1898,0
+51610,31-33,Manufacturing,54,2283,0
+51610,42,Wholesale trade,112,1818,0
+51610,44-45,Retail trade,1202,1080,0
+51610,48-49,Transportation and warehousing,53,1302,0
+51610,51,Information,361,2270,0
+51610,52,Finance and insurance,274,2058,0
+51610,53,Real estate and rental and leasing,390,1697,0
+51610,54,"Professional, scientific, and technical services",1166,2416,0
+51610,55,Management of companies and enterprises,12,2006,0
+51610,56,Administrative and waste management services,192,1681,0
+51610,61,Educational services,622,468,0
+51610,62,Health care and social assistance,1991,1410,0
+51610,71,"Arts, entertainment, and recreation",305,345,0
+51610,72,Accommodation and food services,1542,608,0
+51610,81,Other services (except public administration),631,1236,0
+51610,99,Unclassified,33,1198,0
+51620,11,"Agriculture, forestry, fishing and hunting",,,1
+51620,23,Construction,,,1
+51620,31-33,Manufacturing,104,1018,0
+51620,42,Wholesale trade,,,1
+51620,44-45,Retail trade,838,596,0
+51620,48-49,Transportation and warehousing,,,1
+51620,51,Information,,,1
+51620,52,Finance and insurance,112,1803,0
+51620,53,Real estate and rental and leasing,14,684,0
+51620,54,"Professional, scientific, and technical services",,,1
+51620,55,Management of companies and enterprises,,,1
+51620,56,Administrative and waste management services,,,1
+51620,61,Educational services,,,1
+51620,62,Health care and social assistance,,,1
+51620,71,"Arts, entertainment, and recreation",,,1
+51620,72,Accommodation and food services,,,1
+51620,81,Other services (except public administration),92,820,0
+51620,99,Unclassified,,,1
+51630,11,"Agriculture, forestry, fishing and hunting",,,1
+51630,22,Utilities,,,1
+51630,23,Construction,625,1661,0
+51630,31-33,Manufacturing,,,1
+51630,42,Wholesale trade,286,1576,0
+51630,44-45,Retail trade,3364,704,0
+51630,48-49,Transportation and warehousing,,,1
+51630,51,Information,,,1
+51630,52,Finance and insurance,526,2087,0
+51630,53,Real estate and rental and leasing,472,1269,0
+51630,54,"Professional, scientific, and technical services",1692,1833,0
+51630,55,Management of companies and enterprises,,,1
+51630,56,Administrative and waste management services,,,1
+51630,61,Educational services,133,898,0
+51630,62,Health care and social assistance,7067,1606,0
+51630,71,"Arts, entertainment, and recreation",522,480,0
+51630,72,Accommodation and food services,4079,534,0
+51630,81,Other services (except public administration),792,964,0
+51630,99,Unclassified,,,1
+51640,11,"Agriculture, forestry, fishing and hunting",,,1
+51640,23,Construction,,,1
+51640,31-33,Manufacturing,1007,821,0
+51640,42,Wholesale trade,,,1
+51640,44-45,Retail trade,999,636,0
+51640,48-49,Transportation and warehousing,,,1
+51640,51,Information,,,1
+51640,52,Finance and insurance,101,1233,0
+51640,53,Real estate and rental and leasing,46,891,0
+51640,54,"Professional, scientific, and technical services",94,1064,0
+51640,56,Administrative and waste management services,166,555,0
+51640,61,Educational services,,,1
+51640,62,Health care and social assistance,,,1
+51640,71,"Arts, entertainment, and recreation",41,305,0
+51640,72,Accommodation and food services,490,408,0
+51640,81,Other services (except public administration),105,863,0
+51640,99,Unclassified,,,1
+51650,11,"Agriculture, forestry, fishing and hunting",,,1
+51650,22,Utilities,,,1
+51650,23,Construction,,,1
+51650,31-33,Manufacturing,,,1
+51650,42,Wholesale trade,,,1
+51650,44-45,Retail trade,5232,671,0
+51650,48-49,Transportation and warehousing,2095,999,0
+51650,51,Information,,,1
+51650,52,Finance and insurance,545,1618,0
+51650,53,Real estate and rental and leasing,409,1033,0
+51650,54,"Professional, scientific, and technical services",4166,1846,0
+51650,55,Management of companies and enterprises,258,2342,0
+51650,56,Administrative and waste management services,2124,1165,0
+51650,61,Educational services,1358,1183,0
+51650,62,Health care and social assistance,6676,1194,0
+51650,71,"Arts, entertainment, and recreation",737,379,0
+51650,72,Accommodation and food services,5497,450,0
+51650,81,Other services (except public administration),1048,908,0
+51650,99,Unclassified,,,1
+51660,11,"Agriculture, forestry, fishing and hunting",,,1
+51660,21,"Mining, quarrying, and oil and gas extraction",,,1
+51660,23,Construction,,,1
+51660,31-33,Manufacturing,3884,1209,0
+51660,42,Wholesale trade,909,1279,0
+51660,44-45,Retail trade,4354,725,0
+51660,48-49,Transportation and warehousing,371,1177,0
+51660,51,Information,,,1
+51660,52,Finance and insurance,712,1761,0
+51660,53,Real estate and rental and leasing,338,1093,0
+51660,54,"Professional, scientific, and technical services",981,1663,0
+51660,55,Management of companies and enterprises,200,1270,0
+51660,56,Administrative and waste management services,654,909,0
+51660,61,Educational services,577,596,0
+51660,62,Health care and social assistance,3045,1096,0
+51660,71,"Arts, entertainment, and recreation",214,410,0
+51660,72,Accommodation and food services,4937,465,0
+51660,81,Other services (except public administration),742,829,0
+51660,99,Unclassified,,,1
+51670,22,Utilities,,,1
+51670,23,Construction,,,1
+51670,31-33,Manufacturing,,,1
+51670,42,Wholesale trade,134,1409,0
+51670,44-45,Retail trade,521,641,0
+51670,48-49,Transportation and warehousing,,,1
+51670,51,Information,,,1
+51670,52,Finance and insurance,83,1193,0
+51670,53,Real estate and rental and leasing,,,1
+51670,54,"Professional, scientific, and technical services",,,1
+51670,55,Management of companies and enterprises,,,1
+51670,56,Administrative and waste management services,319,943,0
+51670,61,Educational services,,,1
+51670,62,Health care and social assistance,,,1
+51670,71,"Arts, entertainment, and recreation",15,272,0
+51670,72,Accommodation and food services,748,405,0
+51670,81,Other services (except public administration),152,631,0
+51670,99,Unclassified,,,1
+51678,23,Construction,,,1
+51678,31-33,Manufacturing,,,1
+51678,42,Wholesale trade,,,1
+51678,44-45,Retail trade,,,1
+51678,51,Information,,,1
+51678,52,Finance and insurance,109,1688,0
+51678,53,Real estate and rental and leasing,25,1541,0
+51678,54,"Professional, scientific, and technical services",145,1003,0
+51678,56,Administrative and waste management services,11,585,0
+51678,61,Educational services,,,1
+51678,62,Health care and social assistance,,,1
+51678,71,"Arts, entertainment, and recreation",,,1
+51678,72,Accommodation and food services,,,1
+51678,81,Other services (except public administration),159,1213,0
+51678,99,Unclassified,,,1
+51680,11,"Agriculture, forestry, fishing and hunting",,,1
+51680,21,"Mining, quarrying, and oil and gas extraction",,,1
+51680,22,Utilities,,,1
+51680,23,Construction,1760,1470,0
+51680,31-33,Manufacturing,5343,1482,0
+51680,42,Wholesale trade,1298,1445,0
+51680,44-45,Retail trade,5590,675,0
+51680,48-49,Transportation and warehousing,,,1
+51680,51,Information,367,1406,0
+51680,52,Finance and insurance,1597,1918,0
+51680,53,Real estate and rental and leasing,563,975,0
+51680,54,"Professional, scientific, and technical services",3214,2428,0
+51680,55,Management of companies and enterprises,899,1721,0
+51680,56,Administrative and waste management services,1204,819,0
+51680,61,Educational services,1707,816,0
+51680,62,Health care and social assistance,10588,1364,0
+51680,71,"Arts, entertainment, and recreation",842,374,0
+51680,72,Accommodation and food services,5551,428,0
+51680,81,Other services (except public administration),1384,815,0
+51680,99,Unclassified,66,1319,0
+51683,21,"Mining, quarrying, and oil and gas extraction",,,1
+51683,23,Construction,,,1
+51683,31-33,Manufacturing,,,1
+51683,42,Wholesale trade,511,2144,0
+51683,44-45,Retail trade,2294,1066,0
+51683,48-49,Transportation and warehousing,455,1231,0
+51683,51,Information,,,1
+51683,52,Finance and insurance,319,1863,0
+51683,53,Real estate and rental and leasing,264,1412,0
+51683,54,"Professional, scientific, and technical services",3483,2694,0
+51683,55,Management of companies and enterprises,,,1
+51683,56,Administrative and waste management services,,,1
+51683,61,Educational services,269,764,0
+51683,62,Health care and social assistance,4543,1552,0
+51683,71,"Arts, entertainment, and recreation",162,491,0
+51683,72,Accommodation and food services,2103,557,0
+51683,81,Other services (except public administration),900,1188,0
+51683,99,Unclassified,,,1
+51685,22,Utilities,,,1
+51685,23,Construction,1079,1393,0
+51685,31-33,Manufacturing,173,1005,0
+51685,42,Wholesale trade,217,2318,0
+51685,44-45,Retail trade,125,1304,0
+51685,48-49,Transportation and warehousing,,,1
+51685,51,Information,31,1544,0
+51685,52,Finance and insurance,11,1366,0
+51685,53,Real estate and rental and leasing,27,1029,0
+51685,54,"Professional, scientific, and technical services",,,1
+51685,55,Management of companies and enterprises,,,1
+51685,56,Administrative and waste management services,458,1512,0
+51685,61,Educational services,,,1
+51685,62,Health care and social assistance,,,1
+51685,71,"Arts, entertainment, and recreation",,,1
+51685,72,Accommodation and food services,,,1
+51685,81,Other services (except public administration),127,1124,0
+51685,99,Unclassified,14,1073,0
+51690,11,"Agriculture, forestry, fishing and hunting",,,1
+51690,21,"Mining, quarrying, and oil and gas extraction",,,1
+51690,22,Utilities,,,1
+51690,23,Construction,,,1
+51690,31-33,Manufacturing,840,942,0
+51690,42,Wholesale trade,,,1
+51690,44-45,Retail trade,896,702,0
+51690,48-49,Transportation and warehousing,,,1
+51690,51,Information,,,1
+51690,52,Finance and insurance,140,1318,0
+51690,53,Real estate and rental and leasing,51,1065,0
+51690,54,"Professional, scientific, and technical services",225,1062,0
+51690,55,Management of companies and enterprises,194,2015,0
+51690,56,Administrative and waste management services,892,743,0
+51690,61,Educational services,,,1
+51690,62,Health care and social assistance,,,1
+51690,71,"Arts, entertainment, and recreation",29,460,0
+51690,72,Accommodation and food services,718,410,0
+51690,81,Other services (except public administration),369,542,0
+51690,99,Unclassified,,,1
+51700,11,"Agriculture, forestry, fishing and hunting",,,1
+51700,21,"Mining, quarrying, and oil and gas extraction",,,1
+51700,22,Utilities,172,2358,0
+51700,23,Construction,,,1
+51700,31-33,Manufacturing,27916,1694,0
+51700,42,Wholesale trade,2307,1561,0
+51700,44-45,Retail trade,8496,720,0
+51700,48-49,Transportation and warehousing,1372,1272,0
+51700,51,Information,,,1
+51700,52,Finance and insurance,1266,1707,0
+51700,53,Real estate and rental and leasing,1806,1266,0
+51700,54,"Professional, scientific, and technical services",4841,1836,0
+51700,55,Management of companies and enterprises,2071,3177,0
+51700,56,Administrative and waste management services,3821,842,0
+51700,61,Educational services,1092,1001,0
+51700,62,Health care and social assistance,15250,1364,0
+51700,71,"Arts, entertainment, and recreation",1018,613,0
+51700,72,Accommodation and food services,7100,483,0
+51700,81,Other services (except public administration),2205,761,0
+51700,99,Unclassified,,,1
+51710,11,"Agriculture, forestry, fishing and hunting",,,1
+51710,21,"Mining, quarrying, and oil and gas extraction",,,1
+51710,22,Utilities,384,2378,0
+51710,23,Construction,,,1
+51710,31-33,Manufacturing,,,1
+51710,42,Wholesale trade,2964,1591,0
+51710,44-45,Retail trade,9574,746,0
+51710,48-49,Transportation and warehousing,8579,1793,0
+51710,51,Information,,,1
+51710,52,Finance and insurance,4487,2332,0
+51710,53,Real estate and rental and leasing,2368,1337,0
+51710,54,"Professional, scientific, and technical services",11724,1848,0
+51710,55,Management of companies and enterprises,1919,1961,0
+51710,56,Administrative and waste management services,8994,1039,0
+51710,61,Educational services,1750,1075,0
+51710,62,Health care and social assistance,23285,1430,0
+51710,71,"Arts, entertainment, and recreation",1702,791,0
+51710,72,Accommodation and food services,10437,504,0
+51710,81,Other services (except public administration),3498,1013,0
+51710,99,Unclassified,,,1
+51720,21,"Mining, quarrying, and oil and gas extraction",,,1
+51720,22,Utilities,,,1
+51720,23,Construction,,,1
+51720,31-33,Manufacturing,129,926,0
+51720,42,Wholesale trade,84,2088,0
+51720,44-45,Retail trade,642,607,0
+51720,48-49,Transportation and warehousing,,,1
+51720,51,Information,,,1
+51720,52,Finance and insurance,36,1110,0
+51720,53,Real estate and rental and leasing,23,842,0
+51720,54,"Professional, scientific, and technical services",,,1
+51720,55,Management of companies and enterprises,,,1
+51720,56,Administrative and waste management services,,,1
+51720,62,Health care and social assistance,891,1138,0
+51720,72,Accommodation and food services,427,406,0
+51720,81,Other services (except public administration),59,640,0
+51720,99,Unclassified,,,1
+51730,11,"Agriculture, forestry, fishing and hunting",,,1
+51730,22,Utilities,,,1
+51730,23,Construction,,,1
+51730,31-33,Manufacturing,939,1446,0
+51730,42,Wholesale trade,293,1560,0
+51730,44-45,Retail trade,1187,654,0
+51730,48-49,Transportation and warehousing,,,1
+51730,51,Information,,,1
+51730,52,Finance and insurance,116,1495,0
+51730,53,Real estate and rental and leasing,121,1258,0
+51730,54,"Professional, scientific, and technical services",,,1
+51730,55,Management of companies and enterprises,,,1
+51730,56,Administrative and waste management services,738,717,0
+51730,61,Educational services,73,708,0
+51730,62,Health care and social assistance,3799,1151,0
+51730,71,"Arts, entertainment, and recreation",,,1
+51730,72,Accommodation and food services,,,1
+51730,81,Other services (except public administration),549,816,0
+51730,99,Unclassified,,,1
+51735,23,Construction,,,1
+51735,31-33,Manufacturing,,,1
+51735,42,Wholesale trade,,,1
+51735,44-45,Retail trade,219,584,0
+51735,48-49,Transportation and warehousing,,,1
+51735,51,Information,,,1
+51735,52,Finance and insurance,44,1473,0
+51735,53,Real estate and rental and leasing,30,1133,0
+51735,54,"Professional, scientific, and technical services",,,1
+51735,55,Management of companies and enterprises,,,1
+51735,56,Administrative and waste management services,140,855,0
+51735,61,Educational services,,,1
+51735,62,Health care and social assistance,,,1
+51735,71,"Arts, entertainment, and recreation",,,1
+51735,72,Accommodation and food services,,,1
+51735,81,Other services (except public administration),124,672,0
+51735,99,Unclassified,,,1
+51740,11,"Agriculture, forestry, fishing and hunting",,,1
+51740,21,"Mining, quarrying, and oil and gas extraction",,,1
+51740,22,Utilities,,,1
+51740,23,Construction,1980,1423,0
+51740,31-33,Manufacturing,,,1
+51740,42,Wholesale trade,,,1
+51740,44-45,Retail trade,2565,628,0
+51740,48-49,Transportation and warehousing,1867,1849,0
+51740,51,Information,,,1
+51740,52,Finance and insurance,465,1339,0
+51740,53,Real estate and rental and leasing,390,933,0
+51740,54,"Professional, scientific, and technical services",1207,1847,0
+51740,55,Management of companies and enterprises,80,1749,0
+51740,56,Administrative and waste management services,2959,953,0
+51740,61,Educational services,204,583,0
+51740,62,Health care and social assistance,5639,1110,0
+51740,71,"Arts, entertainment, and recreation",1365,966,0
+51740,72,Accommodation and food services,2380,452,0
+51740,81,Other services (except public administration),1255,991,0
+51740,99,Unclassified,,,1
+51750,11,"Agriculture, forestry, fishing and hunting",,,1
+51750,22,Utilities,,,1
+51750,23,Construction,,,1
+51750,31-33,Manufacturing,784,1227,0
+51750,42,Wholesale trade,58,1289,0
+51750,44-45,Retail trade,350,693,0
+51750,48-49,Transportation and warehousing,,,1
+51750,51,Information,,,1
+51750,52,Finance and insurance,68,1804,0
+51750,53,Real estate and rental and leasing,99,1058,0
+51750,54,"Professional, scientific, and technical services",,,1
+51750,55,Management of companies and enterprises,,,1
+51750,56,Administrative and waste management services,482,1499,0
+51750,61,Educational services,,,1
+51750,62,Health care and social assistance,,,1
+51750,71,"Arts, entertainment, and recreation",16,185,0
+51750,72,Accommodation and food services,570,477,0
+51750,81,Other services (except public administration),65,830,0
+51750,99,Unclassified,,,1
+51760,11,"Agriculture, forestry, fishing and hunting",15,3996,0
+51760,21,"Mining, quarrying, and oil and gas extraction",33,2400,0
+51760,22,Utilities,196,2420,0
+51760,23,Construction,5780,1682,0
+51760,31-33,Manufacturing,4893,1781,0
+51760,42,Wholesale trade,4061,1699,0
+51760,44-45,Retail trade,7608,788,0
+51760,48-49,Transportation and warehousing,3574,1257,0
+51760,51,Information,1197,1971,0
+51760,52,Finance and insurance,8896,3197,0
+51760,53,Real estate and rental and leasing,5153,2039,0
+51760,54,"Professional, scientific, and technical services",11432,2610,0
+51760,55,Management of companies and enterprises,9234,3142,0
+51760,56,Administrative and waste management services,12275,1230,0
+51760,61,Educational services,4288,1440,0
+51760,62,Health care and social assistance,26352,1442,0
+51760,71,"Arts, entertainment, and recreation",2959,641,0
+51760,72,Accommodation and food services,12230,603,0
+51760,81,Other services (except public administration),5676,1190,0
+51760,99,Unclassified,312,1105,0
+51770,11,"Agriculture, forestry, fishing and hunting",,,1
+51770,21,"Mining, quarrying, and oil and gas extraction",,,1
+51770,22,Utilities,,,1
+51770,23,Construction,4790,1471,0
+51770,31-33,Manufacturing,,,1
+51770,42,Wholesale trade,,,1
+51770,44-45,Retail trade,6751,716,0
+51770,48-49,Transportation and warehousing,4008,1082,0
+51770,51,Information,,,1
+51770,52,Finance and insurance,2108,2254,0
+51770,53,Real estate and rental and leasing,858,994,0
+51770,54,"Professional, scientific, and technical services",2847,1780,0
+51770,55,Management of companies and enterprises,3364,1716,0
+51770,56,Administrative and waste management services,2425,961,0
+51770,61,Educational services,542,791,0
+51770,62,Health care and social assistance,13889,1538,0
+51770,71,"Arts, entertainment, and recreation",1624,356,0
+51770,72,Accommodation and food services,5720,503,0
+51770,81,Other services (except public administration),2219,888,0
+51770,99,Unclassified,,,1
+51775,11,"Agriculture, forestry, fishing and hunting",,,1
+51775,22,Utilities,,,1
+51775,23,Construction,,,1
+51775,31-33,Manufacturing,2835,1483,0
+51775,42,Wholesale trade,1956,1772,0
+51775,44-45,Retail trade,1547,684,0
+51775,48-49,Transportation and warehousing,,,1
+51775,51,Information,,,1
+51775,52,Finance and insurance,437,1586,0
+51775,53,Real estate and rental and leasing,165,922,0
+51775,54,"Professional, scientific, and technical services",568,1537,0
+51775,55,Management of companies and enterprises,258,1506,0
+51775,56,Administrative and waste management services,911,949,0
+51775,61,Educational services,619,1006,0
+51775,62,Health care and social assistance,3600,1302,0
+51775,71,"Arts, entertainment, and recreation",268,537,0
+51775,72,Accommodation and food services,1475,477,0
+51775,81,Other services (except public administration),637,909,0
+51775,99,Unclassified,,,1
+51790,11,"Agriculture, forestry, fishing and hunting",,,1
+51790,22,Utilities,,,1
+51790,23,Construction,,,1
+51790,31-33,Manufacturing,326,1092,0
+51790,42,Wholesale trade,,,1
+51790,44-45,Retail trade,1532,649,0
+51790,48-49,Transportation and warehousing,547,830,0
+51790,51,Information,,,1
+51790,52,Finance and insurance,314,1635,0
+51790,53,Real estate and rental and leasing,125,1060,0
+51790,54,"Professional, scientific, and technical services",379,1496,0
+51790,55,Management of companies and enterprises,402,1503,0
+51790,56,Administrative and waste management services,300,706,0
+51790,61,Educational services,564,868,0
+51790,62,Health care and social assistance,1700,862,0
+51790,71,"Arts, entertainment, and recreation",142,410,0
+51790,72,Accommodation and food services,1393,493,0
+51790,81,Other services (except public administration),540,705,0
+51790,99,Unclassified,,,1
+51800,11,"Agriculture, forestry, fishing and hunting",,,1
+51800,21,"Mining, quarrying, and oil and gas extraction",,,1
+51800,22,Utilities,,,1
+51800,23,Construction,1861,1587,0
+51800,31-33,Manufacturing,2190,1361,0
+51800,42,Wholesale trade,,,1
+51800,44-45,Retail trade,3915,638,0
+51800,48-49,Transportation and warehousing,9944,745,0
+51800,51,Information,133,1378,0
+51800,52,Finance and insurance,852,1820,0
+51800,53,Real estate and rental and leasing,241,1398,0
+51800,54,"Professional, scientific, and technical services",3709,2487,0
+51800,55,Management of companies and enterprises,576,2006,0
+51800,56,Administrative and waste management services,1480,899,0
+51800,61,Educational services,368,756,0
+51800,62,Health care and social assistance,5922,1216,0
+51800,71,"Arts, entertainment, and recreation",303,468,0
+51800,72,Accommodation and food services,3094,464,0
+51800,81,Other services (except public administration),948,838,0
+51800,99,Unclassified,83,1027,0
+51810,11,"Agriculture, forestry, fishing and hunting",,,1
+51810,21,"Mining, quarrying, and oil and gas extraction",,,1
+51810,22,Utilities,,,1
+51810,23,Construction,9295,1485,0
+51810,31-33,Manufacturing,6681,1369,0
+51810,42,Wholesale trade,,,1
+51810,44-45,Retail trade,21642,707,0
+51810,48-49,Transportation and warehousing,,,1
+51810,51,Information,2085,1468,0
+51810,52,Finance and insurance,6386,1902,0
+51810,53,Real estate and rental and leasing,4474,1350,0
+51810,54,"Professional, scientific, and technical services",13781,1918,0
+51810,55,Management of companies and enterprises,2881,1835,0
+51810,56,Administrative and waste management services,12024,1088,0
+51810,61,Educational services,3538,889,0
+51810,62,Health care and social assistance,25412,1290,0
+51810,71,"Arts, entertainment, and recreation",4216,481,0
+51810,72,Accommodation and food services,24640,530,0
+51810,81,Other services (except public administration),5916,826,0
+51810,99,Unclassified,470,1081,0
+51820,11,"Agriculture, forestry, fishing and hunting",,,1
+51820,21,"Mining, quarrying, and oil and gas extraction",,,1
+51820,23,Construction,,,1
+51820,31-33,Manufacturing,1124,1345,0
+51820,42,Wholesale trade,182,1210,0
+51820,44-45,Retail trade,2066,606,0
+51820,48-49,Transportation and warehousing,980,642,0
+51820,51,Information,,,1
+51820,52,Finance and insurance,169,2131,0
+51820,53,Real estate and rental and leasing,108,872,0
+51820,54,"Professional, scientific, and technical services",348,1380,0
+51820,55,Management of companies and enterprises,522,1828,0
+51820,56,Administrative and waste management services,125,700,0
+51820,61,Educational services,69,731,0
+51820,62,Health care and social assistance,856,909,0
+51820,71,"Arts, entertainment, and recreation",84,610,0
+51820,72,Accommodation and food services,1473,469,0
+51820,81,Other services (except public administration),382,913,0
+51820,99,Unclassified,,,1
+51830,11,"Agriculture, forestry, fishing and hunting",,,1
+51830,22,Utilities,,,1
+51830,23,Construction,102,1442,0
+51830,31-33,Manufacturing,,,1
+51830,42,Wholesale trade,,,1
+51830,44-45,Retail trade,1054,663,0
+51830,48-49,Transportation and warehousing,,,1
+51830,51,Information,,,1
+51830,52,Finance and insurance,123,3654,0
+51830,53,Real estate and rental and leasing,128,1014,0
+51830,54,"Professional, scientific, and technical services",372,1681,0
+51830,55,Management of companies and enterprises,453,1609,0
+51830,56,Administrative and waste management services,428,756,0
+51830,61,Educational services,,,1
+51830,62,Health care and social assistance,,,1
+51830,71,"Arts, entertainment, and recreation",,,1
+51830,72,Accommodation and food services,,,1
+51830,81,Other services (except public administration),265,655,0
+51830,99,Unclassified,,,1
+51840,11,"Agriculture, forestry, fishing and hunting",,,1
+51840,23,Construction,,,1
+51840,31-33,Manufacturing,1368,1358,0
+51840,42,Wholesale trade,263,1557,0
+51840,44-45,Retail trade,3697,722,0
+51840,48-49,Transportation and warehousing,171,1260,0
+51840,51,Information,,,1
+51840,52,Finance and insurance,526,2255,0
+51840,53,Real estate and rental and leasing,214,1028,0
+51840,54,"Professional, scientific, and technical services",632,1578,0
+51840,55,Management of companies and enterprises,,,1
+51840,56,Administrative and waste management services,,,1
+51840,61,Educational services,1036,1170,0
+51840,62,Health care and social assistance,7640,1530,0
+51840,71,"Arts, entertainment, and recreation",330,447,0
+51840,72,Accommodation and food services,2606,503,0
+51840,81,Other services (except public administration),685,937,0
+51840,99,Unclassified,,,1
