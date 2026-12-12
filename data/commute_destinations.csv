@@ -1,0 +1,2129 @@
+fips,direction,rank,other_fips,other_name,other_state,count,share_pct
+51001,destination,1,51001,Accomack County,VA,6832,42.015
+51001,destination,2,51131,Northampton County,VA,912,5.609
+51001,destination,3,51059,Fairfax County,VA,613,3.77
+51001,destination,4,51810,Virginia Beach City,VA,535,3.29
+51001,destination,5,51550,Chesapeake City,VA,475,2.921
+51001,destination,6,24047,Worcester County,MD,462,2.841
+51001,destination,7,24045,Wicomico County,MD,421,2.589
+51001,destination,8,51700,Newport News City,VA,408,2.509
+51001,origin,1,51001,Accomack County,VA,6832,57.562
+51001,origin,2,24045,Wicomico County,MD,923,7.777
+51001,origin,3,24047,Worcester County,MD,646,5.443
+51001,origin,4,51131,Northampton County,VA,635,5.35
+51001,origin,5,24039,Somerset County,MD,195,1.643
+51001,origin,6,51810,Virginia Beach City,VA,194,1.635
+51001,origin,7,51550,Chesapeake City,VA,99,0.834
+51001,origin,8,51059,Fairfax County,VA,98,0.826
+51003,destination,1,51003,Albemarle County,VA,20761,41.414
+51003,destination,2,51540,Charlottesville City,VA,11877,23.692
+51003,destination,3,51059,Fairfax County,VA,2103,4.195
+51003,destination,4,51087,Henrico County,VA,968,1.931
+51003,destination,5,51760,Richmond City,VA,851,1.698
+51003,destination,6,51015,Augusta County,VA,710,1.416
+51003,destination,7,51660,Harrisonburg City,VA,626,1.249
+51003,destination,8,51041,Chesterfield County,VA,574,1.145
+51003,origin,1,51003,Albemarle County,VA,20761,34.048
+51003,origin,2,51540,Charlottesville City,VA,6596,10.818
+51003,origin,3,51065,Fluvanna County,VA,3579,5.87
+51003,origin,4,51079,Greene County,VA,2738,4.49
+51003,origin,5,51109,Louisa County,VA,2187,3.587
+51003,origin,6,51015,Augusta County,VA,1888,3.096
+51003,origin,7,51820,Waynesboro City,VA,1372,2.25
+51003,origin,8,51059,Fairfax County,VA,1234,2.024
+51005,destination,1,51005,Alleghany County,VA,1791,25.964
+51005,destination,2,51580,Covington City,VA,1360,19.716
+51005,destination,3,51770,Roanoke City,VA,338,4.9
+51005,destination,4,51023,Botetourt County,VA,276,4.001
+51005,destination,5,51017,Bath County,VA,250,3.624
+51005,destination,6,51161,Roanoke County,VA,175,2.537
+51005,destination,7,51163,Rockbridge County,VA,154,2.233
+51005,destination,8,54025,Greenbrier County,WV,141,2.044
+51005,origin,1,51005,Alleghany County,VA,1791,47.293
+51005,origin,2,51580,Covington City,VA,591,15.606
+51005,origin,3,51023,Botetourt County,VA,176,4.647
+51005,origin,4,54025,Greenbrier County,WV,123,3.248
+51005,origin,5,51017,Bath County,VA,100,2.641
+51005,origin,6,51163,Rockbridge County,VA,80,2.112
+51005,origin,7,51161,Roanoke County,VA,73,1.928
+51005,origin,8,51019,Bedford County,VA,68,1.796
+51007,destination,1,51041,Chesterfield County,VA,1551,23.302
+51007,destination,2,51007,Amelia County,VA,1029,15.46
+51007,destination,3,51760,Richmond City,VA,724,10.877
+51007,destination,4,51087,Henrico County,VA,644,9.675
+51007,destination,5,51145,Powhatan County,VA,275,4.132
+51007,destination,6,51135,Nottoway County,VA,243,3.651
+51007,destination,7,51085,Hanover County,VA,218,3.275
+51007,destination,8,51147,Prince Edward County,VA,123,1.848
+51007,origin,1,51007,Amelia County,VA,1029,40.704
+51007,origin,2,51041,Chesterfield County,VA,314,12.421
+51007,origin,3,51135,Nottoway County,VA,167,6.606
+51007,origin,4,51147,Prince Edward County,VA,107,4.233
+51007,origin,5,51145,Powhatan County,VA,83,3.283
+51007,origin,6,51087,Henrico County,VA,79,3.125
+51007,origin,7,51760,Richmond City,VA,59,2.334
+51007,origin,8,51049,Cumberland County,VA,46,1.82
+51009,destination,1,51680,Lynchburg City,VA,4231,31.163
+51009,destination,2,51009,Amherst County,VA,3279,24.151
+51009,destination,3,51031,Campbell County,VA,926,6.82
+51009,destination,4,51019,Bedford County,VA,656,4.832
+51009,destination,5,51125,Nelson County,VA,387,2.85
+51009,destination,6,51770,Roanoke City,VA,361,2.659
+51009,destination,7,51161,Roanoke County,VA,205,1.51
+51009,destination,8,51059,Fairfax County,VA,194,1.429
+51009,origin,1,51009,Amherst County,VA,3279,39.232
+51009,origin,2,51680,Lynchburg City,VA,1054,12.611
+51009,origin,3,51031,Campbell County,VA,809,9.679
+51009,origin,4,51019,Bedford County,VA,539,6.449
+51009,origin,5,51011,Appomattox County,VA,289,3.458
+51009,origin,6,51125,Nelson County,VA,237,2.836
+51009,origin,7,51015,Augusta County,VA,89,1.065
+51009,origin,8,51083,Halifax County,VA,88,1.053
+51011,destination,1,51680,Lynchburg City,VA,1712,21.952
+51011,destination,2,51011,Appomattox County,VA,1537,19.708
+51011,destination,3,51031,Campbell County,VA,798,10.232
+51011,destination,4,51087,Henrico County,VA,314,4.026
+51011,destination,5,51019,Bedford County,VA,304,3.898
+51011,destination,6,51009,Amherst County,VA,289,3.706
+51011,destination,7,51041,Chesterfield County,VA,216,2.77
+51011,destination,8,51147,Prince Edward County,VA,210,2.693
+51011,origin,1,51011,Appomattox County,VA,1537,43.381
+51011,origin,2,51031,Campbell County,VA,315,8.891
+51011,origin,3,51680,Lynchburg City,VA,216,6.097
+51011,origin,4,51009,Amherst County,VA,156,4.403
+51011,origin,5,51019,Bedford County,VA,111,3.133
+51011,origin,6,51147,Prince Edward County,VA,110,3.105
+51011,origin,7,51037,Charlotte County,VA,89,2.512
+51011,origin,8,51029,Buckingham County,VA,76,2.145
+51013,destination,1,11001,District of Columbia,DC,32950,27.456
+51013,destination,2,51059,Fairfax County,VA,32373,26.975
+51013,destination,3,51013,Arlington County,VA,24814,20.677
+51013,destination,4,51510,Alexandria City,VA,5427,4.522
+51013,destination,5,24031,Montgomery County,MD,4492,3.743
+51013,destination,6,24033,Prince George's County,MD,3024,2.52
+51013,destination,7,51107,Loudoun County,VA,3018,2.515
+51013,destination,8,51153,Prince William County,VA,1402,1.168
+51013,origin,1,51059,Fairfax County,VA,44925,26.547
+51013,origin,2,51013,Arlington County,VA,24814,14.663
+51013,origin,3,11001,District of Columbia,DC,12456,7.36
+51013,origin,4,51107,Loudoun County,VA,12343,7.294
+51013,origin,5,24033,Prince George's County,MD,10858,6.416
+51013,origin,6,51153,Prince William County,VA,10796,6.379
+51013,origin,7,51510,Alexandria City,VA,9734,5.752
+51013,origin,8,24031,Montgomery County,MD,8215,4.854
+51015,destination,1,51015,Augusta County,VA,12628,33.112
+51015,destination,2,51790,Staunton City,VA,3719,9.752
+51015,destination,3,51820,Waynesboro City,VA,2941,7.712
+51015,destination,4,51165,Rockingham County,VA,2910,7.63
+51015,destination,5,51660,Harrisonburg City,VA,2406,6.309
+51015,destination,6,51003,Albemarle County,VA,1888,4.951
+51015,destination,7,51540,Charlottesville City,VA,941,2.467
+51015,destination,8,51059,Fairfax County,VA,631,1.655
+51015,origin,1,51015,Augusta County,VA,12628,43.232
+51015,origin,2,51790,Staunton City,VA,2873,9.836
+51015,origin,3,51820,Waynesboro City,VA,2435,8.336
+51015,origin,4,51165,Rockingham County,VA,2197,7.521
+51015,origin,5,51003,Albemarle County,VA,710,2.431
+51015,origin,6,51660,Harrisonburg City,VA,701,2.4
+51015,origin,7,51163,Rockbridge County,VA,631,2.16
+51015,origin,8,51125,Nelson County,VA,243,0.832
+51017,destination,1,51017,Bath County,VA,1044,47.89
+51017,destination,2,51005,Alleghany County,VA,100,4.587
+51017,destination,3,51015,Augusta County,VA,89,4.083
+51017,destination,4,51580,Covington City,VA,68,3.119
+51017,destination,5,51163,Rockbridge County,VA,59,2.706
+51017,destination,6,51680,Lynchburg City,VA,48,2.202
+51017,destination,7,51087,Henrico County,VA,39,1.789
+51017,destination,8,51678,Lexington City,VA,39,1.789
+51017,origin,1,51017,Bath County,VA,1044,50.313
+51017,origin,2,51005,Alleghany County,VA,250,12.048
+51017,origin,3,51580,Covington City,VA,116,5.59
+51017,origin,4,51163,Rockbridge County,VA,73,3.518
+51017,origin,5,51015,Augusta County,VA,41,1.976
+51017,origin,6,51091,Highland County,VA,37,1.783
+51017,origin,7,51003,Albemarle County,VA,32,1.542
+51017,origin,8,54075,Pocahontas County,WV,29,1.398
+51019,destination,1,51019,Bedford County,VA,8062,23.126
+51019,destination,2,51680,Lynchburg City,VA,7192,20.631
+51019,destination,3,51770,Roanoke City,VA,4213,12.085
+51019,destination,4,51161,Roanoke County,VA,2328,6.678
+51019,destination,5,51031,Campbell County,VA,2136,6.127
+51019,destination,6,51775,Salem City,VA,979,2.808
+51019,destination,7,51023,Botetourt County,VA,844,2.421
+51019,destination,8,51067,Franklin County,VA,682,1.956
+51019,origin,1,51019,Bedford County,VA,8062,41.463
+51019,origin,2,51680,Lynchburg City,VA,2555,13.14
+51019,origin,3,51031,Campbell County,VA,2028,10.43
+51019,origin,4,51009,Amherst County,VA,656,3.374
+51019,origin,5,51161,Roanoke County,VA,546,2.808
+51019,origin,6,51067,Franklin County,VA,408,2.098
+51019,origin,7,51770,Roanoke City,VA,333,1.713
+51019,origin,8,51011,Appomattox County,VA,304,1.563
+51021,destination,1,51021,Bland County,VA,668,27.132
+51021,destination,2,51197,Wythe County,VA,404,16.409
+51021,destination,3,54055,Mercer County,WV,194,7.88
+51021,destination,4,51155,Pulaski County,VA,147,5.971
+51021,destination,5,51185,Tazewell County,VA,124,5.037
+51021,destination,6,51121,Montgomery County,VA,95,3.859
+51021,destination,7,51173,Smyth County,VA,42,1.706
+51021,destination,8,51071,Giles County,VA,37,1.503
+51021,origin,1,51021,Bland County,VA,668,32.49
+51021,origin,2,54055,Mercer County,WV,366,17.802
+51021,origin,3,51185,Tazewell County,VA,261,12.695
+51021,origin,4,51197,Wythe County,VA,219,10.652
+51021,origin,5,51071,Giles County,VA,62,3.016
+51021,origin,6,51155,Pulaski County,VA,38,1.848
+51021,origin,7,51173,Smyth County,VA,32,1.556
+51021,origin,8,51035,Carroll County,VA,27,1.313
+51023,destination,1,51770,Roanoke City,VA,4243,27.07
+51023,destination,2,51023,Botetourt County,VA,3427,21.864
+51023,destination,3,51161,Roanoke County,VA,2200,14.036
+51023,destination,4,51775,Salem City,VA,1111,7.088
+51023,destination,5,51121,Montgomery County,VA,393,2.507
+51023,destination,6,51019,Bedford County,VA,254,1.621
+51023,destination,7,51680,Lynchburg City,VA,239,1.525
+51023,destination,8,51087,Henrico County,VA,230,1.467
+51023,origin,1,51023,Botetourt County,VA,3427,27.339
+51023,origin,2,51770,Roanoke City,VA,1945,15.517
+51023,origin,3,51161,Roanoke County,VA,1829,14.591
+51023,origin,4,51019,Bedford County,VA,844,6.733
+51023,origin,5,51775,Salem City,VA,378,3.016
+51023,origin,6,51067,Franklin County,VA,365,2.912
+51023,origin,7,51005,Alleghany County,VA,276,2.202
+51023,origin,8,51121,Montgomery County,VA,262,2.09
+51025,destination,1,51025,Brunswick County,VA,1620,22.146
+51025,destination,2,51117,Mecklenburg County,VA,703,9.61
+51025,destination,3,51041,Chesterfield County,VA,394,5.386
+51025,destination,4,51760,Richmond City,VA,370,5.058
+51025,destination,5,51087,Henrico County,VA,357,4.88
+51025,destination,6,51595,Emporia City,VA,296,4.046
+51025,destination,7,51081,Greensville County,VA,214,2.925
+51025,destination,8,51053,Dinwiddie County,VA,206,2.816
+51025,origin,1,51025,Brunswick County,VA,1620,44.69
+51025,origin,2,51117,Mecklenburg County,VA,489,13.49
+51025,origin,3,51081,Greensville County,VA,153,4.221
+51025,origin,4,51111,Lunenburg County,VA,105,2.897
+51025,origin,5,51595,Emporia City,VA,88,2.428
+51025,origin,6,37083,Halifax County,NC,83,2.29
+51025,origin,7,51053,Dinwiddie County,VA,76,2.097
+51025,origin,8,51041,Chesterfield County,VA,69,1.903
+51027,destination,1,51027,Buchanan County,VA,2905,42.378
+51027,destination,2,51185,Tazewell County,VA,614,8.957
+51027,destination,3,51167,Russell County,VA,275,4.012
+51027,destination,4,51191,Washington County,VA,234,3.414
+51027,destination,5,51051,Dickenson County,VA,207,3.02
+51027,destination,6,51195,Wise County,VA,139,2.028
+51027,destination,7,21195,Pike County,KY,132,1.926
+51027,destination,8,51770,Roanoke City,VA,116,1.692
+51027,origin,1,51027,Buchanan County,VA,2905,49.129
+51027,origin,2,51185,Tazewell County,VA,649,10.976
+51027,origin,3,51167,Russell County,VA,406,6.866
+51027,origin,4,21195,Pike County,KY,308,5.209
+51027,origin,5,51051,Dickenson County,VA,273,4.617
+51027,origin,6,51191,Washington County,VA,171,2.892
+51027,origin,7,54047,McDowell County,WV,117,1.979
+51027,origin,8,51195,Wise County,VA,115,1.945
+51029,destination,1,51029,Buckingham County,VA,1436,21.136
+51029,destination,2,51003,Albemarle County,VA,816,12.011
+51029,destination,3,51540,Charlottesville City,VA,407,5.991
+51029,destination,4,51147,Prince Edward County,VA,384,5.652
+51029,destination,5,51087,Henrico County,VA,326,4.798
+51029,destination,6,51041,Chesterfield County,VA,272,4.004
+51029,destination,7,51760,Richmond City,VA,246,3.621
+51029,destination,8,51065,Fluvanna County,VA,239,3.518
+51029,origin,1,51029,Buckingham County,VA,1436,44.61
+51029,origin,2,51147,Prince Edward County,VA,262,8.139
+51029,origin,3,51049,Cumberland County,VA,173,5.374
+51029,origin,4,51011,Appomattox County,VA,101,3.138
+51029,origin,5,51003,Albemarle County,VA,91,2.827
+51029,origin,6,51065,Fluvanna County,VA,87,2.703
+51029,origin,7,51083,Halifax County,VA,53,1.646
+51029,origin,8,51041,Chesterfield County,VA,52,1.615
+51031,destination,1,51680,Lynchburg City,VA,7861,32.605
+51031,destination,2,51031,Campbell County,VA,5967,24.749
+51031,destination,3,51019,Bedford County,VA,2028,8.411
+51031,destination,4,51009,Amherst County,VA,809,3.355
+51031,destination,5,51770,Roanoke City,VA,640,2.655
+51031,destination,6,51143,Pittsylvania County,VA,391,1.622
+51031,destination,7,51087,Henrico County,VA,350,1.452
+51031,destination,8,51059,Fairfax County,VA,339,1.406
+51031,origin,1,51031,Campbell County,VA,5967,31.923
+51031,origin,2,51680,Lynchburg City,VA,2339,12.513
+51031,origin,3,51019,Bedford County,VA,2136,11.427
+51031,origin,4,51143,Pittsylvania County,VA,1698,9.084
+51031,origin,5,51009,Amherst County,VA,926,4.954
+51031,origin,6,51011,Appomattox County,VA,798,4.269
+51031,origin,7,51083,Halifax County,VA,412,2.204
+51031,origin,8,51590,Danville City,VA,244,1.305
+51033,destination,1,51033,Caroline County,VA,2196,11.91
+51033,destination,2,51177,Spotsylvania County,VA,1876,10.174
+51033,destination,3,51087,Henrico County,VA,1610,8.731
+51033,destination,4,51085,Hanover County,VA,1539,8.346
+51033,destination,5,51059,Fairfax County,VA,1462,7.929
+51033,destination,6,51179,Stafford County,VA,939,5.092
+51033,destination,7,51760,Richmond City,VA,937,5.082
+51033,destination,8,51630,Fredericksburg City,VA,926,5.022
+51033,origin,1,51033,Caroline County,VA,2196,33.712
+51033,origin,2,51177,Spotsylvania County,VA,649,9.963
+51033,origin,3,51085,Hanover County,VA,331,5.081
+51033,origin,4,51087,Henrico County,VA,302,4.636
+51033,origin,5,51041,Chesterfield County,VA,201,3.086
+51033,origin,6,51179,Stafford County,VA,191,2.932
+51033,origin,7,51700,Newport News City,VA,119,1.827
+51033,origin,8,51101,King William County,VA,118,1.811
+51035,destination,1,51035,Carroll County,VA,3078,26.214
+51035,destination,2,51640,Galax City,VA,1613,13.737
+51035,destination,3,37171,Surry County,NC,905,7.707
+51035,destination,4,51155,Pulaski County,VA,717,6.106
+51035,destination,5,51197,Wythe County,VA,696,5.927
+51035,destination,6,51121,Montgomery County,VA,503,4.284
+51035,destination,7,51077,Grayson County,VA,405,3.449
+51035,destination,8,51141,Patrick County,VA,271,2.308
+51035,origin,1,51035,Carroll County,VA,3078,52.932
+51035,origin,2,51077,Grayson County,VA,430,7.395
+51035,origin,3,51640,Galax City,VA,355,6.105
+51035,origin,4,37171,Surry County,NC,263,4.523
+51035,origin,5,51197,Wythe County,VA,225,3.869
+51035,origin,6,51063,Floyd County,VA,162,2.786
+51035,origin,7,51141,Patrick County,VA,112,1.926
+51035,origin,8,51121,Montgomery County,VA,101,1.737
+51036,destination,1,51087,Henrico County,VA,546,16.012
+51036,destination,2,51036,Charles City County,VA,446,13.079
+51036,destination,3,51760,Richmond City,VA,365,10.704
+51036,destination,4,51041,Chesterfield County,VA,359,10.528
+51036,destination,5,51095,James City County,VA,210,6.158
+51036,destination,6,51085,Hanover County,VA,184,5.396
+51036,destination,7,51127,New Kent County,VA,170,4.985
+51036,destination,8,51149,Prince George County,VA,81,2.375
+51036,origin,1,51036,Charles City County,VA,446,23.573
+51036,origin,2,51087,Henrico County,VA,253,13.372
+51036,origin,3,51127,New Kent County,VA,201,10.624
+51036,origin,4,51041,Chesterfield County,VA,151,7.981
+51036,origin,5,51085,Hanover County,VA,105,5.55
+51036,origin,6,51095,James City County,VA,80,4.228
+51036,origin,7,51760,Richmond City,VA,72,3.805
+51036,origin,8,51101,King William County,VA,48,2.537
+51037,destination,1,51037,Charlotte County,VA,1241,23.967
+51037,destination,2,51147,Prince Edward County,VA,401,7.744
+51037,destination,3,51680,Lynchburg City,VA,322,6.219
+51037,destination,4,51117,Mecklenburg County,VA,260,5.021
+51037,destination,5,51083,Halifax County,VA,237,4.577
+51037,destination,6,51760,Richmond City,VA,218,4.21
+51037,destination,7,51041,Chesterfield County,VA,203,3.92
+51037,destination,8,51031,Campbell County,VA,200,3.862
+51037,origin,1,51037,Charlotte County,VA,1241,42.956
+51037,origin,2,51117,Mecklenburg County,VA,208,7.2
+51037,origin,3,51083,Halifax County,VA,195,6.75
+51037,origin,4,51147,Prince Edward County,VA,179,6.196
+51037,origin,5,51111,Lunenburg County,VA,152,5.261
+51037,origin,6,51041,Chesterfield County,VA,70,2.423
+51037,origin,7,51031,Campbell County,VA,49,1.696
+51037,origin,8,51087,Henrico County,VA,45,1.558
+51041,destination,1,51041,Chesterfield County,VA,57629,31.236
+51041,destination,2,51760,Richmond City,VA,35920,19.47
+51041,destination,3,51087,Henrico County,VA,31510,17.079
+51041,destination,4,51059,Fairfax County,VA,6575,3.564
+51041,destination,5,51085,Hanover County,VA,6531,3.54
+51041,destination,6,51075,Goochland County,VA,4327,2.345
+51041,destination,7,51730,Petersburg City,VA,2580,1.398
+51041,destination,8,51570,Colonial Heights City,VA,2161,1.171
+51041,origin,1,51041,Chesterfield County,VA,57629,37.483
+51041,origin,2,51087,Henrico County,VA,17617,11.459
+51041,origin,3,51760,Richmond City,VA,14782,9.615
+51041,origin,4,51085,Hanover County,VA,4578,2.978
+51041,origin,5,51145,Powhatan County,VA,3392,2.206
+51041,origin,6,51730,Petersburg City,VA,3308,2.152
+51041,origin,7,51149,Prince George County,VA,2678,1.742
+51041,origin,8,51053,Dinwiddie County,VA,2555,1.662
+51043,destination,1,51107,Loudoun County,VA,1841,22.639
+51043,destination,2,51059,Fairfax County,VA,1341,16.49
+51043,destination,3,51043,Clarke County,VA,904,11.117
+51043,destination,4,51069,Frederick County,VA,596,7.329
+51043,destination,5,51840,Winchester City,VA,550,6.763
+51043,destination,6,51153,Prince William County,VA,280,3.443
+51043,destination,7,11001,District of Columbia,DC,231,2.841
+51043,destination,8,51013,Arlington County,VA,227,2.791
+51043,origin,1,51043,Clarke County,VA,904,22.2
+51043,origin,2,51069,Frederick County,VA,877,21.537
+51043,origin,3,54003,Berkeley County,WV,335,8.227
+51043,origin,4,54037,Jefferson County,WV,291,7.146
+51043,origin,5,51107,Loudoun County,VA,258,6.336
+51043,origin,6,51840,Winchester City,VA,258,6.336
+51043,origin,7,51187,Warren County,VA,197,4.838
+51043,origin,8,51059,Fairfax County,VA,101,2.48
+51045,destination,1,51045,Craig County,VA,413,20.702
+51045,destination,2,51770,Roanoke City,VA,312,15.639
+51045,destination,3,51775,Salem City,VA,261,13.083
+51045,destination,4,51161,Roanoke County,VA,253,12.682
+51045,destination,5,51023,Botetourt County,VA,81,4.06
+51045,destination,6,51059,Fairfax County,VA,36,1.805
+51045,destination,7,51071,Giles County,VA,32,1.604
+51045,destination,8,51121,Montgomery County,VA,32,1.604
+51045,origin,1,51045,Craig County,VA,413,61.642
+51045,origin,2,51161,Roanoke County,VA,39,5.821
+51045,origin,3,51770,Roanoke City,VA,29,4.328
+51045,origin,4,51023,Botetourt County,VA,22,3.284
+51045,origin,5,51067,Franklin County,VA,20,2.985
+51045,origin,6,51019,Bedford County,VA,14,2.09
+51045,origin,7,51775,Salem City,VA,13,1.94
+51045,origin,8,54063,Monroe County,WV,13,1.94
+51047,destination,1,51047,Culpeper County,VA,6854,28.725
+51047,destination,2,51059,Fairfax County,VA,3042,12.749
+51047,destination,3,51061,Fauquier County,VA,2299,9.635
+51047,destination,4,51153,Prince William County,VA,2261,9.476
+51047,destination,5,51107,Loudoun County,VA,815,3.416
+51047,destination,6,11001,District of Columbia,DC,660,2.766
+51047,destination,7,51177,Spotsylvania County,VA,602,2.523
+51047,destination,8,51137,Orange County,VA,580,2.431
+51047,origin,1,51047,Culpeper County,VA,6854,40.664
+51047,origin,2,51137,Orange County,VA,1252,7.428
+51047,origin,3,51061,Fauquier County,VA,851,5.049
+51047,origin,4,51177,Spotsylvania County,VA,817,4.847
+51047,origin,5,51113,Madison County,VA,810,4.806
+51047,origin,6,51153,Prince William County,VA,474,2.812
+51047,origin,7,51107,Loudoun County,VA,450,2.67
+51047,origin,8,51059,Fairfax County,VA,388,2.302
+51049,destination,1,51049,Cumberland County,VA,564,11.869
+51049,destination,2,51147,Prince Edward County,VA,541,11.385
+51049,destination,3,51041,Chesterfield County,VA,505,10.627
+51049,destination,4,51087,Henrico County,VA,434,9.133
+51049,destination,5,51760,Richmond City,VA,333,7.008
+51049,destination,6,51145,Powhatan County,VA,311,6.545
+51049,destination,7,51029,Buckingham County,VA,173,3.641
+51049,destination,8,51075,Goochland County,VA,143,3.009
+51049,origin,1,51049,Cumberland County,VA,564,44.201
+51049,origin,2,51147,Prince Edward County,VA,165,12.931
+51049,origin,3,51029,Buckingham County,VA,90,7.053
+51049,origin,4,51041,Chesterfield County,VA,54,4.232
+51049,origin,5,51145,Powhatan County,VA,45,3.527
+51049,origin,6,51087,Henrico County,VA,30,2.351
+51049,origin,7,51007,Amelia County,VA,24,1.881
+51049,origin,8,51135,Nottoway County,VA,22,1.724
+51051,destination,1,51051,Dickenson County,VA,1571,32.716
+51051,destination,2,51195,Wise County,VA,811,16.889
+51051,destination,3,51027,Buchanan County,VA,273,5.685
+51051,destination,4,51191,Washington County,VA,239,4.977
+51051,destination,5,51720,Norton City,VA,197,4.102
+51051,destination,6,51167,Russell County,VA,181,3.769
+51051,destination,7,51185,Tazewell County,VA,138,2.874
+51051,destination,8,51520,Bristol City,VA,102,2.124
+51051,origin,1,51051,Dickenson County,VA,1571,46.247
+51051,origin,2,51195,Wise County,VA,494,14.542
+51051,origin,3,51027,Buchanan County,VA,207,6.094
+51051,origin,4,51167,Russell County,VA,185,5.446
+51051,origin,5,51105,Lee County,VA,127,3.739
+51051,origin,6,21133,Letcher County,KY,105,3.091
+51051,origin,7,51191,Washington County,VA,97,2.855
+51051,origin,8,51185,Tazewell County,VA,87,2.561
+51053,destination,1,51041,Chesterfield County,VA,2555,18.099
+51053,destination,2,51053,Dinwiddie County,VA,2334,16.533
+51053,destination,3,51760,Richmond City,VA,1371,9.712
+51053,destination,4,51087,Henrico County,VA,1213,8.592
+51053,destination,5,51730,Petersburg City,VA,887,6.283
+51053,destination,6,51149,Prince George County,VA,688,4.874
+51053,destination,7,51570,Colonial Heights City,VA,526,3.726
+51053,destination,8,51085,Hanover County,VA,361,2.557
+51053,origin,1,51053,Dinwiddie County,VA,2334,21.212
+51053,origin,2,51041,Chesterfield County,VA,1667,15.15
+51053,origin,3,51730,Petersburg City,VA,764,6.944
+51053,origin,4,51087,Henrico County,VA,435,3.953
+51053,origin,5,51149,Prince George County,VA,383,3.481
+51053,origin,6,51670,Hopewell City,VA,330,2.999
+51053,origin,7,51760,Richmond City,VA,286,2.599
+51053,origin,8,51570,Colonial Heights City,VA,274,2.49
+51057,destination,1,51057,Essex County,VA,927,16.53
+51057,destination,2,51087,Henrico County,VA,405,7.222
+51057,destination,3,51760,Richmond City,VA,384,6.847
+51057,destination,4,51059,Fairfax County,VA,303,5.403
+51057,destination,5,51085,Hanover County,VA,278,4.957
+51057,destination,6,51159,Richmond County,VA,246,4.387
+51057,destination,7,51041,Chesterfield County,VA,219,3.905
+51057,destination,8,51177,Spotsylvania County,VA,130,2.318
+51057,origin,1,51057,Essex County,VA,927,28.023
+51057,origin,2,51159,Richmond County,VA,233,7.044
+51057,origin,3,51193,Westmoreland County,VA,172,5.2
+51057,origin,4,51097,King and Queen County,VA,135,4.081
+51057,origin,5,51133,Northumberland County,VA,122,3.688
+51057,origin,6,51101,King William County,VA,106,3.204
+51057,origin,7,51087,Henrico County,VA,91,2.751
+51057,origin,8,51041,Chesterfield County,VA,79,2.388
+51059,destination,1,51059,Fairfax County,VA,254445,46.878
+51059,destination,2,11001,District of Columbia,DC,67435,12.424
+51059,destination,3,51013,Arlington County,VA,44925,8.277
+51059,destination,4,51107,Loudoun County,VA,37310,6.874
+51059,destination,5,51510,Alexandria City,VA,23827,4.39
+51059,destination,6,51153,Prince William County,VA,19176,3.533
+51059,destination,7,24031,Montgomery County,MD,16870,3.108
+51059,destination,8,51600,Fairfax City,VA,10125,1.865
+51059,origin,1,51059,Fairfax County,VA,254445,36.832
+51059,origin,2,51107,Loudoun County,VA,79351,11.486
+51059,origin,3,51153,Prince William County,VA,74136,10.731
+51059,origin,4,51013,Arlington County,VA,32373,4.686
+51059,origin,5,24031,Montgomery County,MD,21663,3.136
+51059,origin,6,51510,Alexandria City,VA,20254,2.932
+51059,origin,7,24033,Prince George's County,MD,19298,2.793
+51059,origin,8,11001,District of Columbia,DC,18876,2.732
+51061,destination,1,51059,Fairfax County,VA,8340,20.877
+51061,destination,2,51061,Fauquier County,VA,8115,20.314
+51061,destination,3,51153,Prince William County,VA,5417,13.56
+51061,destination,4,51107,Loudoun County,VA,3123,7.818
+51061,destination,5,11001,District of Columbia,DC,1471,3.682
+51061,destination,6,51013,Arlington County,VA,1282,3.209
+51061,destination,7,51683,Manassas City,VA,1173,2.936
+51061,destination,8,24031,Montgomery County,MD,998,2.498
+51061,origin,1,51061,Fauquier County,VA,8115,33.987
+51061,origin,2,51153,Prince William County,VA,2505,10.491
+51061,origin,3,51047,Culpeper County,VA,2299,9.629
+51061,origin,4,51059,Fairfax County,VA,1281,5.365
+51061,origin,5,51107,Loudoun County,VA,1090,4.565
+51061,origin,6,51187,Warren County,VA,752,3.149
+51061,origin,7,51179,Stafford County,VA,614,2.572
+51061,origin,8,51177,Spotsylvania County,VA,554,2.32
+51063,destination,1,51063,Floyd County,VA,2150,32.018
+51063,destination,2,51121,Montgomery County,VA,1375,20.477
+51063,destination,3,51770,Roanoke City,VA,538,8.012
+51063,destination,4,51155,Pulaski County,VA,307,4.572
+51063,destination,5,51161,Roanoke County,VA,267,3.976
+51063,destination,6,51775,Salem City,VA,244,3.634
+51063,destination,7,51750,Radford City,VA,184,2.74
+51063,destination,8,51035,Carroll County,VA,162,2.413
+51063,origin,1,51063,Floyd County,VA,2150,55.873
+51063,origin,2,51121,Montgomery County,VA,305,7.926
+51063,origin,3,51035,Carroll County,VA,159,4.132
+51063,origin,4,51141,Patrick County,VA,126,3.274
+51063,origin,5,51161,Roanoke County,VA,104,2.703
+51063,origin,6,51770,Roanoke City,VA,84,2.183
+51063,origin,7,51155,Pulaski County,VA,75,1.949
+51063,origin,8,51067,Franklin County,VA,68,1.767
+51065,destination,1,51003,Albemarle County,VA,3579,29.394
+51065,destination,2,51065,Fluvanna County,VA,2007,16.483
+51065,destination,3,51540,Charlottesville City,VA,1954,16.048
+51065,destination,4,51059,Fairfax County,VA,545,4.476
+51065,destination,5,51109,Louisa County,VA,525,4.312
+51065,destination,6,51087,Henrico County,VA,227,1.864
+51065,destination,7,51760,Richmond City,VA,218,1.79
+51065,destination,8,51041,Chesterfield County,VA,165,1.355
+51065,origin,1,51065,Fluvanna County,VA,2007,37.825
+51065,origin,2,51003,Albemarle County,VA,477,8.99
+51065,origin,3,51109,Louisa County,VA,392,7.388
+51065,origin,4,51029,Buckingham County,VA,239,4.504
+51065,origin,5,51041,Chesterfield County,VA,141,2.657
+51065,origin,6,51540,Charlottesville City,VA,107,2.017
+51065,origin,7,51075,Goochland County,VA,106,1.998
+51065,origin,8,51137,Orange County,VA,100,1.885
+51067,destination,1,51067,Franklin County,VA,8743,37.799
+51067,destination,2,51770,Roanoke City,VA,4044,17.484
+51067,destination,3,51161,Roanoke County,VA,1886,8.154
+51067,destination,4,51775,Salem City,VA,935,4.042
+51067,destination,5,51089,Henry County,VA,785,3.394
+51067,destination,6,51121,Montgomery County,VA,512,2.214
+51067,destination,7,51690,Martinsville City,VA,477,2.062
+51067,destination,8,51019,Bedford County,VA,408,1.764
+51067,origin,1,51067,Franklin County,VA,8743,53.946
+51067,origin,2,51089,Henry County,VA,1208,7.454
+51067,origin,3,51161,Roanoke County,VA,838,5.171
+51067,origin,4,51770,Roanoke City,VA,768,4.739
+51067,origin,5,51019,Bedford County,VA,682,4.208
+51067,origin,6,51143,Pittsylvania County,VA,383,2.363
+51067,origin,7,51121,Montgomery County,VA,257,1.586
+51067,origin,8,51690,Martinsville City,VA,199,1.228
+51069,destination,1,51069,Frederick County,VA,10740,23.869
+51069,destination,2,51840,Winchester City,VA,9939,22.089
+51069,destination,3,51107,Loudoun County,VA,4531,10.07
+51069,destination,4,51059,Fairfax County,VA,3842,8.539
+51069,destination,5,51187,Warren County,VA,1616,3.592
+51069,destination,6,51153,Prince William County,VA,1293,2.874
+51069,destination,7,54003,Berkeley County,WV,1132,2.516
+51069,destination,8,51043,Clarke County,VA,877,1.949
+51069,origin,1,51069,Frederick County,VA,10740,30.653
+51069,origin,2,54003,Berkeley County,WV,3631,10.363
+51069,origin,3,51840,Winchester City,VA,2902,8.283
+51069,origin,4,51171,Shenandoah County,VA,1762,5.029
+51069,origin,5,51107,Loudoun County,VA,1462,4.173
+51069,origin,6,51187,Warren County,VA,1336,3.813
+51069,origin,7,54027,Hampshire County,WV,1287,3.673
+51069,origin,8,51059,Fairfax County,VA,1006,2.871
+51071,destination,1,51071,Giles County,VA,2407,31.864
+51071,destination,2,51121,Montgomery County,VA,2131,28.21
+51071,destination,3,51155,Pulaski County,VA,679,8.989
+51071,destination,4,51770,Roanoke City,VA,292,3.866
+51071,destination,5,51750,Radford City,VA,190,2.515
+51071,destination,6,51161,Roanoke County,VA,144,1.906
+51071,destination,7,54055,Mercer County,WV,133,1.761
+51071,destination,8,51775,Salem City,VA,122,1.615
+51071,origin,1,51071,Giles County,VA,2407,37.162
+51071,origin,2,54063,Monroe County,WV,583,9.001
+51071,origin,3,54055,Mercer County,WV,424,6.546
+51071,origin,4,51121,Montgomery County,VA,418,6.454
+51071,origin,5,51155,Pulaski County,VA,216,3.335
+51071,origin,6,51067,Franklin County,VA,135,2.084
+51071,origin,7,51185,Tazewell County,VA,134,2.069
+51071,origin,8,51197,Wythe County,VA,88,1.359
+51073,destination,1,51073,Gloucester County,VA,4072,24.486
+51073,destination,2,51700,Newport News City,VA,3148,18.93
+51073,destination,3,51199,York County,VA,1237,7.438
+51073,destination,4,51095,James City County,VA,1036,6.23
+51073,destination,5,51650,Hampton City,VA,772,4.642
+51073,destination,6,51830,Williamsburg City,VA,533,3.205
+51073,destination,7,51810,Virginia Beach City,VA,486,2.922
+51073,destination,8,51710,Norfolk City,VA,439,2.64
+51073,origin,1,51073,Gloucester County,VA,4072,41.928
+51073,origin,2,51700,Newport News City,VA,736,7.578
+51073,origin,3,51115,Mathews County,VA,466,4.798
+51073,origin,4,51199,York County,VA,429,4.417
+51073,origin,5,51095,James City County,VA,401,4.129
+51073,origin,6,51119,Middlesex County,VA,336,3.46
+51073,origin,7,51650,Hampton City,VA,250,2.574
+51073,origin,8,51810,Virginia Beach City,VA,196,2.018
+51075,destination,1,51087,Henrico County,VA,3093,25.263
+51075,destination,2,51075,Goochland County,VA,1959,16.001
+51075,destination,3,51760,Richmond City,VA,1870,15.274
+51075,destination,4,51041,Chesterfield County,VA,1196,9.769
+51075,destination,5,51085,Hanover County,VA,712,5.816
+51075,destination,6,51059,Fairfax County,VA,470,3.839
+51075,destination,7,51109,Louisa County,VA,198,1.617
+51075,destination,8,51145,Powhatan County,VA,167,1.364
+51075,origin,1,51087,Henrico County,VA,6204,25.099
+51075,origin,2,51041,Chesterfield County,VA,4327,17.505
+51075,origin,3,51760,Richmond City,VA,2185,8.84
+51075,origin,4,51075,Goochland County,VA,1959,7.925
+51075,origin,5,51085,Hanover County,VA,1556,6.295
+51075,origin,6,51059,Fairfax County,VA,834,3.374
+51075,origin,7,51145,Powhatan County,VA,623,2.52
+51075,origin,8,51109,Louisa County,VA,522,2.112
+51077,destination,1,51077,Grayson County,VA,1388,22.584
+51077,destination,2,51640,Galax City,VA,1002,16.303
+51077,destination,3,51035,Carroll County,VA,430,6.996
+51077,destination,4,51197,Wythe County,VA,345,5.613
+51077,destination,5,51173,Smyth County,VA,258,4.198
+51077,destination,6,37009,Ashe County,NC,194,3.157
+51077,destination,7,37005,Alleghany County,NC,192,3.124
+51077,destination,8,51191,Washington County,VA,178,2.896
+51077,origin,1,51077,Grayson County,VA,1388,42.421
+51077,origin,2,51035,Carroll County,VA,405,12.378
+51077,origin,3,51640,Galax City,VA,182,5.562
+51077,origin,4,51197,Wythe County,VA,150,4.584
+51077,origin,5,37005,Alleghany County,NC,105,3.209
+51077,origin,6,51173,Smyth County,VA,60,1.834
+51077,origin,7,37009,Ashe County,NC,50,1.528
+51077,origin,8,37171,Surry County,NC,50,1.528
+51079,destination,1,51003,Albemarle County,VA,2738,29.409
+51079,destination,2,51079,Greene County,VA,1699,18.249
+51079,destination,3,51540,Charlottesville City,VA,1222,13.126
+51079,destination,4,51059,Fairfax County,VA,375,4.028
+51079,destination,5,51137,Orange County,VA,225,2.417
+51079,destination,6,51165,Rockingham County,VA,207,2.223
+51079,destination,7,51087,Henrico County,VA,198,2.127
+51079,destination,8,51113,Madison County,VA,177,1.901
+51079,origin,1,51079,Greene County,VA,1699,38.71
+51079,origin,2,51003,Albemarle County,VA,489,11.141
+51079,origin,3,51137,Orange County,VA,226,5.149
+51079,origin,4,51113,Madison County,VA,188,4.283
+51079,origin,5,51165,Rockingham County,VA,173,3.942
+51079,origin,6,51109,Louisa County,VA,105,2.392
+51079,origin,7,51540,Charlottesville City,VA,92,2.096
+51079,origin,8,51065,Fluvanna County,VA,74,1.686
+51081,destination,1,51595,Emporia City,VA,911,20.49
+51081,destination,2,51081,Greensville County,VA,558,12.551
+51081,destination,3,51041,Chesterfield County,VA,235,5.286
+51081,destination,4,51087,Henrico County,VA,173,3.891
+51081,destination,5,51025,Brunswick County,VA,153,3.441
+51081,destination,6,51760,Richmond City,VA,149,3.351
+51081,destination,7,51730,Petersburg City,VA,116,2.609
+51081,destination,8,51550,Chesapeake City,VA,112,2.519
+51081,origin,1,51081,Greensville County,VA,558,20.993
+51081,origin,2,51595,Emporia City,VA,296,11.136
+51081,origin,3,37083,Halifax County,NC,215,8.089
+51081,origin,4,51025,Brunswick County,VA,214,8.051
+51081,origin,5,51730,Petersburg City,VA,113,4.251
+51081,origin,6,37131,Northampton County,NC,102,3.837
+51081,origin,7,51041,Chesterfield County,VA,84,3.16
+51081,origin,8,51087,Henrico County,VA,77,2.897
+51083,destination,1,51083,Halifax County,VA,6336,41.542
+51083,destination,2,51590,Danville City,VA,856,5.612
+51083,destination,3,51117,Mecklenburg County,VA,651,4.268
+51083,destination,4,37145,Person County,NC,471,3.088
+51083,destination,5,51680,Lynchburg City,VA,471,3.088
+51083,destination,6,51087,Henrico County,VA,447,2.931
+51083,destination,7,51760,Richmond City,VA,447,2.931
+51083,destination,8,51031,Campbell County,VA,412,2.701
+51083,origin,1,51083,Halifax County,VA,6336,53.568
+51083,origin,2,51143,Pittsylvania County,VA,588,4.971
+51083,origin,3,51117,Mecklenburg County,VA,530,4.481
+51083,origin,4,51590,Danville City,VA,413,3.492
+51083,origin,5,51037,Charlotte County,VA,237,2.004
+51083,origin,6,51031,Campbell County,VA,220,1.86
+51083,origin,7,51019,Bedford County,VA,184,1.556
+51083,origin,8,37145,Person County,NC,160,1.353
+51085,destination,1,51087,Henrico County,VA,14608,25.022
+51085,destination,2,51085,Hanover County,VA,14393,24.654
+51085,destination,3,51760,Richmond City,VA,9275,15.887
+51085,destination,4,51041,Chesterfield County,VA,4578,7.842
+51085,destination,5,51059,Fairfax County,VA,2039,3.493
+51085,destination,6,51075,Goochland County,VA,1556,2.665
+51085,destination,7,51177,Spotsylvania County,VA,673,1.153
+51085,destination,8,51107,Loudoun County,VA,466,0.798
+51085,origin,1,51085,Hanover County,VA,14393,22.801
+51085,origin,2,51087,Henrico County,VA,11663,18.476
+51085,origin,3,51041,Chesterfield County,VA,6531,10.346
+51085,origin,4,51760,Richmond City,VA,5193,8.227
+51085,origin,5,51101,King William County,VA,1591,2.52
+51085,origin,6,51033,Caroline County,VA,1539,2.438
+51085,origin,7,51177,Spotsylvania County,VA,965,1.529
+51085,origin,8,51059,Fairfax County,VA,930,1.473
+51087,destination,1,51087,Henrico County,VA,60344,35.555
+51087,destination,2,51760,Richmond City,VA,36976,21.786
+51087,destination,3,51041,Chesterfield County,VA,17617,10.38
+51087,destination,4,51085,Hanover County,VA,11663,6.872
+51087,destination,5,51059,Fairfax County,VA,6488,3.823
+51087,destination,6,51075,Goochland County,VA,6204,3.655
+51087,destination,7,51810,Virginia Beach City,VA,1507,0.888
+51087,destination,8,51107,Loudoun County,VA,1346,0.793
+51087,origin,1,51087,Henrico County,VA,60344,29.493
+51087,origin,2,51041,Chesterfield County,VA,31510,15.4
+51087,origin,3,51760,Richmond City,VA,24478,11.963
+51087,origin,4,51085,Hanover County,VA,14608,7.14
+51087,origin,5,51059,Fairfax County,VA,4177,2.041
+51087,origin,6,51810,Virginia Beach City,VA,3527,1.724
+51087,origin,7,51075,Goochland County,VA,3093,1.512
+51087,origin,8,51153,Prince William County,VA,2997,1.465
+51089,destination,1,51089,Henry County,VA,8012,38.222
+51089,destination,2,51690,Martinsville City,VA,3317,15.824
+51089,destination,3,51067,Franklin County,VA,1208,5.763
+51089,destination,4,51590,Danville City,VA,1052,5.019
+51089,destination,5,37157,Rockingham County,NC,789,3.764
+51089,destination,6,51770,Roanoke City,VA,672,3.206
+51089,destination,7,51141,Patrick County,VA,400,1.908
+51089,destination,8,51143,Pittsylvania County,VA,372,1.775
+51089,origin,1,51089,Henry County,VA,8012,48.221
+51089,origin,2,51690,Martinsville City,VA,1832,11.026
+51089,origin,3,51067,Franklin County,VA,785,4.725
+51089,origin,4,51143,Pittsylvania County,VA,756,4.55
+51089,origin,5,51141,Patrick County,VA,746,4.49
+51089,origin,6,37157,Rockingham County,NC,623,3.75
+51089,origin,7,51590,Danville City,VA,394,2.371
+51089,origin,8,37081,Guilford County,NC,164,0.987
+51091,destination,1,51091,Highland County,VA,319,38.067
+51091,destination,2,51015,Augusta County,VA,63,7.518
+51091,destination,3,51017,Bath County,VA,37,4.415
+51091,destination,4,51790,Staunton City,VA,24,2.864
+51091,destination,5,51165,Rockingham County,VA,23,2.745
+51091,destination,6,51680,Lynchburg City,VA,18,2.148
+51091,destination,7,54071,Pendleton County,WV,18,2.148
+51091,destination,8,51041,Chesterfield County,VA,17,2.029
+51091,origin,1,51091,Highland County,VA,319,54.437
+51091,origin,2,51165,Rockingham County,VA,44,7.509
+51091,origin,3,54071,Pendleton County,WV,23,3.925
+51091,origin,4,51015,Augusta County,VA,22,3.754
+51091,origin,5,51059,Fairfax County,VA,19,3.242
+51091,origin,6,51790,Staunton City,VA,17,2.901
+51091,origin,7,51660,Harrisonburg City,VA,16,2.73
+51091,origin,8,51013,Arlington County,VA,9,1.536
+51093,destination,1,51700,Newport News City,VA,3196,18.124
+51093,destination,2,51093,Isle of Wight County,VA,3130,17.75
+51093,destination,3,51800,Suffolk City,VA,1616,9.164
+51093,destination,4,51710,Norfolk City,VA,1332,7.554
+51093,destination,5,51550,Chesapeake City,VA,1279,7.253
+51093,destination,6,51650,Hampton City,VA,1170,6.635
+51093,destination,7,51810,Virginia Beach City,VA,1136,6.442
+51093,destination,8,51740,Portsmouth City,VA,572,3.244
+51093,origin,1,51093,Isle of Wight County,VA,3130,31.741
+51093,origin,2,51800,Suffolk City,VA,1217,12.342
+51093,origin,3,51700,Newport News City,VA,876,8.883
+51093,origin,4,51650,Hampton City,VA,535,5.425
+51093,origin,5,51175,Southampton County,VA,444,4.503
+51093,origin,6,51550,Chesapeake City,VA,425,4.31
+51093,origin,7,51740,Portsmouth City,VA,328,3.326
+51093,origin,8,51810,Virginia Beach City,VA,269,2.728
+51095,destination,1,51095,James City County,VA,9193,29.048
+51095,destination,2,51830,Williamsburg City,VA,4042,12.772
+51095,destination,3,51700,Newport News City,VA,3724,11.767
+51095,destination,4,51199,York County,VA,2758,8.715
+51095,destination,5,51650,Hampton City,VA,1316,4.158
+51095,destination,6,51710,Norfolk City,VA,1001,3.163
+51095,destination,7,51810,Virginia Beach City,VA,960,3.033
+51095,destination,8,51059,Fairfax County,VA,886,2.8
+51095,origin,1,51095,James City County,VA,9193,31.744
+51095,origin,2,51700,Newport News City,VA,3878,13.391
+51095,origin,3,51199,York County,VA,2459,8.491
+51095,origin,4,51650,Hampton City,VA,1078,3.722
+51095,origin,5,51830,Williamsburg City,VA,1070,3.695
+51095,origin,6,51073,Gloucester County,VA,1036,3.577
+51095,origin,7,51127,New Kent County,VA,913,3.153
+51095,origin,8,51810,Virginia Beach City,VA,705,2.434
+51097,destination,1,51097,King and Queen County,VA,346,9.039
+51097,destination,2,51087,Henrico County,VA,302,7.889
+51097,destination,3,51085,Hanover County,VA,244,6.374
+51097,destination,4,51101,King William County,VA,235,6.139
+51097,destination,5,51760,Richmond City,VA,200,5.225
+51097,destination,6,51041,Chesterfield County,VA,189,4.937
+51097,destination,7,51059,Fairfax County,VA,163,4.258
+51097,destination,8,51095,James City County,VA,162,4.232
+51097,origin,1,51097,King and Queen County,VA,346,27.01
+51097,origin,2,51101,King William County,VA,146,11.397
+51097,origin,3,51057,Essex County,VA,116,9.055
+51097,origin,4,51073,Gloucester County,VA,81,6.323
+51097,origin,5,51119,Middlesex County,VA,57,4.45
+51097,origin,6,51085,Hanover County,VA,46,3.591
+51097,origin,7,51041,Chesterfield County,VA,39,3.044
+51097,origin,8,51095,James City County,VA,38,2.966
+51099,destination,1,51099,King George County,VA,2316,20.94
+51099,destination,2,51059,Fairfax County,VA,1718,15.533
+51099,destination,3,51179,Stafford County,VA,926,8.373
+51099,destination,4,51177,Spotsylvania County,VA,841,7.604
+51099,destination,5,51630,Fredericksburg City,VA,690,6.239
+51099,destination,6,11001,District of Columbia,DC,578,5.226
+51099,destination,7,51153,Prince William County,VA,538,4.864
+51099,destination,8,24017,Charles County,MD,354,3.201
+51099,origin,1,51099,King George County,VA,2316,30.07
+51099,origin,2,51193,Westmoreland County,VA,649,8.426
+51099,origin,3,51177,Spotsylvania County,VA,644,8.361
+51099,origin,4,51179,Stafford County,VA,542,7.037
+51099,origin,5,51153,Prince William County,VA,325,4.22
+51099,origin,6,51059,Fairfax County,VA,309,4.012
+51099,origin,7,51033,Caroline County,VA,228,2.96
+51099,origin,8,24017,Charles County,MD,181,2.35
+51101,destination,1,51087,Henrico County,VA,1639,14.657
+51101,destination,2,51085,Hanover County,VA,1591,14.228
+51101,destination,3,51101,King William County,VA,1311,11.724
+51101,destination,4,51760,Richmond City,VA,1067,9.542
+51101,destination,5,51041,Chesterfield County,VA,645,5.768
+51101,destination,6,51059,Fairfax County,VA,442,3.953
+51101,destination,7,51095,James City County,VA,283,2.531
+51101,destination,8,51700,Newport News City,VA,265,2.37
+51101,origin,1,51101,King William County,VA,1311,29.54
+51101,origin,2,51085,Hanover County,VA,325,7.323
+51101,origin,3,51087,Henrico County,VA,322,7.256
+51101,origin,4,51097,King and Queen County,VA,235,5.295
+51101,origin,5,51041,Chesterfield County,VA,209,4.709
+51101,origin,6,51127,New Kent County,VA,200,4.507
+51101,origin,7,51760,Richmond City,VA,157,3.538
+51101,origin,8,51073,Gloucester County,VA,137,3.087
+51103,destination,1,51103,Lancaster County,VA,1790,31.343
+51103,destination,2,51087,Henrico County,VA,276,4.833
+51103,destination,3,51059,Fairfax County,VA,232,4.062
+51103,destination,4,51133,Northumberland County,VA,218,3.817
+51103,destination,5,51119,Middlesex County,VA,201,3.52
+51103,destination,6,51760,Richmond City,VA,199,3.485
+51103,destination,7,51700,Newport News City,VA,179,3.134
+51103,destination,8,51041,Chesterfield County,VA,157,2.749
+51103,origin,1,51103,Lancaster County,VA,1790,38.02
+51103,origin,2,51133,Northumberland County,VA,651,13.828
+51103,origin,3,51119,Middlesex County,VA,224,4.758
+51103,origin,4,51073,Gloucester County,VA,178,3.781
+51103,origin,5,51159,Richmond County,VA,176,3.738
+51103,origin,6,51059,Fairfax County,VA,98,2.082
+51103,origin,7,51095,James City County,VA,92,1.954
+51103,origin,8,51193,Westmoreland County,VA,87,1.848
+51105,destination,1,51105,Lee County,VA,2623,34.673
+51105,destination,2,51195,Wise County,VA,865,11.434
+51105,destination,3,51169,Scott County,VA,669,8.843
+51105,destination,4,47163,Sullivan County,TN,309,4.085
+51105,destination,5,51191,Washington County,VA,248,3.278
+51105,destination,6,51520,Bristol City,VA,147,1.943
+51105,destination,7,51185,Tazewell County,VA,135,1.785
+51105,destination,8,47179,Washington County,TN,129,1.705
+51105,origin,1,51105,Lee County,VA,2623,64.717
+51105,origin,2,51195,Wise County,VA,320,7.895
+51105,origin,3,51169,Scott County,VA,125,3.084
+51105,origin,4,51191,Washington County,VA,92,2.27
+51105,origin,5,47025,Claiborne County,TN,67,1.653
+51105,origin,6,47163,Sullivan County,TN,65,1.604
+51105,origin,7,51167,Russell County,VA,58,1.431
+51105,origin,8,51051,Dickenson County,VA,46,1.135
+51107,destination,1,51059,Fairfax County,VA,79351,33.365
+51107,destination,2,51107,Loudoun County,VA,74797,31.45
+51107,destination,3,51013,Arlington County,VA,12343,5.19
+51107,destination,4,11001,District of Columbia,DC,11812,4.967
+51107,destination,5,51153,Prince William County,VA,8015,3.37
+51107,destination,6,24031,Montgomery County,MD,6530,2.746
+51107,destination,7,51510,Alexandria City,VA,3626,1.525
+51107,destination,8,24033,Prince George's County,MD,3042,1.279
+51107,origin,1,51107,Loudoun County,VA,74797,37.08
+51107,origin,2,51059,Fairfax County,VA,37310,18.496
+51107,origin,3,51153,Prince William County,VA,15144,7.508
+51107,origin,4,24031,Montgomery County,MD,4933,2.446
+51107,origin,5,51069,Frederick County,VA,4531,2.246
+51107,origin,6,54037,Jefferson County,WV,3857,1.912
+51107,origin,7,24033,Prince George's County,MD,3629,1.799
+51107,origin,8,24021,Frederick County,MD,3324,1.648
+51109,destination,1,51109,Louisa County,VA,3719,23.409
+51109,destination,2,51003,Albemarle County,VA,2187,13.766
+51109,destination,3,51540,Charlottesville City,VA,1210,7.616
+51109,destination,4,51059,Fairfax County,VA,781,4.916
+51109,destination,5,51137,Orange County,VA,609,3.833
+51109,destination,6,51075,Goochland County,VA,522,3.286
+51109,destination,7,51177,Spotsylvania County,VA,511,3.216
+51109,destination,8,51087,Henrico County,VA,406,2.556
+51109,origin,1,51109,Louisa County,VA,3719,34.223
+51109,origin,2,51177,Spotsylvania County,VA,544,5.006
+51109,origin,3,51065,Fluvanna County,VA,525,4.831
+51109,origin,4,51137,Orange County,VA,419,3.856
+51109,origin,5,51003,Albemarle County,VA,395,3.635
+51109,origin,6,51087,Henrico County,VA,344,3.166
+51109,origin,7,51085,Hanover County,VA,277,2.549
+51109,origin,8,51041,Chesterfield County,VA,222,2.043
+51111,destination,1,51111,Lunenburg County,VA,1096,21.898
+51111,destination,2,51135,Nottoway County,VA,474,9.471
+51111,destination,3,51117,Mecklenburg County,VA,413,8.252
+51111,destination,4,51760,Richmond City,VA,273,5.455
+51111,destination,5,51041,Chesterfield County,VA,243,4.855
+51111,destination,6,51087,Henrico County,VA,225,4.496
+51111,destination,7,51147,Prince Edward County,VA,194,3.876
+51111,destination,8,51037,Charlotte County,VA,152,3.037
+51111,origin,1,51111,Lunenburg County,VA,1096,46.109
+51111,origin,2,51117,Mecklenburg County,VA,228,9.592
+51111,origin,3,51135,Nottoway County,VA,149,6.268
+51111,origin,4,51037,Charlotte County,VA,116,4.88
+51111,origin,5,51147,Prince Edward County,VA,105,4.417
+51111,origin,6,51025,Brunswick County,VA,87,3.66
+51111,origin,7,51041,Chesterfield County,VA,58,2.44
+51111,origin,8,51087,Henrico County,VA,30,1.262
+51113,destination,1,51113,Madison County,VA,1421,21.963
+51113,destination,2,51047,Culpeper County,VA,810,12.519
+51113,destination,3,51003,Albemarle County,VA,571,8.825
+51113,destination,4,51137,Orange County,VA,466,7.202
+51113,destination,5,51059,Fairfax County,VA,284,4.389
+51113,destination,6,51540,Charlottesville City,VA,266,4.111
+51113,destination,7,51153,Prince William County,VA,204,3.153
+51113,destination,8,51079,Greene County,VA,188,2.906
+51113,origin,1,51113,Madison County,VA,1421,46.032
+51113,origin,2,51047,Culpeper County,VA,255,8.26
+51113,origin,3,51137,Orange County,VA,244,7.904
+51113,origin,4,51079,Greene County,VA,177,5.734
+51113,origin,5,51003,Albemarle County,VA,154,4.989
+51113,origin,6,51109,Louisa County,VA,70,2.268
+51113,origin,7,51107,Loudoun County,VA,56,1.814
+51113,origin,8,51177,Spotsylvania County,VA,51,1.652
+51115,destination,1,51115,Mathews County,VA,669,20.667
+51115,destination,2,51073,Gloucester County,VA,466,14.396
+51115,destination,3,51700,Newport News City,VA,391,12.079
+51115,destination,4,51119,Middlesex County,VA,169,5.221
+51115,destination,5,51199,York County,VA,145,4.479
+51115,destination,6,51095,James City County,VA,119,3.676
+51115,destination,7,51650,Hampton City,VA,109,3.367
+51115,destination,8,51059,Fairfax County,VA,101,3.12
+51115,origin,1,51115,Mathews County,VA,669,44.689
+51115,origin,2,51073,Gloucester County,VA,282,18.838
+51115,origin,3,51119,Middlesex County,VA,87,5.812
+51115,origin,4,51103,Lancaster County,VA,46,3.073
+51115,origin,5,51700,Newport News City,VA,35,2.338
+51115,origin,6,51199,York County,VA,30,2.004
+51115,origin,7,51133,Northumberland County,VA,29,1.937
+51115,origin,8,51095,James City County,VA,24,1.603
+51117,destination,1,51117,Mecklenburg County,VA,4998,36.238
+51117,destination,2,51760,Richmond City,VA,768,5.568
+51117,destination,3,51087,Henrico County,VA,694,5.032
+51117,destination,4,51083,Halifax County,VA,530,3.843
+51117,destination,5,51041,Chesterfield County,VA,501,3.633
+51117,destination,6,51025,Brunswick County,VA,489,3.546
+51117,destination,7,51700,Newport News City,VA,314,2.277
+51117,destination,8,51550,Chesapeake City,VA,288,2.088
+51117,origin,1,51117,Mecklenburg County,VA,4998,45.055
+51117,origin,2,51025,Brunswick County,VA,703,6.337
+51117,origin,3,51083,Halifax County,VA,651,5.869
+51117,origin,4,51111,Lunenburg County,VA,413,3.723
+51117,origin,5,51037,Charlotte County,VA,260,2.344
+51117,origin,6,51041,Chesterfield County,VA,226,2.037
+51117,origin,7,51087,Henrico County,VA,147,1.325
+51117,origin,8,37077,Granville County,NC,140,1.262
+51119,destination,1,51119,Middlesex County,VA,1074,18.989
+51119,destination,2,51700,Newport News City,VA,369,6.524
+51119,destination,3,51073,Gloucester County,VA,336,5.941
+51119,destination,4,51087,Henrico County,VA,276,4.88
+51119,destination,5,51760,Richmond City,VA,229,4.049
+51119,destination,6,51103,Lancaster County,VA,224,3.96
+51119,destination,7,51059,Fairfax County,VA,216,3.819
+51119,destination,8,51041,Chesterfield County,VA,166,2.935
+51119,origin,1,51119,Middlesex County,VA,1074,34.247
+51119,origin,2,51073,Gloucester County,VA,413,13.17
+51119,origin,3,51103,Lancaster County,VA,201,6.409
+51119,origin,4,51115,Mathews County,VA,169,5.389
+51119,origin,5,51133,Northumberland County,VA,100,3.189
+51119,origin,6,51057,Essex County,VA,97,3.093
+51119,origin,7,51097,King and Queen County,VA,76,2.423
+51119,origin,8,51101,King William County,VA,69,2.2
+51121,destination,1,51121,Montgomery County,VA,19581,56.087
+51121,destination,2,51770,Roanoke City,VA,2152,6.164
+51121,destination,3,51155,Pulaski County,VA,1641,4.7
+51121,destination,4,51161,Roanoke County,VA,1440,4.125
+51121,destination,5,51750,Radford City,VA,1265,3.623
+51121,destination,6,51775,Salem City,VA,1099,3.148
+51121,destination,7,51071,Giles County,VA,418,1.197
+51121,destination,8,51059,Fairfax County,VA,392,1.123
+51121,origin,1,51121,Montgomery County,VA,19581,45.024
+51121,origin,2,51155,Pulaski County,VA,3296,7.579
+51121,origin,3,51071,Giles County,VA,2131,4.9
+51121,origin,4,51750,Radford City,VA,1873,4.307
+51121,origin,5,51161,Roanoke County,VA,1782,4.097
+51121,origin,6,51063,Floyd County,VA,1375,3.162
+51121,origin,7,51770,Roanoke City,VA,1170,2.69
+51121,origin,8,51197,Wythe County,VA,664,1.527
+51125,destination,1,51125,Nelson County,VA,1627,25.225
+51125,destination,2,51003,Albemarle County,VA,1160,17.984
+51125,destination,3,51540,Charlottesville City,VA,578,8.961
+51125,destination,4,51015,Augusta County,VA,243,3.767
+51125,destination,5,51680,Lynchburg City,VA,243,3.767
+51125,destination,6,51009,Amherst County,VA,237,3.674
+51125,destination,7,51820,Waynesboro City,VA,170,2.636
+51125,destination,8,51059,Fairfax County,VA,125,1.938
+51125,origin,1,51125,Nelson County,VA,1627,43.41
+51125,origin,2,51009,Amherst County,VA,387,10.326
+51125,origin,3,51003,Albemarle County,VA,302,8.058
+51125,origin,4,51015,Augusta County,VA,198,5.283
+51125,origin,5,51820,Waynesboro City,VA,120,3.202
+51125,origin,6,51680,Lynchburg City,VA,112,2.988
+51125,origin,7,51540,Charlottesville City,VA,79,2.108
+51125,origin,8,51031,Campbell County,VA,71,1.894
+51127,destination,1,51087,Henrico County,VA,2028,17.176
+51127,destination,2,51760,Richmond City,VA,1752,14.839
+51127,destination,3,51127,New Kent County,VA,1550,13.128
+51127,destination,4,51041,Chesterfield County,VA,952,8.063
+51127,destination,5,51095,James City County,VA,913,7.733
+51127,destination,6,51085,Hanover County,VA,791,6.699
+51127,destination,7,51199,York County,VA,306,2.592
+51127,destination,8,51059,Fairfax County,VA,229,1.94
+51127,origin,1,51127,New Kent County,VA,1550,27.25
+51127,origin,2,51087,Henrico County,VA,582,10.232
+51127,origin,3,51041,Chesterfield County,VA,339,5.96
+51127,origin,4,51095,James City County,VA,321,5.643
+51127,origin,5,51085,Hanover County,VA,236,4.149
+51127,origin,6,51760,Richmond City,VA,223,3.921
+51127,origin,7,51036,Charles City County,VA,170,2.989
+51127,origin,8,51101,King William County,VA,137,2.409
+51131,destination,1,51131,Northampton County,VA,1921,35.574
+51131,destination,2,51001,Accomack County,VA,635,11.759
+51131,destination,3,51810,Virginia Beach City,VA,315,5.833
+51131,destination,4,51710,Norfolk City,VA,212,3.926
+51131,destination,5,51550,Chesapeake City,VA,179,3.315
+51131,destination,6,51059,Fairfax County,VA,174,3.222
+51131,destination,7,51700,Newport News City,VA,140,2.593
+51131,destination,8,51087,Henrico County,VA,132,2.444
+51131,origin,1,51131,Northampton County,VA,1921,45.36
+51131,origin,2,51001,Accomack County,VA,912,21.535
+51131,origin,3,51810,Virginia Beach City,VA,239,5.643
+51131,origin,4,51550,Chesapeake City,VA,84,1.983
+51131,origin,5,51710,Norfolk City,VA,68,1.606
+51131,origin,6,51800,Suffolk City,VA,44,1.039
+51131,origin,7,51041,Chesterfield County,VA,42,0.992
+51131,origin,8,51740,Portsmouth City,VA,37,0.874
+51133,destination,1,51133,Northumberland County,VA,1126,18.676
+51133,destination,2,51103,Lancaster County,VA,651,10.798
+51133,destination,3,51059,Fairfax County,VA,337,5.59
+51133,destination,4,51159,Richmond County,VA,282,4.677
+51133,destination,5,51087,Henrico County,VA,281,4.661
+51133,destination,6,51760,Richmond City,VA,214,3.55
+51133,destination,7,51041,Chesterfield County,VA,181,3.002
+51133,destination,8,51700,Newport News City,VA,157,2.604
+51133,origin,1,51133,Northumberland County,VA,1126,46.414
+51133,origin,2,51103,Lancaster County,VA,218,8.986
+51133,origin,3,51159,Richmond County,VA,212,8.739
+51133,origin,4,51193,Westmoreland County,VA,177,7.296
+51133,origin,5,51057,Essex County,VA,54,2.226
+51133,origin,6,51153,Prince William County,VA,44,1.814
+51133,origin,7,24037,St. Mary's County,MD,32,1.319
+51133,origin,8,24009,Calvert County,MD,30,1.237
+51135,destination,1,51135,Nottoway County,VA,1803,27.773
+51135,destination,2,51041,Chesterfield County,VA,621,9.566
+51135,destination,3,51087,Henrico County,VA,436,6.716
+51135,destination,4,51760,Richmond City,VA,417,6.423
+51135,destination,5,51147,Prince Edward County,VA,366,5.638
+51135,destination,6,51007,Amelia County,VA,167,2.572
+51135,destination,7,51111,Lunenburg County,VA,149,2.295
+51135,destination,8,51053,Dinwiddie County,VA,135,2.079
+51135,origin,1,51135,Nottoway County,VA,1803,31.883
+51135,origin,2,51147,Prince Edward County,VA,521,9.213
+51135,origin,3,51111,Lunenburg County,VA,474,8.382
+51135,origin,4,51041,Chesterfield County,VA,414,7.321
+51135,origin,5,51007,Amelia County,VA,243,4.297
+51135,origin,6,51025,Brunswick County,VA,205,3.625
+51135,origin,7,51053,Dinwiddie County,VA,175,3.095
+51135,origin,8,51117,Mecklenburg County,VA,151,2.67
+51137,destination,1,51137,Orange County,VA,3589,21.715
+51137,destination,2,51047,Culpeper County,VA,1252,7.575
+51137,destination,3,51177,Spotsylvania County,VA,1205,7.291
+51137,destination,4,51003,Albemarle County,VA,1198,7.248
+51137,destination,5,51059,Fairfax County,VA,943,5.705
+51137,destination,6,51153,Prince William County,VA,723,4.374
+51137,destination,7,51179,Stafford County,VA,661,3.999
+51137,destination,8,51630,Fredericksburg City,VA,594,3.594
+51137,origin,1,51137,Orange County,VA,3589,38.455
+51137,origin,2,51177,Spotsylvania County,VA,695,7.447
+51137,origin,3,51109,Louisa County,VA,609,6.525
+51137,origin,4,51047,Culpeper County,VA,580,6.215
+51137,origin,5,51113,Madison County,VA,466,4.993
+51137,origin,6,51003,Albemarle County,VA,410,4.393
+51137,origin,7,51079,Greene County,VA,225,2.411
+51137,origin,8,51107,Loudoun County,VA,167,1.789
+51139,destination,1,51139,Page County,VA,3347,29.525
+51139,destination,2,51165,Rockingham County,VA,1284,11.327
+51139,destination,3,51660,Harrisonburg City,VA,807,7.119
+51139,destination,4,51059,Fairfax County,VA,522,4.605
+51139,destination,5,51187,Warren County,VA,496,4.375
+51139,destination,6,51171,Shenandoah County,VA,476,4.199
+51139,destination,7,51153,Prince William County,VA,332,2.929
+51139,destination,8,51087,Henrico County,VA,278,2.452
+51139,origin,1,51139,Page County,VA,3347,61.099
+51139,origin,2,51165,Rockingham County,VA,466,8.507
+51139,origin,3,51171,Shenandoah County,VA,185,3.377
+51139,origin,4,51069,Frederick County,VA,134,2.446
+51139,origin,5,51660,Harrisonburg City,VA,104,1.899
+51139,origin,6,51107,Loudoun County,VA,85,1.552
+51139,origin,7,51187,Warren County,VA,84,1.533
+51139,origin,8,51015,Augusta County,VA,73,1.333
+51141,destination,1,51141,Patrick County,VA,2292,34.711
+51141,destination,2,51089,Henry County,VA,746,11.298
+51141,destination,3,37171,Surry County,NC,455,6.891
+51141,destination,4,51690,Martinsville City,VA,373,5.649
+51141,destination,5,51770,Roanoke City,VA,214,3.241
+51141,destination,6,51067,Franklin County,VA,143,2.166
+51141,destination,7,51590,Danville City,VA,140,2.12
+51141,destination,8,51121,Montgomery County,VA,136,2.06
+51141,origin,1,51141,Patrick County,VA,2292,54.61
+51141,origin,2,51089,Henry County,VA,400,9.531
+51141,origin,3,51035,Carroll County,VA,271,6.457
+51141,origin,4,37171,Surry County,NC,161,3.836
+51141,origin,5,51063,Floyd County,VA,154,3.669
+51141,origin,6,37169,Stokes County,NC,153,3.645
+51141,origin,7,51690,Martinsville City,VA,71,1.692
+51141,origin,8,51067,Franklin County,VA,62,1.477
+51143,destination,1,51590,Danville City,VA,7425,28.777
+51143,destination,2,51143,Pittsylvania County,VA,6729,26.079
+51143,destination,3,51031,Campbell County,VA,1698,6.581
+51143,destination,4,51089,Henry County,VA,756,2.93
+51143,destination,5,51680,Lynchburg City,VA,664,2.573
+51143,destination,6,51083,Halifax County,VA,588,2.279
+51143,destination,7,51690,Martinsville City,VA,553,2.143
+51143,destination,8,51770,Roanoke City,VA,424,1.643
+51143,origin,1,51143,Pittsylvania County,VA,6729,53.244
+51143,origin,2,51590,Danville City,VA,1870,14.797
+51143,origin,3,51083,Halifax County,VA,403,3.189
+51143,origin,4,51031,Campbell County,VA,391,3.094
+51143,origin,5,51089,Henry County,VA,372,2.944
+51143,origin,6,51019,Bedford County,VA,215,1.701
+51143,origin,7,37033,Caswell County,NC,204,1.614
+51143,origin,8,51067,Franklin County,VA,185,1.464
+51145,destination,1,51041,Chesterfield County,VA,3392,21.797
+51145,destination,2,51087,Henrico County,VA,2533,16.277
+51145,destination,3,51145,Powhatan County,VA,2451,15.75
+51145,destination,4,51760,Richmond City,VA,2123,13.642
+51145,destination,5,51075,Goochland County,VA,623,4.003
+51145,destination,6,51059,Fairfax County,VA,594,3.817
+51145,destination,7,51085,Hanover County,VA,589,3.785
+51145,destination,8,51013,Arlington County,VA,131,0.842
+51145,origin,1,51145,Powhatan County,VA,2451,29.144
+51145,origin,2,51041,Chesterfield County,VA,1766,20.999
+51145,origin,3,51087,Henrico County,VA,748,8.894
+51145,origin,4,51760,Richmond City,VA,411,4.887
+51145,origin,5,51049,Cumberland County,VA,311,3.698
+51145,origin,6,51007,Amelia County,VA,275,3.27
+51145,origin,7,51085,Hanover County,VA,219,2.604
+51145,origin,8,51075,Goochland County,VA,167,1.986
+51147,destination,1,51147,Prince Edward County,VA,2691,30.97
+51147,destination,2,51135,Nottoway County,VA,521,5.996
+51147,destination,3,51041,Chesterfield County,VA,469,5.398
+51147,destination,4,51680,Lynchburg City,VA,365,4.201
+51147,destination,5,51760,Richmond City,VA,354,4.074
+51147,destination,6,51087,Henrico County,VA,348,4.005
+51147,destination,7,51029,Buckingham County,VA,262,3.015
+51147,destination,8,51037,Charlotte County,VA,179,2.06
+51147,origin,1,51147,Prince Edward County,VA,2691,32.496
+51147,origin,2,51049,Cumberland County,VA,541,6.533
+51147,origin,3,51037,Charlotte County,VA,401,4.842
+51147,origin,4,51029,Buckingham County,VA,384,4.637
+51147,origin,5,51135,Nottoway County,VA,366,4.42
+51147,origin,6,51041,Chesterfield County,VA,223,2.693
+51147,origin,7,51011,Appomattox County,VA,210,2.536
+51147,origin,8,51111,Lunenburg County,VA,194,2.343
+51149,destination,1,51041,Chesterfield County,VA,2678,16.997
+51149,destination,2,51149,Prince George County,VA,2059,13.068
+51149,destination,3,51760,Richmond City,VA,1408,8.936
+51149,destination,4,51087,Henrico County,VA,1347,8.549
+51149,destination,5,51670,Hopewell City,VA,1020,6.474
+51149,destination,6,51730,Petersburg City,VA,925,5.871
+51149,destination,7,51570,Colonial Heights City,VA,549,3.484
+51149,destination,8,51059,Fairfax County,VA,453,2.875
+51149,origin,1,51149,Prince George County,VA,2059,18.382
+51149,origin,2,51041,Chesterfield County,VA,1784,15.927
+51149,origin,3,51730,Petersburg City,VA,1127,10.062
+51149,origin,4,51670,Hopewell City,VA,776,6.928
+51149,origin,5,51053,Dinwiddie County,VA,688,6.142
+51149,origin,6,51087,Henrico County,VA,426,3.803
+51149,origin,7,51570,Colonial Heights City,VA,361,3.223
+51149,origin,8,51183,Sussex County,VA,256,2.286
+51153,destination,1,51059,Fairfax County,VA,74136,32.505
+51153,destination,2,51153,Prince William County,VA,55350,24.268
+51153,destination,3,51107,Loudoun County,VA,15144,6.64
+51153,destination,4,11001,District of Columbia,DC,13048,5.721
+51153,destination,5,51013,Arlington County,VA,10796,4.733
+51153,destination,6,51510,Alexandria City,VA,7075,3.102
+51153,destination,7,51683,Manassas City,VA,6944,3.045
+51153,destination,8,51600,Fairfax City,VA,3349,1.468
+51153,origin,1,51153,Prince William County,VA,55350,38.572
+51153,origin,2,51059,Fairfax County,VA,19176,13.363
+51153,origin,3,51107,Loudoun County,VA,8015,5.585
+51153,origin,4,51179,Stafford County,VA,7689,5.358
+51153,origin,5,51061,Fauquier County,VA,5417,3.775
+51153,origin,6,51177,Spotsylvania County,VA,4421,3.081
+51153,origin,7,51683,Manassas City,VA,4276,2.98
+51153,origin,8,51047,Culpeper County,VA,2261,1.576
+51155,destination,1,51155,Pulaski County,VA,5295,37.018
+51155,destination,2,51121,Montgomery County,VA,3296,23.043
+51155,destination,3,51750,Radford City,VA,1045,7.306
+51155,destination,4,51770,Roanoke City,VA,636,4.446
+51155,destination,5,51197,Wythe County,VA,396,2.768
+51155,destination,6,51161,Roanoke County,VA,383,2.678
+51155,destination,7,51775,Salem City,VA,303,2.118
+51155,destination,8,51071,Giles County,VA,216,1.51
+51155,origin,1,51155,Pulaski County,VA,5295,35.736
+51155,origin,2,51121,Montgomery County,VA,1641,11.075
+51155,origin,3,51197,Wythe County,VA,1288,8.693
+51155,origin,4,51035,Carroll County,VA,717,4.839
+51155,origin,5,51071,Giles County,VA,679,4.583
+51155,origin,6,51750,Radford City,VA,672,4.535
+51155,origin,7,51063,Floyd County,VA,307,2.072
+51155,origin,8,54055,Mercer County,WV,263,1.775
+51157,destination,1,51157,Rappahannock County,VA,569,19.567
+51157,destination,2,51061,Fauquier County,VA,379,13.033
+51157,destination,3,51059,Fairfax County,VA,195,6.706
+51157,destination,4,51153,Prince William County,VA,194,6.671
+51157,destination,5,51047,Culpeper County,VA,177,6.087
+51157,destination,6,51187,Warren County,VA,156,5.365
+51157,destination,7,51107,Loudoun County,VA,131,4.505
+51157,destination,8,51087,Henrico County,VA,79,2.717
+51157,origin,1,51157,Rappahannock County,VA,569,36.058
+51157,origin,2,51047,Culpeper County,VA,191,12.104
+51157,origin,3,51187,Warren County,VA,163,10.33
+51157,origin,4,51061,Fauquier County,VA,103,6.527
+51157,origin,5,51139,Page County,VA,57,3.612
+51157,origin,6,51107,Loudoun County,VA,55,3.485
+51157,origin,7,51113,Madison County,VA,39,2.471
+51157,origin,8,51153,Prince William County,VA,37,2.345
+51159,destination,1,51159,Richmond County,VA,800,19.851
+51159,destination,2,51057,Essex County,VA,233,5.782
+51159,destination,3,51193,Westmoreland County,VA,221,5.484
+51159,destination,4,51133,Northumberland County,VA,212,5.261
+51159,destination,5,51760,Richmond City,VA,178,4.417
+51159,destination,6,51103,Lancaster County,VA,176,4.367
+51159,destination,7,51059,Fairfax County,VA,169,4.194
+51159,destination,8,51087,Henrico County,VA,167,4.144
+51159,origin,1,51159,Richmond County,VA,800,28.986
+51159,origin,2,51193,Westmoreland County,VA,324,11.739
+51159,origin,3,51133,Northumberland County,VA,282,10.217
+51159,origin,4,51057,Essex County,VA,246,8.913
+51159,origin,5,51103,Lancaster County,VA,113,4.094
+51159,origin,6,51087,Henrico County,VA,60,2.174
+51159,origin,7,51041,Chesterfield County,VA,59,2.138
+51159,origin,8,51085,Hanover County,VA,58,2.101
+51161,destination,1,51770,Roanoke City,VA,15830,33.927
+51161,destination,2,51161,Roanoke County,VA,11116,23.824
+51161,destination,3,51775,Salem City,VA,5259,11.271
+51161,destination,4,51023,Botetourt County,VA,1829,3.92
+51161,destination,5,51121,Montgomery County,VA,1782,3.819
+51161,destination,6,51067,Franklin County,VA,838,1.796
+51161,destination,7,51680,Lynchburg City,VA,705,1.511
+51161,destination,8,51059,Fairfax County,VA,644,1.38
+51161,origin,1,51161,Roanoke County,VA,11116,28.97
+51161,origin,2,51770,Roanoke City,VA,7613,19.841
+51161,origin,3,51019,Bedford County,VA,2328,6.067
+51161,origin,4,51023,Botetourt County,VA,2200,5.733
+51161,origin,5,51775,Salem City,VA,1895,4.939
+51161,origin,6,51067,Franklin County,VA,1886,4.915
+51161,origin,7,51121,Montgomery County,VA,1440,3.753
+51161,origin,8,51680,Lynchburg City,VA,471,1.227
+51163,destination,1,51678,Lexington City,VA,2200,22.274
+51163,destination,2,51163,Rockbridge County,VA,2123,21.494
+51163,destination,3,51015,Augusta County,VA,631,6.389
+51163,destination,4,51530,Buena Vista City,VA,519,5.255
+51163,destination,5,51770,Roanoke City,VA,341,3.452
+51163,destination,6,51790,Staunton City,VA,196,1.984
+51163,destination,7,51680,Lynchburg City,VA,185,1.873
+51163,destination,8,51161,Roanoke County,VA,184,1.863
+51163,origin,1,51163,Rockbridge County,VA,2123,38.321
+51163,origin,2,51530,Buena Vista City,VA,546,9.856
+51163,origin,3,51015,Augusta County,VA,331,5.975
+51163,origin,4,51678,Lexington City,VA,242,4.368
+51163,origin,5,51023,Botetourt County,VA,159,2.87
+51163,origin,6,51005,Alleghany County,VA,154,2.78
+51163,origin,7,51019,Bedford County,VA,129,2.329
+51163,origin,8,51790,Staunton City,VA,115,2.076
+51165,destination,1,51165,Rockingham County,VA,13746,30.519
+51165,destination,2,51660,Harrisonburg City,VA,12575,27.919
+51165,destination,3,51015,Augusta County,VA,2197,4.878
+51165,destination,4,51059,Fairfax County,VA,1566,3.477
+51165,destination,5,51003,Albemarle County,VA,1125,2.498
+51165,destination,6,51171,Shenandoah County,VA,1106,2.456
+51165,destination,7,51087,Henrico County,VA,917,2.036
+51165,destination,8,51790,Staunton City,VA,723,1.605
+51165,origin,1,51165,Rockingham County,VA,13746,42.951
+51165,origin,2,51660,Harrisonburg City,VA,4639,14.495
+51165,origin,3,51015,Augusta County,VA,2910,9.093
+51165,origin,4,51139,Page County,VA,1284,4.012
+51165,origin,5,51171,Shenandoah County,VA,634,1.981
+51165,origin,6,51790,Staunton City,VA,563,1.759
+51165,origin,7,51003,Albemarle County,VA,541,1.69
+51165,origin,8,51820,Waynesboro City,VA,417,1.303
+51167,destination,1,51167,Russell County,VA,2871,29.365
+51167,destination,2,51191,Washington County,VA,1381,14.125
+51167,destination,3,51185,Tazewell County,VA,1150,11.762
+51167,destination,4,51195,Wise County,VA,509,5.206
+51167,destination,5,51027,Buchanan County,VA,406,4.153
+51167,destination,6,51520,Bristol City,VA,367,3.754
+51167,destination,7,47163,Sullivan County,TN,304,3.109
+51167,destination,8,51173,Smyth County,VA,242,2.475
+51167,origin,1,51167,Russell County,VA,2871,43.946
+51167,origin,2,51191,Washington County,VA,663,10.148
+51167,origin,3,51185,Tazewell County,VA,496,7.592
+51167,origin,4,51195,Wise County,VA,293,4.485
+51167,origin,5,51027,Buchanan County,VA,275,4.209
+51167,origin,6,51051,Dickenson County,VA,181,2.771
+51167,origin,7,47163,Sullivan County,TN,150,2.296
+51167,origin,8,51173,Smyth County,VA,141,2.158
+51169,destination,1,47163,Sullivan County,TN,2301,28.254
+51169,destination,2,51169,Scott County,VA,2019,24.791
+51169,destination,3,47179,Washington County,TN,488,5.992
+51169,destination,4,51195,Wise County,VA,404,4.961
+51169,destination,5,51191,Washington County,VA,264,3.242
+51169,destination,6,47073,Hawkins County,TN,237,2.91
+51169,destination,7,51520,Bristol City,VA,202,2.48
+51169,destination,8,51105,Lee County,VA,125,1.535
+51169,origin,1,51169,Scott County,VA,2019,39.434
+51169,origin,2,51105,Lee County,VA,669,13.066
+51169,origin,3,47163,Sullivan County,TN,528,10.312
+51169,origin,4,51195,Wise County,VA,485,9.473
+51169,origin,5,51191,Washington County,VA,184,3.594
+51169,origin,6,47073,Hawkins County,TN,169,3.301
+51169,origin,7,51167,Russell County,VA,125,2.441
+51169,origin,8,47179,Washington County,TN,96,1.875
+51171,destination,1,51171,Shenandoah County,VA,6711,33.411
+51171,destination,2,51069,Frederick County,VA,1762,8.772
+51171,destination,3,51059,Fairfax County,VA,1686,8.394
+51171,destination,4,51840,Winchester City,VA,1473,7.333
+51171,destination,5,51187,Warren County,VA,1062,5.287
+51171,destination,6,51107,Loudoun County,VA,1031,5.133
+51171,destination,7,51165,Rockingham County,VA,634,3.156
+51171,destination,8,51153,Prince William County,VA,617,3.072
+51171,origin,1,51171,Shenandoah County,VA,6711,50.864
+51171,origin,2,51165,Rockingham County,VA,1106,8.383
+51171,origin,3,51069,Frederick County,VA,715,5.419
+51171,origin,4,51139,Page County,VA,476,3.608
+51171,origin,5,51187,Warren County,VA,415,3.145
+51171,origin,6,51660,Harrisonburg City,VA,318,2.41
+51171,origin,7,51107,Loudoun County,VA,234,1.774
+51171,origin,8,54003,Berkeley County,WV,207,1.569
+51173,destination,1,51173,Smyth County,VA,5665,47.653
+51173,destination,2,51191,Washington County,VA,1768,14.872
+51173,destination,3,51197,Wythe County,VA,804,6.763
+51173,destination,4,51185,Tazewell County,VA,303,2.549
+51173,destination,5,51520,Bristol City,VA,297,2.498
+51173,destination,6,47163,Sullivan County,TN,229,1.926
+51173,destination,7,51167,Russell County,VA,141,1.186
+51173,destination,8,47179,Washington County,TN,136,1.144
+51173,origin,1,51173,Smyth County,VA,5665,50.195
+51173,origin,2,51191,Washington County,VA,1535,13.601
+51173,origin,3,51197,Wythe County,VA,659,5.839
+51173,origin,4,51077,Grayson County,VA,258,2.286
+51173,origin,5,51185,Tazewell County,VA,253,2.242
+51173,origin,6,51167,Russell County,VA,242,2.144
+51173,origin,7,47163,Sullivan County,TN,180,1.595
+51173,origin,8,51520,Bristol City,VA,179,1.586
+51175,destination,1,51175,Southampton County,VA,1621,21.38
+51175,destination,2,51620,Franklin City,VA,724,9.549
+51175,destination,3,51800,Suffolk City,VA,558,7.36
+51175,destination,4,51093,Isle of Wight County,VA,444,5.856
+51175,destination,5,51087,Henrico County,VA,352,4.643
+51175,destination,6,51041,Chesterfield County,VA,305,4.023
+51175,destination,7,51760,Richmond City,VA,296,3.904
+51175,destination,8,51183,Sussex County,VA,213,2.809
+51175,origin,1,51175,Southampton County,VA,1621,41.714
+51175,origin,2,51620,Franklin City,VA,353,9.084
+51175,origin,3,51800,Suffolk City,VA,274,7.051
+51175,origin,4,51093,Isle of Wight County,VA,191,4.915
+51175,origin,5,37091,Hertford County,NC,116,2.985
+51175,origin,6,37131,Northampton County,NC,83,2.136
+51175,origin,7,51081,Greensville County,VA,77,1.981
+51175,origin,8,51183,Sussex County,VA,66,1.698
+51177,destination,1,51177,Spotsylvania County,VA,16409,25.669
+51177,destination,2,51059,Fairfax County,VA,8356,13.072
+51177,destination,3,51630,Fredericksburg City,VA,6794,10.628
+51177,destination,4,51179,Stafford County,VA,6681,10.451
+51177,destination,5,51153,Prince William County,VA,4421,6.916
+51177,destination,6,51107,Loudoun County,VA,1763,2.758
+51177,destination,7,11001,District of Columbia,DC,1681,2.63
+51177,destination,8,51013,Arlington County,VA,1191,1.863
+51177,origin,1,51177,Spotsylvania County,VA,16409,39.758
+51177,origin,2,51179,Stafford County,VA,4367,10.581
+51177,origin,3,51033,Caroline County,VA,1876,4.545
+51177,origin,4,51630,Fredericksburg City,VA,1705,4.131
+51177,origin,5,51153,Prince William County,VA,1282,3.106
+51177,origin,6,51137,Orange County,VA,1205,2.92
+51177,origin,7,51059,Fairfax County,VA,1203,2.915
+51177,origin,8,51107,Loudoun County,VA,1015,2.459
+51179,destination,1,51179,Stafford County,VA,13189,20.459
+51179,destination,2,51059,Fairfax County,VA,12468,19.341
+51179,destination,3,51153,Prince William County,VA,7689,11.927
+51179,destination,4,51177,Spotsylvania County,VA,4367,6.774
+51179,destination,5,51630,Fredericksburg City,VA,4249,6.591
+51179,destination,6,11001,District of Columbia,DC,3373,5.232
+51179,destination,7,51107,Loudoun County,VA,2077,3.222
+51179,destination,8,51013,Arlington County,VA,1938,3.006
+51179,origin,1,51179,Stafford County,VA,13189,31.922
+51179,origin,2,51177,Spotsylvania County,VA,6681,16.17
+51179,origin,3,51153,Prince William County,VA,3299,7.985
+51179,origin,4,51059,Fairfax County,VA,1805,4.369
+51179,origin,5,51630,Fredericksburg City,VA,1608,3.892
+51179,origin,6,51107,Loudoun County,VA,1191,2.883
+51179,origin,7,51033,Caroline County,VA,939,2.273
+51179,origin,8,51099,King George County,VA,926,2.241
+51181,destination,1,51181,Surry County,VA,595,20.51
+51181,destination,2,51093,Isle of Wight County,VA,210,7.239
+51181,destination,3,51087,Henrico County,VA,184,6.343
+51181,destination,4,51183,Sussex County,VA,175,6.032
+51181,destination,5,51041,Chesterfield County,VA,167,5.757
+51181,destination,6,51095,James City County,VA,157,5.412
+51181,destination,7,51760,Richmond City,VA,137,4.723
+51181,destination,8,51800,Suffolk City,VA,84,2.896
+51181,origin,1,51181,Surry County,VA,595,25.233
+51181,origin,2,51093,Isle of Wight County,VA,263,11.154
+51181,origin,3,51041,Chesterfield County,VA,100,4.241
+51181,origin,4,51700,Newport News City,VA,96,4.071
+51181,origin,5,51095,James City County,VA,75,3.181
+51181,origin,6,51800,Suffolk City,VA,70,2.969
+51181,origin,7,51810,Virginia Beach City,VA,62,2.629
+51181,origin,8,51183,Sussex County,VA,60,2.545
+51183,destination,1,51183,Sussex County,VA,798,17.6
+51183,destination,2,51041,Chesterfield County,VA,429,9.462
+51183,destination,3,51760,Richmond City,VA,288,6.352
+51183,destination,4,51087,Henrico County,VA,284,6.264
+51183,destination,5,51149,Prince George County,VA,256,5.646
+51183,destination,6,51730,Petersburg City,VA,166,3.661
+51183,destination,7,51053,Dinwiddie County,VA,125,2.757
+51183,destination,8,51085,Hanover County,VA,119,2.625
+51183,origin,1,51183,Sussex County,VA,798,25.742
+51183,origin,2,51175,Southampton County,VA,213,6.871
+51183,origin,3,51041,Chesterfield County,VA,197,6.355
+51183,origin,4,51149,Prince George County,VA,182,5.871
+51183,origin,5,51181,Surry County,VA,175,5.645
+51183,origin,6,51053,Dinwiddie County,VA,141,4.548
+51183,origin,7,51730,Petersburg City,VA,126,4.065
+51183,origin,8,51081,Greensville County,VA,109,3.516
+51185,destination,1,51185,Tazewell County,VA,6851,42.942
+51185,destination,2,54055,Mercer County,WV,1388,8.7
+51185,destination,3,51027,Buchanan County,VA,649,4.068
+51185,destination,4,51191,Washington County,VA,497,3.115
+51185,destination,5,51167,Russell County,VA,496,3.109
+51185,destination,6,54047,McDowell County,WV,290,1.818
+51185,destination,7,51197,Wythe County,VA,282,1.768
+51185,destination,8,51121,Montgomery County,VA,280,1.755
+51185,origin,1,51185,Tazewell County,VA,6851,46.999
+51185,origin,2,54055,Mercer County,WV,1336,9.165
+51185,origin,3,51167,Russell County,VA,1150,7.889
+51185,origin,4,51027,Buchanan County,VA,614,4.212
+51185,origin,5,51191,Washington County,VA,519,3.56
+51185,origin,6,51173,Smyth County,VA,303,2.079
+51185,origin,7,51195,Wise County,VA,246,1.688
+51185,origin,8,51197,Wythe County,VA,222,1.523
+51187,destination,1,51187,Warren County,VA,4860,22.816
+51187,destination,2,51059,Fairfax County,VA,3405,15.985
+51187,destination,3,51107,Loudoun County,VA,1704,8.0
+51187,destination,4,51153,Prince William County,VA,1448,6.798
+51187,destination,5,51069,Frederick County,VA,1336,6.272
+51187,destination,6,51840,Winchester City,VA,1224,5.746
+51187,destination,7,51061,Fauquier County,VA,752,3.53
+51187,destination,8,11001,District of Columbia,DC,541,2.54
+51187,origin,1,51187,Warren County,VA,4860,37.387
+51187,origin,2,51069,Frederick County,VA,1616,12.432
+51187,origin,3,51171,Shenandoah County,VA,1062,8.17
+51187,origin,4,51139,Page County,VA,496,3.816
+51187,origin,5,51840,Winchester City,VA,490,3.77
+51187,origin,6,51107,Loudoun County,VA,369,2.839
+51187,origin,7,54003,Berkeley County,WV,338,2.6
+51187,origin,8,51059,Fairfax County,VA,313,2.408
+51191,destination,1,51191,Washington County,VA,9081,40.837
+51191,destination,2,51520,Bristol City,VA,2501,11.247
+51191,destination,3,47163,Sullivan County,TN,1934,8.697
+51191,destination,4,51173,Smyth County,VA,1535,6.903
+51191,destination,5,51167,Russell County,VA,663,2.982
+51191,destination,6,47179,Washington County,TN,653,2.937
+51191,destination,7,51185,Tazewell County,VA,519,2.334
+51191,destination,8,51195,Wise County,VA,373,1.677
+51191,origin,1,51191,Washington County,VA,9081,42.273
+51191,origin,2,47163,Sullivan County,TN,1983,9.231
+51191,origin,3,51173,Smyth County,VA,1768,8.23
+51191,origin,4,51167,Russell County,VA,1381,6.429
+51191,origin,5,51520,Bristol City,VA,1263,5.879
+51191,origin,6,51195,Wise County,VA,569,2.649
+51191,origin,7,51185,Tazewell County,VA,497,2.314
+51191,origin,8,51197,Wythe County,VA,357,1.662
+51193,destination,1,51193,Westmoreland County,VA,1480,15.817
+51193,destination,2,51059,Fairfax County,VA,740,7.909
+51193,destination,3,51099,King George County,VA,649,6.936
+51193,destination,4,51087,Henrico County,VA,370,3.954
+51193,destination,5,11001,District of Columbia,DC,368,3.933
+51193,destination,6,51177,Spotsylvania County,VA,353,3.773
+51193,destination,7,51760,Richmond City,VA,325,3.473
+51193,destination,8,51159,Richmond County,VA,324,3.463
+51193,origin,1,51193,Westmoreland County,VA,1480,48.652
+51193,origin,2,51159,Richmond County,VA,221,7.265
+51193,origin,3,51099,King George County,VA,169,5.556
+51193,origin,4,51179,Stafford County,VA,90,2.959
+51193,origin,5,51177,Spotsylvania County,VA,85,2.794
+51193,origin,6,51133,Northumberland County,VA,81,2.663
+51193,origin,7,51057,Essex County,VA,65,2.137
+51193,origin,8,24017,Charles County,MD,52,1.709
+51195,destination,1,51195,Wise County,VA,5122,40.602
+51195,destination,2,51720,Norton City,VA,1267,10.044
+51195,destination,3,51191,Washington County,VA,569,4.511
+51195,destination,4,51051,Dickenson County,VA,494,3.916
+51195,destination,5,51169,Scott County,VA,485,3.845
+51195,destination,6,47163,Sullivan County,TN,362,2.87
+51195,destination,7,51105,Lee County,VA,320,2.537
+51195,destination,8,51167,Russell County,VA,293,2.323
+51195,origin,1,51195,Wise County,VA,5122,43.819
+51195,origin,2,51105,Lee County,VA,865,7.4
+51195,origin,3,51051,Dickenson County,VA,811,6.938
+51195,origin,4,51167,Russell County,VA,509,4.355
+51195,origin,5,51720,Norton City,VA,505,4.32
+51195,origin,6,51169,Scott County,VA,404,3.456
+51195,origin,7,51191,Washington County,VA,373,3.191
+51195,origin,8,47163,Sullivan County,TN,228,1.951
+51197,destination,1,51197,Wythe County,VA,5268,42.67
+51197,destination,2,51155,Pulaski County,VA,1288,10.433
+51197,destination,3,51121,Montgomery County,VA,664,5.378
+51197,destination,4,51173,Smyth County,VA,659,5.338
+51197,destination,5,51191,Washington County,VA,357,2.892
+51197,destination,6,51640,Galax City,VA,239,1.936
+51197,destination,7,51035,Carroll County,VA,225,1.822
+51197,destination,8,51185,Tazewell County,VA,222,1.798
+51197,origin,1,51197,Wythe County,VA,5268,45.203
+51197,origin,2,51173,Smyth County,VA,804,6.899
+51197,origin,3,51035,Carroll County,VA,696,5.972
+51197,origin,4,51021,Bland County,VA,404,3.467
+51197,origin,5,51155,Pulaski County,VA,396,3.398
+51197,origin,6,51077,Grayson County,VA,345,2.96
+51197,origin,7,54055,Mercer County,WV,299,2.566
+51197,origin,8,51191,Washington County,VA,289,2.48
+51199,destination,1,51700,Newport News City,VA,7595,26.814
+51199,destination,2,51199,York County,VA,4566,16.12
+51199,destination,3,51650,Hampton City,VA,2951,10.418
+51199,destination,4,51095,James City County,VA,2459,8.681
+51199,destination,5,51830,Williamsburg City,VA,1271,4.487
+51199,destination,6,51710,Norfolk City,VA,1023,3.612
+51199,destination,7,51810,Virginia Beach City,VA,843,2.976
+51199,destination,8,51059,Fairfax County,VA,749,2.644
+51199,origin,1,51199,York County,VA,4566,19.998
+51199,origin,2,51700,Newport News City,VA,4019,17.602
+51199,origin,3,51095,James City County,VA,2758,12.08
+51199,origin,4,51650,Hampton City,VA,1810,7.927
+51199,origin,5,51073,Gloucester County,VA,1237,5.418
+51199,origin,6,51810,Virginia Beach City,VA,748,3.276
+51199,origin,7,51800,Suffolk City,VA,445,1.949
+51199,origin,8,51550,Chesapeake City,VA,441,1.931
+51510,destination,1,51059,Fairfax County,VA,20254,26.156
+51510,destination,2,11001,District of Columbia,DC,19405,25.06
+51510,destination,3,51510,Alexandria City,VA,11528,14.887
+51510,destination,4,51013,Arlington County,VA,9734,12.571
+51510,destination,5,24033,Prince George's County,MD,2226,2.875
+51510,destination,6,24031,Montgomery County,MD,1869,2.414
+51510,destination,7,51107,Loudoun County,VA,1853,2.393
+51510,destination,8,51153,Prince William County,VA,1432,1.849
+51510,origin,1,51059,Fairfax County,VA,23827,28.737
+51510,origin,2,51510,Alexandria City,VA,11528,13.904
+51510,origin,3,51153,Prince William County,VA,7075,8.533
+51510,origin,4,24033,Prince George's County,MD,5893,7.107
+51510,origin,5,51013,Arlington County,VA,5427,6.545
+51510,origin,6,11001,District of Columbia,DC,4800,5.789
+51510,origin,7,51107,Loudoun County,VA,3626,4.373
+51510,origin,8,24031,Montgomery County,MD,2450,2.955
+51520,destination,1,51520,Bristol City,VA,1877,26.795
+51520,destination,2,47163,Sullivan County,TN,1329,18.972
+51520,destination,3,51191,Washington County,VA,1263,18.03
+51520,destination,4,47179,Washington County,TN,378,5.396
+51520,destination,5,51173,Smyth County,VA,179,2.555
+51520,destination,6,51167,Russell County,VA,132,1.884
+51520,destination,7,51185,Tazewell County,VA,115,1.642
+51520,destination,8,51195,Wise County,VA,79,1.128
+51520,origin,1,47163,Sullivan County,TN,3083,26.414
+51520,origin,2,51191,Washington County,VA,2501,21.427
+51520,origin,3,51520,Bristol City,VA,1877,16.081
+51520,origin,4,51167,Russell County,VA,367,3.144
+51520,origin,5,47179,Washington County,TN,320,2.742
+51520,origin,6,51173,Smyth County,VA,297,2.545
+51520,origin,7,51195,Wise County,VA,204,1.748
+51520,origin,8,51169,Scott County,VA,202,1.731
+51530,destination,1,51530,Buena Vista City,VA,624,20.279
+51530,destination,2,51163,Rockbridge County,VA,546,17.745
+51530,destination,3,51678,Lexington City,VA,504,16.38
+51530,destination,4,51770,Roanoke City,VA,125,4.062
+51530,destination,5,51015,Augusta County,VA,123,3.997
+51530,destination,6,51680,Lynchburg City,VA,102,3.315
+51530,destination,7,51087,Henrico County,VA,54,1.755
+51530,destination,8,51790,Staunton City,VA,53,1.722
+51530,origin,1,51530,Buena Vista City,VA,624,26.621
+51530,origin,2,51163,Rockbridge County,VA,519,22.142
+51530,origin,3,51770,Roanoke City,VA,92,3.925
+51530,origin,4,51023,Botetourt County,VA,87,3.712
+51530,origin,5,51161,Roanoke County,VA,72,3.072
+51530,origin,6,51678,Lexington City,VA,70,2.986
+51530,origin,7,51019,Bedford County,VA,66,2.816
+51530,origin,8,51009,Amherst County,VA,63,2.688
+51540,destination,1,51003,Albemarle County,VA,6596,33.784
+51540,destination,2,51540,Charlottesville City,VA,6588,33.743
+51540,destination,3,51059,Fairfax County,VA,856,4.384
+51540,destination,4,51087,Henrico County,VA,412,2.11
+51540,destination,5,51760,Richmond City,VA,334,1.711
+51540,destination,6,51041,Chesterfield County,VA,249,1.275
+51540,destination,7,51107,Loudoun County,VA,219,1.122
+51540,destination,8,51660,Harrisonburg City,VA,218,1.117
+51540,origin,1,51003,Albemarle County,VA,11877,31.036
+51540,origin,2,51540,Charlottesville City,VA,6588,17.215
+51540,origin,3,51065,Fluvanna County,VA,1954,5.106
+51540,origin,4,51079,Greene County,VA,1222,3.193
+51540,origin,5,51109,Louisa County,VA,1210,3.162
+51540,origin,6,51015,Augusta County,VA,941,2.459
+51540,origin,7,51059,Fairfax County,VA,812,2.122
+51540,origin,8,51820,Waynesboro City,VA,704,1.84
+51550,destination,1,51550,Chesapeake City,VA,33596,30.835
+51550,destination,2,51810,Virginia Beach City,VA,21880,20.082
+51550,destination,3,51710,Norfolk City,VA,19036,17.472
+51550,destination,4,51740,Portsmouth City,VA,5535,5.08
+51550,destination,5,51800,Suffolk City,VA,3992,3.664
+51550,destination,6,51700,Newport News City,VA,3757,3.448
+51550,destination,7,51650,Hampton City,VA,2475,2.272
+51550,destination,8,51059,Fairfax County,VA,2437,2.237
+51550,origin,1,51550,Chesapeake City,VA,33596,30.038
+51550,origin,2,51810,Virginia Beach City,VA,23533,21.041
+51550,origin,3,51710,Norfolk City,VA,11450,10.237
+51550,origin,4,51740,Portsmouth City,VA,7860,7.028
+51550,origin,5,51800,Suffolk City,VA,6074,5.431
+51550,origin,6,51700,Newport News City,VA,2781,2.486
+51550,origin,7,51650,Hampton City,VA,2639,2.36
+51550,origin,8,37053,Currituck County,NC,1778,1.59
+51570,destination,1,51041,Chesterfield County,VA,1970,22.333
+51570,destination,2,51570,Colonial Heights City,VA,1205,13.661
+51570,destination,3,51087,Henrico County,VA,990,11.223
+51570,destination,4,51760,Richmond City,VA,940,10.656
+51570,destination,5,51730,Petersburg City,VA,474,5.374
+51570,destination,6,51149,Prince George County,VA,361,4.093
+51570,destination,7,51053,Dinwiddie County,VA,274,3.106
+51570,destination,8,51085,Hanover County,VA,236,2.675
+51570,origin,1,51041,Chesterfield County,VA,2161,22.292
+51570,origin,2,51570,Colonial Heights City,VA,1205,12.43
+51570,origin,3,51087,Henrico County,VA,686,7.077
+51570,origin,4,51730,Petersburg City,VA,604,6.231
+51570,origin,5,51149,Prince George County,VA,549,5.663
+51570,origin,6,51053,Dinwiddie County,VA,526,5.426
+51570,origin,7,51760,Richmond City,VA,338,3.487
+51570,origin,8,51670,Hopewell City,VA,330,3.404
+51580,destination,1,51580,Covington City,VA,661,23.923
+51580,destination,2,51005,Alleghany County,VA,591,21.39
+51580,destination,3,51770,Roanoke City,VA,118,4.271
+51580,destination,4,51017,Bath County,VA,116,4.198
+51580,destination,5,51023,Botetourt County,VA,101,3.655
+51580,destination,6,51161,Roanoke County,VA,80,2.895
+51580,destination,7,54025,Greenbrier County,WV,80,2.895
+51580,destination,8,51775,Salem City,VA,47,1.701
+51580,origin,1,51005,Alleghany County,VA,1360,38.451
+51580,origin,2,51580,Covington City,VA,661,18.688
+51580,origin,3,54025,Greenbrier County,WV,313,8.849
+51580,origin,4,51023,Botetourt County,VA,172,4.863
+51580,origin,5,51017,Bath County,VA,68,1.923
+51580,origin,6,51015,Augusta County,VA,55,1.555
+51580,origin,7,54081,Raleigh County,WV,48,1.357
+51580,origin,8,51163,Rockbridge County,VA,47,1.329
+51590,destination,1,51590,Danville City,VA,8260,48.135
+51590,destination,2,51143,Pittsylvania County,VA,1870,10.897
+51590,destination,3,51083,Halifax County,VA,413,2.407
+51590,destination,4,51680,Lynchburg City,VA,411,2.395
+51590,destination,5,51089,Henry County,VA,394,2.296
+51590,destination,6,51690,Martinsville City,VA,306,1.783
+51590,destination,7,51059,Fairfax County,VA,292,1.702
+51590,destination,8,51770,Roanoke City,VA,284,1.655
+51590,origin,1,51590,Danville City,VA,8260,32.183
+51590,origin,2,51143,Pittsylvania County,VA,7425,28.929
+51590,origin,3,51089,Henry County,VA,1052,4.099
+51590,origin,4,37033,Caswell County,NC,881,3.433
+51590,origin,5,51083,Halifax County,VA,856,3.335
+51590,origin,6,37157,Rockingham County,NC,686,2.673
+51590,origin,7,37081,Guilford County,NC,443,1.726
+51590,origin,8,51067,Franklin County,VA,340,1.325
+51595,destination,1,51595,Emporia City,VA,768,28.277
+51595,destination,2,51081,Greensville County,VA,296,10.898
+51595,destination,3,51041,Chesterfield County,VA,154,5.67
+51595,destination,4,51087,Henrico County,VA,135,4.971
+51595,destination,5,51760,Richmond City,VA,101,3.719
+51595,destination,6,51025,Brunswick County,VA,88,3.24
+51595,destination,7,51730,Petersburg City,VA,63,2.32
+51595,destination,8,51700,Newport News City,VA,59,2.172
+51595,origin,1,51081,Greensville County,VA,911,20.449
+51595,origin,2,51595,Emporia City,VA,768,17.239
+51595,origin,3,37083,Halifax County,NC,330,7.407
+51595,origin,4,51025,Brunswick County,VA,296,6.644
+51595,origin,5,37131,Northampton County,NC,196,4.4
+51595,origin,6,51175,Southampton County,VA,144,3.232
+51595,origin,7,51041,Chesterfield County,VA,111,2.492
+51595,origin,8,51117,Mecklenburg County,VA,100,2.245
+51600,destination,1,51059,Fairfax County,VA,6199,48.403
+51600,destination,2,11001,District of Columbia,DC,1329,10.377
+51600,destination,3,51600,Fairfax City,VA,995,7.769
+51600,destination,4,51013,Arlington County,VA,952,7.433
+51600,destination,5,51107,Loudoun County,VA,741,5.786
+51600,destination,6,51153,Prince William County,VA,537,4.193
+51600,destination,7,51510,Alexandria City,VA,381,2.975
+51600,destination,8,24031,Montgomery County,MD,261,2.038
+51600,origin,1,51059,Fairfax County,VA,10125,39.34
+51600,origin,2,51153,Prince William County,VA,3349,13.012
+51600,origin,3,51107,Loudoun County,VA,2175,8.451
+51600,origin,4,51600,Fairfax City,VA,995,3.866
+51600,origin,5,51013,Arlington County,VA,918,3.567
+51600,origin,6,51510,Alexandria City,VA,829,3.221
+51600,origin,7,24033,Prince George's County,MD,498,1.935
+51600,origin,8,24031,Montgomery County,MD,474,1.842
+51610,destination,1,51059,Fairfax County,VA,2278,33.294
+51610,destination,2,11001,District of Columbia,DC,1474,21.543
+51610,destination,3,51013,Arlington County,VA,773,11.298
+51610,destination,4,51610,Falls Church City,VA,581,8.492
+51610,destination,5,51107,Loudoun County,VA,255,3.727
+51610,destination,6,51510,Alexandria City,VA,252,3.683
+51610,destination,7,24031,Montgomery County,MD,222,3.245
+51610,destination,8,51153,Prince William County,VA,146,2.134
+51610,origin,1,51059,Fairfax County,VA,4333,38.22
+51610,origin,2,51013,Arlington County,VA,995,8.777
+51610,origin,3,51153,Prince William County,VA,977,8.618
+51610,origin,4,51107,Loudoun County,VA,687,6.06
+51610,origin,5,51610,Falls Church City,VA,581,5.125
+51610,origin,6,51510,Alexandria City,VA,484,4.269
+51610,origin,7,11001,District of Columbia,DC,474,4.181
+51610,origin,8,24033,Prince George's County,MD,444,3.916
+51620,destination,1,51620,Franklin City,VA,664,20.331
+51620,destination,2,51175,Southampton County,VA,353,10.808
+51620,destination,3,51800,Suffolk City,VA,342,10.472
+51620,destination,4,51093,Isle of Wight County,VA,191,5.848
+51620,destination,5,51087,Henrico County,VA,148,4.532
+51620,destination,6,51041,Chesterfield County,VA,136,4.164
+51620,destination,7,51760,Richmond City,VA,114,3.491
+51620,destination,8,51700,Newport News City,VA,90,2.756
+51620,origin,1,51175,Southampton County,VA,724,19.159
+51620,origin,2,51620,Franklin City,VA,664,17.571
+51620,origin,3,51800,Suffolk City,VA,354,9.368
+51620,origin,4,51093,Isle of Wight County,VA,213,5.636
+51620,origin,5,51810,Virginia Beach City,VA,116,3.07
+51620,origin,6,51740,Portsmouth City,VA,107,2.831
+51620,origin,7,51550,Chesapeake City,VA,105,2.779
+51620,origin,8,51041,Chesterfield County,VA,92,2.435
+51630,destination,1,51630,Fredericksburg City,VA,2507,20.429
+51630,destination,2,51177,Spotsylvania County,VA,1705,13.893
+51630,destination,3,51179,Stafford County,VA,1608,13.103
+51630,destination,4,51059,Fairfax County,VA,1593,12.981
+51630,destination,5,51153,Prince William County,VA,777,6.331
+51630,destination,6,51107,Loudoun County,VA,356,2.901
+51630,destination,7,11001,District of Columbia,DC,353,2.876
+51630,destination,8,51013,Arlington County,VA,227,1.85
+51630,origin,1,51177,Spotsylvania County,VA,6794,27.315
+51630,origin,2,51179,Stafford County,VA,4249,17.083
+51630,origin,3,51630,Fredericksburg City,VA,2507,10.079
+51630,origin,4,51153,Prince William County,VA,1017,4.089
+51630,origin,5,51033,Caroline County,VA,926,3.723
+51630,origin,6,51059,Fairfax County,VA,907,3.647
+51630,origin,7,51099,King George County,VA,690,2.774
+51630,origin,8,51107,Loudoun County,VA,659,2.649
+51640,destination,1,51640,Galax City,VA,917,33.976
+51640,destination,2,51035,Carroll County,VA,355,13.153
+51640,destination,3,51077,Grayson County,VA,182,6.743
+51640,destination,4,51197,Wythe County,VA,114,4.224
+51640,destination,5,51155,Pulaski County,VA,79,2.927
+51640,destination,6,51121,Montgomery County,VA,77,2.853
+51640,destination,7,37171,Surry County,NC,69,2.557
+51640,destination,8,51191,Washington County,VA,63,2.334
+51640,origin,1,51035,Carroll County,VA,1613,28.778
+51640,origin,2,51077,Grayson County,VA,1002,17.877
+51640,origin,3,51640,Galax City,VA,917,16.36
+51640,origin,4,51197,Wythe County,VA,239,4.264
+51640,origin,5,51121,Montgomery County,VA,124,2.212
+51640,origin,6,37171,Surry County,NC,110,1.963
+51640,origin,7,51185,Tazewell County,VA,99,1.766
+51640,origin,8,37005,Alleghany County,NC,90,1.606
+51650,destination,1,51700,Newport News City,VA,15343,26.905
+51650,destination,2,51650,Hampton City,VA,13953,24.468
+51650,destination,3,51710,Norfolk City,VA,4827,8.465
+51650,destination,4,51810,Virginia Beach City,VA,3027,5.308
+51650,destination,5,51550,Chesapeake City,VA,2639,4.628
+51650,destination,6,51199,York County,VA,1810,3.174
+51650,destination,7,51059,Fairfax County,VA,1425,2.499
+51650,destination,8,51087,Henrico County,VA,1213,2.127
+51650,origin,1,51650,Hampton City,VA,13953,28.37
+51650,origin,2,51700,Newport News City,VA,9127,18.558
+51650,origin,3,51199,York County,VA,2951,6.0
+51650,origin,4,51810,Virginia Beach City,VA,2945,5.988
+51650,origin,5,51710,Norfolk City,VA,2665,5.419
+51650,origin,6,51550,Chesapeake City,VA,2475,5.032
+51650,origin,7,51800,Suffolk City,VA,1724,3.505
+51650,origin,8,51740,Portsmouth City,VA,1369,2.784
+51660,destination,1,51660,Harrisonburg City,VA,8056,36.457
+51660,destination,2,51165,Rockingham County,VA,4639,20.994
+51660,destination,3,51059,Fairfax County,VA,966,4.372
+51660,destination,4,51015,Augusta County,VA,701,3.172
+51660,destination,5,51087,Henrico County,VA,553,2.503
+51660,destination,6,51003,Albemarle County,VA,458,2.073
+51660,destination,7,51153,Prince William County,VA,393,1.779
+51660,destination,8,51760,Richmond City,VA,367,1.661
+51660,origin,1,51165,Rockingham County,VA,12575,35.798
+51660,origin,2,51660,Harrisonburg City,VA,8056,22.933
+51660,origin,3,51015,Augusta County,VA,2406,6.849
+51660,origin,4,51139,Page County,VA,807,2.297
+51660,origin,5,51790,Staunton City,VA,677,1.927
+51660,origin,6,51003,Albemarle County,VA,626,1.782
+51660,origin,7,51069,Frederick County,VA,553,1.574
+51660,origin,8,51059,Fairfax County,VA,426,1.213
+51670,destination,1,51041,Chesterfield County,VA,2238,20.688
+51670,destination,2,51670,Hopewell City,VA,1252,11.573
+51670,destination,3,51087,Henrico County,VA,1180,10.908
+51670,destination,4,51760,Richmond City,VA,1092,10.094
+51670,destination,5,51149,Prince George County,VA,776,7.173
+51670,destination,6,51730,Petersburg City,VA,487,4.502
+51670,destination,7,51085,Hanover County,VA,372,3.439
+51670,destination,8,51053,Dinwiddie County,VA,330,3.05
+51670,origin,1,51041,Chesterfield County,VA,1812,23.72
+51670,origin,2,51670,Hopewell City,VA,1252,16.39
+51670,origin,3,51149,Prince George County,VA,1020,13.353
+51670,origin,4,51087,Henrico County,VA,510,6.676
+51670,origin,5,51730,Petersburg City,VA,404,5.289
+51670,origin,6,51053,Dinwiddie County,VA,360,4.713
+51670,origin,7,51760,Richmond City,VA,302,3.953
+51670,origin,8,51570,Colonial Heights City,VA,216,2.828
+51678,destination,1,51678,Lexington City,VA,1083,43.722
+51678,destination,2,51163,Rockbridge County,VA,242,9.77
+51678,destination,3,51530,Buena Vista City,VA,70,2.826
+51678,destination,4,51770,Roanoke City,VA,69,2.786
+51678,destination,5,51059,Fairfax County,VA,60,2.422
+51678,destination,6,51087,Henrico County,VA,48,1.938
+51678,destination,7,51760,Richmond City,VA,46,1.857
+51678,destination,8,51041,Chesterfield County,VA,44,1.776
+51678,origin,1,51163,Rockbridge County,VA,2200,34.871
+51678,origin,2,51678,Lexington City,VA,1083,17.166
+51678,origin,3,51530,Buena Vista City,VA,504,7.989
+51678,origin,4,51015,Augusta County,VA,191,3.027
+51678,origin,5,51005,Alleghany County,VA,107,1.696
+51678,origin,6,51023,Botetourt County,VA,104,1.648
+51678,origin,7,51161,Roanoke County,VA,96,1.522
+51678,origin,8,51790,Staunton City,VA,90,1.427
+51680,destination,1,51680,Lynchburg City,VA,14064,47.138
+51680,destination,2,51019,Bedford County,VA,2555,8.563
+51680,destination,3,51031,Campbell County,VA,2339,7.84
+51680,destination,4,51009,Amherst County,VA,1054,3.533
+51680,destination,5,51770,Roanoke City,VA,846,2.836
+51680,destination,6,51059,Fairfax County,VA,508,1.703
+51680,destination,7,51087,Henrico County,VA,497,1.666
+51680,destination,8,51161,Roanoke County,VA,471,1.579
+51680,origin,1,51680,Lynchburg City,VA,14064,28.383
+51680,origin,2,51031,Campbell County,VA,7861,15.865
+51680,origin,3,51019,Bedford County,VA,7192,14.515
+51680,origin,4,51009,Amherst County,VA,4231,8.539
+51680,origin,5,51011,Appomattox County,VA,1712,3.455
+51680,origin,6,51161,Roanoke County,VA,705,1.423
+51680,origin,7,51143,Pittsylvania County,VA,664,1.34
+51680,origin,8,51059,Fairfax County,VA,586,1.183
+51683,destination,1,51059,Fairfax County,VA,6124,29.962
+51683,destination,2,51153,Prince William County,VA,4276,20.921
+51683,destination,3,51683,Manassas City,VA,2344,11.468
+51683,destination,4,51107,Loudoun County,VA,1953,9.555
+51683,destination,5,11001,District of Columbia,DC,758,3.709
+51683,destination,6,51013,Arlington County,VA,643,3.146
+51683,destination,7,51510,Alexandria City,VA,363,1.776
+51683,destination,8,51061,Fauquier County,VA,319,1.561
+51683,origin,1,51153,Prince William County,VA,6944,30.786
+51683,origin,2,51059,Fairfax County,VA,3297,14.617
+51683,origin,3,51683,Manassas City,VA,2344,10.392
+51683,origin,4,51107,Loudoun County,VA,1490,6.606
+51683,origin,5,51061,Fauquier County,VA,1173,5.2
+51683,origin,6,51179,Stafford County,VA,811,3.595
+51683,origin,7,51177,Spotsylvania County,VA,481,2.132
+51683,origin,8,51685,Manassas Park City,VA,466,2.066
+51685,destination,1,51059,Fairfax County,VA,2893,34.659
+51685,destination,2,51153,Prince William County,VA,1418,16.988
+51685,destination,3,51107,Loudoun County,VA,930,11.142
+51685,destination,4,51683,Manassas City,VA,466,5.583
+51685,destination,5,51685,Manassas Park City,VA,439,5.259
+51685,destination,6,11001,District of Columbia,DC,258,3.091
+51685,destination,7,51013,Arlington County,VA,257,3.079
+51685,destination,8,51600,Fairfax City,VA,154,1.845
+51685,origin,1,51153,Prince William County,VA,1079,24.919
+51685,origin,2,51059,Fairfax County,VA,583,13.464
+51685,origin,3,51685,Manassas Park City,VA,439,10.139
+51685,origin,4,51683,Manassas City,VA,286,6.605
+51685,origin,5,51107,Loudoun County,VA,195,4.503
+51685,origin,6,51061,Fauquier County,VA,166,3.834
+51685,origin,7,51179,Stafford County,VA,117,2.702
+51685,origin,8,24033,Prince George's County,MD,111,2.564
+51690,destination,1,51089,Henry County,VA,1832,31.701
+51690,destination,2,51690,Martinsville City,VA,1493,25.835
+51690,destination,3,51590,Danville City,VA,328,5.676
+51690,destination,4,51067,Franklin County,VA,199,3.444
+51690,destination,5,51770,Roanoke City,VA,177,3.063
+51690,destination,6,37157,Rockingham County,NC,128,2.215
+51690,destination,7,51161,Roanoke County,VA,114,1.973
+51690,destination,8,51143,Pittsylvania County,VA,112,1.938
+51690,origin,1,51089,Henry County,VA,3317,38.494
+51690,origin,2,51690,Martinsville City,VA,1493,17.326
+51690,origin,3,51143,Pittsylvania County,VA,553,6.418
+51690,origin,4,51067,Franklin County,VA,477,5.536
+51690,origin,5,51141,Patrick County,VA,373,4.329
+51690,origin,6,51590,Danville City,VA,306,3.551
+51690,origin,7,37157,Rockingham County,NC,269,3.122
+51690,origin,8,51770,Roanoke City,VA,85,0.986
+51700,destination,1,51700,Newport News City,VA,29889,38.779
+51700,destination,2,51650,Hampton City,VA,9127,11.842
+51700,destination,3,51199,York County,VA,4019,5.214
+51700,destination,4,51710,Norfolk City,VA,3885,5.041
+51700,destination,5,51095,James City County,VA,3878,5.031
+51700,destination,6,51810,Virginia Beach City,VA,3152,4.09
+51700,destination,7,51550,Chesapeake City,VA,2781,3.608
+51700,destination,8,51059,Fairfax County,VA,1909,2.477
+51700,origin,1,51700,Newport News City,VA,29889,30.133
+51700,origin,2,51650,Hampton City,VA,15343,15.468
+51700,origin,3,51199,York County,VA,7595,7.657
+51700,origin,4,51810,Virginia Beach City,VA,4250,4.285
+51700,origin,5,51800,Suffolk City,VA,3946,3.978
+51700,origin,6,51550,Chesapeake City,VA,3757,3.788
+51700,origin,7,51095,James City County,VA,3724,3.754
+51700,origin,8,51093,Isle of Wight County,VA,3196,3.222
+51710,destination,1,51710,Norfolk City,VA,33169,36.232
+51710,destination,2,51810,Virginia Beach City,VA,19316,21.1
+51710,destination,3,51550,Chesapeake City,VA,11450,12.508
+51710,destination,4,51740,Portsmouth City,VA,3393,3.706
+51710,destination,5,51700,Newport News City,VA,3002,3.279
+51710,destination,6,51650,Hampton City,VA,2665,2.911
+51710,destination,7,51059,Fairfax County,VA,2187,2.389
+51710,destination,8,51800,Suffolk City,VA,1769,1.932
+51710,origin,1,51810,Virginia Beach City,VA,33770,25.431
+51710,origin,2,51710,Norfolk City,VA,33169,24.978
+51710,origin,3,51550,Chesapeake City,VA,19036,14.335
+51710,origin,4,51740,Portsmouth City,VA,6682,5.032
+51710,origin,5,51800,Suffolk City,VA,5689,4.284
+51710,origin,6,51650,Hampton City,VA,4827,3.635
+51710,origin,7,51700,Newport News City,VA,3885,2.926
+51710,origin,8,51041,Chesterfield County,VA,1333,1.004
+51720,destination,1,51195,Wise County,VA,505,32.623
+51720,destination,2,51720,Norton City,VA,440,28.424
+51720,destination,3,51191,Washington County,VA,68,4.393
+51720,destination,4,47163,Sullivan County,TN,42,2.713
+51720,destination,5,51169,Scott County,VA,42,2.713
+51720,destination,6,51051,Dickenson County,VA,40,2.584
+51720,destination,7,51167,Russell County,VA,30,1.938
+51720,destination,8,47179,Washington County,TN,27,1.744
+51720,origin,1,51195,Wise County,VA,1267,37.188
+51720,origin,2,51720,Norton City,VA,440,12.915
+51720,origin,3,51051,Dickenson County,VA,197,5.782
+51720,origin,4,51167,Russell County,VA,141,4.139
+51720,origin,5,51191,Washington County,VA,133,3.904
+51720,origin,6,51105,Lee County,VA,127,3.728
+51720,origin,7,47163,Sullivan County,TN,101,2.964
+51720,origin,8,51173,Smyth County,VA,94,2.759
+51730,destination,1,51041,Chesterfield County,VA,3308,20.83
+51730,destination,2,51730,Petersburg City,VA,2096,13.198
+51730,destination,3,51087,Henrico County,VA,1584,9.974
+51730,destination,4,51760,Richmond City,VA,1522,9.584
+51730,destination,5,51149,Prince George County,VA,1127,7.097
+51730,destination,6,51053,Dinwiddie County,VA,764,4.811
+51730,destination,7,51570,Colonial Heights City,VA,604,3.803
+51730,destination,8,51085,Hanover County,VA,429,2.701
+51730,origin,1,51041,Chesterfield County,VA,2580,21.219
+51730,origin,2,51730,Petersburg City,VA,2096,17.238
+51730,origin,3,51149,Prince George County,VA,925,7.608
+51730,origin,4,51053,Dinwiddie County,VA,887,7.295
+51730,origin,5,51087,Henrico County,VA,616,5.066
+51730,origin,6,51760,Richmond City,VA,494,4.063
+51730,origin,7,51670,Hopewell City,VA,487,4.005
+51730,origin,8,51570,Colonial Heights City,VA,474,3.898
+51735,destination,1,51700,Newport News City,VA,1589,30.406
+51735,destination,2,51650,Hampton City,VA,796,15.232
+51735,destination,3,51735,Poquoson City,VA,610,11.672
+51735,destination,4,51199,York County,VA,422,8.075
+51735,destination,5,51095,James City County,VA,175,3.349
+51735,destination,6,51710,Norfolk City,VA,162,3.1
+51735,destination,7,51059,Fairfax County,VA,145,2.775
+51735,destination,8,51810,Virginia Beach City,VA,139,2.66
+51735,origin,1,51735,Poquoson City,VA,610,31.672
+51735,origin,2,51700,Newport News City,VA,262,13.603
+51735,origin,3,51650,Hampton City,VA,258,13.396
+51735,origin,4,51199,York County,VA,233,12.098
+51735,origin,5,51810,Virginia Beach City,VA,69,3.583
+51735,origin,6,51550,Chesapeake City,VA,53,2.752
+51735,origin,7,51095,James City County,VA,45,2.336
+51735,origin,8,51073,Gloucester County,VA,44,2.285
+51740,destination,1,51550,Chesapeake City,VA,7860,18.607
+51740,destination,2,51740,Portsmouth City,VA,7414,17.551
+51740,destination,3,51710,Norfolk City,VA,6682,15.818
+51740,destination,4,51810,Virginia Beach City,VA,5573,13.193
+51740,destination,5,51800,Suffolk City,VA,2672,6.325
+51740,destination,6,51700,Newport News City,VA,2623,6.209
+51740,destination,7,51650,Hampton City,VA,1369,3.241
+51740,destination,8,51059,Fairfax County,VA,870,2.06
+51740,origin,1,51740,Portsmouth City,VA,7414,22.443
+51740,origin,2,51550,Chesapeake City,VA,5535,16.755
+51740,origin,3,51810,Virginia Beach City,VA,4396,13.307
+51740,origin,4,51710,Norfolk City,VA,3393,10.271
+51740,origin,5,51800,Suffolk City,VA,2696,8.161
+51740,origin,6,51650,Hampton City,VA,1063,3.218
+51740,origin,7,51700,Newport News City,VA,1044,3.16
+51740,origin,8,51093,Isle of Wight County,VA,572,1.731
+51750,destination,1,51121,Montgomery County,VA,1873,31.521
+51750,destination,2,51750,Radford City,VA,1296,21.811
+51750,destination,3,51155,Pulaski County,VA,672,11.309
+51750,destination,4,51770,Roanoke City,VA,350,5.89
+51750,destination,5,51161,Roanoke County,VA,183,3.08
+51750,destination,6,51775,Salem City,VA,114,1.919
+51750,destination,7,51197,Wythe County,VA,105,1.767
+51750,destination,8,51185,Tazewell County,VA,76,1.279
+51750,origin,1,51750,Radford City,VA,1296,21.361
+51750,origin,2,51121,Montgomery County,VA,1265,20.851
+51750,origin,3,51155,Pulaski County,VA,1045,17.224
+51750,origin,4,51071,Giles County,VA,190,3.132
+51750,origin,5,51063,Floyd County,VA,184,3.033
+51750,origin,6,51197,Wythe County,VA,145,2.39
+51750,origin,7,51161,Roanoke County,VA,135,2.225
+51750,origin,8,51770,Roanoke City,VA,127,2.093
+51760,destination,1,51760,Richmond City,VA,38363,35.199
+51760,destination,2,51087,Henrico County,VA,24478,22.459
+51760,destination,3,51041,Chesterfield County,VA,14782,13.563
+51760,destination,4,51085,Hanover County,VA,5193,4.765
+51760,destination,5,51059,Fairfax County,VA,4132,3.791
+51760,destination,6,51075,Goochland County,VA,2185,2.005
+51760,destination,7,51810,Virginia Beach City,VA,1029,0.944
+51760,destination,8,51107,Loudoun County,VA,921,0.845
+51760,origin,1,51760,Richmond City,VA,38363,21.728
+51760,origin,2,51087,Henrico County,VA,36976,20.942
+51760,origin,3,51041,Chesterfield County,VA,35920,20.344
+51760,origin,4,51085,Hanover County,VA,9275,5.253
+51760,origin,5,51059,Fairfax County,VA,3293,1.865
+51760,origin,6,51145,Powhatan County,VA,2123,1.202
+51760,origin,7,51810,Virginia Beach City,VA,2059,1.166
+51760,origin,8,51153,Prince William County,VA,1940,1.099
+51770,destination,1,51770,Roanoke City,VA,18893,42.808
+51770,destination,2,51161,Roanoke County,VA,7613,17.25
+51770,destination,3,51775,Salem City,VA,4060,9.199
+51770,destination,4,51023,Botetourt County,VA,1945,4.407
+51770,destination,5,51121,Montgomery County,VA,1170,2.651
+51770,destination,6,51067,Franklin County,VA,768,1.74
+51770,destination,7,51087,Henrico County,VA,649,1.471
+51770,destination,8,51059,Fairfax County,VA,630,1.427
+51770,origin,1,51770,Roanoke City,VA,18893,26.338
+51770,origin,2,51161,Roanoke County,VA,15830,22.068
+51770,origin,3,51023,Botetourt County,VA,4243,5.915
+51770,origin,4,51019,Bedford County,VA,4213,5.873
+51770,origin,5,51067,Franklin County,VA,4044,5.637
+51770,origin,6,51775,Salem City,VA,2914,4.062
+51770,origin,7,51121,Montgomery County,VA,2152,3.0
+51770,origin,8,51680,Lynchburg City,VA,846,1.179
+51775,destination,1,51775,Salem City,VA,2935,26.484
+51775,destination,2,51770,Roanoke City,VA,2914,26.295
+51775,destination,3,51161,Roanoke County,VA,1895,17.1
+51775,destination,4,51121,Montgomery County,VA,386,3.483
+51775,destination,5,51023,Botetourt County,VA,378,3.411
+51775,destination,6,51087,Henrico County,VA,181,1.633
+51775,destination,7,51059,Fairfax County,VA,156,1.408
+51775,destination,8,51067,Franklin County,VA,149,1.345
+51775,origin,1,51161,Roanoke County,VA,5259,23.757
+51775,origin,2,51770,Roanoke City,VA,4060,18.34
+51775,origin,3,51775,Salem City,VA,2935,13.258
+51775,origin,4,51023,Botetourt County,VA,1111,5.019
+51775,origin,5,51121,Montgomery County,VA,1099,4.965
+51775,origin,6,51019,Bedford County,VA,979,4.422
+51775,origin,7,51067,Franklin County,VA,935,4.224
+51775,origin,8,51155,Pulaski County,VA,303,1.369
+51790,destination,1,51790,Staunton City,VA,2965,23.729
+51790,destination,2,51015,Augusta County,VA,2873,22.993
+51790,destination,3,51820,Waynesboro City,VA,693,5.546
+51790,destination,4,51660,Harrisonburg City,VA,677,5.418
+51790,destination,5,51003,Albemarle County,VA,639,5.114
+51790,destination,6,51165,Rockingham County,VA,563,4.506
+51790,destination,7,51540,Charlottesville City,VA,404,3.233
+51790,destination,8,51059,Fairfax County,VA,223,1.785
+51790,origin,1,51015,Augusta County,VA,3719,30.285
+51790,origin,2,51790,Staunton City,VA,2965,24.145
+51790,origin,3,51165,Rockingham County,VA,723,5.888
+51790,origin,4,51820,Waynesboro City,VA,703,5.725
+51790,origin,5,51660,Harrisonburg City,VA,327,2.663
+51790,origin,6,51003,Albemarle County,VA,312,2.541
+51790,origin,7,51163,Rockbridge County,VA,196,1.596
+51790,origin,8,51041,Chesterfield County,VA,150,1.221
+51800,destination,1,51800,Suffolk City,VA,9689,21.869
+51800,destination,2,51550,Chesapeake City,VA,6074,13.71
+51800,destination,3,51710,Norfolk City,VA,5689,12.841
+51800,destination,4,51810,Virginia Beach City,VA,4778,10.784
+51800,destination,5,51700,Newport News City,VA,3946,8.906
+51800,destination,6,51740,Portsmouth City,VA,2696,6.085
+51800,destination,7,51650,Hampton City,VA,1724,3.891
+51800,destination,8,51093,Isle of Wight County,VA,1217,2.747
+51800,origin,1,51800,Suffolk City,VA,9689,28.543
+51800,origin,2,51550,Chesapeake City,VA,3992,11.76
+51800,origin,3,51810,Virginia Beach City,VA,2909,8.57
+51800,origin,4,51740,Portsmouth City,VA,2672,7.872
+51800,origin,5,51710,Norfolk City,VA,1769,5.211
+51800,origin,6,51093,Isle of Wight County,VA,1616,4.761
+51800,origin,7,51700,Newport News City,VA,1493,4.398
+51800,origin,8,51650,Hampton City,VA,1134,3.341
+51810,destination,1,51810,Virginia Beach City,VA,93698,47.033
+51810,destination,2,51710,Norfolk City,VA,33770,16.951
+51810,destination,3,51550,Chesapeake City,VA,23533,11.813
+51810,destination,4,51059,Fairfax County,VA,5275,2.648
+51810,destination,5,51740,Portsmouth City,VA,4396,2.207
+51810,destination,6,51700,Newport News City,VA,4250,2.133
+51810,destination,7,51087,Henrico County,VA,3527,1.77
+51810,destination,8,51650,Hampton City,VA,2945,1.478
+51810,origin,1,51810,Virginia Beach City,VA,93698,51.489
+51810,origin,2,51550,Chesapeake City,VA,21880,12.024
+51810,origin,3,51710,Norfolk City,VA,19316,10.615
+51810,origin,4,51740,Portsmouth City,VA,5573,3.063
+51810,origin,5,51800,Suffolk City,VA,4778,2.626
+51810,origin,6,51700,Newport News City,VA,3152,1.732
+51810,origin,7,51650,Hampton City,VA,3027,1.663
+51810,origin,8,51041,Chesterfield County,VA,1929,1.06
+51820,destination,1,51015,Augusta County,VA,2435,21.524
+51820,destination,2,51820,Waynesboro City,VA,2090,18.474
+51820,destination,3,51003,Albemarle County,VA,1372,12.128
+51820,destination,4,51540,Charlottesville City,VA,704,6.223
+51820,destination,5,51790,Staunton City,VA,703,6.214
+51820,destination,6,51165,Rockingham County,VA,417,3.686
+51820,destination,7,51660,Harrisonburg City,VA,336,2.97
+51820,destination,8,51059,Fairfax County,VA,181,1.6
+51820,origin,1,51015,Augusta County,VA,2941,28.987
+51820,origin,2,51820,Waynesboro City,VA,2090,20.599
+51820,origin,3,51790,Staunton City,VA,693,6.83
+51820,origin,4,51165,Rockingham County,VA,512,5.046
+51820,origin,5,51003,Albemarle County,VA,401,3.952
+51820,origin,6,51660,Harrisonburg City,VA,199,1.961
+51820,origin,7,51125,Nelson County,VA,170,1.676
+51820,origin,8,51163,Rockbridge County,VA,139,1.37
+51830,destination,1,51095,James City County,VA,1070,20.785
+51830,destination,2,51830,Williamsburg City,VA,1044,20.28
+51830,destination,3,51700,Newport News City,VA,474,9.207
+51830,destination,4,51199,York County,VA,349,6.779
+51830,destination,5,51810,Virginia Beach City,VA,202,3.924
+51830,destination,6,51087,Henrico County,VA,177,3.438
+51830,destination,7,51059,Fairfax County,VA,171,3.322
+51830,destination,8,51710,Norfolk City,VA,159,3.089
+51830,origin,1,51095,James City County,VA,4042,33.405
+51830,origin,2,51700,Newport News City,VA,1317,10.884
+51830,origin,3,51199,York County,VA,1271,10.504
+51830,origin,4,51830,Williamsburg City,VA,1044,8.628
+51830,origin,5,51073,Gloucester County,VA,533,4.405
+51830,origin,6,51650,Hampton City,VA,337,2.785
+51830,origin,7,51127,New Kent County,VA,224,1.851
+51830,origin,8,51810,Virginia Beach City,VA,208,1.719
+51840,destination,1,51840,Winchester City,VA,3854,28.003
+51840,destination,2,51069,Frederick County,VA,2902,21.086
+51840,destination,3,51059,Fairfax County,VA,1124,8.167
+51840,destination,4,51107,Loudoun County,VA,1062,7.716
+51840,destination,5,51187,Warren County,VA,490,3.56
+51840,destination,6,51153,Prince William County,VA,330,2.398
+51840,destination,7,54003,Berkeley County,WV,328,2.383
+51840,destination,8,51043,Clarke County,VA,258,1.875
+51840,origin,1,51069,Frederick County,VA,9939,36.349
+51840,origin,2,51840,Winchester City,VA,3854,14.095
+51840,origin,3,54003,Berkeley County,WV,2350,8.595
+51840,origin,4,51171,Shenandoah County,VA,1473,5.387
+51840,origin,5,51187,Warren County,VA,1224,4.476
+51840,origin,6,51107,Loudoun County,VA,1003,3.668
+51840,origin,7,54027,Hampshire County,WV,916,3.35
+51840,origin,8,51043,Clarke County,VA,550,2.011
