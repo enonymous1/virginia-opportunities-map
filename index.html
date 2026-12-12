@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mode="auto" data-theme="light" data-palette="forest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Where Work Pays in Virginia</title>
+  <meta name="description" content="Interactive map of jobs, pay, unemployment, commuting, and projected growth across Virginia's 133 counties and independent cities — workplace, residence, and labor-market-area views with open data.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Where Work Pays in Virginia">
+  <meta property="og:description" content="Interactive map of jobs, pay, unemployment, commuting, and projected growth across Virginia's 133 counties and independent cities — workplace, residence, and labor-market-area views with open data.">
+  <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
+  <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg?v=20261211-01" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-01">
+  <script>
+    // Pre-paint theme resolution: runs before first paint so the page
+    // never flashes the wrong theme. The stored values are the MODE
+    // (light/dark/auto) and the PALETTE name, never the resolved
+    // theme; missing or invalid stored values fall back to the
+    // project defaults below (Auto mode, Forest palette; a
+    // visitor's stored choice still wins). Keep
+    // this block identical on every page.
+    (function () {
+      var DEFAULT_MODE = "auto";
+      var DEFAULT_PALETTE = "forest";
+      var mode = DEFAULT_MODE;
+      var palette = DEFAULT_PALETTE;
+      try {
+        var storedMode = window.localStorage.getItem("virginia-opportunities-map-theme-mode");
+        if (storedMode === "light" || storedMode === "dark" || storedMode === "auto") {
+          mode = storedMode;
+        }
+        var storedPalette = window.localStorage.getItem("virginia-opportunities-map-theme-palette");
+        if (["slate", "ocean", "forest", "ember", "plum"].indexOf(storedPalette) !== -1) {
+          palette = storedPalette;
+        }
+      } catch (e) { /* storage unavailable: stay on the defaults */ }
+      var dark = mode === "dark" ||
+        (mode === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme-mode", mode);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-palette", palette);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#map-section">Skip to map</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Where Work Pays in Virginia</a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="#map-section">Map</a>
+      <a href="#detail-card">Locality</a>
+      <a href="#compare-section">Compare</a>
+      <a href="#explorer-section">Occupations</a>
+      <a href="#explainers">Methodology</a>
+      <a href="#sources">Sources</a>
+      <a href="https://enonymous1.github.io/virginia-sales-tax-map/" target="_blank" rel="noopener noreferrer">Sales tax map<span class="visually-hidden"> (opens in new tab)</span></a>
+      <a href="https://enonymous1.github.io/virginia-make-it-map/" target="_blank" rel="noopener noreferrer">Make-it map<span class="visually-hidden"> (opens in new tab)</span></a>
+    </nav>
+    <div class="theme-picker" data-theme-picker>
+      <button type="button" class="theme-picker-button" data-theme-picker-button
+              aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto, Forest palette">
+        <span class="theme-icon theme-icon-light" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <span class="theme-icon theme-icon-dark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="theme-icon theme-icon-auto" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
+      </button>
+      <div class="theme-picker-menu" data-theme-picker-menu role="menu" aria-label="Theme" hidden>
+        <div class="theme-menu-group" role="group" aria-label="Mode">
+          <p class="theme-menu-label" aria-hidden="true">Mode</p>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-option="light">
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+            Light <span class="theme-check" aria-hidden="true">&#10003;</span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-option="dark">
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+            Dark <span class="theme-check" aria-hidden="true">&#10003;</span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="true" data-theme-option="auto">
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
+            Auto <span class="theme-check" aria-hidden="true">&#10003;</span>
+          </button>
+        </div>
+        <div class="theme-menu-group" role="group" aria-label="Palette">
+          <p class="theme-menu-label" aria-hidden="true">Palette</p>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="slate">
+            <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#ffffff;--swatch-dark:#12161b"></span><span class="palette-swatch" style="--swatch-light:#f6f7f9;--swatch-dark:#1b2129"></span><span class="palette-swatch" style="--swatch-light:#0b5cad;--swatch-dark:#4da3e8"></span></span>
+            Slate <span class="theme-check" aria-hidden="true">&#10003;</span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="ocean">
+            <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#f7fbfc;--swatch-dark:#0a1a20"></span><span class="palette-swatch" style="--swatch-light:#e8f3f5;--swatch-dark:#12262e"></span><span class="palette-swatch" style="--swatch-light:#0e7490;--swatch-dark:#38bdf8"></span></span>
+            Ocean <span class="theme-check" aria-hidden="true">&#10003;</span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="true" data-palette-option="forest">
+            <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#f9fbf7;--swatch-dark:#101a10"></span><span class="palette-swatch" style="--swatch-light:#edf4e8;--swatch-dark:#1a291a"></span><span class="palette-swatch" style="--swatch-light:#2f7d32;--swatch-dark:#7bc96f"></span></span>
+            Forest <span class="theme-check" aria-hidden="true">&#10003;</span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="ember">
+            <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#fffaf5;--swatch-dark:#1d130b"></span><span class="palette-swatch" style="--swatch-light:#fdf0e2;--swatch-dark:#2a1d12"></span><span class="palette-swatch" style="--swatch-light:#b45309;--swatch-dark:#f59e0b"></span></span>
+            Ember <span class="theme-check" aria-hidden="true">&#10003;</span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="plum">
+            <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#fcf9fd;--swatch-dark:#1a1024"></span><span class="palette-swatch" style="--swatch-light:#f3eaf7;--swatch-dark:#261838"></span><span class="palette-swatch" style="--swatch-light:#7e22ce;--swatch-dark:#c084fc"></span></span>
+            Plum <span class="theme-check" aria-hidden="true">&#10003;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Where is the work in Virginia, and what does it pay?</h1>
+      <p class="lede" id="perspective-lede">Jobs located in each of
+        Virginia&rsquo;s 133 counties and independent cities &mdash; how many
+        there are and what they pay, counted where the job sits, not where
+        the worker sleeps.</p>
+      <p class="standard-line">Three geographies, never blended:
+        <strong>jobs located here</strong> (place of work),
+        <strong>workers who live here</strong> (place of residence), and the
+        <strong>labor-market area</strong> around each locality. Every figure
+        names its basis and vintage. Descriptive only &mdash; not a job
+        board and not a &ldquo;best places to work&rdquo; ranking.
+        <a href="#how-to-read">How to read this map</a>.</p>
+      <p class="freshness-line" id="freshness-line">Loading data vintages&hellip;</p>
+    </section>
+
+    <section id="map-section" class="section" aria-labelledby="map-heading">
+      <h2 id="map-heading" class="visually-hidden">Map</h2>
+      <p id="deep-link-notice" class="deep-link-notice" role="status" hidden></p>
+      <div class="map-card">
+        <div class="perspective-control" role="group" aria-label="Perspective: which geography the map measures">
+          <button type="button" data-perspective="workplace" aria-pressed="true">Jobs located here</button>
+          <button type="button" data-perspective="residence" aria-pressed="false">Workers who live here</button>
+          <button type="button" data-perspective="area" aria-pressed="false">Labor-market area</button>
+        </div>
+        <p class="perspective-definition" id="perspective-definition"></p>
+        <div class="controls" role="group" aria-label="Map controls">
+          <label class="control">
+            <span>Map shows</span>
+            <select id="metric-select"></select>
+          </label>
+          <div class="control" id="area-system-control" hidden>
+            <span id="area-system-label">Area system</span>
+            <div class="segmented" role="group" aria-labelledby="area-system-label">
+              <button type="button" data-area-system="lwda" aria-pressed="true">Workforce areas (LWDA)</button>
+              <button type="button" data-area-system="msa" aria-pressed="false">BLS metro / nonmetro</button>
+            </div>
+          </div>
+          <div class="control search-control">
+            <label for="locality-search">Find a locality</label>
+            <div class="combobox">
+              <input id="locality-search" type="text" role="combobox"
+                     aria-expanded="false" aria-controls="search-listbox"
+                     aria-autocomplete="list" autocomplete="off"
+                     placeholder="Type a county or city name">
+              <button type="button" id="locality-clear" class="clear-button"
+                      aria-label="Clear selected locality" hidden>&times;</button>
+              <ul id="search-listbox" role="listbox" hidden></ul>
+            </div>
+          </div>
+        </div>
+        <p class="basis-line" id="basis-line"></p>
+        <p class="metric-definition" id="metric-definition"></p>
+        <div class="map-toolbar">
+          <div class="legend" id="legend" role="group" aria-label="Map legend"></div>
+          <div class="zoom-controls" role="group" aria-label="Map zoom">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+            <button type="button" id="zoom-reset">Reset</button>
+          </div>
+        </div>
+        <div class="map-wrap" id="map-wrap">
+          <svg id="va-map" viewBox="0 0 960 510" role="group"
+               aria-label="Choropleth map of Virginia localities"></svg>
+          <div class="map-tooltip" id="map-tooltip" hidden></div>
+        </div>
+        <p class="ghost-caption" id="ghost-caption" hidden>Grey counties are
+          outside Virginia &mdash; context only (same federal source; hover
+          for values). They are not part of any Virginia figure or rank.</p>
+        <p class="map-hint">Click a locality, or Tab to it and use the arrow
+          keys, then Enter. Plain scroll moves the page; Ctrl+scroll or
+          pinch zooms the map. Drag to pan when zoomed. Small independent
+          cities also get a round marker so they stay clickable.</p>
+        <details class="locality-index">
+          <summary>All 133 localities (A&ndash;Z)</summary>
+          <div id="locality-index" class="index-grid"></div>
+        </details>
+        <p class="cite-line">Workplace pay and jobs: BLS Quarterly Census of
+          Employment and Wages (QCEW). Residence unemployment: BLS Local
+          Area Unemployment Statistics (LAUS). Area wages: BLS Occupational
+          Employment and Wage Statistics (OEWS) via Virginia Works.
+          Boundaries: U.S. Census Bureau county-equivalents. Full references
+          under <a href="#sources">Sources</a>.</p>
+      </div>
+
+      <article class="detail-card" id="detail-card" aria-labelledby="detail-name">
+        <div id="detail-placeholder">
+          <h3 id="detail-placeholder-heading">Pick a locality</h3>
+          <p class="detail-sub">Select a county or city on the map, in
+            search, or in the A&ndash;Z index. This card fills with its
+            three-geography profile: jobs located there, workers who live
+            there, commuting, its labor-market area, and pay measured
+            against the cost of making it there. Until then, the statewide
+            picture:</p>
+          <div class="stat-strip" id="stat-strip" aria-label="Statewide summary"></div>
+        </div>
+        <div id="detail-body" hidden>
+          <div class="detail-head">
+            <div>
+              <h3 id="detail-name" tabindex="-1"></h3>
+              <p class="detail-sub" id="detail-sub"></p>
+            </div>
+            <p class="detail-headline"><span id="detail-total"></span>
+              <span class="detail-hourly" id="detail-hourly"></span></p>
+          </div>
+          <div id="detail-blocks"></div>
+          <p class="detail-actions">
+            <button type="button" id="compare-add">Compare this locality</button>
+            <a class="button button-secondary" id="make-it-link" href="https://enonymous1.github.io/virginia-make-it-map/" target="_blank" rel="noopener noreferrer">Cost of making it here<span class="visually-hidden"> (opens in new tab)</span></a>
+          </p>
+        </div>
+        <p class="visually-hidden" role="status" id="detail-live"></p>
+      </article>
+    </section>
+
+    <section id="compare-section" class="section" aria-labelledby="compare-heading">
+      <h2 id="compare-heading" tabindex="-1">Compare two localities</h2>
+      <p class="perspective-definition">Rows keep their geography basis
+        labels: a workplace figure is never quietly set against a residence
+        figure as if they measured the same thing.</p>
+      <div class="controls">
+        <label class="control"><span>First</span>
+          <select id="compare-a"></select></label>
+        <label class="control"><span>Second</span>
+          <select id="compare-b"></select></label>
+      </div>
+      <div class="table-scroll">
+        <table class="compare-table" id="compare-table">
+          <caption id="compare-caption"></caption>
+          <thead></thead><tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="explorer-section" class="section" aria-labelledby="explorer-heading">
+      <h2 id="explorer-heading" tabindex="-1">Occupation explorer</h2>
+      <p class="perspective-definition">Pay by occupation is published for
+        <strong>labor-market areas</strong>, not counties. Pick an occupation
+        to see its median wage and employment in each area, with the
+        statewide figure for scale. An area with no published figure reads
+        &ldquo;not published&rdquo; &mdash; that means small employment or a
+        suppressed cell, never zero jobs and never zero pay.</p>
+      <div class="controls explorer-controls">
+        <label class="control occupation-search">
+          <span>Occupation (search by name or SOC code)</span>
+          <input id="occupation-search" type="text" list="occupation-list"
+                 autocomplete="off" placeholder="e.g. Software Developers (15-1252)">
+          <datalist id="occupation-list"></datalist>
+        </label>
+        <div class="control">
+          <span id="explorer-system-label">Area system</span>
+          <div class="segmented" role="group" aria-labelledby="explorer-system-label">
+            <button type="button" data-explorer-system="lwda" aria-pressed="true">Workforce areas (LWDA)</button>
+            <button type="button" data-explorer-system="msa" aria-pressed="false">BLS metro / nonmetro</button>
+          </div>
+        </div>
+        <div class="control">
+          <span id="explorer-measure-label">Map shows</span>
+          <div class="segmented" role="group" aria-labelledby="explorer-measure-label">
+            <button type="button" data-explorer-measure="median" aria-pressed="true">Median wage</button>
+            <button type="button" data-explorer-measure="emp" aria-pressed="false">Employment</button>
+          </div>
+        </div>
+      </div>
+      <p class="explorer-status" id="explorer-status" role="status">
+        Occupation data loads when this section comes into view.</p>
+      <div id="explorer-body" hidden>
+        <div class="explorer-head">
+          <h3 id="explorer-title"></h3>
+          <span class="badge" id="explorer-badge" hidden>Virginia high-demand occupation</span>
+        </div>
+        <p class="basis-line" id="explorer-basis"></p>
+        <div class="legend" id="explorer-legend" role="group" aria-label="Occupation map legend"></div>
+        <div class="map-wrap">
+          <svg id="explorer-map" viewBox="0 0 960 510" role="group"
+               aria-label="Choropleth map of labor-market areas for the selected occupation"></svg>
+        </div>
+        <p class="metric-definition" id="explorer-proj"></p>
+        <p class="metric-definition" id="explorer-openings"></p>
+        <div class="table-scroll">
+          <table class="compare-table" id="explorer-table">
+            <caption id="explorer-caption"></caption>
+            <thead></thead><tbody></tbody>
+          </table>
+        </div>
+        <p class="cite-line">Wages and employment: BLS OEWS via the Virginia
+          Works labor-market download center (area figures, modeled for
+          workforce areas). Projected change: Virginia Works long-term
+          projections. Looking for actual openings?
+          <a href="https://www.vawc.virginia.gov/" target="_blank" rel="noopener noreferrer">Virginia Workforce Connection job search<span class="visually-hidden"> (opens in new tab)</span></a>
+          is the official board; this site deliberately carries no posting
+          counts.</p>
+      </div>
+    </section>
+
+    <section id="explainers" class="section" aria-labelledby="explainers-heading">
+      <h2 id="explainers-heading">Definitions, methodology, and sources</h2>
+      <div class="accordion-tools">
+        <button type="button" id="expand-all">Expand all</button>
+        <button type="button" id="collapse-all">Collapse all</button>
+      </div>
+
+      <details class="explainer" id="how-to-read">
+        <summary>How to read this map <span class="summary-note">three geographies · fixed color breaks</span></summary>
+        <div class="explainer-body">
+          <p>The headline control switches <strong>which geography</strong>
+            the numbers describe, and the metric list, legend, and
+            definition line switch with it. Nothing is silently reused
+            across bases:</p>
+          <ul>
+            <li><strong>Jobs located here</strong> (place of work): covered
+              jobs and their pay, counted in the locality where the job
+              sits. A commuter&rsquo;s job counts at the workplace, not at
+              home.</li>
+            <li><strong>Workers who live here</strong> (place of residence):
+              the labor force, unemployment, earnings, and commuting of
+              people who live in the locality, wherever they work.</li>
+            <li><strong>Labor-market area</strong>: the workforce area
+              (LWDA) or BLS metro/nonmetro area containing the locality.
+              Occupation pay and projections are only published at this
+              scale, so every area figure names its area.</li>
+          </ul>
+          <p>Color breaks are <strong>fixed per metric</strong> (documented
+            in Methodology), not recomputed per selection, so switching
+            locality or perspective never quietly rescales what a color
+            means. Diverging colors appear only where a metric has a
+            meaningful midpoint &mdash; employment growth against zero,
+            and the pay-vs-budget ratio against 1.0 &mdash; and the
+            midpoint is labeled in the legend. The selected locality&rsquo;s
+            legend range is outlined and tagged; a compared locality gets
+            a dashed outline and its own tag, so the highlight never relies
+            on color alone.</p>
+          <p>On the weekly-wage and unemployment layers, grey counties
+            just outside Virginia are drawn for context, captioned
+            &ldquo;outside Virginia &mdash; context only.&rdquo; They carry
+            hover values from the same federal source but enter no
+            Virginia figure, rank, or ratio.</p>
+          <p>Display rounding: weekly wages to the nearest $10, annual pay
+            to the nearest $100, rates to 0.1 percentage point, ratios to
+            two decimals. Exact values are in the downloadable data.</p>
+        </div>
+      </details>
+
+      <details class="explainer" id="why-pay-disagrees">
+        <summary>Why the pay numbers disagree <span class="summary-note">mean vs median · workplace vs residence · county vs area</span></summary>
+        <div class="explainer-body">
+          <p>Three honest pay figures for the same place routinely
+            disagree, because they answer different questions:</p>
+          <ul>
+            <li><strong>Mean pay per job located here</strong> (QCEW):
+              total covered payroll divided by covered jobs in the
+              locality. It includes part-time jobs and bonuses, and a
+              mean is pulled up by high earners and by single large
+              employers. It is not the typical job.</li>
+            <li><strong>Median wage in the surrounding labor market</strong>
+              (OEWS): the middle worker across all occupations in the
+              whole workforce or metro area &mdash; an area figure, not a
+              locality figure.</li>
+            <li><strong>Median earnings of residents</strong> (ACS): what
+              people who live in the locality earn, mostly at jobs
+              somewhere else. In a bedroom county this can be far above
+              local job pay; in a job center, far below.</li>
+          </ul>
+          <div id="disagreement-example">
+            <p>Worked example loads with the data&hellip;</p>
+          </div>
+          <p>That is why the pay-vs-make-it panel shows <strong>two
+            ratios, never blended</strong> and never phrased as
+            &ldquo;can a worker afford to live here&rdquo;: average pay
+            per job located in the locality against the one-adult budget,
+            and typical (median) pay in the surrounding labor market
+            against the same budget. In some localities the two ratios
+            sit on opposite sides of 1.0, and both are telling the
+            truth about different geographies.</p>
+        </div>
+      </details>
+
+      <details class="explainer" id="definitions">
+        <summary>Definitions <span class="summary-note">covered jobs · jobs per 100 · openings · suppressed</span></summary>
+        <div class="explainer-body">
+          <dl>
+            <dt>Covered jobs / covered employment (QCEW)</dt>
+            <dd>Jobs covered by unemployment insurance, counted at the
+              workplace. Excludes most self-employment, informal work,
+              and some agricultural and domestic work. Average weekly
+              wage is total covered payroll divided by average covered
+              employment, divided by weeks &mdash; a mean that includes
+              part-time jobs and bonuses.</dd>
+            <dt>Covered jobs per 100 resident workers</dt>
+            <dd>QCEW covered jobs located in the locality divided by the
+              LAUS annual-average resident labor force, times 100. Above
+              100 means the locality hosts more covered jobs than it has
+              resident workers (a job center); well below 100 means most
+              residents work elsewhere (a bedroom locality). The
+              numerator is covered jobs, not all jobs.</dd>
+            <dt>Unemployment rate (LAUS)</dt>
+            <dd>Share of the resident labor force without a job and
+              looking, by place of residence. County figures are not
+              seasonally adjusted, so the headline is the annual average
+              and the change from a year ago; the latest month is labeled
+              preliminary. A missing month is shown as a gap, never
+              interpolated.</dd>
+            <dt>Median earnings, participation, attainment (ACS)</dt>
+            <dd>American Community Survey 5-year estimates for residents,
+              pooled over five years and shown with margins of error
+              (&plusmn;). Small localities carry wide margins; a rank
+              built on a noisy estimate is flagged, not hidden. ACS
+              unemployment is a reference-week survey concept and is never
+              mixed into the LAUS series.</dd>
+            <dt>Share working in home locality; wage-tier gap (LODES)</dt>
+            <dd>From Census LEHD origin&ndash;destination job flows:
+              jobs, not people; self-employment excluded. The wage-tier
+              gap is the resident top-earnings-tier share minus the
+              workplace top-tier share, in percentage points &mdash;
+              positive when residents hold higher-tier jobs than the
+              locality hosts. Earnings tiers are fixed nominal thresholds,
+              so compare within a year only.</dd>
+            <dt>LWDA and BLS metro/nonmetro areas</dt>
+            <dd>Local Workforce Development Areas are Virginia&rsquo;s
+              workforce regions; BLS metro/nonmetro areas are the federal
+              statistical areas (cross-state metros are shown as their
+              Virginia part where labeled). Each system partitions all
+              133 localities exactly once. Workforce-area occupation
+              figures are modeled by Virginia Works, not BLS-validated
+              estimates.</dd>
+            <dt>Projected growth and openings</dt>
+            <dd>Virginia Works long-term projections give employment
+              change by occupation and workforce area. Openings combine
+              growth with replacements (workers leaving the occupation);
+              most openings are replacements. Openings are published in
+              downloadable form only for major occupation groups and
+              top-growth/declining lists &mdash; where this site has no
+              published openings figure it says so instead of estimating
+              one.</dd>
+            <dt>Suppressed / not published</dt>
+            <dd>Cells withheld for disclosure (a dominant employer could
+              be identified) or too small to publish. Shown explicitly as
+              &ldquo;suppressed (disclosure)&rdquo; or &ldquo;not
+              published,&rdquo; never as zero, and excluded from color
+              scales with their own legend entry.</dd>
+            <dt>Pay vs make-it ratios</dt>
+            <dd>Two ratios against the EPI one-adult family budget for the
+              locality: QCEW mean annual pay per job located there, and
+              OEWS median annual wage (all occupations) in the named
+              surrounding area. See &ldquo;Why the pay numbers
+              disagree.&rdquo;</dd>
+            <dt>BEA combined area</dt>
+            <dd>Bureau of Economic Analysis income figures are published
+              for 105 areas (82 standalone localities plus 23 combined
+              areas covering the other 51), not 133 localities, so the panel
+              always names the combined area (for example a county plus
+              its independent city) and never draws them as a
+              133-locality layer.</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details class="explainer" id="methodology">
+        <summary>Methodology and assumptions <span class="summary-note">formulas · fixed breaks · known distortions</span></summary>
+        <div class="explainer-body">
+          <p><strong>Derived fields</strong> are computed by this project
+            from the published inputs and recomputed in tests: covered
+            jobs per 100 resident workers (QCEW employment &divide; LAUS
+            annual-average labor force &times; 100); employment growth
+            over 1, 5, and 10 years from QCEW annual totals (headline is
+            total percent change); ownership shares (federal, state,
+            local, private); the two pay-vs-make-it ratios; the LODES
+            wage-tier gap; and rank/percentile per metric among the 133
+            localities (or among areas for area metrics). No derived
+            number on this page is hand-typed.</p>
+          <p><strong>Fixed legend breaks</strong> are set per metric in the
+            data build and shipped with the data, so a color keeps its
+            meaning across selections and visits. Diverging ramps center
+            on 0 for growth and 1.0 for the pay ratio.</p>
+          <p><strong>Known distortions, named rather than adjusted
+            away:</strong> QCEW means are pulled by part-time mix,
+            bonuses (especially fourth-quarter), and single dominant
+            employers; sector cells are frequently suppressed for
+            disclosure, so sectors are never ranked within a locality
+            without the missing-cells note. LAUS county rates are not
+            seasonally adjusted and are revised; refreshes overwrite
+            revised history. ACS figures pool five years and lag turning
+            points. LODES lags the other layers and excludes
+            self-employment. OEWS workforce-area figures are modeled.
+            Projections are a scenario, not a promise, and openings by
+            detailed occupation and region are not published in
+            downloadable form. BEA areas combine localities. The EPI
+            budget prices a modest-yet-adequate standard with no savings
+            and no infant care.</p>
+          <p><strong>Geography crosswalks</strong> (locality to workforce
+            area, metro/nonmetro area, and BEA combined area) are
+            canonical data files rebuilt and partition-checked in the
+            repository, never hand-maintained in page code. The
+            projections scheme has one more Hampton Roads area than the
+            occupation scheme; the merge is explicit in the data and
+            flagged where it matters.</p>
+          <p>This site is descriptive. It carries no live postings, no
+            posting counts, no employer ratings, and no composite
+            opportunity score.</p>
+        </div>
+      </details>
+
+      <details class="explainer" id="sources">
+        <summary>Data sources and provenance <span class="summary-note">every figure traceable to a published file</span></summary>
+        <div class="explainer-body">
+          <ul id="source-list"></ul>
+          <p class="source-note">Vintages shown here and in the header line
+            come from the data build&rsquo;s metadata, so they move with
+            the data rather than with this page&rsquo;s prose.</p>
+        </div>
+      </details>
+
+      <details class="explainer" id="downloads">
+        <summary>Download the data <span class="summary-note">canonical CSVs, exact values</span></summary>
+        <div class="explainer-body">
+          <ul>
+            <li><a href="data/localities.csv">localities.csv</a> &mdash; the 133 localities, FIPS codes, types, and slugs</li>
+            <li><a href="data/qcew_locality.csv">qcew_locality.csv</a> &mdash; covered jobs, establishments, mean pay, ownership shares (place of work)</li>
+            <li><a href="data/qcew_history.csv">qcew_history.csv</a> &mdash; employment and wage history by locality</li>
+            <li><a href="data/qcew_sectors.csv">qcew_sectors.csv</a> &mdash; private-sector employment and wages, with suppressed cells flagged</li>
+            <li><a href="data/qcew_quarterly.csv">qcew_quarterly.csv</a> &mdash; latest-quarter freshness figures</li>
+            <li><a href="data/laus_monthly.csv">laus_monthly.csv</a> &mdash; resident labor force and unemployment by month (gaps explicit)</li>
+            <li><a href="data/acs_residents.csv">acs_residents.csv</a> &mdash; resident earnings, participation, attainment, commuting, with margins of error</li>
+            <li><a href="data/commute_locality.csv">commute_locality.csv</a> &mdash; resident vs workplace jobs, in-locality share, wage-tier gap</li>
+            <li><a href="data/commute_destinations.csv">commute_destinations.csv</a> &mdash; top work destinations and worker origins per locality</li>
+            <li><a href="data/oews_areas.csv">oews_areas.csv</a> &mdash; all-occupation area wages (workforce and metro/nonmetro systems)</li>
+            <li><a href="data/oews_occupations.json">oews_occupations.json</a> &mdash; occupation-by-area wages and employment (explorer payload)</li>
+            <li><a href="data/projections_lwda.csv">projections_lwda.csv</a> &mdash; projected employment change by occupation and workforce area</li>
+            <li><a href="data/projections_openings.csv">projections_openings.csv</a> &mdash; published openings (major groups and top lists)</li>
+            <li><a href="data/bea_areas.csv">bea_areas.csv</a> &mdash; BEA combined-area income composition</li>
+            <li><a href="data/cbp_locality.csv">cbp_locality.csv</a> &mdash; County Business Patterns establishment-size context</li>
+            <li><a href="data/epi_ratio.csv">epi_ratio.csv</a> &mdash; EPI one-adult budgets (CC BY-NC-SA 4.0)</li>
+            <li><a href="data/ghost_counties.csv">ghost_counties.csv</a> &mdash; out-of-state neighbor-ring counties (context only)</li>
+            <li><a href="data/virginia-localities.geojson">virginia-localities.geojson</a> &mdash; boundaries</li>
+            <li><a href="data/source_metadata.json">source_metadata.json</a> &mdash; provenance, vintages, and hashes</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="explainer" id="link-outs">
+        <summary>Sources and link-outs <span class="summary-note">job search · layoff notices · siblings</span></summary>
+        <div class="explainer-body">
+          <ul>
+            <li><a href="https://www.vawc.virginia.gov/" target="_blank" rel="noopener noreferrer">Virginia Workforce Connection<span class="visually-hidden"> (opens in new tab)</span></a> &mdash; the official job-search board. This site links out for openings rather than carrying posting counts.</li>
+            <li><a href="https://virginiaworks.com/" target="_blank" rel="noopener noreferrer">Virginia Works<span class="visually-hidden"> (opens in new tab)</span></a> &mdash; labor-market information, occupation projections, and WARN layoff notices (large-employer notices under federal thresholds; a downside signal this site links to rather than republishes in v1).</li>
+            <li><a href="https://www.bls.gov/cew/" target="_blank" rel="noopener noreferrer">BLS Quarterly Census of Employment and Wages<span class="visually-hidden"> (opens in new tab)</span></a> and <a href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer">BLS Occupational Employment and Wage Statistics<span class="visually-hidden"> (opens in new tab)</span></a>.</li>
+            <li><a href="https://enonymous1.github.io/virginia-make-it-map/" target="_blank" rel="noopener noreferrer">What It Takes to Make It in Virginia<span class="visually-hidden"> (opens in new tab)</span></a> &mdash; the cost side of the pay-vs-make-it ratios.</li>
+            <li><a href="https://enonymous1.github.io/virginia-sales-tax-map/" target="_blank" rel="noopener noreferrer">Virginia sales tax map<span class="visually-hidden"> (opens in new tab)</span></a> &mdash; the companion tax map.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Where Work Pays in Virginia &middot;
+      <a href="https://github.com/enonymous1/virginia-opportunities-map" target="_blank" rel="noopener noreferrer">Source<span class="visually-hidden"> (opens in new tab)</span></a> &middot;
+      Companions: <a href="https://enonymous1.github.io/virginia-make-it-map/" target="_blank" rel="noopener noreferrer">make-it map<span class="visually-hidden"> (opens in new tab)</span></a> &middot;
+      <a href="https://enonymous1.github.io/virginia-sales-tax-map/" target="_blank" rel="noopener noreferrer">sales tax map<span class="visually-hidden"> (opens in new tab)</span></a></p>
+    <p>Code MIT licensed. EPI-derived data (one-adult budgets and both
+      pay-vs-make-it ratios): Economic Policy Institute. 2026. Family Budget Calculator, licensed
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0<span class="visually-hidden"> (opens in new tab)</span></a>
+      (Virginia subset; ratios derived). This is a non-commercial site
+      with no ads, paywall, or sponsorship. Federal data (BLS, Census,
+      BEA) are public domain; Virginia Works figures are
+      state-published with attribution.</p>
+    <p>Descriptive only &mdash; not a job board, not career advice, and
+      not a ranking of places to work.</p>
+  </footer>
+
+  <script src="assets/js/theme-picker.js?v=20261211-01"></script>
+  <script src="assets/js/app.js?v=20261211-01"></script>
+</body>
+</html>

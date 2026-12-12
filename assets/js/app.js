@@ -1,0 +1,1930 @@
+/* Where Work Pays in Virginia — map application.
+ *
+ * Consumes ONLY data/site_data.json + data/map_paths.json +
+ * data/ghost_paths.json (optional) + data/oews_occupations.json
+ * (lazy, occupation explorer), per the build contract. Metric
+ * labels/breaks/definitions/basis/vintage come from site_data
+ * metrics meta; the FALLBACK table below only fills gaps so a
+ * missing field degrades instead of blanking the page. No
+ * external requests beyond those files. EPI-derived values are
+ * CC BY-NC-SA 4.0 (see data/NOTICE).
+ */
+(function () {
+  "use strict";
+
+  var VERSION = "20261211-01";
+  var PERSPECTIVES = {
+    workplace: {
+      label: "Jobs located here",
+      basis: "Place of work",
+      lede: "Jobs located in each of Virginia\u2019s 133 counties and " +
+        "independent cities \u2014 how many there are and what they pay, " +
+        "counted where the job sits, not where the worker sleeps.",
+      definition: "Place of work: covered jobs and their pay, counted in " +
+        "the locality where the job is located. A commuter\u2019s job " +
+        "counts here, not at their home locality."
+    },
+    residence: {
+      label: "Workers who live here",
+      basis: "Place of residence",
+      lede: "Workers who live in each of Virginia\u2019s 133 counties " +
+        "and independent cities \u2014 unemployment, earnings, and " +
+        "commuting, counted where people live, wherever they work.",
+      definition: "Place of residence: the labor force, unemployment, " +
+        "earnings, and commuting of people who live in the locality, " +
+        "wherever their job is."
+    },
+    area: {
+      label: "Labor-market area",
+      basis: "Labor-market area",
+      lede: "The labor-market area around each locality \u2014 area " +
+        "median pay, projected growth, and openings. Occupation pay is " +
+        "published for areas, not counties, so every figure names its area.",
+      definition: "Labor-market area: each locality is colored by its " +
+        "workforce area (LWDA) or BLS metro/nonmetro area value. These " +
+        "are area figures, not locality figures."
+    }
+  };
+  /* id -> [perspective, label, format, breaks, diverging, midpoint] */
+  var FALLBACK = {
+    weekly_wage: ["workplace", "Average weekly wage (mean, per covered job located here)", "currency_week", [600, 750, 900, 1050, 1250, 1500], false, null],
+    jobs_per_100: ["workplace", "Covered jobs per 100 resident workers", "number1", [40, 60, 80, 100, 130, 170], false, null],
+    emp_growth_5yr: ["workplace", "Employment growth, 5 years", "pct_signed", [-10, -5, 0, 5, 10, 20], true, 0],
+    federal_share: ["workplace", "Federal share of covered jobs", "pct", [1, 3, 6, 10, 20, 35], false, null],
+    pay_ratio_qcew: ["workplace", "Mean pay per local job \u00F7 one-adult budget", "ratio", [0.7, 0.85, 1.0, 1.15, 1.3, 1.5], true, 1],
+    unemployment: ["residence", "Unemployment rate, annual average", "pct", [2, 2.5, 3, 3.5, 4.5, 6], false, null],
+    median_earnings: ["residence", "Median earnings, all workers (residents)", "currency", [30000, 38000, 45000, 55000, 70000, 90000], false, null],
+    lfpr: ["residence", "Labor-force participation rate (residents)", "pct", [45, 52, 58, 63, 68, 73], false, null],
+    ba_plus: ["residence", "Bachelor\u2019s degree or higher share (residents)", "pct", [15, 22, 30, 40, 52, 65], false, null],
+    in_locality_share: ["residence", "Share of resident workers working in home locality", "pct", [15, 25, 35, 45, 55, 70], false, null],
+    mean_commute: ["residence", "Mean commute, minutes (residents)", "minutes", [18, 22, 26, 30, 35, 42], false, null],
+    area_median_wage: ["area", "Median annual wage, all occupations (area)", "currency", [38000, 44000, 50000, 58000, 70000, 85000], false, null],
+    proj_growth: ["area", "Projected employment growth (area)", "pct_signed", [-2, 0, 3, 6, 10, 15], true, 0],
+    openings_per_1000: ["area", "Annual openings per 1,000 jobs (area)", "number1", [80, 100, 120, 140, 165, 200], false, null]
+  };
+  var METRIC_ORDER = Object.keys(FALLBACK);
+  var GHOST_METRICS = { weekly_wage: true, unemployment: true };
+
+  var state = {
+    data: null, bySlug: {}, paths: {}, markers: {}, ghostPaths: [],
+    pathRows: [], viewBox: [960, 510],
+    perspective: "workplace", metric: "weekly_wage",
+    selected: null, compareA: null, compareB: null,
+    areaSystem: "lwda", view: [0, 0, 960, 510],
+    occupation: "15-1252", explorerSystem: "lwda",
+    explorerMeasure: "median", occData: null, occLoading: false,
+    explorerPaths: {}, explorerView: [0, 0, 960, 510]
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/[&<>\"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;",
+                 '"': "&quot;", "'": "&#39;" }[c];
+      });
+  }
+  function num(v) {
+    return (v === null || v === undefined || v === "" ||
+            isNaN(Number(v))) ? null : Number(v);
+  }
+  function get(obj, key) { return obj ? obj[key] : undefined; }
+  function fmtInt(v) {
+    v = num(v); return v === null ? "\u2014"
+      : Math.round(v).toLocaleString("en-US");
+  }
+  function fmtMoney(v, step) {
+    v = num(v); if (v === null) { return "\u2014"; }
+    var r = Math.round(v / (step || 100)) * (step || 100);
+    return (r < 0 ? "-$" : "$") + Math.abs(r).toLocaleString("en-US");
+  }
+  function fmtValue(v, format) {
+    v = num(v); if (v === null) { return "not published"; }
+    switch (format) {
+      case "currency_week": return fmtMoney(v, 10) + "/week";
+      case "currency": return fmtMoney(v, 100) + "/year";
+      case "pct": return v.toFixed(1) + "%";
+      case "pct_signed": return (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+      case "pp_signed": return (v > 0 ? "+" : "") + v.toFixed(1) + " pp";
+      case "ratio": return v.toFixed(2) + "\u00D7";
+      case "minutes": return v.toFixed(1) + " min";
+      case "number1": return v.toFixed(1);
+      case "count": return fmtInt(v);
+      default: return String(Math.round(v * 10) / 10);
+    }
+  }
+  function fmtBreak(v, format) {
+    /* Legend break labels: compact, no unit suffix repetition. */
+    if (format === "currency_week" || format === "currency") {
+      return v >= 10000 ? "$" + Math.round(v / 1000) + "k"
+                       : "$" + Math.round(v).toLocaleString("en-US");
+    }
+    if (format === "ratio") { return Number(v).toFixed(2) + "\u00D7"; }
+    if (format === "pct" || format === "pct_signed") {
+      return (format === "pct_signed" && v > 0 ? "+" : "") + v + "%";
+    }
+    return String(v);
+  }
+
+  function normalizePerspective(p, id) {
+    if (p) {
+      var s = String(p).toLowerCase();
+      if (s.indexOf("work") !== -1 || s.indexOf("job") !== -1) { return "workplace"; }
+      if (s.indexOf("resid") !== -1 || s.indexOf("live") !== -1) { return "residence"; }
+      if (s.indexOf("area") !== -1 || s.indexOf("labor") !== -1) { return "area"; }
+    }
+    return FALLBACK[id] ? FALLBACK[id][0] : "workplace";
+  }
+  function metricMeta(id) {
+    var raw = (state.data && state.data.metrics &&
+               state.data.metrics[id]) || {};
+    var fb = FALLBACK[id] || ["workplace", id, "number1", [], false, null];
+    var breaks = (raw.breaks && raw.breaks.length)
+      ? raw.breaks.map(Number).filter(function (b) { return !isNaN(b); })
+      : fb[3].slice();
+    breaks.sort(function (a, b) { return a - b; });
+    return {
+      id: id,
+      label: raw.label || fb[1],
+      perspective: normalizePerspective(raw.perspective, id),
+      unit: raw.unit || "",
+      format: raw.format || fb[2],
+      breaks: breaks,
+      definition: raw.definition || "",
+      basis: raw.basis || PERSPECTIVES[normalizePerspective(raw.perspective, id)].basis,
+      vintage: raw.vintage || "",
+      diverging: raw.diverging !== undefined ? !!raw.diverging : fb[4],
+      midpoint: raw.midpoint !== undefined && raw.midpoint !== null
+        ? Number(raw.midpoint) : fb[5]
+    };
+  }
+  function metricsFor(perspective) {
+    var ids = METRIC_ORDER.filter(function (id) {
+      return metricMeta(id).perspective === perspective;
+    });
+    /* Honor any extra metric ids the data build ships. */
+    if (state.data && state.data.metrics) {
+      Object.keys(state.data.metrics).forEach(function (id) {
+        if (ids.indexOf(id) === -1 &&
+            metricMeta(id).perspective === perspective) { ids.push(id); }
+      });
+    }
+    return ids;
+  }
+  function binIndex(v, breaks) {
+    if (num(v) === null) { return -1; }
+    var i = 0;
+    while (i < breaks.length && v >= breaks[i]) { i += 1; }
+    return i;
+  }
+  function rampVar(meta, bin, nBins) {
+    if (bin < 0) { return "var(--nodata)"; }
+    var idx = nBins <= 1 ? 4
+      : Math.round(bin / (nBins - 1) * 6) + 1;
+    return "var(--" + (meta.diverging ? "div-" : "ramp-") + idx + ")";
+  }
+  function areaOf(loc, system) {
+    if (!loc) { return null; }
+    var ref = system === "msa" ? loc.msa : loc.lwda;
+    if (!ref || ref.id === undefined) { return null; }
+    var list = (state.data.areas &&
+                state.data.areas[system]) || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (String(list[i].id) === String(ref.id)) { return list[i]; }
+    }
+    return { id: ref.id, name: ref.name, va_part: ref.va_part,
+             member_slugs: [] };
+  }
+  function areaSystemForMetric() {
+    /* Projections/openings exist only on the LWDA scheme; the
+       median-wage layer follows the toggle. Never relabel an
+       LWDA figure as an MSA figure. */
+    return state.metric === "area_median_wage"
+      ? state.areaSystem : "lwda";
+  }
+  function currentValue(loc) {
+    if (!loc) { return null; }
+    if (state.metric === "area_median_wage") {
+      var area = areaOf(loc, state.areaSystem);
+      if (area && num(area.median_wage) !== null) {
+        return num(area.median_wage);
+      }
+    }
+    return num(get(loc.metrics, state.metric));
+  }
+  function valueLabel(loc) {
+    var meta = metricMeta(state.metric);
+    var v = currentValue(loc);
+    var where = "";
+    if (state.perspective === "area") {
+      var area = areaOf(loc, areaSystemForMetric());
+      where = area ? ", " + area.name : "";
+    }
+    return loc.name + where + ": " + fmtValue(v, meta.format) +
+      " (" + meta.basis +
+      (meta.vintage ? ", " + meta.vintage : "") + ")";
+  }
+  function rankText(loc, id) {
+    var rank = loc && loc.ranks ? num(loc.ranks[id]) : null;
+    var total = state.data ? state.data.localities.length : 133;
+    if (rank === null) { return ""; }
+    var pct = Math.round((1 - (rank - 1) / Math.max(1, total - 1)) * 100);
+    return "rank " + rank + " of " + total +
+      " (" + pct + "th percentile)";
+  }
+
+  function syncUrl() {
+    var p = new URLSearchParams();
+    if (state.selected) { p.set("locality", state.selected); }
+    if (state.perspective !== "workplace") {
+      p.set("perspective", state.perspective);
+    }
+    if (state.metric !== "weekly_wage") { p.set("metric", state.metric); }
+    if (state.compareA && state.compareB) {
+      p.set("compare", state.compareA + "," + state.compareB);
+    }
+    if (state.occupation && state.occupation !== "15-1252") {
+      p.set("occupation", state.occupation);
+    }
+    if (state.areaSystem !== "lwda" || state.explorerSystem !== "lwda") {
+      p.set("area-system", state.explorerSystem);
+    }
+    var q = p.toString();
+    history.replaceState(null, "",
+      q ? "?" + q : location.pathname);
+  }
+
+  function renderLegend() {
+    var meta = metricMeta(state.metric);
+    var breaks = meta.breaks, nBins = breaks.length + 1;
+    var counts = [], missing = 0;
+    if (state.perspective === "area") {
+      /* Area layers repeat one value across every member locality.
+         Legend counts must count distinct areas, not colored paths:
+         e.g. 100 localities in a wage bin may be only a few LWDAs. */
+      var system = areaSystemForMetric();
+      var areas = (state.data.areas && state.data.areas[system]) || [];
+      areas.forEach(function (area) {
+        var value = state.metric === "area_median_wage"
+          ? area.median_wage
+          : state.metric === "proj_growth"
+            ? area.proj_growth_pct
+            : area.openings_per_1000;
+        var b = binIndex(value, breaks);
+        if (b < 0) { missing += 1; } else { counts[b] = (counts[b] || 0) + 1; }
+      });
+    } else {
+      state.data.localities.forEach(function (loc) {
+        var b = binIndex(currentValue(loc), breaks);
+        if (b < 0) { missing += 1; } else { counts[b] = (counts[b] || 0) + 1; }
+      });
+    }
+    var countUnit = state.perspective === "area" ? " areas" : "";
+    function binOf(slug) {
+      var loc = slug && state.bySlug[slug];
+      return loc ? binIndex(currentValue(loc), breaks) : -1;
+    }
+    var selBin = binOf(state.selected);
+    var cmpBins = [binOf(state.compareA), binOf(state.compareB)];
+    var labels = [], html = "";
+    for (var i = 0; i < nBins; i += 1) {
+      var label;
+      if (!breaks.length) { label = "all values"; }
+      else if (i === 0) { label = "<" + fmtBreak(breaks[0], meta.format); }
+      else if (i === breaks.length) {
+        label = fmtBreak(breaks[i - 1], meta.format) + "+";
+      } else {
+        label = fmtBreak(breaks[i - 1], meta.format) + "\u2013" +
+          fmtBreak(breaks[i], meta.format);
+      }
+      if (meta.diverging && meta.midpoint !== null &&
+          breaks.indexOf(meta.midpoint) !== -1 && i > 0 &&
+          breaks[i - 1] === meta.midpoint) {
+        label += " (above " + fmtBreak(meta.midpoint, meta.format) + ")";
+      }
+      labels.push(label);
+      var cls = "legend-item", tags = "";
+      if (i === cmpBins[0] || i === cmpBins[1]) {
+        cls += " legend-compare";
+        if (i === cmpBins[0]) { tags += '<span class="legend-tag">Compare A</span>'; }
+        if (i === cmpBins[1]) { tags += '<span class="legend-tag">Compare B</span>'; }
+      }
+      if (i === selBin) {
+        cls += " legend-selected";
+        tags += '<span class="legend-tag legend-tag-selected">Selected</span>';
+      }
+      html += '<span class="' + cls + '" data-bin="' + i + '">' +
+        '<span class="swatch" aria-hidden="true" style="background:' +
+        rampVar(meta, i, nBins) + '"></span>' + esc(label) +
+        " (" + (counts[i] || 0) + countUnit + ")" + tags + "</span>";
+    }
+    if (missing) {
+      html += '<span class="legend-item"><span class="swatch nodata-swatch" ' +
+        'aria-hidden="true"></span>not published (' + missing +
+        countUnit + ")</span>";
+    }
+    if (GHOST_METRICS[state.metric] && state.ghostPaths.length) {
+      html += '<span class="legend-item"><span class="swatch ghost-swatch" ' +
+        'aria-hidden="true"></span>outside Virginia \u2014 context only</span>';
+    }
+    var legend = $("legend");
+    legend.innerHTML = html;
+    var notes = [];
+    if (selBin >= 0) {
+      notes.push(state.bySlug[state.selected].name + " falls in the " +
+        labels[selBin] + " range");
+    }
+    [[state.compareA, cmpBins[0], "Compare A"],
+     [state.compareB, cmpBins[1], "Compare B"]].forEach(function (c) {
+      if (c[1] >= 0 && state.bySlug[c[0]]) {
+        notes.push(c[2] + " (" + state.bySlug[c[0]].name +
+          ") falls in the " + labels[c[1]] + " range");
+      }
+    });
+    legend.setAttribute("aria-label", "Map legend: " + meta.label +
+      (notes.length ? ". " + notes.join(". ") + "." : ""));
+    $("ghost-caption").hidden =
+      !(GHOST_METRICS[state.metric] && state.ghostPaths.length);
+  }
+
+  function renderAreaLabels() {
+    var layer = $("area-labels");
+    if (!layer) { return; }
+    layer.innerHTML = "";
+    if (state.perspective !== "area") { return; }
+    var system = areaSystemForMetric();
+    var list = (state.data.areas && state.data.areas[system]) || [];
+    var ns = "http://www.w3.org/2000/svg";
+    list.forEach(function (area) {
+      var pts = (area.member_slugs || []).map(function (slug) {
+        return state.bboxes && state.bboxes[slug];
+      }).filter(Boolean);
+      if (!pts.length) { return; }
+      var x = 0, y = 0;
+      pts.forEach(function (b) {
+        x += (b[0] + b[2]) / 2; y += (b[1] + b[3]) / 2;
+      });
+      var t = document.createElementNS(ns, "text");
+      t.setAttribute("x", (x / pts.length).toFixed(1));
+      t.setAttribute("y", (y / pts.length).toFixed(1));
+      t.setAttribute("class", "area-label");
+      t.textContent = shortAreaName(area.name);
+      layer.appendChild(t);
+    });
+  }
+  function shortAreaName(name) {
+    return String(name || "")
+      .replace(/\s+LWDA\s*[IVX0-9]*$/i, "")
+      .replace(/\s+Local Workforce Development Area.*$/i, "")
+      .replace(/, VA.*$/, "")
+      .trim();
+  }
+
+  function paintMap() {
+    var meta = metricMeta(state.metric);
+    var nBins = meta.breaks.length + 1;
+    var showGhost = !!GHOST_METRICS[state.metric];
+    state.ghostPaths.forEach(function (p) {
+      p.style.display = showGhost ? "" : "none";
+      if (showGhost && state.ghostLabelFn) {
+        p.setAttribute("aria-label", state.ghostLabelFn(p));
+      }
+    });
+    state.data.localities.forEach(function (loc) {
+      var path = state.paths[loc.slug];
+      if (!path) { return; }
+      var v = currentValue(loc);
+      var fill = rampVar(meta, binIndex(v, meta.breaks), nBins);
+      path.setAttribute("fill", fill);
+      path.setAttribute("aria-label", valueLabel(loc));
+      path.classList.toggle("selected", loc.slug === state.selected);
+      var marker = state.markers[loc.slug];
+      if (marker) {
+        marker.setAttribute("fill", fill);
+        marker.classList.toggle("selected", loc.slug === state.selected);
+      }
+    });
+    renderAreaLabels();
+    renderLegend();
+    /* Definition / basis / vintage line. */
+    var basis = meta.basis;
+    if (state.perspective === "area") {
+      basis += state.metric === "area_median_wage"
+        ? (state.areaSystem === "msa"
+            ? " \u2014 BLS metro/nonmetro areas (Virginia part where labeled)"
+            : " \u2014 workforce areas (LWDA)")
+        : " \u2014 workforce areas (LWDA; projections are not published " +
+          "for BLS metro areas)";
+    }
+    $("basis-line").innerHTML =
+      '<span class="basis-tag">' + esc(PERSPECTIVES[state.perspective].basis) +
+      "</span> " + esc(meta.label) + " \u00B7 " + esc(basis) +
+      (meta.vintage ? " \u00B7 " + esc(meta.vintage) : "") +
+      (meta.unit ? " \u00B7 " + esc(meta.unit) : "");
+    $("metric-definition").textContent = meta.definition || "";
+    $("perspective-definition").textContent =
+      PERSPECTIVES[state.perspective].definition;
+    $("perspective-lede").textContent =
+      PERSPECTIVES[state.perspective].lede;
+    document.querySelectorAll("[data-perspective]").forEach(function (b) {
+      b.setAttribute("aria-pressed",
+        b.dataset.perspective === state.perspective ? "true" : "false");
+    });
+    document.querySelectorAll("[data-area-system]").forEach(function (b) {
+      b.setAttribute("aria-pressed",
+        b.dataset.areaSystem === state.areaSystem ? "true" : "false");
+    });
+    $("area-system-control").hidden = state.perspective !== "area";
+    var sel = $("metric-select");
+    if (sel.value !== state.metric) { sel.value = state.metric; }
+  }
+
+  function sparkline(points, label, format) {
+    /* points: [[xLabel, value|null], ...]; nulls break the line. */
+    var vals = points.map(function (p) { return num(p[1]); })
+      .filter(function (v) { return v !== null; });
+    if (vals.length < 2) { return ""; }
+    var w = 150, h = 34, pad = 3;
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    function x(i) { return pad + i / (points.length - 1) * (w - 2 * pad); }
+    function y(v) {
+      return h - pad - (v - min) / Math.max(0.0001, max - min) * (h - 2 * pad);
+    }
+    var segs = [], cur = [];
+    points.forEach(function (p, i) {
+      var v = num(p[1]);
+      if (v === null) {
+        if (cur.length) { segs.push(cur); cur = []; }
+      } else { cur.push(x(i).toFixed(1) + "," + y(v).toFixed(1)); }
+    });
+    if (cur.length) { segs.push(cur); }
+    var first = points.filter(function (p) { return num(p[1]) !== null; })[0];
+    var last = points.slice().reverse()
+      .filter(function (p) { return num(p[1]) !== null; })[0];
+    var gaps = points.some(function (p) { return num(p[1]) === null; });
+    return '<svg class="spark" width="' + w + '" height="' + h +
+      '" role="img" aria-label="' + esc(label + ": " + first[0] + " " +
+      fmtValue(first[1], format) + " to " + last[0] + " " +
+      fmtValue(last[1], format) +
+      (gaps ? "; gap where data are missing" : "")) + '">' +
+      segs.map(function (s) {
+        return s.length > 1
+          ? '<polyline points="' + s.join(" ") + '"/>'
+          : '<circle cx="' + s[0].split(",")[0] + '" cy="' +
+            s[0].split(",")[1] + '" r="2"/>';
+      }).join("") + "</svg>";
+  }
+
+  function kv(rows) {
+    return '<table class="kv-table"><tbody>' + rows.map(function (r) {
+      if (r[0] === null) {
+        return '<tr class="group-row"><td colspan="2">' + esc(r[1]) +
+          "</td></tr>";
+      }
+      return "<tr><td>" + esc(r[0]) + "</td><td>" + r[1] + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
+  function moe(v, m, format) {
+    if (num(v) === null) { return "not published"; }
+    return fmtValue(v, format) +
+      (num(m) !== null ? " \u00B1 " + fmtValue(m, format).replace(/\/.*$/, "")
+                       : "");
+  }
+  function vintageOf(key) {
+    var v = state.data.meta && state.data.meta.vintages;
+    return (v && v[key]) ? " (" + v[key] + ")" : "";
+  }
+
+  function renderDetail() {
+    var loc = state.bySlug[state.selected];
+    $("detail-placeholder").hidden = !!loc;
+    $("detail-body").hidden = !loc;
+    if (!loc) { renderStats(); return; }
+    var meta = metricMeta(state.metric);
+    $("detail-name").textContent = loc.name;
+    var sub = [loc.type === "city" ? "Independent city" : "County"];
+    if (loc.region) { sub.push(loc.region); }
+    if (loc.lwda && loc.lwda.name) { sub.push(loc.lwda.name); }
+    if (loc.msa && loc.msa.name) {
+      sub.push(loc.msa.name + (loc.msa.va_part ? " (Virginia part)" : ""));
+    }
+    $("detail-sub").textContent = sub.join(" \u00B7 ");
+    $("detail-total").textContent = fmtValue(currentValue(loc), meta.format);
+    var rank = rankText(loc, state.metric);
+    $("detail-hourly").textContent = meta.label +
+      (rank ? " \u00B7 " + rank : "");
+    $("make-it-link").href =
+      "https://enonymous1.github.io/virginia-make-it-map/?locality=" +
+      encodeURIComponent(loc.slug);
+
+    var w = loc.workplace || {}, r = loc.residence || {},
+        c = loc.commute || {}, a = loc.area || {},
+        p = loc.pay_vs_make_it || {}, bea = loc.bea || {};
+    var html = '<div class="detail-blocks">';
+
+    /* Jobs located here */
+    var sectors = (w.sectors || []).slice().sort(function (x, y) {
+      return (num(y.employment) || -1) - (num(x.employment) || -1);
+    });
+    var sectorRows = sectors.slice(0, 8).map(function (s) {
+      return [s.name, s.suppressed
+        ? "suppressed (disclosure)"
+        : fmtInt(s.employment) + " jobs \u00B7 " +
+          fmtValue(s.weekly_wage, "currency_week")];
+    });
+    var suppressedCount = num(w.suppressed_sector_count);
+    if (suppressedCount === null) {
+      suppressedCount = sectors.filter(function (s) {
+        return s.suppressed;
+      }).length;
+    }
+    var shares = w.shares || {};
+    var hist = (w.history || []).map(function (row) {
+      return [String(row[0]), row[1]];
+    });
+    html += '<div class="detail-block"><h4>Jobs located here' +
+      esc(vintageOf("qcew")) + "</h4>" + kv([
+      ["Covered jobs located here", fmtInt(w.employment)],
+      ["Establishments", fmtInt(w.establishments)],
+      ["Mean weekly wage (per covered job)", fmtValue(w.weekly_wage, "currency_week")],
+      ["Mean annual pay (per covered job)", fmtValue(w.annual_pay, "currency")],
+      ["Covered jobs per 100 resident workers", fmtValue(w.jobs_per_100, "number1")],
+      ["Employment growth, 1 / 5 / 10 years",
+        [w.growth1, w.growth5, w.growth10].map(function (g) {
+          return fmtValue(g, "pct_signed");
+        }).join(" / ")],
+      [null, "Ownership shares of covered jobs"],
+      ["Federal", fmtValue(shares.federal, "pct")],
+      ["State government", fmtValue(shares.state, "pct")],
+      ["Local government", fmtValue(shares.local, "pct")],
+      ["Private", fmtValue(shares.private, "pct")],
+      [null, "Largest private sectors (employment \u00B7 mean weekly wage)"]
+    ].concat(sectorRows).concat([
+      ["Suppressed sector cells",
+        suppressedCount + " suppressed (disclosure) \u2014 sectors are " +
+        "not ranked where cells are missing"],
+      w.quarterly ? ["Latest quarter (" + esc(w.quarterly.label || "") +
+        ", over-the-year only)",
+        fmtInt(w.quarterly.employment) + " jobs \u00B7 " +
+        fmtValue(w.quarterly.weekly_wage, "currency_week") +
+        " \u00B7 jobs " + fmtValue(w.quarterly.oty_emp_pct, "pct_signed") +
+        ", wage " + fmtValue(w.quarterly.oty_wage_pct, "pct_signed") +
+        " vs a year earlier"] : ["Latest quarter", "\u2014"],
+      w.cbp ? ["Employment in establishments with 500+ employees" +
+        (w.cbp.year ? " (" + w.cbp.year + ", private employers)" : ""),
+        (num(w.cbp.employment_500plus_share) !== null
+          ? fmtValue(w.cbp.employment_500plus_share, "pct")
+          : "at least " +
+            fmtValue(w.cbp.employment_500plus_share_min, "pct") +
+            " (bounded " +
+            fmtValue(w.cbp.employment_500plus_share_min, "pct") +
+            "\u2013" +
+            fmtValue(w.cbp.employment_500plus_share_max, "pct") +
+            "; employment by size class is not published)") +
+        (num(w.cbp.establishments) !== null
+          ? " \u00B7 " + fmtInt(w.cbp.establishments) + " establishments"
+          : "")] : ["Employer-size concentration", "\u2014"]
+    ])) +
+    (hist.length > 1
+      ? '<p class="cite-line">Covered employment history ' +
+        sparkline(hist, "Covered employment in " + loc.name, "count") +
+        " " + esc(hist[0][0]) + "\u2013" + esc(hist[hist.length - 1][0]) +
+        "</p>" : "") +
+    '<p class="cite-line">Place of work, QCEW. Mean pay includes ' +
+    "part-time jobs and bonuses; it is not the typical job.</p></div>";
+
+    /* Workers who live here */
+    var latest = r.unemp_latest || {};
+    var lausPts = (r.laus_recent || []).map(function (row) {
+      return [String(row[0]), row[1]];
+    });
+    var mix = (r.industry_mix || []).slice()
+      .sort(function (x, y) { return (num(y.share) || 0) - (num(x.share) || 0); })
+      .slice(0, 6)
+      .map(function (m) { return [m.name, fmtValue(m.share, "pct")]; });
+    html += '<div class="detail-block"><h4>Workers who live here' +
+      esc(vintageOf("laus")) + "</h4>" + kv([
+      ["Resident labor force", fmtInt(r.labor_force)],
+      ["Unemployment, annual average" +
+        (r.unemp_annual_label ? " (" + r.unemp_annual_label + ")" : ""),
+        fmtValue(r.unemp_annual, "pct")],
+      ["Unemployment, latest month" +
+        (latest.label ? " (" + latest.label +
+          (latest.preliminary ? ", preliminary" : "") + ")" : ""),
+        fmtValue(latest.rate, "pct") +
+        " \u2014 not seasonally adjusted"],
+      ["Change from a year ago",
+        num(r.unemp_yoy_change) === null
+          ? "unavailable (missing month, not interpolated)"
+          : fmtValue(r.unemp_yoy_change, "pp_signed")],
+      ["Median earnings, all resident workers" + vintageOf("acs"),
+        moe(r.median_earnings, r.median_earnings_moe, "currency")],
+      ["Full-time year-round median, male / female residents",
+        fmtValue(r.ftyr_male, "currency") + " / " +
+        fmtValue(r.ftyr_female, "currency")],
+      ["Labor-force participation (residents)", fmtValue(r.lfpr, "pct")],
+      ["Bachelor\u2019s degree or higher (residents)", fmtValue(r.ba_plus, "pct")],
+      ["Work from home (residents)", fmtValue(r.wfh_share, "pct")],
+      ["Mean commute (residents)", fmtValue(r.mean_commute_min, "minutes")],
+      ["Median household income (residents)",
+        moe(r.hh_income, r.hh_income_moe, "currency")],
+      ["ACS unemployment (reference week, pooled \u2014 not LAUS)",
+        fmtValue(r.acs_unemp_rate, "pct")]
+    ].concat(mix.length
+      ? [[null, "Resident industry mix (largest shares)"]].concat(mix)
+      : [])) +
+    (lausPts.length > 1
+      ? '<p class="cite-line">Monthly unemployment, recent ' +
+        sparkline(lausPts, "Monthly unemployment rate in " + loc.name, "pct") +
+        " (gap = missing month)</p>" : "") +
+    '<p class="cite-line">Place of residence. ACS figures are 5-year ' +
+    "pooled estimates with margins of error where shown.</p></div>";
+
+    /* Commute */
+    function flowRows(list) {
+      return (list || []).slice(0, 5).map(function (d) {
+        return [d.name + (d.state && d.state !== "VA"
+                  ? ", " + d.state : ""),
+                fmtInt(d.count) + " (" + fmtValue(d.share, "pct") + ")"];
+      });
+    }
+    html += '<div class="detail-block"><h4>Commute' +
+      esc(vintageOf("lodes")) + "</h4>" + kv([
+      ["Resident job-holders", fmtInt(c.resident_jobs)],
+      ["Jobs located here (LODES)", fmtInt(c.workplace_jobs)],
+      ["Residents working in home locality",
+        fmtValue(c.in_locality_share, "pct")],
+      ["Residents working in Virginia", fmtValue(c.in_state_share, "pct")],
+      ["Wage-tier gap (resident top-tier minus workplace top-tier)",
+        fmtValue(c.wage_tier_gap_pp, "pp_signed") +
+        " \u00B7 resident " + fmtValue(c.resident_top_tier_share, "pct") +
+        " vs workplace " + fmtValue(c.workplace_top_tier_share, "pct")],
+      [null, "Top work destinations for residents"]
+    ].concat(flowRows(c.destinations)).concat([
+      [null, "Top origins of workers here"]
+    ]).concat(flowRows(c.origins))) +
+    '<p class="cite-line">LODES job flows: jobs, not people; ' +
+    "self-employment excluded; vintage lags the pay layers.</p></div>";
+
+    /* Area & future */
+    var lwdaName = loc.lwda ? loc.lwda.name : "workforce area";
+    var msaName = loc.msa ? loc.msa.name +
+      (loc.msa.va_part ? " (Virginia part)" : "") : "metro/nonmetro area";
+    var topGrowth = (a.top_growth || []).slice(0, 5).map(function (t) {
+      return [t.title, fmtValue(t.change_pct, "pct_signed") +
+        (num(t.annual_openings) !== null
+          ? " \u00B7 " + fmtInt(t.annual_openings) + " openings/year"
+          : " \u00B7 openings not published")];
+    });
+    html += '<div class="detail-block"><h4>Area &amp; future</h4>' + kv([
+      ["Median wage, all occupations \u2014 " + lwdaName + " (LWDA)",
+        fmtValue(a.lwda_median_wage, "currency")],
+      ["Median wage, all occupations \u2014 " + msaName + " (BLS area)",
+        fmtValue(a.msa_median_wage, "currency")],
+      ["Projected employment growth \u2014 " + lwdaName,
+        fmtValue(a.proj_growth_pct, "pct_signed")],
+      ["Annual openings per 1,000 jobs \u2014 " + lwdaName +
+        " (major-group total)", fmtValue(a.openings_per_1000, "number1")]
+    ].concat(topGrowth.length
+      ? [[null, "Top projected-growth occupations in " + lwdaName]]
+          .concat(topGrowth) : [])) +
+    '<p class="cite-line">Area figures, not ' + esc(loc.name) +
+    " figures. Openings by detailed occupation and region are not " +
+    "published in downloadable form; growth and major-group/top-list " +
+    "openings are shown as published.</p></div>";
+
+    /* Pay vs make-it: audit section 8 labels, never blended. */
+    html += '<div class="detail-block"><h4>Pay vs make-it</h4>' +
+      '<div class="ratio-card"><span class="ratio-value">' +
+      fmtValue(p.ratio_qcew_mean, "ratio") + "</span>" +
+      "<p><strong>Average pay per job located here vs. one-adult " +
+      "budget</strong> \u2014 QCEW mean annual pay per covered job (" +
+      esc(String((state.data.meta.vintages || {}).qcew || "latest")) +
+      ", place of work, includes part-time jobs and bonuses) \u00F7 EPI " +
+      "one-adult family budget for " + esc(loc.name) +
+      ". A mean, not the typical job.</p></div>" +
+      '<div class="ratio-card"><span class="ratio-value">' +
+      fmtValue(p.ratio_oews_median, "ratio") + "</span>" +
+      "<p><strong>Typical pay in the surrounding labor market vs. " +
+      "one-adult budget</strong> \u2014 OEWS median annual wage, all " +
+      "occupations, " + esc(lwdaName) + " (" +
+      esc(String((state.data.meta.vintages || {}).oews || "latest")) +
+      ") \u00F7 EPI one-adult budget for " + esc(loc.name) +
+      ". The wage is an area figure, not a " + esc(loc.name) +
+      " figure.</p></div>" +
+      kv([["EPI one-adult budget here", fmtValue(p.epi_budget, "currency")]]) +
+      '<p class="cite-line">Two ratios, never blended, and neither ' +
+      "answers \u201Ccan a worker afford to live here\u201D on its own. " +
+      "Budget: Economic Policy Institute. 2026. Family Budget " +
+      "Calculator (CC BY-NC-SA 4.0).</p></div>";
+
+    /* BEA combined area */
+    var beaName = bea.name || (loc.bea && loc.bea.name) || "combined area";
+    var members = loc.bea && num(loc.bea.member_count);
+    html += '<div class="detail-block"><h4>Income composition (BEA)</h4>' +
+      kv([
+      ["Combined area", esc(beaName) +
+        (members && members > 1
+          ? " (" + members + " localities combined)" : "")],
+      ["Per-capita personal income", fmtValue(bea.per_capita_pi, "currency")],
+      ["Transfer receipts share of personal income",
+        fmtValue(bea.transfer_share, "pct")],
+      ["Proprietors\u2019 income share",
+        fmtValue(bea.proprietors_share, "pct")],
+      ["Net earnings share", fmtValue(bea.net_earnings_share, "pct")],
+      ["Residence adjustment (earnings of residents working elsewhere, net)",
+        num(bea.residence_adjustment) === null ? "\u2014"
+          : (bea.residence_adjustment < 0 ? "-\u2009$" : "$") +
+            Math.abs(Math.round(bea.residence_adjustment))
+              .toLocaleString("en-US")]
+      ]) +
+      '<p class="cite-line">BEA combined-area figure' +
+      esc(vintageOf("bea")) + " \u2014 named as published, never split " +
+      "into a " + esc(loc.name) + "-only figure.</p></div>";
+
+    html += "</div>";
+    $("detail-blocks").innerHTML = html;
+  }
+
+  function renderStats() {
+    var s = (state.data.meta && state.data.meta.state) || {};
+    var v = (state.data.meta && state.data.meta.vintages) || {};
+    var stats = [
+      [fmtValue(s.weekly_wage, "currency_week"),
+       "statewide mean weekly wage, per covered job" +
+       (v.qcew ? " (" + v.qcew + ")" : "")],
+      [fmtInt(s.employment), "covered jobs located in Virginia"],
+      [fmtValue(s.unemp_annual, "pct"),
+       "statewide unemployment, annual average" +
+       (v.laus ? " (" + v.laus + ")" : "")],
+      [fmtValue(s.median_wage_oews, "currency"),
+       "statewide median wage, all occupations (OEWS" +
+       (v.oews ? ", " + v.oews : "") + ")"],
+      [fmtValue(s.median_earnings_acs, "currency"),
+       "median earnings, Virginia resident workers (ACS" +
+       (v.acs ? ", " + v.acs : "") + ")"]
+    ].filter(function (row) { return row[0] !== "\u2014" &&
+                                     row[0] !== "not published"; });
+    $("stat-strip").innerHTML = stats.map(function (row) {
+      return '<div class="stat"><b>' + esc(row[0]) + "</b><span>" +
+        esc(row[1]) + "</span></div>";
+    }).join("");
+  }
+
+  function renderCompare() {
+    var a = state.bySlug[state.compareA], b = state.bySlug[state.compareB];
+    var table = $("compare-table");
+    if (!a || !b) {
+      table.querySelector("thead").innerHTML = "";
+      table.querySelector("tbody").innerHTML = "";
+      $("compare-caption").textContent =
+        "Pick two localities to compare.";
+      return;
+    }
+    /* [label, basis, valueFn] — basis printed on every row. */
+    function m(id) {
+      var meta = metricMeta(id);
+      return [meta.label, meta.basis + (meta.vintage
+                ? ", " + meta.vintage : ""),
+              function (loc) {
+                var v = id === "area_median_wage"
+                  ? (function () {
+                      var ar = areaOf(loc, state.areaSystem);
+                      return ar ? num(ar.median_wage) : null;
+                    })()
+                  : num(get(loc.metrics, id));
+                var rank = rankText(loc, id);
+                return fmtValue(v, meta.format) +
+                  (rank ? " (" + rank + ")" : "");
+              }];
+    }
+    var rows = METRIC_ORDER.map(m).concat([
+      ["Covered jobs located here", "Place of work (QCEW)",
+        function (l) { return fmtInt(get(l.workplace, "employment")); }],
+      ["Resident labor force", "Place of residence (LAUS)",
+        function (l) { return fmtInt(get(l.residence, "labor_force")); }],
+      ["Median earnings \u00B1 margin of error",
+        "Place of residence (ACS)",
+        function (l) {
+          var r = l.residence || {};
+          return moe(r.median_earnings, r.median_earnings_moe, "currency");
+        }],
+      ["Top work destination for residents", "Residence \u2192 workplace (LODES)",
+        function (l) {
+          var d = get(l.commute, "destinations");
+          return d && d[0] ? d[0].name + " (" +
+            fmtValue(d[0].share, "pct") + ")" : "\u2014";
+        }],
+      ["Wage-tier gap", "Residence vs workplace (LODES)",
+        function (l) {
+          return fmtValue(get(l.commute, "wage_tier_gap_pp"), "pp_signed");
+        }],
+      ["Workforce area (LWDA)", "Labor-market area",
+        function (l) { return l.lwda ? l.lwda.name : "\u2014"; }],
+      ["BLS metro/nonmetro area", "Labor-market area",
+        function (l) {
+          return l.msa ? l.msa.name +
+            (l.msa.va_part ? " (Virginia part)" : "") : "\u2014";
+        }],
+      ["Median wage, workforce area", "Labor-market area (OEWS, LWDA)",
+        function (l) {
+          return fmtValue(get(l.area, "lwda_median_wage"), "currency");
+        }],
+      ["Median wage, BLS area", "Labor-market area (OEWS, MSA)",
+        function (l) {
+          return fmtValue(get(l.area, "msa_median_wage"), "currency");
+        }],
+      ["EPI one-adult budget", "Residence locality (EPI, CC BY-NC-SA)",
+        function (l) {
+          return fmtValue(get(l.pay_vs_make_it, "epi_budget"), "currency");
+        }],
+      ["Pay ratio: mean pay per local job \u00F7 budget",
+        "Place of work \u00F7 residence budget (QCEW mean \u00F7 EPI)",
+        function (l) {
+          return fmtValue(get(l.pay_vs_make_it, "ratio_qcew_mean"), "ratio");
+        }],
+      ["Pay ratio: area median wage \u00F7 budget",
+        "Labor-market area \u00F7 residence budget (OEWS median \u00F7 EPI)",
+        function (l) {
+          return fmtValue(get(l.pay_vs_make_it, "ratio_oews_median"), "ratio");
+        }],
+      ["BEA combined area", "Combined area (BEA)",
+        function (l) { return get(l.bea, "name") ||
+          (l.bea && l.bea.name) || "\u2014"; }],
+      ["Per-capita personal income", "Combined area (BEA)",
+        function (l) {
+          return fmtValue(get(l.bea, "per_capita_pi"), "currency");
+        }],
+      ["Transfer share of personal income", "Combined area (BEA)",
+        function (l) {
+          return fmtValue(get(l.bea, "transfer_share"), "pct");
+        }]
+    ]);
+    table.querySelector("thead").innerHTML =
+      "<tr><th>Measure</th><th>Basis</th><th>" + esc(a.name) +
+      "</th><th>" + esc(b.name) + "</th></tr>";
+    table.querySelector("tbody").innerHTML = rows.map(function (row) {
+      return "<tr><td>" + esc(row[0]) + '</td><td class="basis-cell">' +
+        esc(row[1]) + "</td><td>" + esc(row[2](a)) + "</td><td>" +
+        esc(row[2](b)) + "</td></tr>";
+    }).join("");
+    $("compare-caption").textContent = a.name + " vs " + b.name +
+      " \u2014 every row names its geography basis; ranks are among " +
+      "the 133 localities for that metric.";
+  }
+
+  function renderExplainers() {
+    var meta = state.data.meta || {};
+    var v = meta.vintages || {};
+    var order = [["qcew", "BLS QCEW \u2014 covered jobs and mean pay (place of work)"],
+      ["laus", "BLS LAUS \u2014 resident labor force and unemployment"],
+      ["acs", "Census ACS 5-year \u2014 resident earnings and characteristics"],
+      ["lodes", "Census LEHD LODES \u2014 commute job flows"],
+      ["oews", "BLS OEWS via Virginia Works \u2014 occupation pay by area"],
+      ["projections", "Virginia Works projections \u2014 growth and published openings"],
+      ["bea", "BEA CAINC \u2014 combined-area personal income"],
+      ["cbp", "Census County Business Patterns \u2014 establishment size"],
+      ["epi", "Economic Policy Institute. 2026. Family Budget Calculator \u2014 one-adult budgets (CC BY-NC-SA 4.0)"]];
+    var items = order.filter(function (o) { return v[o[0]]; })
+      .map(function (o) {
+        return "<li><strong>" + esc(o[1]) + "</strong> \u2014 vintage " +
+          esc(String(v[o[0]])) + "</li>";
+      });
+    if (meta.generated) {
+      items.push("<li>Site data generated " + esc(String(meta.generated)) +
+        "; per-source URLs, hashes, and licenses are in " +
+        '<a href="data/source_metadata.json">source_metadata.json</a> ' +
+        "and data/NOTICE.</li>");
+    }
+    $("source-list").innerHTML = items.join("") ||
+      "<li>Source vintages load with the data build metadata.</li>";
+    var parts = order.filter(function (o) { return v[o[0]]; })
+      .map(function (o) { return o[0].toUpperCase() + " " + v[o[0]]; });
+    $("freshness-line").textContent = parts.length
+      ? "Data vintages: " + parts.join(" \u00B7 ") +
+        ". Descriptive only \u2014 not a job board."
+      : "Descriptive only \u2014 not a job board.";
+
+    /* Worked example injected from site_data (Spotsylvania /
+       Arlington when present), never hand-typed derived values. */
+    var ex = ["spotsylvania-county", "arlington-county"]
+      .map(function (s) { return state.bySlug[s]; }).filter(Boolean);
+    if (!ex.length) {
+      $("disagreement-example").innerHTML =
+        "<p>The worked example appears here once locality data loads.</p>";
+      return;
+    }
+    $("disagreement-example").innerHTML =
+      '<div class="table-scroll"><table class="data-table">' +
+      "<caption>Worked example, computed from the same data as the " +
+      "map: mean pay per job located in the locality, median pay in " +
+      "its workforce area, median earnings of its residents, and the " +
+      "two pay-vs-budget ratios.</caption><thead><tr><th>Locality</th>" +
+      "<th>Mean pay per local job (QCEW)</th>" +
+      "<th>Area median wage (OEWS, named area)</th>" +
+      "<th>Resident median earnings (ACS)</th>" +
+      "<th>Ratio: mean \u00F7 budget</th>" +
+      "<th>Ratio: area median \u00F7 budget</th></tr></thead><tbody>" +
+      ex.map(function (loc) {
+        return "<tr><td>" + esc(loc.name) + "</td><td>" +
+          fmtValue(get(loc.workplace, "annual_pay"), "currency") +
+          "</td><td>" +
+          fmtValue(get(loc.area, "lwda_median_wage"), "currency") +
+          (loc.lwda ? " (" + esc(loc.lwda.name) + ")" : "") +
+          "</td><td>" +
+          fmtValue(get(loc.residence, "median_earnings"), "currency") +
+          "</td><td>" +
+          fmtValue(get(loc.pay_vs_make_it, "ratio_qcew_mean"), "ratio") +
+          "</td><td>" +
+          fmtValue(get(loc.pay_vs_make_it, "ratio_oews_median"), "ratio") +
+          "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+
+  function refresh() {
+    paintMap(); renderDetail(); renderCompare(); syncUrl();
+    document.querySelectorAll("#locality-index button")
+      .forEach(function (btn) {
+        btn.classList.toggle("selected",
+          btn.dataset.slug === state.selected);
+      });
+    syncClearButton();
+  }
+  function setRoving(slug) {
+    Object.keys(state.paths).forEach(function (s) {
+      state.paths[s].setAttribute("tabindex", s === slug ? "0" : "-1");
+    });
+  }
+  function syncClearButton() {
+    var btn = $("locality-clear");
+    if (!btn) { return; }
+    btn.hidden = !(state.selected || $("locality-search").value);
+  }
+  function select(slug, focusDetail) {
+    state.selected = slug;
+    var sorted = state.data.localities.slice().sort(function (x, y) {
+      return x.name.localeCompare(y.name);
+    });
+    setRoving(slug || sorted[0].slug);
+    refresh();
+    var input = $("locality-search");
+    if (slug && state.bySlug[slug]) {
+      input.value = state.bySlug[slug].name;
+      $("detail-live").textContent =
+        valueLabel(state.bySlug[slug]) + ". Detail panel updated.";
+    } else {
+      input.value = "";
+      $("detail-live").textContent =
+        "Selection cleared. Showing the statewide summary.";
+    }
+    syncClearButton();
+    if (!slug) { return; }
+    var card = $("detail-card");
+    var rect = card.getBoundingClientRect();
+    var reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)").matches;
+    if (focusDetail) {
+      card.scrollIntoView({ behavior: reduced ? "auto" : "smooth",
+                            block: "start" });
+      $("detail-name").focus({ preventScroll: true });
+    } else if (rect.top > window.innerHeight || rect.bottom < 0) {
+      card.scrollIntoView({ behavior: reduced ? "auto" : "smooth",
+                            block: "nearest" });
+    }
+  }
+
+  /* Pan/zoom (sibling pattern): plain wheel/touch scrolls the
+     page; Ctrl-wheel and pinch zoom; drag pans when zoomed. */
+  function attachZoom(svg, viewKey, onTap) {
+    var W = state.viewBox[0], H = state.viewBox[1];
+    function apply() { svg.setAttribute("viewBox", state[viewKey].join(" ")); }
+    function zoom(factor, cx, cy) {
+      var v = state[viewKey].slice();
+      var w = Math.min(W, Math.max(120, v[2] * factor));
+      var h = w * H / W;
+      cx = cx === undefined ? v[0] + v[2] / 2 : cx;
+      cy = cy === undefined ? v[1] + v[3] / 2 : cy;
+      v[0] = Math.max(0, Math.min(W - w, cx - (cx - v[0]) * w / v[2]));
+      v[1] = Math.max(0, Math.min(H - h, cy - (cy - v[1]) * h / v[3]));
+      state[viewKey] = [v[0], v[1], w, h];
+      apply();
+    }
+    svg.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey) { return; } /* plain wheel scrolls the page */
+      e.preventDefault();
+      var rect = svg.getBoundingClientRect();
+      var cx = state[viewKey][0] +
+        (e.clientX - rect.left) / rect.width * state[viewKey][2];
+      var cy = state[viewKey][1] +
+        (e.clientY - rect.top) / rect.height * state[viewKey][3];
+      zoom(e.deltaY < 0 ? 0.8 : 1.25, cx, cy);
+    }, { passive: false });
+    var pointers = {}, drag = null, pinch = null;
+    function suppressNextClick() {
+      svg.addEventListener("click", function (clickEvent) {
+        clickEvent.stopPropagation();
+        clickEvent.preventDefault();
+      }, { capture: true, once: true });
+    }
+    svg.addEventListener("pointerdown", function (e) {
+      pointers[e.pointerId] = [e.clientX, e.clientY];
+      try { svg.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      var pts = Object.values(pointers);
+      if (pts.length === 2) {
+        pinch = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+        if (drag) { drag.moved = true; }
+      } else if (pts.length === 1) {
+        drag = { x: e.clientX, y: e.clientY,
+                 view: state[viewKey].slice(), moved: false,
+                 slug: (e.target.dataset && e.target.dataset.slug) || null };
+      }
+    });
+    svg.addEventListener("pointermove", function (e) {
+      if (!pointers[e.pointerId]) { return; }
+      pointers[e.pointerId] = [e.clientX, e.clientY];
+      var pts = Object.values(pointers);
+      if (pts.length === 2 && pinch) {
+        var d = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+        if (d > 0) { zoom(pinch / d); pinch = d; }
+        return;
+      }
+      if (!drag) { return; }
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) {
+        drag.moved = true;
+      }
+      if (state[viewKey][2] >= W) { return; }
+      var rect = svg.getBoundingClientRect();
+      var dx = (e.clientX - drag.x) / rect.width * drag.view[2];
+      var dy = (e.clientY - drag.y) / rect.height * drag.view[3];
+      state[viewKey] = [
+        Math.max(0, Math.min(W - drag.view[2], drag.view[0] - dx)),
+        Math.max(0, Math.min(H - drag.view[3], drag.view[1] - dy)),
+        drag.view[2], drag.view[3]
+      ];
+      apply();
+    });
+    function endPointer(e, cancelled) {
+      var wasPinch = pinch !== null;
+      delete pointers[e.pointerId];
+      if (Object.keys(pointers).length < 2) { pinch = null; }
+      if (!cancelled && !wasPinch && drag && !drag.moved && drag.slug &&
+          onTap) {
+        onTap(drag.slug);
+      } else if (!cancelled && drag && (drag.moved || wasPinch)) {
+        suppressNextClick();
+      }
+      if (!Object.keys(pointers).length) { drag = null; pinch = null; }
+      try { svg.releasePointerCapture(e.pointerId); }
+      catch (err) { /* released */ }
+    }
+    svg.addEventListener("pointerup", function (e) { endPointer(e, false); });
+    svg.addEventListener("pointercancel", function (e) {
+      endPointer(e, true);
+    });
+    return { zoom: zoom, reset: function () {
+      state[viewKey] = [0, 0, W, H]; apply();
+    } };
+  }
+
+  function buildMap(pathsData, ghostData) {
+    var svg = $("va-map");
+    var ns = "http://www.w3.org/2000/svg";
+    if (pathsData.view_box) { state.viewBox = pathsData.view_box; }
+    state.view = [0, 0, state.viewBox[0], state.viewBox[1]];
+    svg.setAttribute("viewBox", state.view.join(" "));
+    state.pathRows = pathsData.rows || [];
+    state.bboxes = {};
+    var sorted = state.data.localities.slice().sort(function (x, y) {
+      return x.name.localeCompare(y.name);
+    });
+    /* Ghost ring first (under Virginia), muted grey. */
+    var ghostByFips = {};
+    (state.data.ghost || []).forEach(function (g) {
+      ghostByFips[String(g.fips)] = g;
+    });
+    if (ghostData && ghostData.rows) {
+      ghostData.rows.forEach(function (row) {
+        /* row: [fips, name, state, d, bbox] */
+        var p = document.createElementNS(ns, "path");
+        p.setAttribute("d", row[3]);
+        p.setAttribute("class", "ghost");
+        p.dataset.ghostFips = row[0];
+        p.dataset.ghostName = row[1];
+        p.dataset.ghostState = row[2];
+        p.setAttribute("tabindex", "-1");
+        p.setAttribute("role", "img");
+        svg.appendChild(p);
+        state.ghostPaths.push(p);
+      });
+    }
+    state.ghostByFips = ghostByFips;
+    var markerLayer = document.createElementNS(ns, "g");
+    markerLayer.setAttribute("id", "tiny-markers");
+    state.pathRows.forEach(function (row) {
+      var slug = row[0], bbox = row[2];
+      if (bbox) { state.bboxes[slug] = bbox; }
+      var p = document.createElementNS(ns, "path");
+      p.setAttribute("d", row[1]);
+      p.setAttribute("class", "locality");
+      p.dataset.slug = slug;
+      p.setAttribute("tabindex",
+        slug === (state.selected || sorted[0].slug) ? "0" : "-1");
+      p.setAttribute("role", "button");
+      svg.appendChild(p);
+      state.paths[slug] = p;
+      /* Displaced marker for tiny independent cities whose path is
+         only a few pixels wide (no sibling pattern existed). */
+      if (bbox && (bbox[2] - bbox[0] < 9 || bbox[3] - bbox[1] < 9)) {
+        var c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", ((bbox[0] + bbox[2]) / 2).toFixed(1));
+        c.setAttribute("cy", ((bbox[1] + bbox[3]) / 2).toFixed(1));
+        c.setAttribute("r", "4.5");
+        c.setAttribute("class", "tiny-marker");
+        c.dataset.slug = slug;
+        c.setAttribute("aria-hidden", "true");
+        markerLayer.appendChild(c);
+        state.markers[slug] = c;
+      }
+    });
+    svg.appendChild(markerLayer);
+    var labelLayer = document.createElementNS(ns, "g");
+    labelLayer.setAttribute("id", "area-labels");
+    labelLayer.setAttribute("aria-hidden", "true");
+    svg.appendChild(labelLayer);
+
+    var tooltip = $("map-tooltip");
+    function ghostLabel(p) {
+      var g = ghostByFips[String(p.dataset.ghostFips)] || {};
+      var name = (g.name || p.dataset.ghostName) + ", " +
+        (g.state || p.dataset.ghostState);
+      var meta = metricMeta(state.metric);
+      var v = state.metric === "unemployment"
+        ? num(g.unemp_annual) : num(g.weekly_wage);
+      return name + ": " + fmtValue(v, meta.format) +
+        " (" + meta.basis + (meta.vintage ? ", " + meta.vintage : "") +
+        ") \u2014 outside Virginia, context only";
+    }
+    state.ghostLabelFn = ghostLabel;
+    state.ghostPaths.forEach(function (p) {
+      p.setAttribute("aria-label", ghostLabel(p));
+    });
+    svg.addEventListener("click", function (e) {
+      var slug = e.target.dataset && e.target.dataset.slug;
+      if (slug) { select(slug); }
+    });
+    svg.addEventListener("keydown", function (e) {
+      var slug = e.target.dataset && e.target.dataset.slug;
+      if (!slug) { return; }
+      var idx = sorted.findIndex(function (l) { return l.slug === slug; });
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault(); select(slug, true);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        var next = sorted[(idx + 1) % sorted.length];
+        setRoving(next.slug); state.paths[next.slug].focus();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        var prev = sorted[(idx - 1 + sorted.length) % sorted.length];
+        setRoving(prev.slug); state.paths[prev.slug].focus();
+      }
+    });
+    svg.addEventListener("mousemove", function (e) {
+      var wrap = $("map-wrap").getBoundingClientRect();
+      var slug = e.target.dataset && e.target.dataset.slug;
+      if (slug && state.bySlug[slug]) {
+        tooltip.textContent = valueLabel(state.bySlug[slug]);
+      } else if (e.target.dataset && e.target.dataset.ghostFips &&
+                 GHOST_METRICS[state.metric]) {
+        tooltip.textContent = ghostLabel(e.target);
+      } else { tooltip.hidden = true; return; }
+      tooltip.style.left =
+        Math.min(wrap.width - 180, e.clientX - wrap.left + 14) + "px";
+      tooltip.style.top = (e.clientY - wrap.top + 14) + "px";
+      tooltip.hidden = false;
+    });
+    svg.addEventListener("mouseleave", function () {
+      tooltip.hidden = true;
+    });
+    svg.addEventListener("focusin", function (e) {
+      var slug = e.target.dataset && e.target.dataset.slug;
+      if (slug && state.bySlug[slug]) {
+        tooltip.textContent = valueLabel(state.bySlug[slug]);
+        tooltip.style.left = "0.5rem"; tooltip.style.top = "0.5rem";
+        tooltip.hidden = false;
+      }
+    });
+    svg.addEventListener("focusout", function () {
+      tooltip.hidden = true;
+    });
+    var zoomer = attachZoom(svg, "view", function (slug) { select(slug); });
+    $("zoom-in").addEventListener("click", function () { zoomer.zoom(0.7); });
+    $("zoom-out").addEventListener("click", function () { zoomer.zoom(1.4); });
+    $("zoom-reset").addEventListener("click", zoomer.reset);
+  }
+
+  /* ---- Occupation explorer (lazy-loaded payload) ---- */
+  function explorerAreas() {
+    if (!state.occData) { return []; }
+    var fromOcc = state.occData.areas &&
+      state.occData.areas[state.explorerSystem];
+    if (fromOcc && fromOcc.length) { return fromOcc; }
+    return (state.data.areas &&
+            state.data.areas[state.explorerSystem]) || [];
+  }
+  function currentOccupation() {
+    if (!state.occData) { return null; }
+    var list = state.occData.occupations || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (String(list[i].code) === String(state.occupation)) {
+        return list[i];
+      }
+    }
+    return null;
+  }
+  function occCell(occ, areaId) {
+    var dict = occ ? occ[state.explorerSystem] : null;
+    var cell = dict ? dict[String(areaId)] : null;
+    if (!cell || cell.status === "suppressed" ||
+        cell.status === "absent") {
+      return { status: (cell && cell.status) || "absent" };
+    }
+    return cell;
+  }
+  function quantileBreaks(vals, n) {
+    var s = vals.filter(function (v) { return num(v) !== null; })
+      .sort(function (x, y) { return x - y; });
+    if (s.length < 2) { return []; }
+    var breaks = [];
+    for (var i = 1; i < n; i += 1) {
+      var v = s[Math.floor(i / n * s.length)];
+      if (breaks.indexOf(v) === -1) { breaks.push(v); }
+    }
+    return breaks;
+  }
+  function buildExplorerMap() {
+    var svg = $("explorer-map");
+    if (svg.childNodes.length || !state.pathRows.length) { return; }
+    var ns = "http://www.w3.org/2000/svg";
+    svg.setAttribute("viewBox",
+      [0, 0, state.viewBox[0], state.viewBox[1]].join(" "));
+    state.pathRows.forEach(function (row) {
+      var p = document.createElementNS(ns, "path");
+      p.setAttribute("d", row[1]);
+      p.setAttribute("class", "locality");
+      p.dataset.slug = row[0];
+      svg.appendChild(p);
+      state.explorerPaths[row[0]] = p;
+    });
+    var labelLayer = document.createElementNS(ns, "g");
+    labelLayer.setAttribute("id", "explorer-area-labels");
+    labelLayer.setAttribute("aria-hidden", "true");
+    svg.appendChild(labelLayer);
+    attachZoom(svg, "explorerView", null);
+  }
+  function renderExplorer() {
+    var occ = currentOccupation();
+    var status = $("explorer-status");
+    if (!state.occData) { return; }
+    if (!occ) {
+      status.textContent = "Occupation " + state.occupation +
+        " is not in the published list \u2014 search above for another.";
+      $("explorer-body").hidden = true;
+      return;
+    }
+    status.textContent = "";
+    $("explorer-body").hidden = false;
+    buildExplorerMap();
+    var systemLabel = state.explorerSystem === "msa"
+      ? "BLS metro/nonmetro areas" : "workforce areas (LWDA)";
+    var vintage = (state.occData.meta && state.occData.meta.vintage) ||
+      (state.data.meta.vintages || {}).oews || "";
+    $("explorer-title").textContent = occ.title + " (" + occ.code + ")";
+    $("explorer-badge").hidden = !occ.high_demand;
+    $("explorer-basis").innerHTML =
+      '<span class="basis-tag">Labor-market area</span> ' +
+      esc(systemLabel) + (vintage ? " \u00B7 " + esc(String(vintage)) : "") +
+      " \u00B7 " + (state.explorerMeasure === "median"
+        ? "median annual wage" : "employment") +
+      ". Area figures, not locality figures.";
+    var areas = explorerAreas();
+    var measure = state.explorerMeasure;
+    var vals = areas.map(function (area) {
+      var cell = occCell(occ, area.id);
+      return cell.status ? null : num(cell[measure]);
+    });
+    var breaks = quantileBreaks(vals, 6);
+    var meta = { diverging: false,
+                 format: measure === "median" ? "currency" : "count" };
+    var nBins = breaks.length + 1;
+    /* Paint member locality paths grouped by area. */
+    var areaBySlug = {};
+    areas.forEach(function (area) {
+      var members = area.member_slugs;
+      if (!members || !members.length) {
+        members = state.data.localities.filter(function (loc) {
+          var ref = state.explorerSystem === "msa" ? loc.msa : loc.lwda;
+          return ref && String(ref.id) === String(area.id);
+        }).map(function (loc) { return loc.slug; });
+      }
+      members.forEach(function (slug) { areaBySlug[slug] = area; });
+    });
+    Object.keys(state.explorerPaths).forEach(function (slug) {
+      var area = areaBySlug[slug];
+      var path = state.explorerPaths[slug];
+      if (!area) { path.setAttribute("fill", "var(--nodata)"); return; }
+      var cell = occCell(occ, area.id);
+      var v = cell.status ? null : num(cell[measure]);
+      path.setAttribute("fill",
+        rampVar(meta, binIndex(v, breaks), nBins));
+      var title = path.querySelector("title");
+      if (!title) {
+        title = document.createElementNS(
+          "http://www.w3.org/2000/svg", "title");
+        path.appendChild(title);
+      }
+      title.textContent = area.name + ": " +
+        (v === null ? "not published" : fmtValue(v, meta.format)) +
+        " (" + systemLabel + (vintage ? ", " + vintage : "") + ")";
+    });
+    var labelLayer = $("explorer-area-labels");
+    if (labelLayer) {
+      labelLayer.innerHTML = "";
+      var ns = "http://www.w3.org/2000/svg";
+      areas.forEach(function (area) {
+        var members = area.member_slugs || state.data.localities
+          .filter(function (loc) {
+            var ref = state.explorerSystem === "msa" ? loc.msa : loc.lwda;
+            return ref && String(ref.id) === String(area.id);
+          }).map(function (loc) { return loc.slug; });
+        var pts = members.map(function (s) {
+          return state.bboxes && state.bboxes[s];
+        }).filter(Boolean);
+        if (!pts.length) { return; }
+        var x = 0, y = 0;
+        pts.forEach(function (b) {
+          x += (b[0] + b[2]) / 2; y += (b[1] + b[3]) / 2;
+        });
+        var t = document.createElementNS(ns, "text");
+        t.setAttribute("x", (x / pts.length).toFixed(1));
+        t.setAttribute("y", (y / pts.length).toFixed(1));
+        t.setAttribute("class", "area-label");
+        t.textContent = shortAreaName(area.name);
+        labelLayer.appendChild(t);
+      });
+    }
+    /* Legend: quantile ranges for this occupation + not published. */
+    var missing = vals.filter(function (v) { return v === null; }).length;
+    var html = "";
+    for (var i = 0; i < nBins; i += 1) {
+      var label = !breaks.length ? "all published values"
+        : i === 0 ? "<" + fmtBreak(breaks[0], meta.format)
+        : i === breaks.length ? fmtBreak(breaks[i - 1], meta.format) + "+"
+        : fmtBreak(breaks[i - 1], meta.format) + "\u2013" +
+          fmtBreak(breaks[i], meta.format);
+      html += '<span class="legend-item"><span class="swatch" ' +
+        'aria-hidden="true" style="background:' +
+        rampVar(meta, i, nBins) + '"></span>' + esc(label) + "</span>";
+    }
+    html += '<span class="legend-item"><span class="swatch nodata-swatch" ' +
+      'aria-hidden="true"></span>not published (' + missing +
+      " areas)</span>";
+    $("explorer-legend").innerHTML = html;
+    $("explorer-legend").setAttribute("aria-label",
+      "Occupation map legend: " + occ.title + ", " +
+      (measure === "median" ? "median annual wage" : "employment") +
+      " by " + systemLabel + "; " + missing +
+      " areas not published. Color ranges are quantiles of the " +
+      "published areas for this occupation.");
+
+    /* Projections + openings: LWDA scheme only, said out loud. */
+    var proj = "Projected employment change" +
+      ((state.data.meta.vintages || {}).projections
+        ? " (" + state.data.meta.vintages.projections + ")" : "") +
+      ": statewide " + fmtValue(occ.proj_state_pct, "pct_signed") + ".";
+    if (state.explorerSystem === "lwda" && occ.proj_lwda_pct) {
+      var sel = state.bySlug[state.selected];
+      var selArea = sel && sel.lwda;
+      if (selArea && num(occ.proj_lwda_pct[String(selArea.id)]) !== null) {
+        proj += " In " + selArea.name + ": " +
+          fmtValue(occ.proj_lwda_pct[String(selArea.id)], "pct_signed") + ".";
+      }
+      proj += " Per-area change is in the table.";
+    } else if (state.explorerSystem === "msa") {
+      proj += " Area-level projections are published by workforce " +
+        "area (LWDA), not by BLS metro area \u2014 switch the area " +
+        "system to see them.";
+    }
+    $("explorer-proj").textContent = proj;
+    $("explorer-openings").textContent = occ.openings_note ||
+      "Openings: projected openings by detailed occupation and region " +
+      "are not published in downloadable form. This site shows " +
+      "detailed-occupation employment growth and major-group/top-list " +
+      "openings where published, and says which is which.";
+
+    /* Table: state row + all areas, published first. */
+    var st = occ.state || {};
+    var rows = areas.map(function (area) {
+      return { area: area, cell: occCell(occ, area.id) };
+    }).sort(function (x, y) {
+      var xv = x.cell.status ? -1 : (num(x.cell[measure]) || 0);
+      var yv = y.cell.status ? -1 : (num(y.cell[measure]) || 0);
+      return yv - xv;
+    });
+    var table = $("explorer-table");
+    table.querySelector("thead").innerHTML =
+      "<tr><th>Area (" + esc(systemLabel) + ")</th><th>Employment</th>" +
+      "<th>Median wage</th><th>25th\u201375th percentile</th>" +
+      "<th>Share of area employment</th>" +
+      (state.explorerSystem === "lwda"
+        ? "<th>Projected change</th>" : "") + "</tr>";
+    function cellHtml(cell, area) {
+      if (cell.status) {
+        return "<td>not published</td><td>not published</td>" +
+          "<td>not published</td><td>not published</td>" +
+          (state.explorerSystem === "lwda"
+            ? "<td>" + projCell(area) + "</td>" : "");
+      }
+      return "<td>" + fmtInt(cell.emp) + "</td><td>" +
+        fmtValue(cell.median, "currency") + "</td><td>" +
+        fmtValue(cell.p25, "currency") + " \u2013 " +
+        fmtValue(cell.p75, "currency") + "</td><td>" +
+        fmtValue(cell.share_pct, "pct") + "</td>" +
+        (state.explorerSystem === "lwda"
+          ? "<td>" + projCell(area) + "</td>" : "");
+    }
+    function projCell(area) {
+      var v = occ.proj_lwda_pct
+        ? num(occ.proj_lwda_pct[String(area.id)]) : null;
+      return v === null ? "not published"
+                        : fmtValue(v, "pct_signed");
+    }
+    table.querySelector("tbody").innerHTML =
+      "<tr><td><strong>Virginia (statewide)</strong></td><td>" +
+      fmtInt(st.emp) + "</td><td>" + fmtValue(st.median, "currency") +
+      "</td><td>" + fmtValue(st.p25, "currency") + " \u2013 " +
+      fmtValue(st.p75, "currency") + "</td><td>\u2014</td>" +
+      (state.explorerSystem === "lwda"
+        ? "<td>" + fmtValue(occ.proj_state_pct, "pct_signed") + "</td>"
+        : "") + "</tr>" +
+      rows.map(function (row) {
+        return "<tr><td>" + esc(row.area.name) +
+          (row.area.va_part ? " (Virginia part)" : "") + "</td>" +
+          cellHtml(row.cell, row.area) + "</tr>";
+      }).join("");
+    $("explorer-caption").textContent = occ.title + " (" + occ.code +
+      ") by " + systemLabel + (vintage ? ", " + vintage : "") +
+      ". \u201CNot published\u201D means suppressed or too small to " +
+      "publish \u2014 never zero.";
+    var input = $("occupation-search");
+    var want = occ.title + " (" + occ.code + ")";
+    if (document.activeElement !== input) { input.value = want; }
+    document.querySelectorAll("[data-explorer-system]")
+      .forEach(function (b) {
+        b.setAttribute("aria-pressed",
+          b.dataset.explorerSystem === state.explorerSystem
+            ? "true" : "false");
+      });
+    document.querySelectorAll("[data-explorer-measure]")
+      .forEach(function (b) {
+        b.setAttribute("aria-pressed",
+          b.dataset.explorerMeasure === state.explorerMeasure
+            ? "true" : "false");
+      });
+  }
+  function loadExplorer() {
+    if (state.occData || state.occLoading) { return; }
+    state.occLoading = true;
+    $("explorer-status").textContent = "Loading occupation data\u2026";
+    fetch("data/oews_occupations.json?v=" + VERSION)
+      .then(function (r) {
+        if (!r.ok) { throw new Error("oews_occupations.json " + r.status); }
+        return r.json();
+      })
+      .then(function (data) {
+        state.occData = data;
+        state.occLoading = false;
+        var list = $("occupation-list");
+        list.innerHTML = (data.occupations || []).map(function (o) {
+          return '<option value="' + esc(o.title + " (" + o.code + ")") +
+            '"></option>';
+        }).join("");
+        if (!currentOccupation() && data.occupations &&
+            data.occupations.length) {
+          var fallback = data.occupations.filter(function (o) {
+            return String(o.code) === "15-1252";
+          })[0] || data.occupations[0];
+          state.explorerNotice =
+            "Occupation " + state.occupation + " was not found \u2014 " +
+            "showing " + fallback.title + " (" + fallback.code + ").";
+          state.occupation = String(fallback.code);
+        }
+        renderExplorer();
+        if (state.explorerNotice) {
+          $("explorer-status").textContent = state.explorerNotice;
+          state.explorerNotice = null;
+        }
+        syncUrl();
+      })
+      .catch(function (err) {
+        state.occLoading = false;
+        $("explorer-status").textContent =
+          "Occupation data failed to load (" + err.message + "). " +
+          "The map, locality panel, and downloadable CSVs still work; " +
+          "reload to retry the explorer.";
+        $("explorer-body").hidden = true;
+      });
+  }
+
+  function buildMetricOptions() {
+    var sel = $("metric-select");
+    sel.innerHTML = metricsFor(state.perspective).map(function (id) {
+      return '<option value="' + esc(id) + '">' +
+        esc(metricMeta(id).label) + "</option>";
+    }).join("");
+    sel.value = state.metric;
+  }
+  function setPerspective(perspective) {
+    state.perspective = perspective;
+    var ids = metricsFor(perspective);
+    if (ids.indexOf(state.metric) === -1) { state.metric = ids[0]; }
+    buildMetricOptions();
+    refresh();
+  }
+
+  function buildControls() {
+    buildMetricOptions();
+    $("metric-select").addEventListener("change", function (e) {
+      state.metric = e.target.value; refresh();
+    });
+    document.querySelectorAll("[data-perspective]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        setPerspective(b.dataset.perspective);
+      });
+    });
+    document.querySelectorAll("[data-area-system]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.areaSystem = b.dataset.areaSystem;
+        state.explorerSystem = b.dataset.areaSystem;
+        refresh(); renderExplorer();
+      });
+    });
+    document.querySelectorAll("[data-explorer-system]")
+      .forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.explorerSystem = b.dataset.explorerSystem;
+          state.areaSystem = b.dataset.explorerSystem;
+          loadExplorer(); refresh(); renderExplorer();
+        });
+      });
+    document.querySelectorAll("[data-explorer-measure]")
+      .forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.explorerMeasure = b.dataset.explorerMeasure;
+          loadExplorer(); renderExplorer();
+        });
+      });
+    var occInput = $("occupation-search");
+    function pickOccupation() {
+      var raw = occInput.value.trim();
+      var match = raw.match(/\((\d{2}-\d{4})\)\s*$/) ||
+                  raw.match(/^(\d{2}-\d{4})$/);
+      var code = match ? match[1] : null;
+      if (!code && state.occData) {
+        var found = (state.occData.occupations || []).filter(function (o) {
+          return o.title.toLowerCase() === raw.toLowerCase();
+        })[0];
+        if (found) { code = String(found.code); }
+      }
+      if (code && code !== state.occupation) {
+        state.occupation = code;
+        loadExplorer(); renderExplorer(); syncUrl();
+      }
+    }
+    occInput.addEventListener("change", pickOccupation);
+    occInput.addEventListener("input", pickOccupation);
+    occInput.addEventListener("focus", loadExplorer);
+    /* Lazy-load on scroll into view. */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          loadExplorer(); io.disconnect();
+        }
+      }, { rootMargin: "200px" });
+      io.observe($("explorer-section"));
+    }
+
+    var sorted = state.data.localities.slice().sort(function (x, y) {
+      return x.name.localeCompare(y.name);
+    });
+    ["compare-a", "compare-b"].forEach(function (id) {
+      var sel = $(id);
+      var none = document.createElement("option");
+      none.value = ""; none.textContent = "\u2014 none \u2014";
+      sel.appendChild(none);
+      sorted.forEach(function (loc) {
+        var o = document.createElement("option");
+        o.value = loc.slug; o.textContent = loc.name;
+        sel.appendChild(o);
+      });
+    });
+    $("compare-a").value = state.compareA || "";
+    $("compare-b").value = state.compareB || "";
+    $("compare-a").addEventListener("change", function (e) {
+      state.compareA = e.target.value || null; refresh();
+    });
+    $("compare-b").addEventListener("change", function (e) {
+      state.compareB = e.target.value || null; refresh();
+    });
+    $("compare-add").addEventListener("click", function () {
+      if (!state.selected) { return; }
+      state.compareA = state.selected;
+      $("compare-a").value = state.compareA;
+      refresh();
+      var reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)").matches;
+      $("compare-section").scrollIntoView(
+        { behavior: reduced ? "auto" : "smooth" });
+      $("compare-heading").focus({ preventScroll: true });
+    });
+
+    var index = $("locality-index");
+    sorted.forEach(function (loc) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = loc.name; b.dataset.slug = loc.slug;
+      b.addEventListener("click", function () { select(loc.slug, true); });
+      index.appendChild(b);
+    });
+
+    /* Search combobox (sibling pattern). */
+    var input = $("locality-search"), list = $("search-listbox");
+    var active = -1, matches = [];
+    function closeList() {
+      list.hidden = true; input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+      active = -1;
+    }
+    function openList() {
+      var q = input.value.trim().toLowerCase();
+      matches = sorted.filter(function (loc) {
+        return loc.name.toLowerCase().indexOf(q) !== -1;
+      }).slice(0, 12);
+      if (matches.length) {
+        list.innerHTML = matches.map(function (loc, i) {
+          return '<li role="option" id="search-opt-' + i +
+            '" data-slug="' + loc.slug + '" aria-selected="' +
+            (i === active) + '">' + esc(loc.name) + "</li>";
+        }).join("");
+      } else {
+        list.innerHTML = '<li role="option" class="search-empty" ' +
+          'aria-selected="false" aria-disabled="true">No localities ' +
+          "match \u201C" + esc(input.value.trim()) + "\u201D</li>";
+      }
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      if (active >= 0 && matches[active]) {
+        input.setAttribute("aria-activedescendant", "search-opt-" + active);
+      } else {
+        input.removeAttribute("aria-activedescendant");
+      }
+    }
+    input.addEventListener("input", function () {
+      active = -1; openList(); syncClearButton();
+    });
+    $("locality-clear").addEventListener("click", function () {
+      closeList(); select(null); input.focus();
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (list.hidden) { openList(); return; }
+        if (!matches.length) { return; }
+        active = e.key === "ArrowDown"
+          ? Math.min(matches.length - 1, active + 1)
+          : Math.max(0, active - 1);
+        openList();
+      } else if (e.key === "Enter" && matches.length) {
+        if (active < 0) { active = 0; }
+        e.preventDefault();
+        select(matches[active].slug, true);
+        input.value = matches[active].name;
+        closeList();
+      } else if (e.key === "Escape") {
+        if (!list.hidden) { closeList(); }
+        else if (state.selected || input.value) { select(null); }
+      }
+    });
+    list.addEventListener("click", function (e) {
+      var slug = e.target.dataset && e.target.dataset.slug;
+      if (slug) {
+        select(slug);
+        input.value = state.bySlug[slug].name;
+        closeList();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".combobox")) { closeList(); }
+    });
+
+    $("expand-all").addEventListener("click", function () {
+      document.querySelectorAll("details.explainer").forEach(function (d) {
+        d.open = true;
+      });
+    });
+    $("collapse-all").addEventListener("click", function () {
+      document.querySelectorAll("details.explainer").forEach(function (d) {
+        d.open = false;
+      });
+    });
+    var printState = null;
+    window.addEventListener("beforeprint", function () {
+      printState = [];
+      document.querySelectorAll("details.explainer").forEach(function (d) {
+        printState.push(d.open); d.open = true;
+      });
+    });
+    window.addEventListener("afterprint", function () {
+      if (!printState) { return; }
+      document.querySelectorAll("details.explainer")
+        .forEach(function (d, i) { d.open = printState[i]; });
+      printState = null;
+    });
+    function openHashTarget() {
+      var id = location.hash.slice(1);
+      if (!id) { return; }
+      var el = document.getElementById(id);
+      if (!el) { return; }
+      var d = el.closest("details.explainer") ||
+        (el.tagName === "DETAILS" ? el : null);
+      if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", openHashTarget);
+    document.querySelectorAll('.site-nav a[href^="#"]')
+      .forEach(function (a) {
+        a.addEventListener("click", function () {
+          var el = document.querySelector(a.getAttribute("href"));
+          var d = el && (el.closest("details.explainer") ||
+            (el.tagName === "DETAILS" ? el : null));
+          if (d) { d.open = true; }
+        });
+      });
+    openHashTarget();
+    var spySections = ["map-section", "detail-card", "compare-section",
+                       "explorer-section", "explainers"];
+    if ("IntersectionObserver" in window) {
+      var spy = new IntersectionObserver(function () {
+        var current = null;
+        spySections.forEach(function (id) {
+          var el = $(id);
+          if (!el || current) { return; }
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.45 && r.bottom > 80) {
+            current = id;
+          }
+        });
+        document.querySelectorAll(".site-nav a").forEach(function (a) {
+          if (a.getAttribute("href") === "#" + current) {
+            a.setAttribute("aria-current", "true");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      }, { rootMargin: "-30% 0px -55% 0px" });
+      spySections.forEach(function (id) {
+        if ($(id)) { spy.observe($(id)); }
+      });
+    }
+  }
+
+  function fetchJson(url, required) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) { throw new Error(url.split("?")[0] + " " + r.status); }
+      return r.json();
+    }).catch(function (err) {
+      if (required) { throw err; }
+      return null; /* optional layer: degrade, never blank */
+    });
+  }
+
+  function init() {
+    var params = new URLSearchParams(location.search);
+    Promise.all([
+      fetchJson("data/site_data.json?v=" + VERSION, true),
+      fetchJson("data/map_paths.json?v=" + VERSION, true),
+      fetchJson("data/ghost_paths.json?v=" + VERSION, false)
+    ]).then(function (results) {
+      state.data = results[0];
+      (state.data.localities || []).forEach(function (loc) {
+        state.bySlug[loc.slug] = loc;
+      });
+      /* Bad deep-link values fall back to defaults, never silently. */
+      var notices = [];
+      var perspective = params.get("perspective");
+      if (PERSPECTIVES[perspective]) {
+        state.perspective = perspective;
+      } else if (params.has("perspective")) {
+        notices.push("We couldn\u2019t find a perspective called \u201C" +
+          perspective + "\u201D \u2014 showing jobs located here instead.");
+      }
+      var metric = params.get("metric");
+      if (metric && (FALLBACK[metric] ||
+          (state.data.metrics && state.data.metrics[metric]))) {
+        state.metric = metric;
+        state.perspective = metricMeta(metric).perspective;
+      } else if (params.has("metric")) {
+        notices.push("We couldn\u2019t find a map layer called \u201C" +
+          metric + "\u201D \u2014 showing the default layer for this " +
+          "perspective instead.");
+        state.metric = metricsFor(state.perspective)[0];
+      } else {
+        var ids = metricsFor(state.perspective);
+        if (ids.indexOf(state.metric) === -1) { state.metric = ids[0]; }
+      }
+      var areaSystem = params.get("area-system");
+      if (areaSystem === "lwda" || areaSystem === "msa") {
+        state.areaSystem = areaSystem;
+        state.explorerSystem = areaSystem;
+      } else if (params.has("area-system")) {
+        notices.push("We couldn\u2019t find an area system called \u201C" +
+          areaSystem + "\u201D \u2014 showing workforce areas (LWDA) " +
+          "instead.");
+      }
+      var occupation = params.get("occupation");
+      if (occupation) {
+        if (/^\d{2}-\d{4}$/.test(occupation)) {
+          state.occupation = occupation;
+        } else {
+          notices.push("We couldn\u2019t find an occupation code " +
+            "called \u201C" + occupation + "\u201D \u2014 showing " +
+            "Software Developers (15-1252) instead.");
+        }
+      }
+      var loc = params.get("locality");
+      state.selected = state.bySlug[loc] ? loc : null;
+      if (params.has("locality") && !state.bySlug[loc]) {
+        notices.push("We couldn\u2019t find a locality called \u201C" +
+          loc + "\u201D \u2014 showing the statewide summary; search " +
+          "above or pick from the map.");
+      }
+      var cmp = (params.get("compare") || "").split(",");
+      state.compareA = state.bySlug[cmp[0]] ? cmp[0]
+        : "spotsylvania-county";
+      state.compareB = state.bySlug[cmp[1]] ? cmp[1]
+        : "arlington-county";
+      if (!state.bySlug[state.compareA]) {
+        state.compareA = state.data.localities[0].slug;
+      }
+      if (!state.bySlug[state.compareB] ||
+          state.compareB === state.compareA) {
+        var other = state.data.localities.filter(function (l) {
+          return l.slug !== state.compareA;
+        })[0];
+        state.compareB = other ? other.slug : state.compareA;
+      }
+      if (params.has("compare")) {
+        var badCmp = cmp.filter(function (slug) {
+          return !state.bySlug[slug];
+        });
+        if (cmp.length !== 2 || badCmp.length ||
+            cmp[0] === cmp[1]) {
+          notices.push("We couldn\u2019t use the comparison \u201C" +
+            params.get("compare") + "\u201D \u2014 comparing " +
+            state.bySlug[state.compareA].name + " and " +
+            state.bySlug[state.compareB].name + " instead.");
+        }
+      }
+      buildMap(results[1], results[2]);
+      buildControls();
+      renderExplainers();
+      refresh();
+      if (state.selected) {
+        $("locality-search").value = state.bySlug[state.selected].name;
+      }
+      syncClearButton();
+      if (notices.length) {
+        var notice = $("deep-link-notice");
+        notice.textContent = notices.join(" ");
+        notice.hidden = false;
+      }
+      /* A deep link naming an occupation is an explicit request:
+         load the explorer now instead of waiting for scroll. */
+      if (params.has("occupation")) { loadExplorer(); }
+    }).catch(function (err) {
+      $("detail-placeholder").innerHTML =
+        "<h3>Data failed to load</h3><p class=\"detail-sub\">" +
+        esc(err.message) + ". The downloadable CSVs below still " +
+        "work.</p>";
+      $("freshness-line").textContent =
+        "Data failed to load (" + err.message + ").";
+      $("explorer-status").textContent =
+        "Occupation explorer unavailable until site data loads.";
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { fmtValue: fmtValue, binIndex: binIndex,
+                       FALLBACK: FALLBACK };
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", init);
+  }
+})();
