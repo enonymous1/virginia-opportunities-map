@@ -89,7 +89,7 @@ html[data-palette="ember"][data-theme="light"] {
   --text: #38220f;
   --muted: #75563a;
   --border: #ecd3b8;
-  --accent: #b45309;
+  --accent: #ad5008;
   --accent-text: #ffffff;
   --scrollbar-thumb: #dcb98f;
   color-scheme: light;
@@ -850,6 +850,7 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 #explorer-map { width: 100%; height: auto; display: block; max-width: 1050px; margin: 0 auto; touch-action: pan-y; }
 #explorer-map path.locality { stroke: var(--map-stroke); stroke-width: 0.7; }
 .ghost-caption { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0 0; }
+.legend-note { color: var(--muted); font-size: 0.85rem; align-self: center; }
 .legend-item .swatch.ghost-swatch { background: var(--ghost); }
 .legend-item .swatch.nodata-swatch {
   background: repeating-linear-gradient(45deg, var(--nodata) 0 3px, var(--bg) 3px 6px);

@@ -58,7 +58,8 @@ authenticated with the workflow's own `GITHUB_TOKEN`
 
 ## Permissions and failure behavior
 
-- Default token permissions are `contents: read`; only the Pages
+- Default token permissions are `contents: read` (the reusable
+  Check job declares `contents: read` explicitly); only the Pages
   deploy job (`pages: write`, `id-token: write`), the release job
   (`contents: write`), and the two checkers (`issues: write`) get
   more, each scoped to its job or workflow.

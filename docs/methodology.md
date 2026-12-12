@@ -81,9 +81,16 @@ at 1.0), and the midpoint is labeled.
      budget* — OEWS median annual wage, all occupations, named
      area ÷ EPI one-adult budget for the locality. The wage is an
      area figure, not a locality figure.
-  The two can flip the conclusion (audit, QCEW 2025 / OEWS May
-  2025): Spotsylvania 0.79 on the mean ratio versus 1.03 on the
-  metro-median ratio; Arlington 1.69 versus 0.92. Neither ratio
+  The two can flip the conclusion (shipped figures, QCEW 2025 /
+  OEWS May 2025, LWDA medians): Spotsylvania 0.79 on the mean
+  ratio versus 0.72 on the LWDA-median ratio (Bay Consortium
+  median $49,590 ÷ one-adult budget $68,678); Arlington 1.69
+  versus 1.07 (Alexandria/Arlington LWDA median $82,860 ÷
+  budget $77,517). The metro-system variant of the second ratio
+  is not shipped: the MSA toggle changes the area median wage
+  layer, but the ratio denominator pairing stays on the named
+  LWDA so the two ratios remain comparable locality by locality.
+  Neither ratio
   answers "can a worker afford to live here" — the denominator is
   a one-adult budget and the numerators are a mean and an area
   median respectively. Both ratios are CC BY-NC-SA 4.0 fields.
@@ -93,16 +100,26 @@ at 1.0), and the midpoint is labeled.
 - **Annual openings per 1,000 jobs** = major-group total annual
   openings (period total ÷ period years, labeled an annual
   average) ÷ area base employment × 1,000. Most openings are
-  replacements, not growth (95% in the Bay LWDA audit profile);
-  the panel shows the split wherever openings appear.
-- **Rank/percentile** per metric among the 133 localities (or among
-  areas for area metrics). Rank emphasis is suppressed where the
-  margin of error or suppression makes the rank noise; the value
-  itself is still shown with its uncertainty.
+  replacements, not growth (95.1% of total openings in the Bay
+  LWDA; in shrinking LWDAs replacements exceed the total because
+  growth openings are negative). The panel shows openings per
+  1,000 jobs and states that most openings are replacements; the
+  exact replacements/growth split per area is in
+  `projections_openings.csv`, not repeated in the panel.
+- **Rank/percentile** per metric among the 133 localities; area
+  metrics rank among the areas themselves (14 LWDAs, and the
+  median-wage layer also among the 15 BLS metro/nonmetro areas
+  under that toggle), never among 133. A rank is flagged where
+  the ACS margin of error exceeds 25% of the estimate (relative
+  MOE > 0.25): rank emphasis is suppressed and the flag is
+  shown, while the value itself stays, with its MOE.
 
-Rounding: wages to the nearest $10/week and $100/year in display,
-rates to 0.1 percentage point, ratios to two decimals. Exact
-values are in the CSV downloads.
+Rounding in display: weekly wages to the nearest $10, annual
+wages/earnings to the nearest $100 (legend breaks compact to
+$1k above $10,000), rates and shares to 0.1 percentage point,
+ratios to two decimals, commute minutes and openings per 1,000
+to one decimal, counts whole. MOEs display in the same format
+as their estimate. Exact values are in the CSV downloads.
 
 ## Why the pay numbers disagree
 
@@ -136,8 +153,11 @@ the three into one number.
   with a legend entry, and are never zero-filled or ranked.
   Sectors are never ranked within a locality without the
   missing-cells note.
-- ACS estimates ship with margins of error (90% confidence).
-  Relative MOE above 25% suppresses rank emphasis, not the value.
+- ACS estimates ship with margins of error (90% confidence) for
+  median earnings, full-time year-round medians, labor-force
+  participation, degree share, work-from-home share, mean
+  commute, and household income. Relative MOE above 25% flags
+  the rank (emphasis suppressed, flag shown), not the value.
 - LAUS latest month is preliminary and revised; annual revisions
   rewrite history, so vintages are pinned in the metadata and
   labeled on the page. Oct 2025 is missing (federal lapse): the

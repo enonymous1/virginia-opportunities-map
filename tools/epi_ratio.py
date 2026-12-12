@@ -22,6 +22,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 
 
+def relative_label(path):
+    """Companion-repo-relative label for provenance; never an
+    absolute home-directory path in committed metadata."""
+    path = Path(path)
+    for base, prefix in ((REPO, ""), (REPO.parent, "../")):
+        try:
+            return prefix + path.resolve().relative_to(base.resolve()).as_posix()
+        except ValueError:
+            continue
+    return path.name
+
+
 def sha256_of(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -102,14 +114,25 @@ def main(argv=None):
         "retrieved_at": datetime.date.today().isoformat(),
         "upstream_files": [
             {
-                "file": str(args.epi_csv),
+                "file": relative_label(args.epi_csv),
                 "origin": "make-it sibling extract (reused)",
                 "bytes": args.epi_csv.stat().st_size,
                 "sha256": sha256_of(args.epi_csv),
                 "sibling_upstream": sibling_meta,
             }
         ],
-        "upstream_bytes": args.epi_csv.stat().st_size,
+        # Workbook bytes/hash, from the sibling provenance; the
+        # extract CSV size/hash live under upstream_files. Absent
+        # sibling provenance leaves these out, and the checker
+        # then reports the missing baseline actionably.
+        **(
+            {
+                "upstream_bytes": sibling_meta["upstream_bytes"],
+                "upstream_sha256": sibling_meta["upstream_sha256"],
+            }
+            if sibling_meta.get("upstream_bytes") and sibling_meta.get("upstream_sha256")
+            else {}
+        ),
         "extract_files": ["data/epi_ratio.csv"],
         "extract_rows": len(out_rows),
         "license": (
@@ -121,9 +144,23 @@ def main(argv=None):
         "notes": (
             "Denominator only; ratios computed in build_data with the "
             "two audit-section-8 labels, never blended. 1-adult budget "
-            "is a household-cost denominator, not a wage standard."
+            "is a household-cost denominator, not a wage standard. "
+            "upstream_bytes/upstream_sha256 describe the EPI workbook "
+            "itself; the sibling extract CSV size/hash are under "
+            "upstream_files."
         ),
-        "checker_baseline": {"rows": len(out_rows), "samples": samples},
+        "checker_baseline": {
+            "rows": len(out_rows),
+            "samples": samples,
+            **(
+                {
+                    "upstream_bytes": sibling_meta["upstream_bytes"],
+                    "upstream_sha256": sibling_meta["upstream_sha256"],
+                }
+                if sibling_meta.get("upstream_bytes") and sibling_meta.get("upstream_sha256")
+                else {}
+            ),
+        },
     }
     frag_path = REPO / "data/metadata_fragments/residence.json"
     frag_path.parent.mkdir(parents=True, exist_ok=True)

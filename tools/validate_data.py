@@ -1,5 +1,13 @@
 """Build-failing data guards (spec section 9, audit-corrected).
 
+Scope, honestly: these guards check the canonical data files'
+shape and joins, the generated payload's counts, license-file
+presence, EPI ratio-field placement, and absolute home-directory
+paths in tracked text. They do not re-derive every derived field
+(that is tests/test_data.py + build_data --check), do not verify
+upstream provenance hashes (the ingest tools and checker do), and
+do not check the page itself (tools/check_site.py does).
+
 Corrections from the audit spec text, verified at build:
 - BEA has 105 areas (82 standalone + 23 combined covering 51
   localities), not 106/24 -- the audit counted the state row.
@@ -14,6 +22,7 @@ from __future__ import annotations
 
 import csv
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -36,6 +45,55 @@ LAYER_FILES = [
 def read_csv(name: str) -> list[dict]:
     with (DATA / name).open(newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
+
+
+TEXT_SUFFIXES = {
+    ".py",
+    ".md",
+    ".json",
+    ".csv",
+    ".html",
+    ".css",
+    ".js",
+    ".yml",
+    ".yaml",
+    ".txt",
+    ".toml",
+    ".svg",
+}
+TEXT_NAMES = {"LICENSE", "NOTICE", ".gitignore"}
+
+
+def tracked_text_files(root: Path) -> list[Path]:
+    """Tracked text files via git when available; a bounded walk
+    (no _site/.cache/.git) otherwise, so the guard also runs in
+    an extracted zip without a .git directory."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "ls-files"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        names = result.stdout.splitlines() if result.returncode == 0 else []
+    except (OSError, subprocess.SubprocessError):
+        names = []
+    if names:
+        return [
+            root / name
+            for name in names
+            if (root / name).is_file()
+            and (Path(name).suffix in TEXT_SUFFIXES or Path(name).name in TEXT_NAMES)
+        ]
+    skip = {"_site", ".git", ".cache", "__pycache__", ".pytest_cache", ".ruff_cache"}
+    return [
+        path
+        for path in sorted(root.rglob("*"))
+        if path.is_file()
+        and not skip.intersection(path.relative_to(root).parts)
+        and (path.suffix in TEXT_SUFFIXES or path.name in TEXT_NAMES)
+    ]
 
 
 def validate(root: Path = ROOT) -> list[str]:
@@ -206,6 +264,50 @@ def validate(root: Path = ROOT) -> list[str]:
         encoding="utf-8"
     ):
         errors.append("data/LICENSE: missing CC BY-NC-SA statement")
+
+    # Guard: no absolute home-directory paths in tracked text.
+    # Companion-repo references are relative (../virginia-...);
+    # a leaked local path is both a privacy slip and a broken
+    # provenance pointer for every other reader. Patterns are
+    # built dynamically so this file does not flag itself.
+    home_patterns = ["/" + "home" + "/", "C:" + chr(92) + "Users" + chr(92)]
+    for path in tracked_text_files(root):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for pattern in home_patterns:
+            if pattern in text:
+                errors.append(
+                    f"{path.relative_to(root)}: absolute home-directory "
+                    f"path ({pattern}...) in tracked text; use a "
+                    "companion-repo-relative path"
+                )
+                break
+
+    # Guard: EPI-derived ratio/budget fields live only in the
+    # flagged files (CC BY-NC-SA fields must not leak into the
+    # public-domain/MIT-shaped extracts unlabelled).
+    ratio_tokens = ("epi_budget", "ratio_qcew", "ratio_oews", "pay_ratio")
+    ratio_allowed = {
+        "data/epi_ratio.csv",
+        "data/site_data.json",
+        "data/source_metadata.json",
+        "data/metadata_fragments/residence.json",
+    }
+    data_dir = root / "data"
+    if data_dir.is_dir():
+        for path in sorted(data_dir.rglob("*")):
+            if not path.is_file() or path.suffix not in (".csv", ".json"):
+                continue
+            relative = path.relative_to(root).as_posix()
+            if relative in ratio_allowed:
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            for token in ratio_tokens:
+                if token in text:
+                    errors.append(
+                        f"{relative}: EPI ratio field {token!r} outside "
+                        "the flagged CC BY-NC-SA files"
+                    )
+                    break
 
     # Site payload shape (when built).
     site_path = DATA / "site_data.json"

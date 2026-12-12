@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
   <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=20261211-01" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261211-01">
+  <link rel="icon" href="favicon.svg?v=20261211-02" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-02">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored values are the MODE
@@ -97,7 +97,7 @@
             Forest <span class="theme-check" aria-hidden="true">&#10003;</span>
           </button>
           <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="ember">
-            <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#fffaf5;--swatch-dark:#1d130b"></span><span class="palette-swatch" style="--swatch-light:#fdf0e2;--swatch-dark:#2a1d12"></span><span class="palette-swatch" style="--swatch-light:#b45309;--swatch-dark:#f59e0b"></span></span>
+            <span class="palette-swatches" aria-hidden="true"><span class="palette-swatch" style="--swatch-light:#fffaf5;--swatch-dark:#1d130b"></span><span class="palette-swatch" style="--swatch-light:#fdf0e2;--swatch-dark:#2a1d12"></span><span class="palette-swatch" style="--swatch-light:#ad5008;--swatch-dark:#f59e0b"></span></span>
             Ember <span class="theme-check" aria-hidden="true">&#10003;</span>
           </button>
           <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="plum">
@@ -179,7 +179,10 @@
         </div>
         <p class="ghost-caption" id="ghost-caption" hidden>Grey counties are
           outside Virginia &mdash; context only (same federal source; hover
-          for values). They are not part of any Virginia figure or rank.</p>
+          for values). They are not part of any Virginia figure or rank.
+          Note the one-month vintage offset on unemployment: the
+          neighbor-ring figures run through Oct 2026, while
+          Virginia&rsquo;s latest LAUS month here is Sep 2026.</p>
         <p class="map-hint">Click a locality, or Tab to it and use the arrow
           keys, then Enter. Plain scroll moves the page; Ctrl+scroll or
           pinch zooms the map. Drag to pan when zoomed. Small independent
@@ -237,7 +240,7 @@
         <label class="control"><span>Second</span>
           <select id="compare-b"></select></label>
       </div>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Compare table (scrollable)">
         <table class="compare-table" id="compare-table">
           <caption id="compare-caption"></caption>
           <thead></thead><tbody></tbody>
@@ -290,7 +293,7 @@
         </div>
         <p class="metric-definition" id="explorer-proj"></p>
         <p class="metric-definition" id="explorer-openings"></p>
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Occupation by area table (scrollable)">
           <table class="compare-table" id="explorer-table">
             <caption id="explorer-caption"></caption>
             <thead></thead><tbody></tbody>
@@ -348,9 +351,13 @@
             &ldquo;outside Virginia &mdash; context only.&rdquo; They carry
             hover values from the same federal source but enter no
             Virginia figure, rank, or ratio.</p>
-          <p>Display rounding: weekly wages to the nearest $10, annual pay
-            to the nearest $100, rates to 0.1 percentage point, ratios to
-            two decimals. Exact values are in the downloadable data.</p>
+          <p>Display rounding: weekly wages to the nearest $10, annual
+            amounts to the nearest $100, rates and shares to 0.1
+            percentage point, ratios to two decimals, and minutes,
+            jobs per 100, and openings per 1,000 to one decimal.
+            Counts (jobs, establishments, openings) are shown as exact
+            integers. The downloadable CSVs carry the exact,
+            unrounded values behind every rounded display figure.</p>
         </div>
       </details>
 
@@ -422,11 +429,17 @@
               mixed into the LAUS series.</dd>
             <dt>Share working in home locality; wage-tier gap (LODES)</dt>
             <dd>From Census LEHD origin&ndash;destination job flows:
-              jobs, not people; self-employment excluded. The wage-tier
-              gap is the resident top-earnings-tier share minus the
-              workplace top-tier share, in percentage points &mdash;
-              positive when residents hold higher-tier jobs than the
-              locality hosts. Earnings tiers are fixed nominal thresholds,
+              jobs, not people; self-employment excluded. Resident
+              shares use resident job-holders &mdash; the LODES RAC
+              (Residence Area Characteristics) count &mdash; as the
+              denominator, so the in-locality share is resident
+              job-holders working in the home locality divided by all
+              resident job-holders. The wage-tier gap is the resident
+              top-earnings-tier share minus the workplace top-tier
+              share, in percentage points &mdash; positive when
+              residents hold higher-tier jobs than the locality hosts.
+              The top earnings tier is jobs paying more than
+              $3,333/month. Earnings tiers are fixed nominal thresholds,
               so compare within a year only.</dd>
             <dt>LWDA and BLS metro/nonmetro areas</dt>
             <dd>Local Workforce Development Areas are Virginia&rsquo;s
@@ -504,9 +517,10 @@
             area, metro/nonmetro area, and BEA combined area) are
             canonical data files rebuilt and partition-checked in the
             repository, never hand-maintained in page code. The
-            projections scheme has one more Hampton Roads area than the
-            occupation scheme; the merge is explicit in the data and
-            flagged where it matters.</p>
+            projections source scheme split Hampton Roads into an
+            extra area; that split is already merged in the data, so
+            projections use the same 14 workforce areas as the rest
+            of this page and no figure needs a scheme conversion.</p>
           <p>This site is descriptive. It carries no live postings, no
             posting counts, no employer ratings, and no composite
             opportunity score.</p>
@@ -581,7 +595,7 @@
       not a ranking of places to work.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261211-01"></script>
-  <script src="assets/js/app.js?v=20261211-01"></script>
+  <script src="assets/js/theme-picker.js?v=20261211-02"></script>
+  <script src="assets/js/app.js?v=20261211-02"></script>
 </body>
 </html>

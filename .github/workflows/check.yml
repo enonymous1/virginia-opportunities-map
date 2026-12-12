@@ -9,6 +9,9 @@ on:
 
 jobs:
   check:
+    # Read-only: this job only checks the tree out and runs gates.
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

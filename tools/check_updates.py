@@ -309,24 +309,55 @@ def probe_laus(metadata: dict, findings: list[Finding], fetcher=fetch) -> None:
                 )
             )
         return
-    recorded_latest = recorded.get("latest_period")
+    # The API runs about a month ahead of the CKAN bulk file, so
+    # the two latest periods are baselined separately: shipped /
+    # CKAN latest (latest_period, alias ckan_latest_period) and
+    # api_latest_period (the API month already known at refresh).
+    # Comparing the API month to the shipped month alone would
+    # make the known launch state false-actionable every run.
+    recorded_latest = recorded.get("ckan_latest_period") or recorded.get("latest_period")
+    recorded_api_latest = recorded.get("api_latest_period")
     if not recorded_latest:
         findings.append(
             missing_baseline("LAUS", f"latest_period baseline (BLS API latest is {latest})")
         )
-    elif latest > str(recorded_latest):
+    elif not recorded_api_latest:
+        findings.append(
+            missing_baseline(
+                "LAUS",
+                f"api_latest_period baseline (BLS API latest is {latest}, "
+                f"shipped/CKAN latest is {recorded_latest})",
+            )
+        )
+    elif latest > str(recorded_api_latest):
         findings.append(
             Finding(
                 f"LAUS BLS API latest period is {latest}, ahead of the "
-                f"recorded {recorded_latest}; refresh laus_monthly.csv "
-                "(overwrite revised history) once CKAN carries it, or "
-                "note the preliminary month per docs/updating-data.md.",
+                f"recorded API baseline {recorded_api_latest} "
+                f"(shipped/CKAN latest {recorded_latest}); refresh "
+                "laus_monthly.csv (overwrite revised history) once "
+                "CKAN carries it, then update both baselines per "
+                "docs/updating-data.md.",
                 actionable=True,
+            )
+        )
+    elif latest > str(recorded_latest):
+        findings.append(
+            Finding(
+                f"LAUS BLS API latest period {latest} is ahead of the "
+                f"shipped/CKAN latest {recorded_latest} but matches "
+                f"the recorded API baseline {recorded_api_latest}; "
+                "known CKAN lag, not a new finding -- refresh when "
+                "the CKAN package diff above fires."
             )
         )
     else:
         findings.append(
-            Finding(f"LAUS BLS API latest period {latest} matches the recorded {recorded_latest}.")
+            Finding(
+                f"LAUS BLS API latest period {latest} matches the "
+                f"recorded API baseline {recorded_api_latest} "
+                f"(shipped/CKAN latest {recorded_latest})."
+            )
         )
 
 
@@ -415,16 +446,23 @@ def extract_iomatrix_urls(body: bytes) -> list[str]:
     )
 
 
-def fetch_library(fetcher, library_url: str) -> bytes:
-    """Library listing HTML, following its pagination a few pages.
+LIBRARY_MAX_PAGES = 20
+
+
+def fetch_library(fetcher, library_url: str, max_pages: int = LIBRARY_MAX_PAGES) -> bytes:
+    """Library listing HTML, following its pagination.
 
     Upload URLs embed the upload month, so the listing -- never a
     constructed URL -- is the probe target. The listing paginates
-    with ?mla_paginate_current=N; stop as soon as a page names an
-    IOWage file or an iomatrix upload, or after three pages.
+    with ?mla_paginate_current=N and the two targets sit deep in
+    it (at launch: iomatrix on page 7, IOWage on page 8), so
+    paginate until BOTH an IOWage file and an iomatrix upload
+    have been seen, pagination ends (a page with no pagination
+    links), or the page cap is hit -- never stop on either/or.
     """
     bodies = []
-    for page in (1, 2, 3):
+    seen_iowage = seen_iomatrix = False
+    for page in range(1, max_pages + 1):
         url = library_url if page == 1 else f"{library_url}?mla_paginate_current={page}"
         response = _get(fetcher, url, timeout=60)
         if response.status != 200:
@@ -434,17 +472,34 @@ def fetch_library(fetcher, library_url: str) -> bytes:
                 )
             break
         bodies.append(response.body)
-        if extract_iowage_files(response.body) or extract_iomatrix_urls(response.body):
+        seen_iowage = seen_iowage or bool(extract_iowage_files(response.body))
+        seen_iomatrix = seen_iomatrix or bool(extract_iomatrix_urls(response.body))
+        if seen_iowage and seen_iomatrix:
             break
         if b"mla_paginate_current" not in response.body:
             break
     return b"\n".join(bodies)
 
 
-def probe_oews(metadata: dict, findings: list[Finding], fetcher=fetch) -> None:
+def fetch_library_shared(fetcher, library_url: str, cache: dict | None = None) -> bytes:
+    """fetch_library, shared across the OEWS/projections arms.
+
+    One run paginates the listing once; both arms read the same
+    bytes from the per-run cache the driver passes in.
+    """
+    if cache is None:
+        return fetch_library(fetcher, library_url)
+    if library_url not in cache:
+        cache[library_url] = fetch_library(fetcher, library_url)
+    return cache[library_url]
+
+
+def probe_oews(
+    metadata: dict, findings: list[Finding], fetcher=fetch, library_cache: dict | None = None
+) -> None:
     recorded = baseline(metadata, "oews")
     library_url = recorded.get("library_url") or LIBRARY_URL
-    body = fetch_library(fetcher, library_url)
+    body = fetch_library_shared(fetcher, library_url, library_cache)
     files = extract_iowage_files(body)
     recorded_file = recorded.get("iowage_file") or recorded.get("file")
     recorded_year = recorded.get("vintage_year")
@@ -489,10 +544,12 @@ def probe_oews(metadata: dict, findings: list[Finding], fetcher=fetch) -> None:
         findings.append(Finding(f"OEWS IOWage unchanged in the library listing ({newest})."))
 
 
-def probe_projections(metadata: dict, findings: list[Finding], fetcher=fetch) -> None:
+def probe_projections(
+    metadata: dict, findings: list[Finding], fetcher=fetch, library_cache: dict | None = None
+) -> None:
     recorded = baseline(metadata, "projections")
     library_url = recorded.get("library_url") or LIBRARY_URL
-    body = fetch_library(fetcher, library_url)
+    body = fetch_library_shared(fetcher, library_url, library_cache)
     urls = extract_iomatrix_urls(body)
     recorded_url = recorded.get("iomatrix_url")
     if not urls:
@@ -521,7 +578,16 @@ def probe_projections(metadata: dict, findings: list[Finding], fetcher=fetch) ->
         )
     else:
         findings.append(Finding(f"Projections iomatrix upload unchanged ({recorded_url})."))
-    # Date/size of the matrix file itself, when baselined.
+    # Date/size of the matrix file itself; a missing baseline is
+    # actionable, never a silent skip of the HEAD diff.
+    if not recorded.get("iomatrix_last_modified") or not recorded.get("iomatrix_bytes"):
+        findings.append(
+            missing_baseline(
+                "Projections",
+                "iomatrix_last_modified/iomatrix_bytes baseline "
+                "(HEAD the iomatrix upload and record both)",
+            )
+        )
     target = urls[0] if urls else recorded_url
     if target and (recorded.get("iomatrix_last_modified") or recorded.get("iomatrix_bytes")):
         head = _get(fetcher, target, timeout=60, method="HEAD")
@@ -558,6 +624,20 @@ def probe_projections(metadata: dict, findings: list[Finding], fetcher=fetch) ->
             )
         )
         return
+    undated = [
+        profile.get("name") or profile.get("url")
+        for profile in profiles
+        if not isinstance(profile, dict) or not profile.get("last_modified")
+    ]
+    if undated:
+        findings.append(
+            missing_baseline(
+                "Projections",
+                "profile_pdfs last_modified baseline for "
+                + ", ".join(str(name) for name in undated)
+                + " (HEAD each Community Profile PDF and record it)",
+            )
+        )
     changed = []
     for profile in profiles:
         if isinstance(profile, dict):
@@ -583,7 +663,7 @@ def probe_projections(metadata: dict, findings: list[Finding], fetcher=fetch) ->
                 actionable=True,
             )
         )
-    else:
+    elif not undated:
         findings.append(
             Finding(f"Projections Community Profile PDFs unchanged ({len(profiles)} watched).")
         )
@@ -659,17 +739,45 @@ def probe_acs(metadata: dict, findings: list[Finding], fetcher=fetch) -> None:
 # --- LODES (version.txt + next-year file + sha256) -------------------
 
 
+def parse_lodes_version(body: bytes) -> str | None:
+    """Data-vintage token from va/version.txt.
+
+    The real file is multi-line ("LEHD Origin-Destination ... /
+    VA (Virginia) / Data Vintage: YYYYMMDD_HHMM / Release Format
+    Version 8.5"); comparing the whole body to the recorded
+    vintage token can never match. Parse the Data Vintage line;
+    a bare single-token body is accepted as-is.
+    """
+    text = body.decode("utf-8", "replace")
+    match = re.search(r"Data Vintage:\s*(\S+)", text)
+    if match:
+        return match.group(1)
+    stripped = text.strip()
+    if stripped and len(stripped.split()) == 1:
+        return stripped
+    return None
+
+
 def probe_lodes(metadata: dict, findings: list[Finding], fetcher=fetch) -> None:
     recorded = baseline(metadata, "lodes")
     version_url = recorded.get("version_url") or f"{LODES_VA_BASE}/version.txt"
     response = _get(fetcher, version_url, timeout=30)
     if response.status != 200:
         raise RuntimeError(f"LODES version.txt returned HTTP {response.status}: {version_url}")
-    live_version = response.body.decode("utf-8", "replace").strip()
+    live_version = parse_lodes_version(response.body)
     recorded_version = recorded.get("version") or recorded.get("vintage")
-    if not recorded_version:
+    if live_version is None:
         findings.append(
-            missing_baseline("LODES", f"version baseline (live version.txt: {live_version!r})")
+            Finding(
+                "LODES Virginia version.txt carries no readable "
+                f"'Data Vintage:' line at {version_url}; verify the "
+                "vintage by hand before trusting this probe.",
+                actionable=True,
+            )
+        )
+    elif not recorded_version:
+        findings.append(
+            missing_baseline("LODES", f"version baseline (live Data Vintage: {live_version!r})")
         )
     elif live_version != str(recorded_version).strip():
         findings.append(
@@ -705,6 +813,14 @@ def probe_lodes(metadata: dict, findings: list[Finding], fetcher=fetch) -> None:
             )
         )
     recorded_sha = recorded.get("od_main_sha256") or recorded.get("sha256")
+    if not recorded_sha:
+        findings.append(
+            missing_baseline(
+                "LODES",
+                f"od_main_sha256 baseline (record the published "
+                f"va_od_main_JT00_{latest_year}.csv.sha256sum value)",
+            )
+        )
     if recorded_sha:
         sha_url = f"{LODES_VA_BASE}/od/va_od_main_JT00_{latest_year}.csv.sha256sum"
         sha = _get(fetcher, sha_url, timeout=30)
@@ -867,7 +983,19 @@ def probe_epi(metadata: dict, findings: list[Finding], fetcher=fetch) -> None:
     if response.status != 200:
         raise RuntimeError(f"EPI workbook fetch returned HTTP {response.status}: {url}")
     digest = hashlib.sha256(response.body).hexdigest()
-    if recorded.get("upstream_sha256") and digest != recorded["upstream_sha256"]:
+    if not recorded.get("upstream_sha256") or not recorded.get("upstream_bytes"):
+        findings.append(
+            missing_baseline(
+                "EPI",
+                f"upstream_sha256/upstream_bytes baseline for the "
+                f"workbook itself (live: {len(response.body)} bytes, "
+                f"sha256 {digest[:12]}...; the sibling extract CSV "
+                "size is not the workbook baseline)",
+            )
+        )
+    elif digest != recorded["upstream_sha256"] or len(response.body) != int(
+        recorded["upstream_bytes"]
+    ):
         findings.append(
             Finding(
                 f"EPI workbook changed: {len(response.body)} bytes, "
@@ -994,9 +1122,13 @@ def main(argv: list[str] | None = None) -> int:
             return 3
     findings: list[Finding] = []
     failures: list[str] = []
-    for _key, label, probe in selected:
+    library_cache: dict = {}
+    for key, label, probe in selected:
         try:
-            probe(metadata, findings)
+            if key in ("oews", "projections"):
+                probe(metadata, findings, library_cache=library_cache)
+            else:
+                probe(metadata, findings)
         except Exception as exc:  # noqa: BLE001 - report, never crash silent
             failures.append(f"{label} probe failed: {exc}")
     report = build_report(findings, failures)

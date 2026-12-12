@@ -70,6 +70,24 @@ BLOCK_ALLOWLIST = {
     ),
 }
 
+# Bare-host / bare-directory URLs quoted in the docs as route
+# names, not as documents: they answer 403 to probes while the
+# real endpoints under them work. Allowlisted by exact URL only,
+# so a 403 on an actual file under the same host (a BEA zip, a
+# BLS API series) still reports as broken.
+BLOCK_ALLOWLIST_URLS = {
+    "https://api.bls.gov": (
+        "bare BLS API host quoted as a route name; it 403s probes "
+        "while api.bls.gov/publicAPI series endpoints work (the "
+        "LAUS checker probes one); verify by hand"
+    ),
+    "https://apps.bea.gov/regional/zip/": (
+        "bare BEA zip directory quoted as a route name; it 403s "
+        "probes while the CAINC30/CAINC91 zips under it download "
+        "fine; verify by hand"
+    ),
+}
+
 URL_RE = re.compile(r"https://[^\s\"'<>)\]]+")
 TRAILING_PUNCT = ".,;:!?`"
 
@@ -153,6 +171,13 @@ def check_url(url: str, probe=_probe) -> dict:
             "status": "blocked",
             "http_status": status,
             "detail": BLOCK_ALLOWLIST[host],
+        }
+    if status in (403, 429) and url in BLOCK_ALLOWLIST_URLS:
+        return {
+            "url": url,
+            "status": "blocked",
+            "http_status": status,
+            "detail": BLOCK_ALLOWLIST_URLS[url],
         }
     return {"url": url, "status": "broken", "http_status": status}
 

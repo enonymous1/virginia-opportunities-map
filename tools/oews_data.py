@@ -193,6 +193,31 @@ def load_high_demand(cache_dir: Path, offline: bool) -> tuple[set[str], dict]:
     return codes, info
 
 
+def load_preserved_projection_fields(out_json: Path) -> dict[str, dict]:
+    """proj_*/openings_note fields from the previous payload.
+
+    A corrupt previous payload fails loud: silently treating it
+    as empty would strip every field projections_data.py wrote,
+    with no signal.
+    """
+    if not out_json.exists():
+        return {}
+    try:
+        previous = json.loads(out_json.read_text(encoding="utf-8"))
+        return {
+            occ["code"]: {
+                k: occ.get(k) for k in ("proj_state_pct", "proj_lwda_pct", "openings_note")
+            }
+            for occ in previous.get("occupations", [])
+        }
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise SystemExit(
+            f"previous {out_json} is corrupt ({exc}); refusing to "
+            "rebuild over it and silently drop projection fields -- "
+            "restore it from git or delete it deliberately first"
+        ) from exc
+
+
 def build(cache_dir: Path, offline: bool) -> dict:
     iowage = locate(cache_dir, "oews", IOWAGE_NAME, IOWAGE_URL, offline)
     if iowage is None:
@@ -286,16 +311,7 @@ def build(cache_dir: Path, offline: bool) -> dict:
 
     # Preserve projection enrichment from a previous projections run.
     out_json = REPO / "data" / "oews_occupations.json"
-    preserved: dict[str, dict] = {}
-    if out_json.exists():
-        try:
-            previous = json.loads(out_json.read_text(encoding="utf-8"))
-            for occ in previous.get("occupations", []):
-                preserved[occ["code"]] = {
-                    k: occ.get(k) for k in ("proj_state_pct", "proj_lwda_pct", "openings_note")
-                }
-        except (ValueError, KeyError):
-            preserved = {}
+    preserved = load_preserved_projection_fields(out_json)
 
     occupations = []
     suppressed_cells = 0
@@ -414,8 +430,11 @@ def build(cache_dir: Path, offline: bool) -> dict:
     if fragment_path.exists():
         try:
             fragment = json.loads(fragment_path.read_text(encoding="utf-8"))
-        except ValueError:
-            fragment = {}
+        except ValueError as exc:
+            raise SystemExit(
+                f"metadata fragment {fragment_path} is corrupt ({exc}); "
+                "refusing to overwrite the projections provenance in it"
+            ) from exc
     state_total = areas[("01", "000000")]["all_occ"]
     fragment["oews"] = {
         "name": "Virginia Works IOWage (May 2025 OEWS extract)",

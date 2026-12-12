@@ -2,7 +2,24 @@
 
 Derived fields (jobs per 100 resident workers, growth, both
 pay-vs-make-it ratios, ranks) are computed here from canonical inputs
-only -- never hand-typed. EPI-derived fields (budget + ratios) are
+only -- never hand-typed.
+
+Rank/MOE contract for the frontend: each locality's ``ranks`` maps
+metric id -> {"rank": int|null, "total": int, "flagged": bool}.
+Locality metrics rank among the 133 localities (total = localities
+with a published value); area metrics rank among areas, never 133:
+area_median_wage / proj_growth / openings_per_1000 carry the LWDA
+rank (total 14), and area_median_wage additionally carries
+"msa": {"rank", "total": 15, "flagged"} for the BLS metro/nonmetro
+toggle. ``flagged`` is true when the metric's ACS margin of error
+exceeds 25% of the estimate (relative MOE > 0.25, computed from
+unrounded CSV values): suppress rank emphasis, keep the value.
+ACS MOEs ship in ``residence`` as *_moe fields beside their
+estimates (median_earnings, ftyr_male, ftyr_female, lfpr, ba_plus,
+wfh_share, mean_commute_min, hh_income;
+field name is estimate name + "_moe"). Areas carry the same
+rank objects under areas.lwda[].ranks / areas.msa[].ranks.
+EPI-derived fields (budget + ratios) are
 CC BY-NC-SA 4.0; see data/LICENSE and data/NOTICE.
 Run with --check in CI to fail when committed JSON drifts.
 
@@ -275,16 +292,45 @@ def by_fips(rows: list[dict]) -> dict:
 def ranks(values: dict) -> dict:
     """Rank 1 = highest value; None stays None. Ties share the rank."""
     ordered = sorted(
-        ((fips, v) for fips, v in values.items() if v is not None),
+        ((key, v) for key, v in values.items() if v is not None),
         key=lambda item: -item[1],
     )
-    out = {fips: None for fips in values}
+    out = {key: None for key in values}
     last_value, last_rank = None, 0
-    for index, (fips, value) in enumerate(ordered, start=1):
+    for index, (key, value) in enumerate(ordered, start=1):
         if value != last_value:
             last_rank, last_value = index, value
-        out[fips] = last_rank
+        out[key] = last_rank
     return out
+
+
+# ACS-backed metrics and their canonical MOE columns. Relative
+# MOE above this threshold flags the rank as noise (methodology).
+MOE_COLUMNS = {
+    "median_earnings": ("median_earnings", "median_earnings_moe"),
+    "lfpr": ("lfpr", "lfpr_moe"),
+    "ba_plus": ("ba_plus_share", "ba_plus_moe"),
+    "mean_commute": ("mean_commute_min", "mean_commute_moe"),
+}
+RELATIVE_MOE_FLAG = 0.25
+
+# Area metrics rank among areas (LWDA system; area_median_wage
+# also carries the MSA-system rank for the toggle).
+AREA_METRICS = ("area_median_wage", "proj_growth", "openings_per_1000")
+
+
+def rank_flagged(acs_row: dict, metric: str) -> bool:
+    columns = MOE_COLUMNS.get(metric)
+    if not columns:
+        return False
+    value, moe = acs_row.get(columns[0]), acs_row.get(columns[1])
+    if not value or not moe or float(value) == 0:
+        return False
+    return abs(float(moe) / float(value)) > RELATIVE_MOE_FLAG
+
+
+def rank_entry(rank, total: int, flagged: bool = False) -> dict:
+    return {"rank": rank, "total": total, "flagged": bool(flagged)}
 
 
 def build() -> dict:
@@ -524,11 +570,17 @@ def build() -> dict:
                     "median_earnings": num(a["median_earnings"]),
                     "median_earnings_moe": num(a["median_earnings_moe"]),
                     "ftyr_male": num(a["ftyr_male"]),
+                    "ftyr_male_moe": num(a["ftyr_male_moe"]),
                     "ftyr_female": num(a["ftyr_female"]),
+                    "ftyr_female_moe": num(a["ftyr_female_moe"]),
                     "lfpr": num(a["lfpr"], 1),
+                    "lfpr_moe": num(a["lfpr_moe"], 1),
                     "ba_plus": num(a["ba_plus_share"], 1),
+                    "ba_plus_moe": num(a["ba_plus_moe"], 1),
                     "wfh_share": num(a["wfh_share"], 1),
+                    "wfh_share_moe": num(a["wfh_moe"], 1),
                     "mean_commute_min": num(a["mean_commute_min"], 1),
+                    "mean_commute_min_moe": num(a["mean_commute_moe"], 1),
                     "hh_income": num(a["hh_income"]),
                     "hh_income_moe": num(a["hh_income_moe"]),
                     "acs_unemp_rate": num(a["acs_unemp_rate"], 1),
@@ -577,9 +629,46 @@ def build() -> dict:
             }
         )
 
-    metric_ranks = {m: ranks(v) for m, v in metric_values.items()}
+    # Locality metrics rank among localities; area metrics rank
+    # among the areas themselves (14 LWDA / 15 MSA partition),
+    # so every member locality of an area shares its area rank.
+    lwda_values = {
+        "area_median_wage": {
+            area_id: num(row["median_wage"]) for area_id, row in lwda_areas.items()
+        },
+        "proj_growth": {
+            area_id: num(proj_total.get(area_id, {}).get("change_pct"), 1) for area_id in lwda_areas
+        },
+        "openings_per_1000": {area_id: openings_per_1000(area_id) for area_id in lwda_areas},
+    }
+    msa_median_values = {area_id: num(row["median_wage"]) for area_id, row in msa_partition.items()}
+    lwda_ranks = {m: ranks(v) for m, v in lwda_values.items()}
+    lwda_totals = {
+        m: sum(1 for v in values.values() if v is not None) for m, values in lwda_values.items()
+    }
+    msa_median_ranks = ranks(msa_median_values)
+    msa_total = sum(1 for v in msa_median_values.values() if v is not None)
+    metric_ranks = {m: ranks(v) for m, v in metric_values.items() if m not in AREA_METRICS}
+    metric_totals = {
+        m: sum(1 for v in metric_values[m].values() if v is not None) for m in metric_ranks
+    }
     for loc in out_localities:
-        loc["ranks"] = {m: metric_ranks[m][loc["fips"]] for m in METRICS}
+        fips = loc["fips"]
+        entries = {}
+        for metric in METRICS:
+            if metric in AREA_METRICS:
+                area_id = loc["lwda"]["id"]
+                entry = rank_entry(lwda_ranks[metric][area_id], lwda_totals[metric])
+                if metric == "area_median_wage":
+                    entry["msa"] = rank_entry(msa_median_ranks[loc["msa"]["id"]], msa_total)
+                entries[metric] = entry
+            else:
+                entries[metric] = rank_entry(
+                    metric_ranks[metric][fips],
+                    metric_totals[metric],
+                    rank_flagged(acs[fips], metric),
+                )
+        loc["ranks"] = entries
 
     lwda_members: dict[str, list] = {}
     msa_members: dict[str, list] = {}
@@ -597,6 +686,10 @@ def build() -> dict:
                 "employment": num(row["employment"]),
                 "proj_growth_pct": num(proj_total.get(area_id, {}).get("change_pct"), 1),
                 "openings_per_1000": openings_per_1000(area_id),
+                "ranks": {
+                    metric: rank_entry(lwda_ranks[metric][area_id], lwda_totals[metric])
+                    for metric in AREA_METRICS
+                },
             }
             for area_id, row in sorted(lwda_areas.items())
         ],
@@ -608,6 +701,7 @@ def build() -> dict:
                 "member_slugs": sorted(msa_members[area_id]),
                 "median_wage": num(row["median_wage"]),
                 "employment": num(row["employment"]),
+                "ranks": {"area_median_wage": rank_entry(msa_median_ranks[area_id], msa_total)},
             }
             for area_id, row in sorted(msa_partition.items())
         ],

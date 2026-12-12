@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261211-01";
+  var VERSION = "20261211-02";
   var PERSPECTIVES = {
     workplace: {
       label: "Jobs located here",
@@ -45,22 +45,27 @@
         "are area figures, not locality figures."
     }
   };
-  /* id -> [perspective, label, format, breaks, diverging, midpoint] */
+  /* id -> [perspective, format, diverging, midpoint]. Labels and
+     color breaks deliberately do NOT live here: they ship in
+     site_data metrics meta, and a hand-maintained copy drifted
+     from the data build. If the data omits them, the label falls
+     back to the metric id and breaks to [] (one "all values" bin)
+     rather than rescaling colors on stale breaks. */
   var FALLBACK = {
-    weekly_wage: ["workplace", "Average weekly wage (mean, per covered job located here)", "currency_week", [600, 750, 900, 1050, 1250, 1500], false, null],
-    jobs_per_100: ["workplace", "Covered jobs per 100 resident workers", "number1", [40, 60, 80, 100, 130, 170], false, null],
-    emp_growth_5yr: ["workplace", "Employment growth, 5 years", "pct_signed", [-10, -5, 0, 5, 10, 20], true, 0],
-    federal_share: ["workplace", "Federal share of covered jobs", "pct", [1, 3, 6, 10, 20, 35], false, null],
-    pay_ratio_qcew: ["workplace", "Mean pay per local job \u00F7 one-adult budget", "ratio", [0.7, 0.85, 1.0, 1.15, 1.3, 1.5], true, 1],
-    unemployment: ["residence", "Unemployment rate, annual average", "pct", [2, 2.5, 3, 3.5, 4.5, 6], false, null],
-    median_earnings: ["residence", "Median earnings, all workers (residents)", "currency", [30000, 38000, 45000, 55000, 70000, 90000], false, null],
-    lfpr: ["residence", "Labor-force participation rate (residents)", "pct", [45, 52, 58, 63, 68, 73], false, null],
-    ba_plus: ["residence", "Bachelor\u2019s degree or higher share (residents)", "pct", [15, 22, 30, 40, 52, 65], false, null],
-    in_locality_share: ["residence", "Share of resident workers working in home locality", "pct", [15, 25, 35, 45, 55, 70], false, null],
-    mean_commute: ["residence", "Mean commute, minutes (residents)", "minutes", [18, 22, 26, 30, 35, 42], false, null],
-    area_median_wage: ["area", "Median annual wage, all occupations (area)", "currency", [38000, 44000, 50000, 58000, 70000, 85000], false, null],
-    proj_growth: ["area", "Projected employment growth (area)", "pct_signed", [-2, 0, 3, 6, 10, 15], true, 0],
-    openings_per_1000: ["area", "Annual openings per 1,000 jobs (area)", "number1", [80, 100, 120, 140, 165, 200], false, null]
+    weekly_wage: ["workplace", "currency_week", false, null],
+    jobs_per_100: ["workplace", "number1", false, null],
+    emp_growth_5yr: ["workplace", "pct_signed", true, 0],
+    federal_share: ["workplace", "pct", false, null],
+    pay_ratio_qcew: ["workplace", "ratio", true, 1],
+    unemployment: ["residence", "pct", false, null],
+    median_earnings: ["residence", "currency", false, null],
+    lfpr: ["residence", "pct", false, null],
+    ba_plus: ["residence", "pct", false, null],
+    in_locality_share: ["residence", "pct", false, null],
+    mean_commute: ["residence", "minutes", false, null],
+    area_median_wage: ["area", "currency", false, null],
+    proj_growth: ["area", "pct_signed", true, 0],
+    openings_per_1000: ["area", "number1", false, null]
   };
   var METRIC_ORDER = Object.keys(FALLBACK);
   var GHOST_METRICS = { weekly_wage: true, unemployment: true };
@@ -119,6 +124,9 @@
       return v >= 10000 ? "$" + Math.round(v / 1000) + "k"
                        : "$" + Math.round(v).toLocaleString("en-US");
     }
+    if (format === "count") {
+      return Math.round(Number(v)).toLocaleString("en-US");
+    }
     if (format === "ratio") { return Number(v).toFixed(2) + "\u00D7"; }
     if (format === "pct" || format === "pct_signed") {
       return (format === "pct_signed" && v > 0 ? "+" : "") + v + "%";
@@ -138,24 +146,24 @@
   function metricMeta(id) {
     var raw = (state.data && state.data.metrics &&
                state.data.metrics[id]) || {};
-    var fb = FALLBACK[id] || ["workplace", id, "number1", [], false, null];
+    var fb = FALLBACK[id] || ["workplace", "number1", false, null];
     var breaks = (raw.breaks && raw.breaks.length)
       ? raw.breaks.map(Number).filter(function (b) { return !isNaN(b); })
-      : fb[3].slice();
+      : [];
     breaks.sort(function (a, b) { return a - b; });
     return {
       id: id,
-      label: raw.label || fb[1],
+      label: raw.label || id,
       perspective: normalizePerspective(raw.perspective, id),
       unit: raw.unit || "",
-      format: raw.format || fb[2],
+      format: raw.format || fb[1],
       breaks: breaks,
       definition: raw.definition || "",
       basis: raw.basis || PERSPECTIVES[normalizePerspective(raw.perspective, id)].basis,
       vintage: raw.vintage || "",
-      diverging: raw.diverging !== undefined ? !!raw.diverging : fb[4],
+      diverging: raw.diverging !== undefined ? !!raw.diverging : fb[2],
       midpoint: raw.midpoint !== undefined && raw.midpoint !== null
-        ? Number(raw.midpoint) : fb[5]
+        ? Number(raw.midpoint) : fb[3]
     };
   }
   function metricsFor(perspective) {
@@ -224,13 +232,70 @@
       " (" + meta.basis +
       (meta.vintage ? ", " + meta.vintage : "") + ")";
   }
+  function rankFlagged(entry, loc, id) {
+    function truthy(v) {
+      if (v === true) { return true; }
+      if (typeof v === "number") { return v > 0; }
+      if (typeof v === "string") {
+        var t = v.trim().toLowerCase();
+        return t !== "" && t !== "false" && t !== "none" && t !== "0";
+      }
+      return false;
+    }
+    if (entry && typeof entry === "object") {
+      var keys = ["rank_flag", "flag", "flagged", "noisy", "noise",
+                  "noise_flag", "rank_noisy"];
+      for (var i = 0; i < keys.length; i += 1) {
+        if (truthy(entry[keys[i]])) { return true; }
+      }
+    }
+    var side = (loc && (loc.rank_flags || loc.rank_flag)) || null;
+    return !!(side && truthy(side[id]));
+  }
   function rankText(loc, id) {
-    var rank = loc && loc.ranks ? num(loc.ranks[id]) : null;
-    var total = state.data ? state.data.localities.length : 133;
+    var entry = loc && loc.ranks ? loc.ranks[id] : null;
+    if (id === "area_median_wage" && state.areaSystem === "msa" &&
+        entry && typeof entry === "object" && entry.msa) {
+      entry = entry.msa;
+    }
+    var isObject = !!(entry && typeof entry === "object");
+    var rank = isObject
+      ? num(entry.rank !== undefined ? entry.rank : entry.value)
+      : num(entry);
     if (rank === null) { return ""; }
-    var pct = Math.round((1 - (rank - 1) / Math.max(1, total - 1)) * 100);
-    return "rank " + rank + " of " + total +
-      " (" + pct + "th percentile)";
+    var meta = metricMeta(id);
+    var total = null;
+    if (isObject) {
+      total = num(entry.rank_total !== undefined ? entry.rank_total
+        : entry.total !== undefined ? entry.total
+        : entry.rank_of !== undefined ? entry.rank_of : entry.of);
+    }
+    if (total === null && loc.rank_totals) {
+      total = num(loc.rank_totals[id]);
+    }
+    var areaMetric = meta.perspective === "area";
+    if (total === null && areaMetric && isObject) {
+      /* New-shape area rank without an explicit total: rank among
+         the areas of the system this metric is drawn on (14 LWDA
+         / 15 BLS), never among the 133 localities. */
+      var system = id === "area_median_wage" ? state.areaSystem : "lwda";
+      var areas = (state.data.areas && state.data.areas[system]) || [];
+      total = areas.length || null;
+    }
+    if (total === null) {
+      total = state.data ? state.data.localities.length : 133;
+    }
+    var unit = areaMetric && total !== (state.data
+      ? state.data.localities.length : 133) ? " areas" : "";
+    var text = "rank " + rank + " of " + total + unit;
+    if (total > 1 && rank <= total) {
+      var pct = Math.round((1 - (rank - 1) / (total - 1)) * 100);
+      text += " (" + pct + "th percentile)";
+    }
+    if (rankFlagged(entry, loc, id)) {
+      text += " \u2014 rank flagged (noisy estimate)";
+    }
+    return text;
   }
 
   function syncUrl() {
@@ -240,18 +305,52 @@
       p.set("perspective", state.perspective);
     }
     if (state.metric !== "weekly_wage") { p.set("metric", state.metric); }
-    if (state.compareA && state.compareB) {
-      p.set("compare", state.compareA + "," + state.compareB);
-    }
+    /* Always encode the comparison, including an explicit "none"
+       on either side, so clearing a side survives reload instead
+       of falling back to the Spotsylvania/Arlington defaults
+       (which apply only when the param is absent entirely). */
+    p.set("compare", (state.compareA || "none") + "," +
+      (state.compareB || "none"));
     if (state.occupation && state.occupation !== "15-1252") {
       p.set("occupation", state.occupation);
     }
-    if (state.areaSystem !== "lwda" || state.explorerSystem !== "lwda") {
-      p.set("area-system", state.explorerSystem);
+    /* Main-map and explorer area systems are independent. The
+       explorer value is written explicitly whenever the main one
+       is, so init can tell a new decoupled link from a legacy
+       link where area-system meant both. */
+    if (state.areaSystem !== "lwda") {
+      p.set("area-system", state.areaSystem);
+    }
+    if (state.explorerSystem !== "lwda" ||
+        state.areaSystem !== "lwda") {
+      p.set("explorer-system", state.explorerSystem);
     }
     var q = p.toString();
     history.replaceState(null, "",
       q ? "?" + q : location.pathname);
+  }
+
+  /* Pressed states for both area-system toggles (+ explorer
+     measure), synced wherever any of them is rendered so a
+     decoupled toggle never shows the other control's state. */
+  function syncAreaToggles() {
+    document.querySelectorAll("[data-area-system]").forEach(function (b) {
+      b.setAttribute("aria-pressed",
+        b.dataset.areaSystem === state.areaSystem ? "true" : "false");
+      b.disabled = state.metric !== "area_median_wage";
+    });
+    document.querySelectorAll("[data-explorer-system]")
+      .forEach(function (b) {
+        b.setAttribute("aria-pressed",
+          b.dataset.explorerSystem === state.explorerSystem
+            ? "true" : "false");
+      });
+    document.querySelectorAll("[data-explorer-measure]")
+      .forEach(function (b) {
+        b.setAttribute("aria-pressed",
+          b.dataset.explorerMeasure === state.explorerMeasure
+            ? "true" : "false");
+      });
   }
 
   function renderLegend() {
@@ -410,19 +509,27 @@
     });
     renderAreaLabels();
     renderLegend();
-    /* Definition / basis / vintage line. */
-    var basis = meta.basis;
+    /* Definition / basis / vintage line. The tag already names
+       the perspective basis, so the detail after the label only
+       adds what the tag does not say (no "Place of work \u00B7
+       label \u00B7 Place of work" repetition, and the area variant
+       names the system once). */
+    var tag = PERSPECTIVES[state.perspective].basis;
+    var basisDetail = "";
     if (state.perspective === "area") {
-      basis += state.metric === "area_median_wage"
+      basisDetail = state.metric === "area_median_wage"
         ? (state.areaSystem === "msa"
-            ? " \u2014 BLS metro/nonmetro areas (Virginia part where labeled)"
-            : " \u2014 workforce areas (LWDA)")
-        : " \u2014 workforce areas (LWDA; projections are not published " +
+            ? "BLS metro/nonmetro areas (Virginia part where labeled)"
+            : "workforce areas (LWDA)")
+        : "workforce areas (LWDA; projections are not published " +
           "for BLS metro areas)";
+    } else if (meta.basis && meta.basis !== tag) {
+      basisDetail = meta.basis;
     }
     $("basis-line").innerHTML =
-      '<span class="basis-tag">' + esc(PERSPECTIVES[state.perspective].basis) +
-      "</span> " + esc(meta.label) + " \u00B7 " + esc(basis) +
+      '<span class="basis-tag">' + esc(tag) +
+      "</span> " + esc(meta.label) +
+      (basisDetail ? " \u00B7 " + esc(basisDetail) : "") +
       (meta.vintage ? " \u00B7 " + esc(meta.vintage) : "") +
       (meta.unit ? " \u00B7 " + esc(meta.unit) : "");
     $("metric-definition").textContent = meta.definition || "";
@@ -434,11 +541,13 @@
       b.setAttribute("aria-pressed",
         b.dataset.perspective === state.perspective ? "true" : "false");
     });
-    document.querySelectorAll("[data-area-system]").forEach(function (b) {
-      b.setAttribute("aria-pressed",
-        b.dataset.areaSystem === state.areaSystem ? "true" : "false");
-    });
-    $("area-system-control").hidden = state.perspective !== "area";
+    syncAreaToggles();
+    /* The area-system toggle only changes the median-wage layer;
+       projections/openings are LWDA-only, so hide the control
+       there instead of leaving a decorative toggle. */
+    $("area-system-control").hidden =
+      !(state.perspective === "area" &&
+        state.metric === "area_median_wage");
     var sel = $("metric-select");
     if (sel.value !== state.metric) { sel.value = state.metric; }
   }
@@ -578,7 +687,14 @@
         (w.cbp.year ? " (" + w.cbp.year + ", private employers)" : ""),
         (num(w.cbp.employment_500plus_share) !== null
           ? fmtValue(w.cbp.employment_500plus_share, "pct")
-          : "at least " +
+          : (num(w.cbp.employment_500plus_share_min) === null ||
+             num(w.cbp.employment_500plus_share_max) === null ||
+             w.cbp.employment_500plus_share_max -
+               w.cbp.employment_500plus_share_min >= 50)
+            ? "not published (employment by size class is not " +
+              "published; the published bounds are too wide to " +
+              "bound the share usefully)"
+            : "at least " +
             fmtValue(w.cbp.employment_500plus_share_min, "pct") +
             " (bounded " +
             fmtValue(w.cbp.employment_500plus_share_min, "pct") +
@@ -624,16 +740,27 @@
       ["Median earnings, all resident workers" + vintageOf("acs"),
         moe(r.median_earnings, r.median_earnings_moe, "currency")],
       ["Full-time year-round median, male / female residents",
-        fmtValue(r.ftyr_male, "currency") + " / " +
-        fmtValue(r.ftyr_female, "currency")],
-      ["Labor-force participation (residents)", fmtValue(r.lfpr, "pct")],
-      ["Bachelor\u2019s degree or higher (residents)", fmtValue(r.ba_plus, "pct")],
-      ["Work from home (residents)", fmtValue(r.wfh_share, "pct")],
-      ["Mean commute (residents)", fmtValue(r.mean_commute_min, "minutes")],
+        moe(r.ftyr_male, r.ftyr_male_moe, "currency") + " / " +
+        moe(r.ftyr_female, r.ftyr_female_moe, "currency")],
+      ["Labor-force participation (residents)",
+        moe(r.lfpr, r.lfpr_moe, "pct")],
+      ["Bachelor\u2019s degree or higher (residents)",
+        moe(r.ba_plus,
+            r.ba_plus_moe !== undefined ? r.ba_plus_moe : r.ba_moe,
+            "pct")],
+      ["Work from home (residents)",
+        moe(r.wfh_share,
+            r.wfh_moe !== undefined ? r.wfh_moe : r.wfh_share_moe,
+            "pct")],
+      ["Mean commute (residents)",
+        moe(r.mean_commute_min,
+            r.mean_commute_moe !== undefined ? r.mean_commute_moe
+              : r.mean_commute_min_moe,
+            "minutes")],
       ["Median household income (residents)",
         moe(r.hh_income, r.hh_income_moe, "currency")],
       ["ACS unemployment (reference week, pooled \u2014 not LAUS)",
-        fmtValue(r.acs_unemp_rate, "pct")]
+        moe(r.acs_unemp_rate, r.acs_unemp_moe, "pct")]
     ].concat(mix.length
       ? [[null, "Resident industry mix (largest shares)"]].concat(mix)
       : [])) +
@@ -668,7 +795,10 @@
       [null, "Top origins of workers here"]
     ]).concat(flowRows(c.origins))) +
     '<p class="cite-line">LODES job flows: jobs, not people; ' +
-    "self-employment excluded; vintage lags the pay layers.</p></div>";
+    "self-employment excluded; vintage lags the pay layers. " +
+    "Resident shares use resident job-holders (LODES RAC, " +
+    "Residence Area Characteristics) as the denominator; the " +
+    "top earnings tier is jobs paying more than $3,333/month.</p></div>";
 
     /* Area & future */
     var lwdaName = loc.lwda ? loc.lwda.name : "workforce area";
@@ -781,8 +911,10 @@
     if (!a || !b) {
       table.querySelector("thead").innerHTML = "";
       table.querySelector("tbody").innerHTML = "";
-      $("compare-caption").textContent =
-        "Pick two localities to compare.";
+      $("compare-caption").textContent = (a || b)
+        ? "Pick a second locality to compare with " +
+          (a || b).name + "."
+        : "Pick two localities to compare.";
       return;
     }
     /* [label, basis, valueFn] — basis printed on every row. */
@@ -873,8 +1005,9 @@
         esc(row[2](b)) + "</td></tr>";
     }).join("");
     $("compare-caption").textContent = a.name + " vs " + b.name +
-      " \u2014 every row names its geography basis; ranks are among " +
-      "the 133 localities for that metric.";
+      " \u2014 every row names its geography basis, and each rank " +
+      "names its denominator (localities, or areas for area " +
+      "metrics).";
   }
 
   function renderExplainers() {
@@ -1001,7 +1134,12 @@
      page; Ctrl-wheel and pinch zoom; drag pans when zoomed. */
   function attachZoom(svg, viewKey, onTap) {
     var W = state.viewBox[0], H = state.viewBox[1];
-    function apply() { svg.setAttribute("viewBox", state[viewKey].join(" ")); }
+    function apply() {
+      svg.setAttribute("viewBox", state[viewKey].join(" "));
+      /* Zoomed: one-finger drag pans the map (touch-action none).
+         At reset, plain touch scrolls the page again (pan-y). */
+      svg.style.touchAction = state[viewKey][2] < W ? "none" : "pan-y";
+    }
     function zoom(factor, cx, cy) {
       var v = state[viewKey].slice();
       var w = Math.min(W, Math.max(120, v[2] * factor));
@@ -1299,6 +1437,7 @@
     attachZoom(svg, "explorerView", null);
   }
   function renderExplorer() {
+    syncAreaToggles();
     var occ = currentOccupation();
     var status = $("explorer-status");
     if (!state.occData) { return; }
@@ -1405,6 +1544,8 @@
     html += '<span class="legend-item"><span class="swatch nodata-swatch" ' +
       'aria-hidden="true"></span>not published (' + missing +
       " areas)</span>";
+    html += '<span class="legend-note">Ranges are quantiles of ' +
+      "published areas for this occupation.</span>";
     $("explorer-legend").innerHTML = html;
     $("explorer-legend").setAttribute("aria-label",
       "Occupation map legend: " + occ.title + ", " +
@@ -1495,18 +1636,7 @@
     var input = $("occupation-search");
     var want = occ.title + " (" + occ.code + ")";
     if (document.activeElement !== input) { input.value = want; }
-    document.querySelectorAll("[data-explorer-system]")
-      .forEach(function (b) {
-        b.setAttribute("aria-pressed",
-          b.dataset.explorerSystem === state.explorerSystem
-            ? "true" : "false");
-      });
-    document.querySelectorAll("[data-explorer-measure]")
-      .forEach(function (b) {
-        b.setAttribute("aria-pressed",
-          b.dataset.explorerMeasure === state.explorerMeasure
-            ? "true" : "false");
-      });
+    syncAreaToggles();
   }
   function loadExplorer() {
     if (state.occData || state.occLoading) { return; }
@@ -1580,17 +1710,18 @@
     });
     document.querySelectorAll("[data-area-system]").forEach(function (b) {
       b.addEventListener("click", function () {
+        /* Main map only; the explorer keeps its own system. */
         state.areaSystem = b.dataset.areaSystem;
-        state.explorerSystem = b.dataset.areaSystem;
-        refresh(); renderExplorer();
+        refresh();
       });
     });
     document.querySelectorAll("[data-explorer-system]")
       .forEach(function (b) {
         b.addEventListener("click", function () {
+          /* Explorer only; the main map keeps its own system. */
           state.explorerSystem = b.dataset.explorerSystem;
-          state.areaSystem = b.dataset.explorerSystem;
-          loadExplorer(); refresh(); renderExplorer();
+          syncAreaToggles();
+          loadExplorer(); renderExplorer(); syncUrl();
         });
       });
     document.querySelectorAll("[data-explorer-measure]")
@@ -1612,9 +1743,36 @@
         })[0];
         if (found) { code = String(found.code); }
       }
-      if (code && code !== state.occupation) {
-        state.occupation = code;
-        loadExplorer(); renderExplorer(); syncUrl();
+      if (code) {
+        if (code !== state.occupation) {
+          state.occupation = code;
+          loadExplorer(); renderExplorer(); syncUrl();
+        }
+        return;
+      }
+      /* No exact pick: say so when nothing even partially matches,
+         instead of leaving the previous occupation looking chosen.
+         Partial matches stay quiet (the datalist is still open). */
+      var status = $("explorer-status");
+      if (!raw) {
+        if (status.dataset.noMatch) {
+          status.textContent = ""; delete status.dataset.noMatch;
+        }
+        return;
+      }
+      if (!state.occData) { loadExplorer(); return; }
+      var q = raw.toLowerCase();
+      var partial = (state.occData.occupations || []).some(function (o) {
+        return o.title.toLowerCase().indexOf(q) !== -1 ||
+          String(o.code).indexOf(q) !== -1;
+      });
+      if (!partial) {
+        status.textContent = "No occupation matches \u201C" + raw +
+          "\u201D \u2014 pick one from the list or search by SOC " +
+          "code (for example 15-1252).";
+        status.dataset.noMatch = "1";
+      } else if (status.dataset.noMatch) {
+        status.textContent = ""; delete status.dataset.noMatch;
       }
     }
     occInput.addEventListener("change", pickOccupation);
@@ -1859,11 +2017,24 @@
       var areaSystem = params.get("area-system");
       if (areaSystem === "lwda" || areaSystem === "msa") {
         state.areaSystem = areaSystem;
-        state.explorerSystem = areaSystem;
+        /* Legacy links carried only area-system, when it drove
+           both controls; new links always pair it with an
+           explicit explorer-system, so absence means legacy. */
+        if (!params.has("explorer-system")) {
+          state.explorerSystem = areaSystem;
+        }
       } else if (params.has("area-system")) {
         notices.push("We couldn\u2019t find an area system called \u201C" +
           areaSystem + "\u201D \u2014 showing workforce areas (LWDA) " +
           "instead.");
+      }
+      var explorerSystem = params.get("explorer-system");
+      if (explorerSystem === "lwda" || explorerSystem === "msa") {
+        state.explorerSystem = explorerSystem;
+      } else if (params.has("explorer-system")) {
+        notices.push("We couldn\u2019t find an explorer area system " +
+          "called \u201C" + explorerSystem + "\u201D \u2014 showing " +
+          "workforce areas (LWDA) in the explorer instead.");
       }
       var occupation = params.get("occupation");
       if (occupation) {
@@ -1882,33 +2053,56 @@
           loc + "\u201D \u2014 showing the statewide summary; search " +
           "above or pick from the map.");
       }
-      var cmp = (params.get("compare") || "").split(",");
-      state.compareA = state.bySlug[cmp[0]] ? cmp[0]
-        : "spotsylvania-county";
-      state.compareB = state.bySlug[cmp[1]] ? cmp[1]
-        : "arlington-county";
-      if (!state.bySlug[state.compareA]) {
-        state.compareA = state.data.localities[0].slug;
-      }
-      if (!state.bySlug[state.compareB] ||
-          state.compareB === state.compareA) {
-        var other = state.data.localities.filter(function (l) {
-          return l.slug !== state.compareA;
-        })[0];
-        state.compareB = other ? other.slug : state.compareA;
-      }
-      if (params.has("compare")) {
-        var badCmp = cmp.filter(function (slug) {
-          return !state.bySlug[slug];
+      /* Defaults apply only when compare is absent entirely. An
+         explicit "none" (or empty) side is honored, including
+         one-side-none and both-none. */
+      if (!params.has("compare")) {
+        state.compareA = "spotsylvania-county";
+        state.compareB = "arlington-county";
+      } else {
+        var cmp = (params.get("compare") || "").split(",");
+        var defaults = ["spotsylvania-county", "arlington-county"];
+        var badCmp = cmp.length !== 2;
+        state.compareA = null; state.compareB = null;
+        [0, 1].forEach(function (i) {
+          var part = (cmp[i] || "").trim();
+          if (part === "" || part === "none") {
+            /* explicit none: leave null */
+          } else if (state.bySlug[part]) {
+            if (i === 0) { state.compareA = part; }
+            else { state.compareB = part; }
+          } else {
+            badCmp = true;
+            if (i === 0) { state.compareA = defaults[0]; }
+            else { state.compareB = defaults[1]; }
+          }
         });
-        if (cmp.length !== 2 || badCmp.length ||
-            cmp[0] === cmp[1]) {
+        if (state.compareA && state.compareA === state.compareB) {
+          badCmp = true;
+          state.compareB = state.compareA === defaults[1]
+            ? defaults[0] : defaults[1];
+        }
+        if (badCmp) {
+          function cmpName(slug) {
+            return slug && state.bySlug[slug]
+              ? state.bySlug[slug].name : "none";
+          }
           notices.push("We couldn\u2019t use the comparison \u201C" +
             params.get("compare") + "\u201D \u2014 comparing " +
-            state.bySlug[state.compareA].name + " and " +
-            state.bySlug[state.compareB].name + " instead.");
+            cmpName(state.compareA) + " and " +
+            cmpName(state.compareB) + " instead.");
         }
       }
+      /* Default slugs must exist even on a partial data build. */
+      ["compareA", "compareB"].forEach(function (key) {
+        if (state[key] && !state.bySlug[state[key]]) {
+          var fallback = state.data.localities.filter(function (l) {
+            return l.slug !== state.compareA &&
+              l.slug !== state.compareB;
+          })[0] || state.data.localities[0];
+          state[key] = fallback ? fallback.slug : null;
+        }
+      });
       buildMap(results[1], results[2]);
       buildControls();
       renderExplainers();

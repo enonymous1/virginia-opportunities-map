@@ -82,7 +82,58 @@ def test_ranks_are_consistent():
     payload = site()
     for metric in payload["metrics"]:
         ranked = sorted(payload["localities"], key=lambda loc: -(loc["metrics"][metric] or -1e18))
-        assert ranked[0]["ranks"][metric] == 1, metric
+        assert ranked[0]["ranks"][metric]["rank"] == 1, metric
+
+
+def test_rank_contract_totals_and_area_ranks():
+    payload = site()
+    area_metrics = {"area_median_wage", "proj_growth", "openings_per_1000"}
+    for loc in payload["localities"]:
+        for metric, entry in loc["ranks"].items():
+            assert set(entry) >= {"rank", "total", "flagged"}, (loc["slug"], metric)
+            assert isinstance(entry["flagged"], bool)
+            if metric in area_metrics:
+                # Area metrics rank among the 14 LWDAs, never 133.
+                assert entry["total"] == 14, (loc["slug"], metric)
+                assert 1 <= entry["rank"] <= 14
+            else:
+                assert entry["total"] == 133, (loc["slug"], metric)
+        # Median-wage layer also carries the MSA-system rank.
+        msa_entry = loc["ranks"]["area_median_wage"]["msa"]
+        assert msa_entry["total"] == 15
+        assert 1 <= msa_entry["rank"] <= 15
+    # Member localities share their area's rank; areas carry it too.
+    for area in payload["areas"]["lwda"]:
+        assert area["ranks"]["area_median_wage"]["total"] == 14
+        for slug in area["member_slugs"]:
+            loc = locality(slug)
+            if loc["lwda"]["id"] == area["id"]:
+                assert loc["ranks"]["proj_growth"] == area["ranks"]["proj_growth"]
+    for area in payload["areas"]["msa"]:
+        assert area["ranks"]["area_median_wage"]["total"] == 15
+
+
+def test_rank_flags_and_moes_recomputed_from_acs():
+    acs = {r["fips"]: r for r in read_csv("acs_residents.csv")}
+    moe_columns = {
+        "median_earnings": ("median_earnings", "median_earnings_moe"),
+        "lfpr": ("lfpr", "lfpr_moe"),
+        "ba_plus": ("ba_plus_share", "ba_plus_moe"),
+        "mean_commute": ("mean_commute_min", "mean_commute_moe"),
+    }
+    for loc in site()["localities"]:
+        row = acs[loc["fips"]]
+        for metric, (value_col, moe_col) in moe_columns.items():
+            expected = abs(float(row[moe_col]) / float(row[value_col])) > 0.25
+            assert loc["ranks"][metric]["flagged"] == expected, (loc["slug"], metric)
+        residence = loc["residence"]
+        # Every ACS estimate ships its MOE beside it.
+        assert residence["lfpr_moe"] == round(float(row["lfpr_moe"]), 1)
+        assert residence["ba_plus_moe"] == round(float(row["ba_plus_moe"]), 1)
+        assert residence["wfh_share_moe"] == round(float(row["wfh_moe"]), 1)
+        assert residence["mean_commute_min_moe"] == round(float(row["mean_commute_moe"]), 1)
+        assert residence["ftyr_male_moe"] == int(float(row["ftyr_male_moe"]))
+        assert residence["ftyr_female_moe"] == int(float(row["ftyr_female_moe"]))
 
 
 def test_area_membership_partitions_localities():
@@ -108,3 +159,107 @@ def test_license_split_files():
     assert "CC BY-NC-SA" in license_text
     assert "Economic Policy Institute. 2026. Family Budget Calculator" in notice
     assert "MIT" in (ROOT / "LICENSE").read_text(encoding="utf-8")
+
+
+def test_checker_baselines_recorded():
+    metadata = json.loads((DATA / "source_metadata.json").read_text(encoding="utf-8"))
+    epi = metadata["epi"]["checker_baseline"]
+    # Workbook itself, not the sibling extract CSV (98,183 bytes).
+    assert epi["upstream_bytes"] == 7969195
+    assert epi["upstream_sha256"].startswith("eda46303")
+    assert metadata["epi"]["upstream_bytes"] == epi["upstream_bytes"]
+    lodes = metadata["lodes"]["checker_baseline"]
+    assert len(lodes["od_main_sha256"]) == 64
+    assert lodes["version"] and lodes["latest_year"]
+    pdfs = metadata["projections"]["checker_baseline"]["profile_pdfs"]
+    assert len(pdfs) == 15
+    assert all(pdf["last_modified"] for pdf in pdfs)
+    laus = metadata["laus"]["checker_baseline"]
+    assert laus["ckan_latest_period"] == laus["latest_period"]
+    assert laus["api_latest_period"] >= laus["ckan_latest_period"]
+
+
+def test_no_absolute_home_paths_in_tracked_text():
+    patterns = ["/" + "home" + "/", "C:" + chr(92) + "Users" + chr(92)]
+    for path in validate_data.tracked_text_files(ROOT):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for pattern in patterns:
+            assert pattern not in text, path.relative_to(ROOT)
+
+
+def test_readme_and_methodology_figures_recomputed():
+    """Hand-typed figures in README/methodology must match the
+    canonical CSVs, formatted as printed. A refresh that moves a
+    figure fails here until the prose is updated."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    methodology = (ROOT / "docs" / "methodology.md").read_text(encoding="utf-8")
+    qcew = {r["fips"]: r for r in read_csv("qcew_locality.csv")}
+    epi = {r["fips"]: float(r["epi_budget_1adult"]) for r in read_csv("epi_ratio.csv")}
+    acs = {r["fips"]: r for r in read_csv("acs_residents.csv")}
+    commute = {r["fips"]: r for r in read_csv("commute_locality.csv")}
+    laus_rows = read_csv("laus_monthly.csv")
+    laus_annual = {r["fips"]: r for r in laus_rows if r["year"] == "2025" and r["month"] == "13"}
+    laus_latest = max(
+        (r for r in laus_rows if r["fips"] == "51177" and r["month"] != "13"),
+        key=lambda r: (int(r["year"]), int(r["month"])),
+    )
+    bea_x = {r["fips"]: r for r in read_csv("crosswalk_bea.csv")}
+    bea = {r["bea_id"]: r for r in read_csv("bea_areas.csv")}
+    lwda_x = {r["fips"]: r for r in read_csv("crosswalk_lwda.csv")}
+    oews = read_csv("oews_areas.csv")
+    lwda_median = {
+        r["area_id"]: float(r["median_wage"]) for r in oews if r["area_system"] == "lwda"
+    }
+
+    def money(value):
+        return f"${value:,.0f}"
+
+    spots = qcew["51177"]
+    readme_figures = [
+        f"{int(spots['employment']):,} covered jobs",
+        f"mean {money(float(spots['avg_weekly_wage']))}/week",
+        f"labor\nforce of {int(laus_latest['labor_force']):,} residents",
+        f"{float(commute['51177']['in_locality_share']):.1f}% of resident job-holders",
+        f"{float(acs['51177']['mean_commute_min']):.1f}-minute mean commute",
+        f"+${float(bea[bea_x['51177']['bea_id']]['residence_adjustment']) / 1e9:.2f}B",
+    ]
+    # The paragraph wraps; compare with whitespace normalised.
+    flat_readme = " ".join(readme.split())
+    for figure in readme_figures:
+        assert " ".join(figure.split()) in flat_readme, figure
+
+    def jobs_per_100(fips):
+        return round(
+            float(qcew[fips]["employment"]) / float(laus_annual[fips]["labor_force"]) * 100, 1
+        )
+
+    def ratio_mean(fips):
+        return round(float(qcew[fips]["avg_annual_pay"]) / epi[fips], 2)
+
+    def ratio_lwda(fips):
+        return round(lwda_median[lwda_x[fips]["lwda_id"]] / epi[fips], 2)
+
+    methodology_figures = [
+        f"Spotsylvania {jobs_per_100('51177'):.1f}, Danville\n  {jobs_per_100('51590'):.1f}",
+        f"Spotsylvania {ratio_mean('51177'):.2f} on the mean",
+        f"versus {ratio_lwda('51177'):.2f} on the LWDA-median ratio",
+        f"median {money(lwda_median[lwda_x['51177']['lwda_id']])} \u00f7 one-adult budget "
+        f"{money(epi['51177'])}",
+        f"Arlington {ratio_mean('51013'):.2f}",
+        f"versus {ratio_lwda('51013'):.2f}",
+        f"median {money(lwda_median[lwda_x['51013']['lwda_id']])} \u00f7",
+        f"budget {money(epi['51013'])}",
+    ]
+    flat_methodology = " ".join(methodology.split())
+    for figure in methodology_figures:
+        assert " ".join(figure.split()) in flat_methodology, figure
+
+    # Bay LWDA replacements share quoted in the openings formula.
+    openings = {
+        r["proj_lwda_id"]: r
+        for r in read_csv("projections_openings.csv")
+        if r["occupation_code"] == "00-0000"
+    }
+    bay = openings[lwda_x["51177"]["lwda_id"]]
+    share = float(bay["replacements"]) / float(bay["total_openings"]) * 100
+    assert f"{share:.1f}% of total openings in the Bay" in flat_methodology

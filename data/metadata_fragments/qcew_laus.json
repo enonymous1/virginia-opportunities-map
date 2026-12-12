@@ -19,7 +19,7 @@
         "projections_map": 14
       },
       "license": "Census LEHD / BLS public domain; Virginia Works area names attributed",
-      "notes": "Membership: LODES xwalk cbsa + stwib per county. Names/IDs: IOWage-2025-00 area list (lwda_id/msa_id are IOWage Area codes). Nonmetro membership: BLS OEWS area definitions (bls.gov/oes/current/msa_def.htm), asserted equal to the complement of the 11 metro CBSAs. Micropolitan counties (Bluefield/Danville/Lake of the Woods/Martinsville CBSAs) sit in nonmetro areas per BLS OEWS practice. OEWS_Delineation.xlsx NOT used (stale: Bedford City, pre-2023 CBSAs incl. Buckingham/Caroline/Mathews in metros, typos). Region column source: /home/hatch/workspace/virginia-sales-tax-map/data/rates.csv.",
+      "notes": "Membership: LODES xwalk cbsa + stwib per county. Names/IDs: IOWage-2025-00 area list (lwda_id/msa_id are IOWage Area codes). Nonmetro membership: BLS OEWS area definitions (bls.gov/oes/current/msa_def.htm), asserted equal to the complement of the 11 metro CBSAs. Micropolitan counties (Bluefield/Danville/Lake of the Woods/Martinsville CBSAs) sit in nonmetro areas per BLS OEWS practice. OEWS_Delineation.xlsx NOT used (stale: Bedford City, pre-2023 CBSAs incl. Buckingham/Caroline/Mathews in metros, typos). Region column source: ../virginia-sales-tax-map/data/rates.csv.",
       "checker_baseline": {
         "lwda_areas": 14,
         "msa_areas": 15,

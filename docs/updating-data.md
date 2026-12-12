@@ -13,8 +13,8 @@ is the runbook the tracking issues point at.
 | --- | --- | --- | --- |
 | LAUS | Monthly | CKAN `package_show` metadata/resource diff + one-series BLS API latest-period probe | Re-run the LAUS ingest; it **overwrites revised history**, never appends |
 | QCEW | Monthly probe (quarterly + annual releases) | Next-period `data.bls.gov` file 404→200 (CSV header required) | Re-run the QCEW ingest; annual is a layer update, quarterly is panel freshness only |
-| OEWS | Annual (~May–Jun) | Virginia Works LMI library listing for a new `IOWage-YYYY-00` file | Re-run the OEWS ingest; re-verify area crosswalks (CBSA redefinitions ride along) |
-| Projections | LT biennial, ST annual, profiles ~annual | Library listing `iomatrix` upload URL/date/size + Community Profile PDF Last-Modified dates | Re-run the projections ingest; PDF-vs-matrix reconciliation guard must pass |
+| OEWS | Annual (~May–Jun) | Virginia Works LMI library listing for a new `IOWage-YYYY-00` file (the listing paginates deep — both targets are searched across pages, one shared fetch for the OEWS + projections arms) | Re-run the OEWS ingest; re-verify area crosswalks (CBSA redefinitions ride along) |
+| Projections | LT biennial, ST annual, profiles ~annual | Library listing `iomatrix` upload URL/date/size + Community Profile PDF Last-Modified dates (recorded by HEAD at build/metadata time; a missing date is an actionable baseline finding) | Re-run the projections ingest; PDF-vs-matrix reconciliation guard must pass |
 | ACS 5-year | Annual (Dec; next 5-year release may slip to Jan) | Summary-file listing + next-vintage file header (WAF fake-206 guard) | Re-run the ACS ingest |
 | LODES | Annual (fall) | `va/version.txt` vintage + next-year OD file + recorded SHA-256 | Re-run the LODES ingest; verify per-file SHA-256 |
 | BEA CAINC | Annual (late Nov/Dec) | Zip HEAD Last-Modified; on change, Virginia CSV member/footer confirms the vintage | Re-run the BEA ingest; assert the combined-area count |
@@ -59,6 +59,10 @@ Baseline fields the checker reads, per source:
     "metadata_modified": "<CKAN metadata_modified at refresh>",
     "resources": [{"id": "...", "name": "..."}],
     "latest_period": "YYYY-MM",
+    "ckan_latest_period": "YYYY-MM (shipped/CKAN bulk latest)",
+    "api_latest_period": "YYYY-MM (BLS API latest already known;
+      the API runs about a month ahead of CKAN, and that known
+      lag is not a change finding)",
     "bls_series_id": "LAUCN511770000000003"}},
   "qcew": {"checker_baseline": {
     "annual_year": 0, "quarterly_label": "YYYYQn"}},
@@ -75,15 +79,18 @@ Baseline fields the checker reads, per source:
     "vintage_year": 0,
     "url": "<.../summary_file/YYYY/table-based-SF/data/5YRData/acsdt5yYYYY-....dat>"}},
   "lodes": {"checker_baseline": {
-    "version": "<va/version.txt contents>", "latest_year": 0,
-    "od_main_sha256": "<sha256 of va_od_main_JT00_YYYY.csv.gz>"}},
+    "version": "<Data Vintage token from va/version.txt>",
+    "latest_year": 0,
+    "od_main_sha256": "<published va_od_main_JT00_YYYY.csv.sha256sum
+      value (hash of the decompressed CSV)>"}},
   "bea": {"checker_baseline": {"tables": {
     "CAINC30": {"last_modified": "<HEAD Last-Modified>"},
     "CAINC91": {"last_modified": "<HEAD Last-Modified>"}}}},
   "cbp": {"checker_baseline": {"vintage_year": 0}},
   "epi": {"checker_baseline": {
     "edition_year": 0, "url": "<fbc_data_YYYY.xlsx URL>",
-    "upstream_bytes": 0, "upstream_sha256": "..."}}
+    "upstream_bytes": 0, "upstream_sha256": "... (both describe
+      the workbook itself, never the sibling extract CSV)"}}
 }
 ```
 
@@ -177,4 +184,8 @@ Baseline fields the checker reads, per source:
   file there is stale; crosswalks are rebuilt in-repo.
 - Bot-blocked link-check hosts (data.virginia.gov, www.epi.org,
   www.bls.gov, download.bls.gov) report as verify-by-hand in the
-  weekly link check, not as broken links.
+  weekly link check, not as broken links. The bare route names
+  `https://api.bls.gov` and `https://apps.bea.gov/regional/zip/`
+  quoted in the docs are allowlisted by exact URL for the same
+  reason (403 to probes, real endpoints under them work); a 403
+  on an actual file under those hosts still reports broken.

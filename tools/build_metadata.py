@@ -30,7 +30,13 @@ RECORDED = {
                 "name": "Virginia Labor Force and Unemployment estimates by Month by County (CSV)",
             }
         ],
+        # Shipped/CKAN latest vs BLS-API latest, recorded
+        # separately: the API ran one month ahead at launch
+        # (2026-10 preliminary vs 2026-09 in the CKAN bulk file),
+        # which is known lag, not a change finding.
         "latest_period": "2026-09",
+        "ckan_latest_period": "2026-09",
+        "api_latest_period": "2026-10",
         "bls_series_id": "LAUCN511770000000003",
     },
     "qcew": {"annual_year": 2025, "quarterly_label": "2026Q2"},
@@ -49,7 +55,13 @@ RECORDED = {
         "url": "https://www2.census.gov/programs-surveys/acs/summary_file/"
         "2024/table-based-SF/data/5YRData/acsdt5y2024-b20017.dat",
     },
-    "lodes": {"version": "20261014_0725", "latest_year": 2024},
+    "lodes": {
+        "version": "20261014_0725",
+        "latest_year": 2024,
+        # Published va_od_main_JT00_2024.csv.sha256sum value
+        # (hash of the decompressed CSV), verified live.
+        "od_main_sha256": "dc9b205db30ba790eb73fd2378d1c1106ee01667e6526dad605ac01ff2e60b1a",
+    },
     "bea": {
         "tables": {
             "CAINC30": {"last_modified": "Wed, 02 Dec 2026 13:30:13 GMT"},
@@ -60,8 +72,28 @@ RECORDED = {
     "epi": {
         "edition_year": 2026,
         "url": "https://files.epi.org/uploads/fbc_data_2026.xlsx",
+        # The workbook itself (verified live: HEAD content-length
+        # and a full GET hash), never the sibling extract CSV size.
+        "upstream_bytes": 7969195,
+        "upstream_sha256": "eda46303451a8e0d1f1a60f268d7192933cbb463a939583cff6b38242bd62dc6",
     },
 }
+
+
+def apply_recorded(baseline: dict, extra: dict, source: str) -> None:
+    """RECORDED values override nothing silently: a fragment that
+    already carries a different value for the same baseline field
+    is a conflict to resolve by hand, not a setdefault coin flip
+    (that is how a stale sibling-CSV size once posed as the EPI
+    workbook baseline)."""
+    for field, value in extra.items():
+        if field in baseline and baseline[field] != value:
+            raise SystemExit(
+                f"checker baseline conflict for {source}.{field}: "
+                f"fragment has {baseline[field]!r}, RECORDED has {value!r}; "
+                "resolve which is the real baseline before merging"
+            )
+        baseline[field] = value
 
 
 def merge() -> dict:
@@ -83,29 +115,74 @@ def merge() -> dict:
     for key, extra in RECORDED.items():
         entry = merged.setdefault(key, {})
         baseline = entry.setdefault("checker_baseline", {})
-        for field, value in extra.items():
-            baseline.setdefault(field, value)
-    # EPI upstream bytes/sha live on the fragment entry; mirror into baseline.
+        apply_recorded(baseline, extra, key)
+    # EPI upstream bytes/sha describe the workbook; the fragment
+    # entry, its sibling_upstream provenance, and RECORDED must
+    # all agree, and the baseline mirrors the agreed values.
     epi = merged.get("epi", {})
     epi_baseline = epi.setdefault("checker_baseline", {})
     for field in ("upstream_bytes", "upstream_sha256"):
         if field in epi:
-            epi_baseline.setdefault(field, epi[field])
+            apply_recorded(epi_baseline, {field: epi[field]}, "epi")
+    sibling = {}
+    for upstream_file in epi.get("upstream_files", []):
+        if isinstance(upstream_file, dict) and isinstance(
+            upstream_file.get("sibling_upstream"), dict
+        ):
+            sibling = upstream_file["sibling_upstream"]
+    for field in ("upstream_bytes", "upstream_sha256"):
+        if field in sibling:
+            apply_recorded(epi_baseline, {field: sibling[field]}, "epi.sibling_upstream")
+            if field in epi and epi[field] != sibling[field]:
+                raise SystemExit(
+                    f"epi.{field} conflict: entry has {epi[field]!r}, "
+                    f"sibling_upstream has {sibling[field]!r}"
+                )
     # Projections profile PDFs: fragment carries per-PDF provenance.
     projections = merged.get("projections", {})
     pdfs = projections.get("profile_pdfs")
     if isinstance(pdfs, list) and pdfs:
-        projections.setdefault("checker_baseline", {}).setdefault(
-            "profile_pdfs",
-            [
-                {
-                    "name": pdf.get("name") or pdf.get("file"),
-                    "url": pdf.get("url"),
-                    "last_modified": pdf.get("last_modified"),
-                }
-                for pdf in pdfs
-                if isinstance(pdf, dict)
-            ],
+        apply_recorded(
+            projections.setdefault("checker_baseline", {}),
+            {
+                "profile_pdfs": [
+                    {
+                        "name": pdf.get("name") or pdf.get("file"),
+                        "url": pdf.get("url"),
+                        "last_modified": pdf.get("last_modified"),
+                    }
+                    for pdf in pdfs
+                    if isinstance(pdf, dict)
+                ]
+            },
+            "projections",
+        )
+    # Required checker baselines: missing here means the monthly
+    # watcher cannot diff that arm, so fail at metadata-build
+    # time instead of shipping a silent watcher.
+    required = {
+        "laus": ("metadata_modified", "resources", "ckan_latest_period", "api_latest_period"),
+        "epi": ("edition_year", "url", "upstream_bytes", "upstream_sha256"),
+        "lodes": ("version", "latest_year", "od_main_sha256"),
+        "projections": ("iomatrix_url", "iomatrix_last_modified", "iomatrix_bytes"),
+    }
+    missing = []
+    for source, fields in required.items():
+        baseline = merged.get(source, {}).get("checker_baseline", {})
+        for field in fields:
+            if not baseline.get(field):
+                missing.append(f"{source}.{field}")
+    profile_pdfs = (
+        merged.get("projections", {}).get("checker_baseline", {}).get("profile_pdfs") or []
+    )
+    if not profile_pdfs:
+        missing.append("projections.profile_pdfs")
+    for pdf in profile_pdfs:
+        if not pdf.get("last_modified"):
+            missing.append(f"projections.profile_pdfs[{pdf.get('name')}].last_modified")
+    if missing:
+        raise SystemExit(
+            "missing checker baseline(s): " + ", ".join(missing) + " (docs/updating-data.md)"
         )
     return merged
 

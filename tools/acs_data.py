@@ -58,6 +58,18 @@ INDUSTRY_GROUPS = [
 ]
 
 
+def relative_label(path):
+    """Companion-repo-relative label for provenance; never an
+    absolute home-directory path in committed metadata."""
+    path = Path(path)
+    for base, prefix in ((REPO, ""), (REPO.parent, "../")):
+        try:
+            return prefix + path.resolve().relative_to(base.resolve()).as_posix()
+        except ValueError:
+            continue
+    return path.name
+
+
 def sha256_of(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -217,7 +229,10 @@ def main(argv=None):
                     int(r["median_gross_rent"]),
                     int(r["median_gross_rent_moe"]),
                 )
-        hh_source = f"reused make-it extract {args.acs_context} (B19013/B25064, same vintage)"
+        hh_source = (
+            f"reused make-it extract {relative_label(args.acs_context)} "
+            "(B19013/B25064, same vintage)"
+        )
     else:
         parsed = {}
         for table in FALLBACK_TABLES:
@@ -373,8 +388,8 @@ def main(argv=None):
             + ". Derived MOEs use the Census ratio approximation; MOEs "
             "are 90% confidence level. Sentinel (negative) cells "
             "filtered to empty and counted per file; never zero-filled. "
-            "Cache order: --cache-dir, audit scratch "
-            f"({AUDIT_DIR}), then download; --offline forbids download."
+            "Cache order: --cache-dir, local audit scratch (not "
+            "committed), then download; --offline forbids download."
         ),
         "checker_baseline": {
             "rows": len(out_rows),

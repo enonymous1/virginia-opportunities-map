@@ -490,7 +490,14 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("rates.csv FIPS set != localities FIPS set")
         for loc in localities:
             loc["region"] = regions[loc["fips"]]
-        region_source = str(args.rates)
+        # Companion-repo-relative provenance, never an absolute
+        # home-directory path in committed metadata.
+        try:
+            region_source = (
+                "../" + args.rates.resolve().relative_to(REPO_ROOT.parent.resolve()).as_posix()
+            )
+        except ValueError:
+            region_source = args.rates.name
     elif not all(loc.get("region") for loc in localities):
         raise SystemExit(f"no rates file at {args.rates} and no existing region column")
     write_csv(

@@ -369,6 +369,14 @@ def main(argv=None):
             "spotsylvania": spots,
             "spotsylvania_destinations": spots_dest,
             "sha256_all_verified": all(u["sha256_verification"] == "verified" for u in upstream),
+            # Published .sha256sum value for the OD-main file
+            # (decompressed-CSV hash); the checker diffs it live.
+            # None when unverified offline -- the checker then
+            # reports the missing baseline actionably.
+            "od_main_sha256": next(
+                (u.get("upstream_sha256") for u in upstream if u["file"].startswith("va_od_main_")),
+                None,
+            ),
         },
     }
     frag_path = REPO / "data/metadata_fragments/residence.json"

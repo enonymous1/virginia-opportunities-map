@@ -3,7 +3,7 @@
 [![CI](https://github.com/enonymous1/virginia-opportunities-map/actions/workflows/ci.yml/badge.svg)](https://github.com/enonymous1/virginia-opportunities-map/actions/workflows/ci.yml)
 [![Pages](https://github.com/enonymous1/virginia-opportunities-map/actions/workflows/pages.yml/badge.svg)](https://github.com/enonymous1/virginia-opportunities-map/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Data: CC BY-NC-SA 4.0](https://img.shields.io/badge/Data-CC%20BY--NC--SA%204.0-lightgrey.svg)](data/LICENSE)
+[![EPI-derived data: CC BY-NC-SA 4.0](https://img.shields.io/badge/EPI--derived%20data-CC%20BY--NC--SA%204.0-lightgrey.svg)](data/LICENSE)
 
 Interactive map of jobs, pay, unemployment, commuting, and projected growth across Virginia's 133 counties and independent cities — workplace, residence, and labor-market-area views with open data.
 
@@ -28,10 +28,10 @@ and [What It Takes to Make It in Virginia](https://enonymous1.github.io/virginia
 
 ## What it looks like
 
-| <img src="screenshots/desktop-dark.png" width="480" alt="The map on desktop, dark mode"> | <img src="screenshots/desktop-light.png" width="480" alt="The same map, light mode"> |
+| <img src="screenshots/desktop-dark.png" width="480" alt="Where Work Pays in Virginia on desktop, dark mode: perspective toggle and controls above the map"> | <img src="screenshots/desktop-light.png" width="480" alt="The same page, light mode"> |
 | --- | --- |
 
-| <img src="screenshots/mobile-dark.png" width="300" alt="The map on a phone, dark mode"> | <img src="screenshots/mobile-light.png" width="300" alt="The same map, light mode"> |
+| <img src="screenshots/mobile-dark.png" width="300" alt="Where Work Pays in Virginia on a phone, dark mode"> | <img src="screenshots/mobile-light.png" width="300" alt="The same page, light mode"> |
 | --- | --- |
 
 Four screenshots — desktop (1440×900) and mobile (390×844), each in
@@ -241,7 +241,14 @@ First-push / deployment checklist:
 3. Enable **private vulnerability reporting** (repo **Security**
    tab → **Report a vulnerability** setup), so the reporting route
    in [SECURITY.md](SECURITY.md) actually works.
-4. Confirm the badges and the live link resolve after the first CI
+4. Set the repository description and topics (single line,
+   PowerShell-safe):
+
+   ```powershell
+   gh repo edit enonymous1/virginia-opportunities-map --description "Where Work Pays in Virginia: jobs, pay, unemployment, commuting, and projected growth across 133 counties and independent cities" --add-topic virginia --add-topic labor-market --add-topic open-data --add-topic choropleth --add-topic qcew
+   ```
+
+5. Confirm the badges and the live link resolve after the first CI
    and Pages runs complete, then tag `v1.0.0-rc.1`, verify the
    release assets, and tag `v1.0.0` on the same commit.
 

@@ -6,7 +6,7 @@
   "retrieved_at": "2026-12-12",
   "upstream_files": [
    {
-    "file": "/home/hatch/workspace/virginia-make-it-map/data/epi_budgets.csv",
+    "file": "../virginia-make-it-map/data/epi_budgets.csv",
     "origin": "make-it sibling extract (reused)",
     "bytes": 98183,
     "sha256": "5d628b9faa8bcbc4c70134571ba19ded173ba188f72876740bb2533089202683",
@@ -19,13 +19,14 @@
     }
    }
   ],
-  "upstream_bytes": 98183,
+  "upstream_bytes": 7969195,
+  "upstream_sha256": "eda46303451a8e0d1f1a60f268d7192933cbb463a939583cff6b38242bd62dc6",
   "extract_files": [
    "data/epi_ratio.csv"
   ],
   "extract_rows": 133,
   "license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); attribution: Economic Policy Institute, Family Budget Calculator. Non-commercial use only; this file and ratios derived from it must not be relicensed under MIT.",
-  "notes": "Denominator only; ratios computed in build_data with the two audit-section-8 labels, never blended. 1-adult budget is a household-cost denominator, not a wage standard.",
+  "notes": "Denominator only; ratios computed in build_data with the two audit-section-8 labels, never blended. 1-adult budget is a household-cost denominator, not a wage standard. upstream_bytes/upstream_sha256 describe the EPI workbook itself; the sibling extract CSV size/hash are under upstream_files.",
   "checker_baseline": {
    "rows": 133,
    "samples": {
@@ -320,7 +321,7 @@
   ],
   "extract_rows": 133,
   "license": "Public domain (U.S. Census Bureau).",
-  "notes": "Tables B20017/B23025/B15003/B08301/B08013/C24030 filtered to GEO_ID 0500000US51xxx, joined 133/133. Census API not used (key-gated). reused make-it extract /home/hatch/workspace/virginia-make-it-map/data/acs_context.csv (B19013/B25064, same vintage). No both-sexes FTYR median exists in detailed tables: median_earnings is all workers (B20017_001), ftyr_male/female are the sex-specific FTYR medians. lfpr = B23025 labor force / population 16+; acs_unemp_rate = unemployed / civilian labor force (reference-week, pooled; never mix with LAUS). ba_plus = B15003 bachelor's+master's+professional+doctorate / population 25+. wfh_share = B08301 worked-from-home / workers 16+. mean_commute_min = B08013 aggregate minutes / (workers - worked-from-home). Resident industry shares are C24030 male+female major groups / civilian employed 16+; groups: ind_agriculture_mining_share=Agriculture, forestry, fishing, hunting and mining; ind_construction_share=Construction; ind_manufacturing_share=Manufacturing; ind_wholesale_trade_share=Wholesale trade; ind_retail_trade_share=Retail trade; ind_transportation_utilities_share=Transportation, warehousing and utilities; ind_information_share=Information; ind_finance_real_estate_share=Finance, insurance, real estate and leasing; ind_professional_admin_share=Professional, scientific, management and admin services; ind_education_health_share=Educational services, health care and social assistance; ind_arts_food_share=Arts, entertainment, recreation, accommodation and food; ind_other_services_share=Other services, except public administration; ind_public_administration_share=Public administration. Derived MOEs use the Census ratio approximation; MOEs are 90% confidence level. Sentinel (negative) cells filtered to empty and counted per file; never zero-filled. Cache order: --cache-dir, audit scratch (/home/hatch/workspace/.scratch/va-opp-audit/acs-lodes-bea), then download; --offline forbids download.",
+  "notes": "Tables B20017/B23025/B15003/B08301/B08013/C24030 filtered to GEO_ID 0500000US51xxx, joined 133/133. Census API not used (key-gated). reused make-it extract ../virginia-make-it-map/data/acs_context.csv (B19013/B25064, same vintage). No both-sexes FTYR median exists in detailed tables: median_earnings is all workers (B20017_001), ftyr_male/female are the sex-specific FTYR medians. lfpr = B23025 labor force / population 16+; acs_unemp_rate = unemployed / civilian labor force (reference-week, pooled; never mix with LAUS). ba_plus = B15003 bachelor's+master's+professional+doctorate / population 25+. wfh_share = B08301 worked-from-home / workers 16+. mean_commute_min = B08013 aggregate minutes / (workers - worked-from-home). Resident industry shares are C24030 male+female major groups / civilian employed 16+; groups: ind_agriculture_mining_share=Agriculture, forestry, fishing, hunting and mining; ind_construction_share=Construction; ind_manufacturing_share=Manufacturing; ind_wholesale_trade_share=Wholesale trade; ind_retail_trade_share=Retail trade; ind_transportation_utilities_share=Transportation, warehousing and utilities; ind_information_share=Information; ind_finance_real_estate_share=Finance, insurance, real estate and leasing; ind_professional_admin_share=Professional, scientific, management and admin services; ind_education_health_share=Educational services, health care and social assistance; ind_arts_food_share=Arts, entertainment, recreation, accommodation and food; ind_other_services_share=Other services, except public administration; ind_public_administration_share=Public administration. Derived MOEs use the Census ratio approximation; MOEs are 90% confidence level. Sentinel (negative) cells filtered to empty and counted per file; never zero-filled. Cache order: --cache-dir, local audit scratch (not committed), then download; --offline forbids download.",
   "checker_baseline": {
    "rows": 133,
    "sentinel_count": 22,
@@ -585,7 +586,8 @@
      "share_pct": 1.863
     }
    ],
-   "sha256_all_verified": true
+   "sha256_all_verified": true,
+   "od_main_sha256": "dc9b205db30ba790eb73fd2378d1c1106ee01667e6526dad605ac01ff2e60b1a"
   }
  }
 }

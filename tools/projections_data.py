@@ -164,6 +164,25 @@ def download(url: str, dest: Path) -> None:
     tmp.replace(dest)
 
 
+def head_last_modified(url: str) -> str:
+    """Last-Modified of a profile PDF, HEADed at build time so
+    the checker baseline is recorded from the live file, never
+    left null. Fails loud: a baseline the watcher cannot diff
+    is worse than a stopped build."""
+    cafile = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
+    context = ssl.create_default_context(
+        cafile=cafile if cafile and Path(cafile).exists() else None
+    )
+    request = urllib.request.Request(
+        url, method="HEAD", headers={"User-Agent": "virginia-opportunities-map"}
+    )
+    with urllib.request.urlopen(request, context=context, timeout=60) as response:
+        modified = response.headers.get("Last-Modified")
+    if not modified:
+        raise SystemExit(f"HEAD {url} returned no Last-Modified; cannot record baseline")
+    return modified
+
+
 def locate(cache_dir: Path, name: str, url: str, offline: bool) -> Path:
     cached = cache_dir / "projections" / name
     if cached.exists() and cached.stat().st_size > 0:
@@ -422,6 +441,22 @@ def build(cache_dir: Path, offline: bool) -> dict:
     reconciliation: dict[str, dict] = {}
     pdf_provenance: list[dict] = []
     top20_by_code: dict[str, list[str]] = {}
+    # Offline builds preserve the previously recorded PDF dates
+    # (they are baselines, not build outputs); online builds
+    # HEAD each PDF fresh.
+    previous_pdf_dates: dict[str, str] = {}
+    fragment_path = REPO / "data" / "metadata_fragments" / "oews_projections.json"
+    if fragment_path.exists():
+        try:
+            previous_fragment = json.loads(fragment_path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise SystemExit(
+                f"metadata fragment {fragment_path} is corrupt ({exc}); "
+                "refusing to overwrite the OEWS provenance in it"
+            ) from exc
+        for pdf in previous_fragment.get("projections", {}).get("profile_pdfs", []):
+            if isinstance(pdf, dict) and pdf.get("file") and pdf.get("last_modified"):
+                previous_pdf_dates[pdf["file"]] = pdf["last_modified"]
     for area_id, filename in sorted(PROFILES.items()):
         path = locate(cache_dir, filename, PROFILE_BASE + filename, offline)
         pdf_provenance.append(
@@ -430,6 +465,11 @@ def build(cache_dir: Path, offline: bool) -> dict:
                 "url": PROFILE_BASE + filename,
                 "bytes": path.stat().st_size,
                 "sha256": sha256_of(path),
+                "last_modified": (
+                    previous_pdf_dates.get(filename)
+                    if offline
+                    else head_last_modified(PROFILE_BASE + filename)
+                ),
             }
         )
         sections = parse_profile(pdf_text(path))
@@ -683,8 +723,11 @@ def build(cache_dir: Path, offline: bool) -> dict:
     if fragment_path.exists():
         try:
             fragment = json.loads(fragment_path.read_text(encoding="utf-8"))
-        except ValueError:
-            fragment = {}
+        except ValueError as exc:
+            raise SystemExit(
+                f"metadata fragment {fragment_path} is corrupt ({exc}); "
+                "refusing to overwrite the OEWS provenance in it"
+            ) from exc
     fragment["projections"] = {
         "name": "Virginia Works industry-occupation projections + Community Profiles",
         "url": IOMATRIX_URL,

@@ -90,12 +90,23 @@ def test_palette_tokens_aa_contrast():
         r'html\[data-palette="(\w+)"\]\[data-theme="(\w+)"\]\s*\{(.*?)\}', css, flags=re.S
     )
     assert len(blocks) == 10, f"{len(blocks)} palette/theme blocks"
+    pairs = (
+        ("--text", "--bg"),
+        ("--text", "--surface"),
+        ("--muted", "--bg"),
+        ("--muted", "--surface"),
+        ("--accent", "--bg"),
+        ("--accent", "--surface"),
+        ("--accent-text", "--accent"),
+    )
     for palette, theme, body in blocks:
         tokens = dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})", body))
-        for fg, bg in (("--text", "--bg"), ("--muted", "--bg"), ("--accent-text", "--accent")):
-            if fg in tokens and bg in tokens:
-                ratio = _contrast(tokens[fg], tokens[bg])
-                assert ratio >= 4.5, (palette, theme, fg, bg, ratio)
+        for fg, bg in pairs:
+            # No silent skip: every pair's tokens must be present.
+            assert fg in tokens, (palette, theme, fg)
+            assert bg in tokens, (palette, theme, bg)
+            ratio = _contrast(tokens[fg], tokens[bg])
+            assert ratio >= 4.5, (palette, theme, fg, bg, ratio)
 
 
 def test_pages_workflow_split_jobs():
@@ -108,9 +119,26 @@ def test_pages_workflow_split_jobs():
 
 
 def test_asset_cache_bust_consistent():
-    index = read("index.html")
-    versions = set(re.findall(r"\?v=([0-9-]+)", index))
-    assert len(versions) == 1, versions
+    """Every JS/CSS ref in both pages carries ?v=, one value
+    everywhere, equal to app.js VERSION (a changed asset without a
+    bump serves stale from cache)."""
+    app = read("assets/js/app.js")
+    match = re.search(r'var VERSION = "([0-9-]+)"', app)
+    assert match, "VERSION not found in app.js"
+    version = match.group(1)
+    for name in ("index.html", "404.html"):
+        text = read(name)
+        refs = [
+            ref
+            for ref in check_site.ASSET_REF.findall(text)
+            if ref.split("?", 1)[0].endswith((".js", ".css"))
+        ]
+        assert refs, name
+        for ref in refs:
+            assert "?v=" in ref, (name, ref)
+            assert ref.rsplit("?v=", 1)[1] == version, (name, ref, version)
+        # Any other versioned ref (favicon) must agree too.
+        assert set(re.findall(r"\?v=([0-9-]+)", text)) == {version}, name
 
 
 def test_js_syntax():

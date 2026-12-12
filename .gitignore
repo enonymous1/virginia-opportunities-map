@@ -6,7 +6,12 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 .venv/
+.venv*/
+*.egg-info/
+build/
+dist/
 
 # Editors / OS
 .vscode/
@@ -17,3 +22,7 @@ Thumbs.db
 # Raw upstream downloads (never committed)
 .cache/
 raw/
+
+# Checker report drafts (workflow issue bodies, never committed)
+findings.md
+issue-body.md

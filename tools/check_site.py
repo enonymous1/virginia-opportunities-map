@@ -205,11 +205,8 @@ def check_workflows(root: Path, errors: list[str]) -> None:
             errors.append(f"workflows: expected pinned action {action!r} not found")
 
 
-# First-load payload budget (gzip bytes): index + CSS + JS + the two
-# JSON payloads. Measured 107,608 B after the tax-map-parity
-# upgrade (sticky nav, full-width map, charts, citations) — still
-# inside the original budget. Raising it requires a stated reason
-# in the commit.
+# First-load payload budget (gzip bytes): index + CSS + JS + the
+# JSON payloads. Raising it requires a stated reason in the commit.
 PAYLOAD_FILES = [
     "index.html",
     "assets/css/site.css",
