@@ -449,6 +449,31 @@ def build() -> dict:
             return None
         return round(float(total["annual_openings"]) / float(total["base_emp"]) * 1000, 1)
 
+    def openings_record(row: dict | None) -> dict | None:
+        """Decade openings split (2022-2032) exactly as published:
+        replacements + growth_openings = total_openings, with
+        negative growth preserved (never floored at zero). The
+        chart divides by ten for an average year; shipping the
+        decade integers keeps the split reconcilable to the CSV."""
+        if not row or not row.get("replacements"):
+            return None
+        return {
+            "base_emp": num(row["base_emp"]),
+            "replacements": num(row["replacements"]),
+            "growth_openings": num(row["growth_openings"]),
+            "total_openings": num(row["total_openings"]),
+            "annual_openings": num(row["annual_openings"], 1),
+        }
+
+    state_openings = next(
+        (
+            row
+            for row in read_csv("projections_state.csv")
+            if row["period_label"] == "LT 2022-2032" and row["occupation_code"] == "00-0000"
+        ),
+        None,
+    )
+
     out_localities = []
     metric_values: dict[str, dict] = {metric: {} for metric in METRICS}
     for loc in localities:
@@ -543,6 +568,13 @@ def build() -> dict:
                         "private": num(q["private_share"], 1),
                     },
                     "sectors": sectors[fips][:8],
+                    # Names only, never values: the sector chart
+                    # shows withheld industries as hatched rows
+                    # with no bar length, so a withheld industry
+                    # is visible without implying a size.
+                    "suppressed_sectors": sorted(
+                        s["name"] for s in sectors[fips] if s["suppressed"]
+                    ),
                     "suppressed_sector_count": sum(1 for s in sectors[fips] if s["suppressed"]),
                     "sector_count": len(sectors[fips]),
                     "quarterly": {
@@ -697,6 +729,7 @@ def build() -> dict:
                 "employment": num(row["employment"]),
                 "proj_growth_pct": num(proj_total.get(area_id, {}).get("change_pct"), 1),
                 "openings_per_1000": openings_per_1000(area_id),
+                "openings": openings_record(openings_total.get(area_id)),
                 "ranks": {
                     metric: rank_entry(lwda_ranks[metric][area_id], lwda_totals[metric])
                     for metric in AREA_METRICS
@@ -754,6 +787,10 @@ def build() -> dict:
                 "annual_pay": num(state_row["avg_annual_pay"]),
                 "median_wage_oews": num(state_oews["median_wage"]),
                 "mean_wage_oews": num(state_oews["mean_wage"]),
+                # Statewide projection as published; region
+                # projections are modeled separately and do not
+                # sum exactly to this figure.
+                "openings": openings_record(state_openings),
             },
         },
         "metrics": METRICS,

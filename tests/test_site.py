@@ -436,3 +436,223 @@ console.log("chart honesty ok");
     missing_branch = app.split("range-missing", 1)[1].split("}", 1)[0]
     assert "not published" in missing_branch
     assert "range-band" not in missing_branch
+
+
+def test_bundle_c_chart_honesty():
+    """Bundle C guard: sector bars are counts only and withheld
+    industries carry no width/value/rank; BEA segments sum to
+    100 with proprietors excluded from the stack; openings
+    components reconcile to the canonical CSV totals per region
+    (growth + replacements = total, negative growth preserved);
+    compare dumbbell values equal the shipped metric values,
+    with same-area pairs flagged identical-correct."""
+    import csv
+    import json
+
+    data = json.loads(read("data/site_data.json"))
+
+    # Openings reconcile to projections_openings.csv per region
+    # and to the statewide LT row in projections_state.csv.
+    with (ROOT / "data" / "projections_openings.csv").open(newline="", encoding="utf-8") as handle:
+        opening_rows = {
+            row["proj_lwda_id"]: row
+            for row in csv.DictReader(handle)
+            if row["occupation_code"] == "00-0000"
+        }
+    assert len(opening_rows) == 14
+    for area in data["areas"]["lwda"]:
+        shipped = area["openings"]
+        row = opening_rows[area["id"]]
+        assert shipped["replacements"] == int(row["replacements"]), area["id"]
+        assert shipped["growth_openings"] == int(row["growth_openings"]), area["id"]
+        assert shipped["total_openings"] == int(row["total_openings"]), area["id"]
+        assert shipped["replacements"] + shipped["growth_openings"] == shipped["total_openings"], (
+            area["id"]
+        )
+    southwest = next(a for a in data["areas"]["lwda"] if a["id"] == "000441")
+    assert southwest["openings"]["growth_openings"] < 0  # never floored
+    with (ROOT / "data" / "projections_state.csv").open(newline="", encoding="utf-8") as handle:
+        state_row = next(
+            row
+            for row in csv.DictReader(handle)
+            if row["period_label"] == "LT 2022-2032" and row["occupation_code"] == "00-0000"
+        )
+    state_openings = data["meta"]["state"]["openings"]
+    assert state_openings["replacements"] == int(state_row["replacements"])
+    assert state_openings["growth_openings"] == int(state_row["growth_openings"])
+    assert (
+        state_openings["replacements"] + state_openings["growth_openings"]
+        == state_openings["total_openings"]
+        == int(state_row["total_openings"])
+    )
+
+    # Withheld sector names match qcew_sectors.csv exactly, and
+    # no withheld value ships anywhere in the payload.
+    with (ROOT / "data" / "qcew_sectors.csv").open(newline="", encoding="utf-8") as handle:
+        withheld_by_fips = {}
+        for row in csv.DictReader(handle):
+            if row["suppressed"] == "1":
+                assert row["employment"] == "" and row["avg_weekly_wage"] == ""
+                withheld_by_fips.setdefault(row["fips"], []).append(row["sector_name"])
+    for loc in data["localities"]:
+        assert loc["workplace"]["suppressed_sectors"] == sorted(
+            withheld_by_fips.get(loc["fips"], [])
+        ), loc["slug"]
+
+    script = """
+const fs = require("fs");
+const m = require("./assets/js/app.js");
+const data = JSON.parse(fs.readFileSync("data/site_data.json", "utf8"));
+function assert(cond, msg) { if (!cond) { throw new Error(msg); } }
+function near(a, b, tol, msg) {
+  assert(Math.abs(a - b) <= tol, msg + ": " + a + " vs " + b);
+}
+for (const place of data.localities) {
+  const w = place.workplace;
+  // Sector bars: counts only, sorted, widths proportional to
+  // count; withheld rows have no width, value, or rank place.
+  const sectors = m.sectorModel(w);
+  assert(sectors.rows.length <= 8, place.slug + " sector top-8");
+  assert(sectors.withheld.length === w.suppressed_sector_count,
+         place.slug + " withheld count");
+  assert(sectors.withheldCount === w.suppressed_sector_count,
+         place.slug + " withheld caption count");
+  let last = Infinity;
+  for (const row of sectors.rows) {
+    assert(!row.suppressed && row.employment <= last,
+           place.slug + " sector sort");
+    last = row.employment;
+    near(row.width, row.employment / sectors.rows[0].employment * 100,
+         1e-9, place.slug + " sector width is count-proportional");
+  }
+  for (const row of sectors.withheld) {
+    assert(row.suppressed && row.width === null &&
+           row.employment === null && row.weeklyWage === null,
+           place.slug + " withheld row carries no size: " + row.name);
+  }
+  // BEA: three segments sum to 100, proprietors NOT a segment.
+  const bea = m.beaModel(place.bea);
+  assert(bea.segments.length === 3, place.slug + " bea segments");
+  near(bea.segments.reduce((s, x) => s + x.value, 0), 100, 0.15,
+       place.slug + " bea sum");
+  assert(bea.segments.every((x) =>
+           !/proprietor/i.test(x.label)),
+         place.slug + " proprietors excluded from stack");
+  near(bea.segments[2].value,
+       100 - place.bea.net_earnings_share - place.bea.transfer_share,
+       0.15, place.slug + " bea residual is computed remainder");
+  assert(bea.proprietors === place.bea.proprietors_share,
+         place.slug + " proprietors separate row value");
+  // Wage-tier gap and growth bars recompute from shipped fields.
+  const tier = m.wageTierModel(place.commute);
+  near(tier.gap, tier.resident - tier.workplace, 0.15,
+       place.slug + " wage-tier gap");
+  const growth = m.growthModel(w);
+  for (const row of growth.rows) {
+    near(row.width, Math.abs(row.value) / growth.scale * 50, 1e-9,
+         place.slug + " growth width");
+    assert((row.value >= 0) === (row.left >= 50),
+           place.slug + " growth side of zero");
+  }
+}
+// Openings model: components reconcile, negative preserved,
+// per-1,000 total matches the shipped openings_per_1000.
+for (const area of data.areas.lwda) {
+  const model = m.openingsModel(area.openings);
+  assert(model.replacements + model.growth === model.total,
+         area.id + " openings reconcile");
+  near(model.annual.total * 10, model.total, 1e-9,
+       area.id + " annual is decade/10");
+  near(model.per1000.total, area.openings_per_1000, 0.06,
+       area.id + " per-1000 matches shipped metric");
+}
+const sw = m.openingsModel(
+  data.areas.lwda.find((a) => a.id === "000441").openings);
+assert(sw.growth < 0 && sw.annual.growth < 0 &&
+       sw.per1000.growth < 0, "southwest negative growth preserved");
+assert(sw.replacements > Math.abs(sw.growth) * 10,
+       "southwest replacements dwarf negative growth");
+// Compare dumbbell: values equal shipped metric values for
+// every metric; same-area pairs flagged, values identical.
+const bySlug = {};
+for (const loc of data.localities) { bySlug[loc.slug] = loc; }
+const slugs = ["spotsylvania-county", "arlington-county",
+               "wise-county", "norton-city"];
+for (const metric of Object.keys(data.metrics)) {
+  for (const system of ["lwda", "msa"]) {
+    const model = m.compareModel(data, metric, system,
+                                 slugs[0], slugs[1]);
+    const expected = (slug) => {
+      const loc = bySlug[slug];
+      if (metric === "area_median_wage") {
+        const ref = system === "msa" ? loc.msa : loc.lwda;
+        const area = data.areas[system]
+          .find((x) => String(x.id) === String(ref.id));
+        return area.median_wage;
+      }
+      return loc.metrics[metric];
+    };
+    assert(model.a.value === expected(slugs[0]),
+           metric + "/" + system + " compare A value");
+    assert(model.b.value === expected(slugs[1]),
+           metric + "/" + system + " compare B value");
+  }
+}
+// Wise County + Norton City share the Southwest workforce
+// region: area-metric values identical and flagged same-area.
+for (const metric of ["proj_growth", "openings_per_1000",
+                      "area_median_wage"]) {
+  const model = m.compareModel(data, metric, "lwda",
+                               "wise-county", "norton-city");
+  assert(model.sameArea, metric + " same-area flag");
+  assert(model.a.value === model.b.value,
+         metric + " same-area identical values");
+  assert(model.a.pos === model.b.pos, metric + " same-area dots");
+}
+const apart = m.compareModel(data, "proj_growth", "lwda",
+                             "wise-county", "arlington-county");
+assert(!apart.sameArea, "different regions not flagged");
+const localityMetric = m.compareModel(data, "weekly_wage", "lwda",
+                                      "wise-county", "norton-city");
+assert(!localityMetric.sameArea && localityMetric.system === null,
+       "locality metric has no area warning");
+assert(localityMetric.state.value ===
+       data.meta.state.weekly_wage, "state value shipped, not derived");
+console.log("bundle c honesty ok");
+"""
+    result = subprocess.run(["node", "-e", script], cwd=ROOT, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert "bundle c honesty ok" in result.stdout
+
+    # Markup/caption contract: compare chart above its table,
+    # withheld sector branch emits no width, honesty captions
+    # travel with the charts.
+    index = read("index.html")
+    assert 'id="compare-chart"' in index
+    assert index.index('id="compare-chart"') < index.index('id="compare-table"')
+    app = read("assets/js/app.js")
+    withheld_branch = app.split("sector-withheld-row", 1)[1].split("}).join", 1)[0]
+    assert "withheld for privacy" in withheld_branch
+    assert "width:" not in withheld_branch
+    for phrase in (
+        "industries withheld for privacy",
+        "a withheld ",
+        "could be larger than some shown",
+        "Bars are job counts ",
+        "Projected, 2022",
+        "average year. Most ",
+        "openings are replacements",
+        "computed remainder",
+        "already counted ",
+        "inside net earnings, so it is shown separately",
+        "identical values are correct, ",
+        "not seasonally adjusted",
+        "Oct 2025 missing",
+        "preliminary, will be revised",
+        "2020 trough",
+        "pandemic trough year, is marked",
+        "over $3,333/month",
+        "percentage points",
+        "starts at the 2020 pandemic trough",
+    ):
+        assert phrase in app, phrase

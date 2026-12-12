@@ -220,9 +220,13 @@ PAYLOAD_FILES = [
 # then 236,072 after Bundle B added the readability charts
 # (per-metric distribution histogram, pay-vs-budget dumbbell,
 # commute/ownership stacks, industry/destination bars, explorer
-# wage ranges -- hand-rolled divs, no chart library). Budget
-# raised 224 -> 256 KiB for those charts; the next raise needs
-# its own stated reason in the commit.
+# wage ranges -- hand-rolled divs, no chart library), then
+# 246,017 after Bundle C (sector bars with withheld rows,
+# openings replacements-vs-growth, BEA composition, compare
+# dumbbell, labeled mini line charts, wage-tier/growth bars,
+# plus the openings split and withheld-industry names in
+# site_data). Budget raised 224 -> 256 KiB for those charts;
+# the next raise needs its own stated reason in the commit.
 PAYLOAD_BUDGET_GZIP = 256 * 1024
 # Occupation explorer payload is lazy-loaded; capped separately.
 EXPLORER_FILE = "data/oews_occupations.json"

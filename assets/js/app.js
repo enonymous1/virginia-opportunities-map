@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-03";
+  var VERSION = "20261212-04";
   var PERSPECTIVES = {
     workplace: {
       label: "Jobs located here",
@@ -130,9 +130,10 @@
     }
     if (format === "ratio") { return Number(v).toFixed(2) + "\u00D7"; }
     if (format === "pct" || format === "pct_signed") {
-      return (format === "pct_signed" && v > 0 ? "+" : "") + v + "%";
+      return (format === "pct_signed" && v > 0 ? "+" : "") +
+        (Math.round(Number(v) * 10) / 10) + "%";
     }
-    return String(v);
+    return String(Math.round(Number(v) * 10) / 10);
   }
 
   /* One glossary drives both the dotted term-buttons at point of
@@ -893,42 +894,6 @@
     renderHistogram();
   }
 
-  function sparkline(points, label, format) {
-    /* points: [[xLabel, value|null], ...]; nulls break the line. */
-    var vals = points.map(function (p) { return num(p[1]); })
-      .filter(function (v) { return v !== null; });
-    if (vals.length < 2) { return ""; }
-    var w = 150, h = 34, pad = 3;
-    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    function x(i) { return pad + i / (points.length - 1) * (w - 2 * pad); }
-    function y(v) {
-      return h - pad - (v - min) / Math.max(0.0001, max - min) * (h - 2 * pad);
-    }
-    var segs = [], cur = [];
-    points.forEach(function (p, i) {
-      var v = num(p[1]);
-      if (v === null) {
-        if (cur.length) { segs.push(cur); cur = []; }
-      } else { cur.push(x(i).toFixed(1) + "," + y(v).toFixed(1)); }
-    });
-    if (cur.length) { segs.push(cur); }
-    var first = points.filter(function (p) { return num(p[1]) !== null; })[0];
-    var last = points.slice().reverse()
-      .filter(function (p) { return num(p[1]) !== null; })[0];
-    var gaps = points.some(function (p) { return num(p[1]) === null; });
-    return '<svg class="spark" width="' + w + '" height="' + h +
-      '" role="img" aria-label="' + esc(label + ": " + first[0] + " " +
-      fmtValue(first[1], format) + " to " + last[0] + " " +
-      fmtValue(last[1], format) +
-      (gaps ? "; gap where data are missing" : "")) + '">' +
-      segs.map(function (s) {
-        return s.length > 1
-          ? '<polyline points="' + s.join(" ") + '"/>'
-          : '<circle cx="' + s[0].split(",")[0] + '" cy="' +
-            s[0].split(",")[1] + '" r="2"/>';
-      }).join("") + "</svg>";
-  }
-
   /* ---- Charts (Bundle B): hand-rolled divs, no library.
      Every chart is a figure with role="img" and an aria-label
      carrying the takeaway numbers; the kv rows / data tables
@@ -1017,17 +982,20 @@
   }
   /* Statewide value for the histogram line, only where the data
      build ships one; never derived in JS from other layers. */
-  function stateValueFor(metric) {
-    var s = (state.data.meta && state.data.meta.state) || {};
+  function stateValueFor(metric, data) {
+    var d = data || state.data;
+    var s = (d && d.meta && d.meta.state) || {};
     if (metric === "weekly_wage") { return num(s.weekly_wage); }
     if (metric === "area_median_wage") { return num(s.median_wage_oews); }
     return null;
   }
-  function chartFigure(title, aria, body, caption) {
+  function chartFigure(title, aria, body, caption, captionCls) {
     return '<figure class="chart" role="img" aria-label="' + esc(aria) +
       '"><figcaption class="chart-title">' + esc(title) +
       "</figcaption>" + body +
-      (caption ? '<p class="chart-caption">' + esc(caption) + "</p>" : "") +
+      (caption ? '<p class="chart-caption' +
+        (captionCls ? " " + captionCls : "") + '">' +
+        esc(caption) + "</p>" : "") +
       "</figure>";
   }
   function renderHistogram() {
@@ -1423,6 +1391,599 @@
       "Typical pay and the middle half, by region", aria, body, caption);
   }
 
+  /* ---- Charts (Bundle C): sector bars, openings split, BEA
+     composition, compare dumbbell, labeled mini line charts,
+     wage-tier and growth bars. Same craft rules as Bundle B:
+     role="img" aria takeaway, direct labels, basis + data
+     period in the caption, kv tables retained. The pure
+     *Model functions are exported for the chart-honesty guard
+     tests, which recompute from the shipped data. ---- */
+
+  /* Largest published private industries by job COUNT only
+     (never shares: withheld cells make shares unknowable).
+     Withheld industries carry no employment, no wage and no
+     bar width, and are never sorted into the ranking. */
+  function sectorModel(w) {
+    var published = (w.sectors || [])
+      .filter(function (s) { return !s.suppressed &&
+        num(s.employment) !== null; })
+      .slice()
+      .sort(function (x, y) { return y.employment - x.employment; })
+      .slice(0, 8);
+    var max = published.length ? published[0].employment : 0;
+    var withheld = (w.suppressed_sectors || []).slice();
+    return {
+      rows: published.map(function (s) {
+        return { name: s.name, employment: num(s.employment),
+                 weeklyWage: num(s.weekly_wage), suppressed: false,
+                 width: max > 0 ? s.employment / max * 100 : 0 };
+      }),
+      withheld: withheld.map(function (name) {
+        return { name: name, employment: null, weeklyWage: null,
+                 suppressed: true, width: null };
+      }),
+      withheldCount: num(w.suppressed_sector_count) !== null
+        ? num(w.suppressed_sector_count) : withheld.length,
+      sectorCount: num(w.sector_count) || 20
+    };
+  }
+  function sectorChart(loc, w) {
+    var model = sectorModel(w);
+    if (!model.rows.length && !model.withheld.length) { return ""; }
+    var caption = model.withheldCount + " of " + model.sectorCount +
+      " industries withheld for privacy \u2014 a withheld " +
+      "industry could be larger than some shown, so this is " +
+      "not a ranking of all industries. Bars are job counts " +
+      "only, never shares. Place of work, private industries, " +
+      "federal job count (QCEW)" + periodOf("qcew") +
+      "; exact counts and pay are in the table above.";
+    var top = model.rows[0];
+    var aria = "Largest published private industries in " +
+      loc.name + " by jobs located here" +
+      (top ? ": " + model.rows.map(function (r) {
+        return r.name + " " + fmtInt(r.employment) + " jobs, " +
+          fmtValue(r.weeklyWage, "currency_week") + " average pay";
+      }).join("; ") : "") + ". " + caption +
+      (model.withheld.length
+        ? " Withheld: " + model.withheld.map(function (r) {
+            return r.name;
+          }).join(", ") + "."
+        : "");
+    var body = model.rows.map(function (r) {
+      return '<div class="hbar-row sector-row">' +
+        '<span class="hbar-label">' + esc(r.name) + "</span>" +
+        '<span class="hbar-track"><span class="hbar" style="width:' +
+        r.width.toFixed(1) + '%"></span></span>' +
+        '<span class="hbar-val">' + esc(fmtInt(r.employment)) +
+        " jobs \u00B7 " +
+        esc(fmtValue(r.weeklyWage, "currency_week")) +
+        "</span></div>";
+    }).join("") + model.withheld.map(function (r) {
+      /* No bar element and no width: the hatched tag says the
+         figure exists but is withheld, without implying a size
+         or a place in the ranking. */
+      return '<div class="hbar-row sector-row sector-withheld-row">' +
+        '<span class="hbar-label">' + esc(r.name) + "</span>" +
+        '<span class="sector-withheld">withheld for privacy</span>' +
+        '<span class="hbar-val"></span></div>';
+    }).join("");
+    return chartFigure(
+      "Largest published private industries (jobs \u00B7 average " +
+      "weekly pay)", aria, body, caption, "chart-caption-strong");
+  }
+
+  /* Openings split, decade integers as published. Per-year and
+     per-1,000-jobs figures are derived here for display; the
+     shipped decade values reconcile exactly to the canonical
+     CSV (replacements + growth = total, negative growth kept). */
+  function openingsModel(o) {
+    if (!o || num(o.replacements) === null ||
+        num(o.growth_openings) === null ||
+        num(o.total_openings) === null || !num(o.base_emp)) {
+      return null;
+    }
+    function per1000(decade) {
+      return decade / 10 / o.base_emp * 1000;
+    }
+    return {
+      baseEmp: num(o.base_emp),
+      replacements: num(o.replacements),
+      growth: num(o.growth_openings),
+      total: num(o.total_openings),
+      annual: { replacements: o.replacements / 10,
+                growth: o.growth_openings / 10,
+                total: o.total_openings / 10 },
+      per1000: { replacements: per1000(o.replacements),
+                 growth: per1000(o.growth_openings),
+                 total: per1000(o.total_openings) }
+    };
+  }
+  function openingsChart(loc, regionName, regionOpenings,
+                         stateOpenings) {
+    var region = openingsModel(regionOpenings);
+    var stateM = openingsModel(stateOpenings);
+    if (!region) { return ""; }
+    var rows = [{ name: regionName, model: region }];
+    if (stateM) { rows.push({ name: "Virginia (statewide)",
+                              model: stateM }); }
+    var lo = Math.min.apply(null, [0].concat(rows.map(function (r) {
+      return r.model.per1000.growth;
+    })));
+    var hi = Math.max.apply(null, rows.map(function (r) {
+      return r.model.per1000.replacements +
+        Math.max(0, r.model.per1000.growth);
+    }));
+    function pos(v) { return (v - lo) / (hi - lo) * 100; }
+    function signed(v) {
+      return (v > 0 ? "+" : v < 0 ? "\u2212" : "") +
+        fmtInt(Math.abs(v));
+    }
+    function rowHtml(r) {
+      var m = r.model, p = m.per1000;
+      var growthSeg = p.growth >= 0
+        ? '<span class="openings-seg openings-growth-pos" style="left:' +
+          pos(p.replacements).toFixed(1) + "%;width:" +
+          (pos(p.replacements + p.growth) -
+           pos(p.replacements)).toFixed(1) + '%"></span>'
+        : '<span class="openings-seg openings-negative" style="left:' +
+          pos(p.growth).toFixed(1) + "%;width:" +
+          (pos(0) - pos(p.growth)).toFixed(1) + '%"></span>';
+      return '<div class="openings-row"><span class="range-name">' +
+        esc(r.name) + '</span><span class="openings-track">' +
+        '<span class="openings-seg seg-a" style="left:' +
+        pos(0).toFixed(1) + "%;width:" +
+        (pos(p.replacements) - pos(0)).toFixed(1) + '%"></span>' +
+        growthSeg +
+        '<span class="openings-total" style="left:' +
+        pos(p.total).toFixed(1) + '%"></span>' +
+        '<span class="openings-zero" style="left:' +
+        pos(0).toFixed(1) + '%"></span></span>' +
+        '<span class="range-val">' + esc(fmtInt(m.annual.total)) +
+        "/yr</span></div>" +
+        '<ul class="chart-labels openings-labels">' +
+        '<li><span class="chart-swatch seg-a"></span>Replacements ' +
+        "<strong>" + esc(fmtInt(m.annual.replacements)) +
+        "/year</strong> (" + p.replacements.toFixed(1) +
+        " per 1,000 jobs)</li>" +
+        '<li><span class="chart-swatch ' +
+        (p.growth >= 0 ? "openings-growth-pos" : "openings-negative-swatch") +
+        '"></span>Growth <strong>' + esc(signed(m.annual.growth)) +
+        "/year</strong> (" +
+        (p.growth > 0 ? "+" : "") + p.growth.toFixed(1) +
+        " per 1,000 jobs)</li>" +
+        "<li>Total openings <strong>" +
+        esc(fmtInt(m.annual.total)) + "/year</strong> (" +
+        p.total.toFixed(1) + " per 1,000 jobs)</li></ul>";
+    }
+    var caption = "Projected, 2022\u20132032 average year. Most " +
+      "openings are replacements \u2014 people leaving an " +
+      "occupation (retiring, switching fields); only some are " +
+      "brand-new jobs from growth, and growth can be negative " +
+      "while replacements stay large. Bars are scaled per " +
+      "1,000 jobs so regions of different sizes compare; " +
+      "labels give openings per year. The vertical tick marks " +
+      "total openings. Region figure for " + regionName +
+      ", not a " + loc.name + " figure; the statewide " +
+      "projection is as published (regions are modeled " +
+      "separately and do not sum exactly to it). Virginia " +
+      "Works long-term projections.";
+    var aria = "Where yearly job openings come from, projected " +
+      "2022\u20132032 average year: " + rows.map(function (r) {
+        return r.name + " " + fmtInt(r.model.annual.total) +
+          " openings a year, of which replacements " +
+          fmtInt(r.model.annual.replacements) + " and growth " +
+          signed(r.model.annual.growth);
+      }).join("; ") + ". " + caption;
+    return chartFigure(
+      "Where yearly openings come from: replacements vs growth",
+      aria, rows.map(rowHtml).join(""), caption);
+  }
+
+  /* BEA composition: net earnings + government programs +
+     dividends/interest/rent (computed remainder) = 100%.
+     Proprietors' income is already inside net earnings, so it
+     is a separate row, never a stack segment. */
+  function beaModel(bea) {
+    var net = num(bea.net_earnings_share);
+    var transfer = num(bea.transfer_share);
+    if (net === null || transfer === null) { return null; }
+    var residual = Math.round((100 - net - transfer) * 10) / 10;
+    return {
+      segments: [
+        { label: "Net earnings", cls: "seg-a", value: net },
+        { label: "From government programs (transfer receipts)",
+          cls: "seg-c", value: transfer },
+        { label: "Dividends, interest and rent " +
+                 "(computed remainder)",
+          cls: "seg-b", value: residual }
+      ],
+      proprietors: num(bea.proprietors_share)
+    };
+  }
+  function beaChart(bea) {
+    var model = beaModel(bea);
+    if (!model) { return ""; }
+    var name = bea.name || "combined area";
+    var segs = stackModel(model.segments);
+    var caption = "Shares of personal income in " + name +
+      " (BEA combined area" + periodOf("bea") + "), named as " +
+      "published and never split into a locality-only figure. " +
+      "Dividends, interest and rent is the computed remainder " +
+      "(100% minus the other two). Self-employment and " +
+      "small-business income (proprietors) is already counted " +
+      "inside net earnings, so it is shown separately below " +
+      "and never added again.";
+    var aria = "Where residents\u2019 income comes from in " +
+      name + ": " + segs.map(function (s) {
+        return s.label + " " + fmtValue(s.value, "pct");
+      }).join(", ") + "; of which self-employment and " +
+      "small-business income (proprietors) " +
+      fmtValue(model.proprietors, "pct") +
+      ", already inside net earnings. " + caption;
+    var bar = '<div class="stack-bar chart-stack">' +
+      segs.map(function (s) {
+        return '<span class="seg ' + s.cls + '" style="width:' +
+          s.width.toFixed(1) + '%">' +
+          (s.width >= 13 ? esc(fmtValue(s.value, "pct")) : "") +
+          "</span>";
+      }).join("") + "</div>";
+    var labels = '<ul class="chart-labels">' + segs.map(function (s) {
+      return '<li><span class="chart-swatch ' + s.cls +
+        '"></span>' + esc(s.label) + " <strong>" +
+        esc(fmtValue(s.value, "pct")) + "</strong></li>";
+    }).join("") + "</ul>";
+    var prop = "";
+    if (model.proprietors !== null) {
+      /* Separate marker row on a -5..15% scale (proprietors'
+         share can be negative); not part of the stack. */
+      var lo = -5, hi = 15;
+      function pos(v) {
+        return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+      }
+      var a = Math.min(pos(0), pos(model.proprietors));
+      var b = Math.max(pos(0), pos(model.proprietors));
+      prop = '<div class="bea-prop-row">' +
+        '<span class="bea-prop-label">Of which: self-employment ' +
+        "&amp; small-business income (proprietors), already " +
+        "inside net earnings</span>" +
+        '<span class="bea-prop-track">' +
+        '<span class="bea-prop-zero" style="left:' +
+        pos(0).toFixed(1) + '%"></span>' +
+        '<span class="bea-prop-fill" style="left:' + a.toFixed(1) +
+        "%;width:" + Math.max(0.8, b - a).toFixed(1) +
+        '%"></span></span>' +
+        '<span class="range-val">' +
+        esc(fmtValue(model.proprietors, "pct")) + "</span></div>";
+    }
+    return chartFigure("Income composition \u2014 " + name,
+                       aria, bar + labels + prop, caption);
+  }
+
+  /* Compare dumbbell for the currently selected map metric
+     only (units differ across compare rows). Values are the
+     shipped metric values themselves; area metrics warn when
+     both localities share an area. */
+  function compareModel(data, metric, areaSystem, slugA, slugB) {
+    var bySlug = {};
+    (data.localities || []).forEach(function (loc) {
+      bySlug[loc.slug] = loc;
+    });
+    var a = bySlug[slugA], b = bySlug[slugB];
+    if (!a || !b) { return null; }
+    var raw = (data.metrics && data.metrics[metric]) || {};
+    var perspective = normalizePerspective(raw.perspective, metric);
+    var system = perspective !== "area" ? null
+      : metric === "area_median_wage" ? areaSystem : "lwda";
+    function areaFor(loc) {
+      if (!system) { return null; }
+      var ref = system === "msa" ? loc.msa : loc.lwda;
+      var list = (data.areas && data.areas[system]) || [];
+      for (var i = 0; i < list.length; i += 1) {
+        if (ref && String(list[i].id) === String(ref.id)) {
+          return list[i];
+        }
+      }
+      return ref ? { id: ref.id, name: ref.name } : null;
+    }
+    function valueFor(loc) {
+      if (metric === "area_median_wage") {
+        var area = areaFor(loc);
+        if (area && num(area.median_wage) !== null) {
+          return num(area.median_wage);
+        }
+      }
+      return num(get(loc.metrics, metric));
+    }
+    var dist = metricDistribution(data, metric, areaSystem);
+    var vals = dist.values.map(num)
+      .filter(function (v) { return v !== null; });
+    var va = valueFor(a), vb = valueFor(b);
+    var stateVal = stateValueFor(metric, data);
+    var all = vals.concat([va, vb, stateVal]
+      .filter(function (v) { return v !== null; }));
+    if (!all.length) { return null; }
+    var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+    var pad = (max - min) * 0.06 || Math.abs(max) * 0.06 || 1;
+    var lo = min - pad, hi = max + pad;
+    function pos(v) {
+      return v === null ? null
+        : Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+    }
+    var areaA = areaFor(a), areaB = areaFor(b);
+    return {
+      metric: metric, system: system, lo: lo, hi: hi,
+      min: min, max: max,
+      a: { slug: a.slug, name: a.name, value: va, pos: pos(va),
+           areaName: areaA ? areaA.name : null },
+      b: { slug: b.slug, name: b.name, value: vb, pos: pos(vb),
+           areaName: areaB ? areaB.name : null },
+      state: stateVal === null ? null
+        : { name: "Virginia", value: stateVal, pos: pos(stateVal) },
+      sameArea: !!(system && areaA && areaB &&
+                   String(areaA.id) === String(areaB.id)),
+      areaName: areaA ? areaA.name : null
+    };
+  }
+  function renderCompareChart(a, b) {
+    var box = $("compare-chart");
+    if (!box) { return; }
+    if (!a || !b || !state.data) { box.innerHTML = ""; return; }
+    var meta = metricMeta(state.metric);
+    var model = compareModel(state.data, state.metric,
+                             state.areaSystem, a.slug, b.slug);
+    if (!model) { box.innerHTML = ""; return; }
+    var caption = meta.basis +
+      (meta.period ? ", " + meta.period : "") +
+      ". One measure at a time \u2014 the measure currently " +
+      "shown on the map; every measure is in the table below." +
+      (model.sameArea
+        ? " Both localities are in the same area (" +
+          model.areaName + "), so identical values are correct, " +
+          "not a bug: this measure is published for the area, " +
+          "not for each locality."
+        : "");
+    var aria = "Compare " + meta.label + ": " + a.name + " " +
+      fmtValue(model.a.value, meta.format) + ", " + b.name + " " +
+      fmtValue(model.b.value, meta.format) +
+      (model.state ? ", Virginia " +
+        fmtValue(model.state.value, meta.format) : "") +
+      ". " + caption;
+    function dot(m, cls) {
+      return m.pos === null ? ""
+        : '<span class="compare-dot ' + cls + '" data-slug="' +
+          esc(m.slug || "virginia") + '" data-value="' + m.value +
+          '" style="left:' + m.pos.toFixed(1) + '%"></span>';
+    }
+    var line = model.a.pos !== null && model.b.pos !== null
+      ? '<span class="compare-line" style="left:' +
+        Math.min(model.a.pos, model.b.pos).toFixed(1) +
+        "%;width:" +
+        Math.abs(model.b.pos - model.a.pos).toFixed(1) +
+        '%"></span>' : "";
+    var stateTick = model.state
+      ? '<span class="compare-state" style="left:' +
+        model.state.pos.toFixed(1) + '%"></span>' : "";
+    var legend = '<ul class="chart-labels dumbbell-labels">' +
+      [model.a, model.b].map(function (m, i) {
+        return '<li><span class="dumbbell-dot dot-compare-' +
+          (i === 0 ? "a" : "b") + '"></span>' + esc(m.name) +
+          (m.areaName ? " (" + esc(m.areaName) + ")" : "") +
+          ": <strong>" + esc(fmtValue(m.value, meta.format)) +
+          "</strong></li>";
+      }).join("") +
+      (model.state
+        ? '<li><span class="dumbbell-budget-swatch"></span>' +
+          "Virginia: <strong>" +
+          esc(fmtValue(model.state.value, meta.format)) +
+          "</strong></li>" : "") + "</ul>";
+    var track = '<div class="compare-track">' + line + stateTick +
+      dot(model.a, "dot-compare-a") + dot(model.b, "dot-compare-b") +
+      "</div>" +
+      '<div class="dumbbell-axis">' +
+      '<span style="left:' +
+      ((model.min - model.lo) / (model.hi - model.lo) * 100)
+        .toFixed(1) + '%;transform:translateX(-50%)">' +
+      esc(fmtBreak(model.min, meta.format)) + "</span>" +
+      '<span style="left:' +
+      ((model.max - model.lo) / (model.hi - model.lo) * 100)
+        .toFixed(1) + '%;transform:translateX(-50%)">' +
+      esc(fmtBreak(model.max, meta.format)) + "</span></div>";
+    box.innerHTML = chartFigure("Compare: " + meta.label, aria,
+                                legend + track, caption,
+                                model.sameArea
+                                  ? "chart-caption-strong" : "");
+  }
+
+  /* Wage-tier gap: resident vs workplace top-tier shares on a
+     common 0-100% scale, threshold in the title, gap in
+     percentage points spelled out. */
+  function wageTierModel(c) {
+    var resident = num(c.resident_top_tier_share);
+    var workplace = num(c.workplace_top_tier_share);
+    if (resident === null || workplace === null) { return null; }
+    return { resident: resident, workplace: workplace,
+             gap: num(c.wage_tier_gap_pp) !== null
+               ? num(c.wage_tier_gap_pp)
+               : Math.round((resident - workplace) * 10) / 10 };
+  }
+  function wageTierChart(loc, c) {
+    var model = wageTierModel(c);
+    if (!model) { return ""; }
+    var gapText = (model.gap > 0 ? "+" : "") +
+      model.gap.toFixed(1) + " percentage points";
+    var caption = "Gap (residents minus jobs here): " + gapText +
+      ". The top pay tier is jobs paying more than $3,333 a " +
+      "month; that cutoff is fixed in dollars, so compare " +
+      "tiers within a year, not across years. Census job " +
+      "flows (LODES)" + periodOf("lodes") +
+      ": jobs, not people; self-employment excluded.";
+    var aria = "Share of jobs paying over $3,333 a month in " +
+      loc.name + ": residents " + fmtValue(model.resident, "pct") +
+      ", jobs located here " + fmtValue(model.workplace, "pct") +
+      ", gap " + gapText + ". " + caption;
+    function row(label, value, cls) {
+      return '<div class="hbar-row"><span class="hbar-label">' +
+        esc(label) + '</span><span class="hbar-track">' +
+        '<span class="hbar ' + cls + '" style="width:' +
+        Math.max(0, Math.min(100, value)).toFixed(1) +
+        '%"></span></span><span class="hbar-val">' +
+        esc(fmtValue(value, "pct")) + "</span></div>";
+    }
+    return chartFigure(
+      "High-pay jobs (over $3,333/month): residents vs jobs here",
+      aria,
+      row("Residents\u2019 jobs", model.resident, "hbar-tier-res") +
+      row("Jobs located here", model.workplace, "hbar-tier-work") +
+      '<p class="chart-gap">Gap: <strong>' + esc(gapText) +
+      "</strong></p>",
+      caption);
+  }
+
+  /* Job growth 1/5/10 years as diverging bars around zero. */
+  function growthModel(w) {
+    var rows = [["1 year", num(w.growth1)],
+                ["5 years", num(w.growth5)],
+                ["10 years", num(w.growth10)]]
+      .filter(function (r) { return r[1] !== null; })
+      .map(function (r) { return { label: r[0], value: r[1] }; });
+    if (!rows.length) { return null; }
+    var scale = Math.max.apply(null, rows.map(function (r) {
+      return Math.abs(r.value);
+    }).concat([10]));
+    rows.forEach(function (r) {
+      r.width = Math.abs(r.value) / scale * 50;
+      r.left = r.value >= 0 ? 50 : 50 - r.width;
+    });
+    return { rows: rows, scale: scale };
+  }
+  function growthChart(loc, w) {
+    var model = growthModel(w);
+    if (!model) { return ""; }
+    var caption = "Change in covered jobs located in " + loc.name +
+      " (federal job count, QCEW, yearly averages). The " +
+      "5-year bar starts at the 2020 pandemic trough, so it " +
+      "flatters places that fell furthest in 2020; the 1- and " +
+      "10-year bars are shown alongside for that reason.";
+    var aria = "Job growth in " + loc.name + ": " +
+      model.rows.map(function (r) {
+        return r.label + " " + fmtValue(r.value, "pct_signed");
+      }).join(", ") + ". " + caption;
+    var body = model.rows.map(function (r) {
+      return '<div class="hbar-row"><span class="hbar-label">' +
+        esc(r.label) + '</span><span class="diverging-track">' +
+        '<span class="diverging-zero"></span>' +
+        '<span class="diverging-bar ' +
+        (r.value >= 0 ? "diverging-pos" : "diverging-neg") +
+        '" style="left:' + r.left.toFixed(1) + "%;width:" +
+        Math.max(0.6, r.width).toFixed(1) +
+        '%"></span></span><span class="hbar-val">' +
+        esc(fmtValue(r.value, "pct_signed")) + "</span></div>";
+    }).join("");
+    return chartFigure("Job growth here: 1, 5 and 10 years",
+                       aria, body, caption);
+  }
+
+  /* Labeled mini line chart (sparkline upgrade): first/last
+     and range labels, optional reference line, shaded missing
+     gap, hollow preliminary last point, and a marked point.
+     The y-axis is zoomed to the data range and says so via
+     the printed min/max; nulls break the line, never fill. */
+  function miniLineChart(opts) {
+    var points = opts.points || [];
+    var vals = points.map(function (p) { return num(p[1]); })
+      .filter(function (v) { return v !== null; });
+    if (vals.length < 2) { return ""; }
+    var ref = opts.refValue !== undefined ? num(opts.refValue) : null;
+    var lo = Math.min.apply(null, vals.concat(ref !== null ? [ref] : []));
+    var hi = Math.max.apply(null, vals.concat(ref !== null ? [ref] : []));
+    if (hi <= lo) { hi = lo + 1; }
+    var padY = (hi - lo) * 0.12;
+    lo -= padY; hi += padY;
+    var W = 320, H = 118, L = 40, R = 8, T = 14, B = 20;
+    function x(i) {
+      return L + i / (points.length - 1) * (W - L - R);
+    }
+    function y(v) { return T + (hi - v) / (hi - lo) * (H - T - B); }
+    var segs = [], cur = [];
+    points.forEach(function (p, i) {
+      var v = num(p[1]);
+      if (v === null) {
+        if (cur.length) { segs.push(cur); cur = []; }
+      } else { cur.push(x(i).toFixed(1) + "," + y(v).toFixed(1)); }
+    });
+    if (cur.length) { segs.push(cur); }
+    var firstIdx = points.findIndex(function (p) {
+      return num(p[1]) !== null;
+    });
+    var lastIdx = points.length - 1 -
+      points.slice().reverse().findIndex(function (p) {
+        return num(p[1]) !== null;
+      });
+    var gapRects = points.map(function (p, i) {
+      if (num(p[1]) !== null) { return ""; }
+      var gx = x(i), half = (W - L - R) / (points.length - 1) / 2;
+      return '<rect class="mini-gap" x="' + (gx - half).toFixed(1) +
+        '" y="' + T + '" width="' + (half * 2).toFixed(1) +
+        '" height="' + (H - T - B) + '"/>' +
+        '<text class="mini-label mini-gap-label" x="' +
+        gx.toFixed(1) + '" y="' + (H - 6) +
+        '" text-anchor="middle">' + esc(opts.gapLabel || "missing") +
+        "</text>";
+    }).join("");
+    var refLine = ref !== null
+      ? '<line class="mini-ref" x1="' + L + '" x2="' + (W - R) +
+        '" y1="' + y(ref).toFixed(1) + '" y2="' + y(ref).toFixed(1) +
+        '"/><text class="mini-label mini-ref-label" x="' + (L + 4) +
+        '" y="' + (T + 2) + '" text-anchor="start">' +
+        esc(opts.refLabel || "") + "</text>"
+      : "";
+    var mark = "";
+    if (opts.markIndex !== undefined && opts.markIndex !== null &&
+        num(points[opts.markIndex][1]) !== null) {
+      var mi = opts.markIndex, mv = num(points[mi][1]);
+      mark = '<circle class="mini-mark" cx="' + x(mi).toFixed(1) +
+        '" cy="' + y(mv).toFixed(1) + '" r="3.5"/>' +
+        '<text class="mini-label mini-mark-label" x="' +
+        x(mi).toFixed(1) + '" y="' + (y(mv) + 14).toFixed(1) +
+        '" text-anchor="middle">' + esc(opts.markLabel || "") +
+        "</text>";
+    }
+    var lastPoint = '<circle class="' +
+      (opts.hollowLast ? "mini-last-hollow" : "mini-last") +
+      '" cx="' + x(lastIdx).toFixed(1) + '" cy="' +
+      y(num(points[lastIdx][1])).toFixed(1) + '" r="3.5"/>';
+    var svg = '<svg class="mini-line" viewBox="0 0 ' + W + " " + H +
+      '" aria-hidden="true" focusable="false">' + gapRects +
+      refLine +
+      '<line class="mini-axis" x1="' + L + '" x2="' + (W - R) +
+      '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>' +
+      segs.map(function (s) {
+        return s.length > 1
+          ? '<polyline class="mini-poly" points="' + s.join(" ") + '"/>'
+          : '<circle class="mini-last" cx="' + s[0].split(",")[0] +
+            '" cy="' + s[0].split(",")[1] + '" r="2.5"/>';
+      }).join("") + mark + lastPoint +
+      '<text class="mini-label" x="' + (L - 4) + '" y="' +
+      (y(Math.max.apply(null, vals)) + 3).toFixed(1) +
+      '" text-anchor="end">' +
+      esc(fmtValue(Math.max.apply(null, vals), opts.format)) +
+      "</text>" +
+      '<text class="mini-label" x="' + (L - 4) + '" y="' +
+      (y(Math.min.apply(null, vals)) + 3).toFixed(1) +
+      '" text-anchor="end">' +
+      esc(fmtValue(Math.min.apply(null, vals), opts.format)) +
+      "</text>" +
+      '<text class="mini-label" x="' + x(firstIdx).toFixed(1) +
+      '" y="' + (H - 6) + '" text-anchor="middle">' +
+      esc(opts.xLabel ? opts.xLabel(points[firstIdx][0])
+                      : points[firstIdx][0]) + "</text>" +
+      '<text class="mini-label" x="' + x(lastIdx).toFixed(1) +
+      '" y="' + (H - 6) + '" text-anchor="end">' +
+      esc(opts.xLabel ? opts.xLabel(points[lastIdx][0])
+                      : points[lastIdx][0]) + "</text></svg>";
+    return chartFigure(opts.title, opts.aria, svg, opts.caption);
+  }
+
   /* Row labels are plain text (escaped) unless wrapped as
      {html: ...} by a caller that built the markup from escaped
      parts (term-buttons, escaped names). Values are markup the
@@ -1577,11 +2138,27 @@
           : "")] : ["Jobs at large employers (500+ employees)",
                       "\u2014"]
     ])) +
-    (hist.length > 1
-      ? '<p class="cite-line">Covered jobs over time ' +
-        sparkline(hist, "Covered jobs in " + loc.name, "count") +
-        " " + esc(hist[0][0]) + "\u2013" + esc(hist[hist.length - 1][0]) +
-        "</p>" : "") +
+    sectorChart(loc, w) +
+    growthChart(loc, w) +
+    miniLineChart({
+      title: "Covered jobs located here over time",
+      points: hist, format: "count",
+      markIndex: hist.map(function (row) { return row[0]; })
+        .indexOf("2020"),
+      markLabel: "2020 trough",
+      aria: "Covered jobs located in " + loc.name + ": " +
+        (hist.length ? hist[0][0] + " " + fmtInt(hist[0][1]) +
+          " to " + hist[hist.length - 1][0] + " " +
+          fmtInt(hist[hist.length - 1][1]) : "") +
+        ". 2020, the pandemic trough year, is marked. " +
+        "Yearly averages, federal job count (QCEW), place " +
+        "of work; the axis is zoomed to the range shown.",
+      caption: "Yearly average covered jobs located in " +
+        loc.name + " (federal job count, QCEW). 2020, the " +
+        "pandemic trough year, is marked; the axis is zoomed " +
+        "to the labeled range, not zero, so swings look " +
+        "larger than their share of all jobs."
+    }) +
     '<p class="cite-line">Place of work, federal job count ' +
     "(QCEW). Average (mean) pay includes part-time jobs and " +
     "bonuses; it is not the typical job.</p></div>";
@@ -1651,10 +2228,35 @@
       "Place of residence: shares of workers who live in " +
       loc.name + ", wherever their job is (resident survey, ACS" +
       periodOf("acs") + ") \u2014 not shares of jobs located here.") +
-    (lausPts.length > 1
-      ? '<p class="cite-line">Monthly unemployment, recent ' +
-        sparkline(lausPts, "Monthly unemployment rate in " + loc.name, "pct") +
-        " (gap = missing month)</p>" : "") +
+    miniLineChart({
+      title: "Monthly unemployment rate (residents), " +
+        "last 36 months",
+      points: lausPts, format: "pct",
+      refValue: r.unemp_annual,
+      refLabel: "2025 yearly average " +
+        fmtValue(r.unemp_annual, "pct"),
+      gapLabel: "Oct 2025 missing",
+      hollowLast: !!latest.preliminary,
+      xLabel: monthLabel,
+      aria: "Monthly unemployment rate for residents of " +
+        loc.name + ", last 36 months" +
+        (lausPts.length ? ", " + monthLabel(lausPts[0][0]) +
+          " " + fmtValue(lausPts[0][1], "pct") + " to " +
+          monthLabel(lausPts[lausPts.length - 1][0]) + " " +
+          fmtValue(lausPts[lausPts.length - 1][1], "pct") : "") +
+        ". Dashed line: 2025 yearly average " +
+        fmtValue(r.unemp_annual, "pct") +
+        ". Shaded gap: October 2025 missing (federal " +
+        "government shutdown), not filled in. Latest month " +
+        "is preliminary (hollow point) and will be revised. " +
+        "Not seasonally adjusted.",
+      caption: "Monthly rate for people who live in " + loc.name +
+        " (LAUS), not seasonally adjusted \u2014 not corrected " +
+        "for normal seasonal swings, so compare with the same " +
+        "month a year ago, not last month. Dashed line: 2025 " +
+        "yearly average. Shaded gap: Oct 2025 missing. Hollow " +
+        "last point: preliminary, will be revised."
+    }) +
     '<p class="cite-line">Place of residence. Survey (ACS) ' +
     "figures combine five years and carry margins of error " +
     "where shown (\u00B1). Full-time year-round means 35+ hours " +
@@ -1696,6 +2298,7 @@
       "five, so the shares add to 100%. Jobs, not people; " +
       "self-employment excluded (Census job flows, LODES" +
       periodOf("lodes") + ").") +
+    wageTierChart(loc, c) +
     '<p class="cite-line">Census job flows (LODES): jobs, not ' +
     "people; self-employment excluded; this layer runs older " +
     "than the pay layers. Shares are out of all resident " +
@@ -1730,6 +2333,9 @@
     ].concat(topGrowth.length
       ? [[null, "Fastest-growing occupations projected in " +
           lwdaName]].concat(topGrowth) : [])) +
+    openingsChart(loc, lwdaName,
+      (areaOf(loc, "lwda") || {}).openings,
+      ((state.data.meta || {}).state || {}).openings) +
     '<p class="cite-line">Region figures, not ' + esc(loc.name) +
     " figures. Most openings replace people who leave an " +
     "occupation; only some are brand-new jobs. Openings by " +
@@ -1805,6 +2411,7 @@
             Math.abs(Math.round(bea.residence_adjustment))
               .toLocaleString("en-US")]
       ]) +
+      beaChart(bea) +
       '<p class="cite-line">Combined-area figure (Bureau of ' +
       "Economic Analysis, BEA)" +
       esc(periodOf("bea")) + " \u2014 named as published, never split " +
@@ -1843,6 +2450,7 @@
     var a = state.bySlug[state.compareA], b = state.bySlug[state.compareB];
     var table = $("compare-table");
     if (!a || !b) {
+      renderCompareChart(null, null);
       table.querySelector("thead").innerHTML = "";
       table.querySelector("tbody").innerHTML = "";
       $("compare-caption").textContent = (a || b)
@@ -1951,6 +2559,7 @@
       " \u2014 every row says where it is counted, and ranks say " +
       "what they are out of \u2014 133 localities, or 14/15 " +
       "regions for region measures.";
+    renderCompareChart(a, b);
   }
 
   function renderExplainers() {
@@ -3125,7 +3734,13 @@
                        destinationRows: destinationRows,
                        industryRows: industryRows,
                        dumbbellModel: dumbbellModel,
-                       rangeModel: rangeModel };
+                       rangeModel: rangeModel,
+                       sectorModel: sectorModel,
+                       openingsModel: openingsModel,
+                       beaModel: beaModel,
+                       compareModel: compareModel,
+                       wageTierModel: wageTierModel,
+                       growthModel: growthModel };
   }
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", init);
