@@ -59,7 +59,7 @@ def test_identity_and_attribution():
 def test_perspective_and_explorer_controls_present():
     index = read("index.html")
     app = read("assets/js/app.js")
-    for marker in ("Jobs located here", "Workers who live here", "Labor-market area"):
+    for marker in ("Jobs located here", "Workers who live here", "Wider region"):
         assert marker in index or marker in app, marker
     assert "15-1252" in app  # Software Developers default (D5)
     assert "not published" in app
@@ -197,3 +197,118 @@ def test_map_above_the_fold():
     if browser is None:
         pytest.skip("no Chrome/Chromium available for the fold probe")
     assert check_map_fold.check(ROOT, browser) == []
+
+
+def _ui_strings():
+    """Visible UI text only: index.html text (no tags/scripts),
+    app.js string literals (no comments/code), and the metric
+    meta + data-period strings shipped in site_data.json.
+    Docs, CSVs, comments, and data field names are not UI."""
+    import html as html_lib
+    import json
+
+    index = read("index.html")
+    index = re.sub(r"<!--.*?-->", " ", index, flags=re.S)
+    index = re.sub(r"<(script|style)\b.*?</\1>", " ", index, flags=re.S)
+    # Attribute text a visitor can meet (aria-labels, placeholders).
+    attrs = re.findall(r'(?:aria-label|placeholder|title)="([^"]*)"', index)
+    visible = html_lib.unescape(re.sub(r"<[^>]+>", " ", index))
+    app = read("assets/js/app.js")
+    app = re.sub(r"/\*.*?\*/", " ", app, flags=re.S)
+    # Regex literals (the esc() character class holds both quote
+    # marks and would derail literal pairing); they are code, not UI.
+    app = re.sub(r"/\[[^\]]*\]/[gimsuy]*", " ", app)
+    literals = re.findall(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'', app)
+    js_text = " ".join(a or b for a, b in literals)
+    data = json.loads(read("data/site_data.json"))
+    meta_text = []
+    for metric in data["metrics"].values():
+        meta_text += [metric["label"], metric["definition"], metric["basis"], metric["vintage"]]
+    meta_text += list(data["meta"]["vintages"].values())
+    return visible + " " + " ".join(attrs) + " " + js_text + " " + " ".join(meta_text)
+
+
+def _glossary():
+    import json
+
+    result = subprocess.run(
+        [
+            "node",
+            "-e",
+            "const m=require('./assets/js/app.js');"
+            "console.log(JSON.stringify({glossary:m.GLOSSARY,"
+            "order:m.GLOSSARY_ORDER}))",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
+
+
+def test_glossary_coverage_and_banned_jargon():
+    """Bundle A guard: every abbreviation that reaches the UI has
+    a glossary entry (the one object behind both term-buttons and
+    the Definitions accordion); banned internal terms never reach
+    UI strings at all. New jargon cannot ship undefined."""
+    ui = _ui_strings()
+    payload = _glossary()
+    glossary, order = payload["glossary"], payload["order"]
+    assert set(order) == set(glossary), "glossary order/keys drift"
+    for key, entry in glossary.items():
+        assert entry["term"] and entry["gloss"], key
+        assert entry["anchor"] == f"def-{key}", key
+    # Abbreviation -> glossary key that defines it at point of use.
+    covered = {
+        "QCEW": "qcew",
+        "LAUS": "laus",
+        "OEWS": "oews",
+        "LWDA": "lwda",
+        "ACS": "acs",
+        "LODES": "lodes",
+        "BEA": "bea",
+        "EPI": "epi-budget",
+        "BLS": "bls",
+        "FIPS": "fips",
+    }
+    for abbr, key in covered.items():
+        if re.search(rf"\b{abbr}\b", ui):
+            assert key in glossary, (abbr, key)
+    # Removed from the UI entirely (kept in docs/CSVs only):
+    # internal dataset/model names, bare MSA/SOC, bare pp,
+    # quantile, and vintage (UI says "data period").
+    # Abbreviations are case-sensitive: lowercase "msa"/"soc" are
+    # internal system ids in code, never shown to a visitor.
+    for banned in ("RAC", "LEWIS", "CAINC", "LEHD", "MSA", "SOC"):
+        assert not re.search(rf"\b{banned}\b", ui), banned
+    for banned in ("quantile", "vintage"):
+        assert not re.search(rf"\b{banned}\b", ui, flags=re.I), banned
+    assert not re.search(r"\bpp\b", ui), "bare pp in UI strings"
+    # Every term-button, static or JS-rendered, names a real entry.
+    index = read("index.html")
+    app = read("assets/js/app.js")
+    used = set(re.findall(r'data-term="([^"]+)"', index))
+    used |= set(re.findall(r'termButton\("([^"]+)"', app))
+    assert used <= set(glossary), used - set(glossary)
+    # The load-bearing terms all have point-of-use buttons.
+    for key in (
+        "covered-jobs",
+        "lwda",
+        "suppressed",
+        "margin-of-error",
+        "mean",
+        "median",
+        "labor-force",
+        "seasonally-adjusted",
+        "replacements",
+        "per-capita",
+        "transfer-receipts",
+        "percentile",
+        "epi-budget",
+        "independent-city",
+    ):
+        assert key in used, key
+    # Definitions accordion renders from the same object.
+    assert 'id="glossary-list"' in index
+    assert "GLOSSARY_ORDER.map" in app

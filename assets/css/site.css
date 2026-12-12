@@ -889,6 +889,40 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   border: 1px solid var(--accent); color: var(--accent);
   border-radius: 999px; padding: 0.05rem 0.55rem; vertical-align: middle;
 }
+/* Dotted term-buttons + one shared definition popover. The
+   button inherits surrounding text so lines do not grow; padding
+   with equal negative margin widens the tap target without
+   changing layout. Colors come from the palette tokens, so both
+   themes and all five palettes work unchanged. */
+.term {
+  font: inherit; color: inherit; background: none; border: 0;
+  padding: 0.45em 0.15em; margin: -0.45em -0.15em;
+  text-decoration: underline dotted var(--accent) 0.09em;
+  text-underline-offset: 0.18em; cursor: pointer;
+}
+.term:hover { color: var(--accent); }
+.term-popover {
+  position: absolute; z-index: 60; max-width: 20rem;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 0.6rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  padding: 0.65rem 0.8rem; font-size: 0.9rem; line-height: 1.45;
+}
+.term-popover p { margin: 0.25rem 0 0.45rem; }
+.term-popover-close {
+  float: right; font: inherit; font-size: 1.1rem; line-height: 1;
+  color: var(--muted); background: none; border: 0; cursor: pointer;
+  padding: 0.35rem 0.45rem; margin: -0.3rem -0.4rem 0 0.4rem;
+  min-width: 2.5rem; min-height: 2.5rem;
+}
+@media (max-width: 479px) {
+  /* Full-width sheet pinned to the bottom: never clipped and
+     never covers the term it defines. */
+  .term-popover {
+    position: fixed; left: 0.75rem; right: 0.75rem; bottom: 0.75rem;
+    top: auto; width: auto; max-width: none;
+  }
+}
 .explorer-status { color: var(--muted); margin: 0.5rem 0; }
 .explorer-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; }
 .explorer-head h3 { margin: 0.4rem 0; }
@@ -904,7 +938,10 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 }
 @media print {
   .perspective-control, .segmented, .locality-index,
-  .explorer-controls, .site-nav { display: none !important; }
+  .explorer-controls, .site-nav, .term-popover {
+    display: none !important;
+  }
+  .term { text-decoration: none; padding: 0; margin: 0; }
   .detail-blocks { grid-template-columns: 1fr; }
   body { background: #fff; }
 }
@@ -912,7 +949,7 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 /* --- Map above the fold (2026-12-11 fold fix) ---
    Measured before: desktop map top 861px (39px visible of 558),
    mobile 1101px (0 visible). The hero keeps only the headline and
-   lede; the three-geographies standard line and the data-vintages
+   lede; the three-geographies standard line and the data-periods
    line moved below the map card (.hero-notes, nothing deleted).
    Map controls use inline labels, the basis + metric definitions
    flow as one paragraph, and zoom overlays the map's empty

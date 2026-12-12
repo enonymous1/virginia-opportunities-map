@@ -3,7 +3,7 @@
  * Consumes ONLY data/site_data.json + data/map_paths.json +
  * data/ghost_paths.json (optional) + data/oews_occupations.json
  * (lazy, occupation explorer), per the build contract. Metric
- * labels/breaks/definitions/basis/vintage come from site_data
+ * labels/breaks/definitions/counted-where/data-period come from site_data
  * metrics meta; the FALLBACK table below only fills gaps so a
  * missing field degrades instead of blanking the page. No
  * external requests beyond those files. EPI-derived values are
@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-01";
+  var VERSION = "20261212-02";
   var PERSPECTIVES = {
     workplace: {
       label: "Jobs located here",
@@ -20,9 +20,9 @@
       lede: "Jobs located in each of Virginia\u2019s 133 counties and " +
         "independent cities \u2014 how many there are and what they pay, " +
         "counted where the job sits, not where the worker sleeps.",
-      definition: "Place of work: covered jobs and their pay, counted in " +
-        "the locality where the job is located. A commuter\u2019s job " +
-        "counts here, not at their home locality."
+      definition: "Place of work: jobs and their pay, counted in the " +
+        "locality where the job sits. A commuter\u2019s job counts " +
+        "here, not at home."
     },
     residence: {
       label: "Workers who live here",
@@ -30,19 +30,20 @@
       lede: "Workers who live in each of Virginia\u2019s 133 counties " +
         "and independent cities \u2014 unemployment, earnings, and " +
         "commuting, counted where people live, wherever they work.",
-      definition: "Place of residence: the labor force, unemployment, " +
-        "earnings, and commuting of people who live in the locality, " +
-        "wherever their job is."
+      definition: "Place of residence: people who live in the " +
+        "locality \u2014 working or looking for work, earnings, and " +
+        "commuting \u2014 wherever their job is."
     },
     area: {
-      label: "Labor-market area",
-      basis: "Labor-market area",
-      lede: "The labor-market area around each locality \u2014 area " +
-        "median pay, projected growth, and openings. Occupation pay is " +
-        "published for areas, not counties, so every figure names its area.",
-      definition: "Labor-market area: each locality is colored by its " +
-        "workforce area (LWDA) or BLS metro/nonmetro area value. These " +
-        "are area figures, not locality figures."
+      label: "Wider region",
+      basis: "Wider region",
+      lede: "The wider region around each locality \u2014 typical " +
+        "(median) pay, projected growth, and openings. Occupation pay " +
+        "is published for regions, not counties, so every figure " +
+        "names its region.",
+      definition: "Region: each locality is colored by its workforce " +
+        "region (LWDA) or metro/nonmetro area value. These are region " +
+        "figures, not locality figures."
     }
   };
   /* id -> [perspective, format, diverging, midpoint]. Labels and
@@ -110,7 +111,7 @@
       case "currency": return fmtMoney(v, 100) + "/year";
       case "pct": return v.toFixed(1) + "%";
       case "pct_signed": return (v > 0 ? "+" : "") + v.toFixed(1) + "%";
-      case "pp_signed": return (v > 0 ? "+" : "") + v.toFixed(1) + " pp";
+      case "pp_signed": return (v > 0 ? "+" : "") + v.toFixed(1) + " points";
       case "ratio": return v.toFixed(2) + "\u00D7";
       case "minutes": return v.toFixed(1) + " min";
       case "number1": return v.toFixed(1);
@@ -132,6 +133,336 @@
       return (format === "pct_signed" && v > 0 ? "+" : "") + v + "%";
     }
     return String(v);
+  }
+
+  /* One glossary drives both the dotted term-buttons at point of
+     use and the Definitions accordion list, so the two can never
+     drift apart. gloss = one plain sentence for the popover;
+     full = the longer accordion text (gloss when omitted).
+     anchor = the accordion entry id the popover links to. */
+  var GLOSSARY = {
+    "covered-jobs": { term: "Covered jobs", anchor: "def-covered-jobs",
+      gloss: "Jobs covered by unemployment insurance \u2014 nearly " +
+        "all wage-and-salary jobs, but not most self-employment or " +
+        "informal work.",
+      full: "Jobs covered by unemployment insurance, counted at the " +
+        "workplace (federal job count, QCEW). Excludes most " +
+        "self-employment, informal work, and some agricultural and " +
+        "domestic work. Average weekly pay is total covered payroll " +
+        "divided by average covered jobs, divided by weeks \u2014 a " +
+        "mean that includes part-time jobs and bonuses." },
+    "mean": { term: "Mean (average)", anchor: "def-mean",
+      gloss: "The average: total pay divided by jobs. A few high " +
+        "earners pull it up, so it is not the typical job." },
+    "median": { term: "Median (typical)", anchor: "def-median",
+      gloss: "The middle worker: half earn more, half earn less." },
+    "labor-force": { term: "Labor force", anchor: "def-labor-force",
+      gloss: "Residents who are working or actively looking for work." },
+    "independent-city": { term: "Independent city",
+      anchor: "def-independent-city",
+      gloss: "A city that is not part of any county and runs its own " +
+        "local government, like a county does." },
+    "locality": { term: "Locality", anchor: "def-locality",
+      gloss: "A county or an independent city \u2014 Virginia has " +
+        "133 of them." },
+    "lwda": { term: "Workforce region (LWDA)", anchor: "def-lwda",
+      gloss: "Local Workforce Development Area \u2014 one of " +
+        "Virginia\u2019s 14 workforce regions, grouping nearby " +
+        "localities for job programs and planning.",
+      full: "Local Workforce Development Areas are Virginia\u2019s 14 " +
+        "workforce regions; metro/nonmetro areas are the federal " +
+        "statistical areas (cross-state metros are shown as their " +
+        "Virginia part where labeled). Each system covers all 133 " +
+        "localities exactly once. Workforce-region occupation " +
+        "figures are modeled by Virginia Works, not direct federal " +
+        "estimates." },
+    "metro-area": { term: "Metro / nonmetro area",
+      anchor: "def-metro-area",
+      gloss: "A metropolitan area (a city plus its commuting " +
+        "suburbs) as the federal government draws it; nonmetro areas " +
+        "are the rural remainder." },
+    "suppressed": { term: "Withheld / not published",
+      anchor: "def-suppressed",
+      gloss: "Withheld because publishing it could reveal one " +
+        "employer\u2019s numbers, or because there are too few jobs " +
+        "to report. It does not mean zero.",
+      full: "Figures withheld for privacy (a dominant employer " +
+        "could be identified) or too small to publish. Shown as " +
+        "\u201Cwithheld (privacy)\u201D or \u201Cnot published,\u201D " +
+        "never as zero, and kept off the color scales with their " +
+        "own legend entry." },
+    "margin-of-error": { term: "Margin of error (\u00B1)",
+      anchor: "def-margin-of-error",
+      gloss: "The survey\u2019s uncertainty range: the true value " +
+        "is likely within this much of the estimate." },
+    "seasonally-adjusted": { term: "Seasonally adjusted",
+      anchor: "def-seasonally-adjusted",
+      gloss: "Corrected for normal seasonal swings (summer jobs, " +
+        "holiday hiring). County unemployment here is not corrected, " +
+        "so compare with the same month a year ago, not last month." },
+    "replacements": { term: "Replacements", anchor: "def-replacements",
+      gloss: "Most job openings each year replace people who leave " +
+        "an occupation (retire or switch fields); only some are " +
+        "brand-new jobs from growth.",
+      full: "Virginia Works long-term projections give job change " +
+        "by occupation and workforce region. Openings combine " +
+        "growth with replacements (workers leaving the occupation); " +
+        "most openings are replacements. Openings are published in " +
+        "downloadable form only for broad occupation groups and " +
+        "top-growth/declining lists \u2014 where this site has no " +
+        "published openings figure it says so instead of estimating " +
+        "one." },
+    "per-capita": { term: "Per-capita income", anchor: "def-per-capita",
+      gloss: "Total income of everyone in the area divided by " +
+        "population \u2014 an average per person, including " +
+        "children and retirees." },
+    "transfer-receipts": { term: "Transfer receipts",
+      anchor: "def-transfer-receipts",
+      gloss: "Income from government programs \u2014 Social " +
+        "Security, Medicare, Medicaid, unemployment benefits, and " +
+        "similar." },
+    "percentile": { term: "Percentile", anchor: "def-percentile",
+      gloss: "The middle half of workers runs from the 25th to the " +
+        "75th percentile: a quarter earn less than the first number, " +
+        "a quarter earn more than the second." },
+    "epi-budget": { term: "EPI one-adult budget",
+      anchor: "def-epi-budget",
+      gloss: "What one adult needs to earn in this locality for a " +
+        "modest but adequate living \u2014 housing, food, transport, " +
+        "health care, taxes; no savings, no childcare. From the " +
+        "Economic Policy Institute, a research group that prices " +
+        "this basic family budget for each locality.",
+      full: "Two ratios against the EPI one-adult budget for the " +
+        "locality: average (mean) yearly pay per job located there, " +
+        "and typical (median) yearly pay in the named surrounding " +
+        "region. 1.00\u00D7 means pay exactly equals the budget; " +
+        "0.79\u00D7 means pay covers 79% of it. The two ratios are " +
+        "never blended. See \u201CWhy the pay numbers disagree.\u201D" },
+    "jobs-per-100": { term: "Jobs here per 100 resident workers",
+      anchor: "def-jobs-per-100",
+      gloss: "Covered jobs located here for every 100 residents in " +
+        "the labor force. 100 is the balance point.",
+      full: "Covered jobs located in the locality divided by the " +
+        "resident labor force (yearly average), times 100. Above " +
+        "100 means the locality hosts more covered jobs than it has " +
+        "resident workers (a job center); well below 100 means most " +
+        "residents work elsewhere (a bedroom locality). The job " +
+        "count is covered jobs, not all jobs." },
+    "qcew": { term: "QCEW (federal job count)", anchor: "def-qcew",
+      gloss: "The federal count of jobs covered by unemployment " +
+        "insurance, from employer tax records \u2014 the source " +
+        "for jobs and average pay where the job sits." },
+    "laus": { term: "LAUS (resident unemployment)", anchor: "def-laus",
+      gloss: "The federal-state program that estimates each " +
+        "locality\u2019s unemployment rate for people who live there.",
+      full: "Share of the resident labor force without a job and " +
+        "looking, by place of residence. County figures are not " +
+        "seasonally adjusted, so the headline is the yearly average " +
+        "and the change from a year ago; the latest month is an " +
+        "early estimate that will be revised. A missing month is " +
+        "shown as a gap, never filled in." },
+    "oews": { term: "OEWS (pay by occupation)", anchor: "def-oews",
+      gloss: "The federal survey of pay by occupation; published " +
+        "for regions, not individual counties." },
+    "acs": { term: "ACS (resident survey)", anchor: "def-acs",
+      gloss: "The Census Bureau\u2019s ongoing survey of residents " +
+        "\u2014 earnings, education, commuting \u2014 combined " +
+        "over five years for small places.",
+      full: "American Community Survey 5-year estimates for " +
+        "residents, combined over five years and shown with margins " +
+        "of error (\u00B1). Small localities carry wide margins; a " +
+        "rank built on a noisy estimate is flagged, not hidden. " +
+        "Survey unemployment (ACS) asks about one survey week and " +
+        "is never mixed into the resident unemployment series " +
+        "(LAUS)." },
+    "lodes": { term: "LODES (Census job flows)", anchor: "def-lodes",
+      gloss: "Census job-flow data built from unemployment-" +
+        "insurance records, showing where residents work and where " +
+        "local workers live.",
+      full: "Census job flows: jobs, not people; self-employment " +
+        "excluded. Shares are out of all resident job-holders. The " +
+        "high-pay job gap is the resident high-pay share minus the " +
+        "workplace high-pay share, in percentage points \u2014 " +
+        "positive when residents hold higher-paying jobs than the " +
+        "locality hosts. The top pay tier is jobs paying more than " +
+        "$3,333 a month; that cutoff is fixed in dollars, so " +
+        "compare tiers within a year, not across years." },
+    "bea": { term: "BEA combined area", anchor: "def-bea",
+      gloss: "The federal Bureau of Economic Analysis publishes " +
+        "income for 105 areas, so some neighboring localities are " +
+        "combined and reported together \u2014 never split apart " +
+        "here.",
+      full: "Bureau of Economic Analysis income figures are " +
+        "published for 105 areas (82 standalone localities plus 23 " +
+        "combined areas covering the other 51), not 133 localities, " +
+        "so the panel always names the combined area (for example " +
+        "a county plus its independent city) and never draws them " +
+        "as a 133-locality layer." },
+    "bls": { term: "BLS", anchor: "def-bls",
+      gloss: "The U.S. Bureau of Labor Statistics, the federal " +
+        "agency behind most job and pay numbers here." },
+    "fips": { term: "FIPS code", anchor: "def-fips",
+      gloss: "The federal ID number for a county or city " +
+        "(Virginia\u2019s all start with 51)." }
+  };
+  var GLOSSARY_ORDER = ["covered-jobs", "mean", "median",
+    "labor-force", "independent-city", "locality", "lwda",
+    "metro-area", "suppressed", "margin-of-error",
+    "seasonally-adjusted", "replacements", "per-capita",
+    "transfer-receipts", "percentile", "epi-budget",
+    "jobs-per-100", "qcew", "laus", "oews", "acs", "lodes", "bea",
+    "bls", "fips"];
+  /* Dotted term-button markup for JS-rendered text. The label is
+     escaped here; callers pass plain text, never HTML. */
+  function termButton(key, label) {
+    if (!GLOSSARY[key]) { return esc(label); }
+    return '<button type="button" class="term" data-term="' +
+      esc(key) + '" aria-expanded="false">' + esc(label) + "</button>";
+  }
+  function renderGlossary() {
+    var list = $("glossary-list");
+    if (!list) { return; }
+    list.innerHTML = GLOSSARY_ORDER.map(function (key) {
+      var entry = GLOSSARY[key];
+      return '<dt id="' + esc(entry.anchor) + '">' + esc(entry.term) +
+        "</dt><dd>" + esc(entry.full || entry.gloss) + "</dd>";
+    }).join("");
+  }
+  /* One shared popover for every term-button: click/tap/Enter/
+     Space pins it open; hover/focus shows it after a short delay
+     as an enhancement only. Esc closes and returns focus;
+     click-away closes; only one open at a time. */
+  var termPopover = null, termOpenBtn = null, termPinned = false,
+      termTimer = null;
+  function closeTermPopover(returnFocus) {
+    if (termTimer) { clearTimeout(termTimer); termTimer = null; }
+    if (termOpenBtn) {
+      termOpenBtn.setAttribute("aria-expanded", "false");
+      termOpenBtn.removeAttribute("aria-describedby");
+      if (returnFocus) { termOpenBtn.focus(); }
+    }
+    termOpenBtn = null; termPinned = false;
+    if (termPopover) { termPopover.hidden = true; }
+  }
+  function positionTermPopover() {
+    if (!termPopover || !termOpenBtn || termPopover.hidden) { return; }
+    if (window.innerWidth < 480) {
+      /* Full-width sheet above the bottom edge: never clipped. */
+      termPopover.style.left = ""; termPopover.style.top = "";
+      return;
+    }
+    var rect = termOpenBtn.getBoundingClientRect();
+    var width = Math.min(320, window.innerWidth - 16);
+    termPopover.style.width = width + "px";
+    var left = Math.max(8, Math.min(rect.left,
+      window.innerWidth - width - 8));
+    termPopover.style.left = (left + window.scrollX) + "px";
+    termPopover.style.top =
+      (rect.bottom + window.scrollY + 6) + "px";
+  }
+  function openTermPopover(btn, pinned) {
+    var entry = GLOSSARY[btn.dataset.term];
+    if (!entry || !termPopover) { return; }
+    if (termOpenBtn && termOpenBtn !== btn) {
+      termOpenBtn.setAttribute("aria-expanded", "false");
+      termOpenBtn.removeAttribute("aria-describedby");
+    }
+    termOpenBtn = btn; termPinned = !!pinned;
+    termPopover.innerHTML =
+      '<button type="button" class="term-popover-close" ' +
+      'aria-label="Close definition">&times;</button>' +
+      "<strong>" + esc(entry.term) + "</strong><p>" +
+      esc(entry.gloss) + '</p><a href="#' + esc(entry.anchor) +
+      '">Full definition</a>';
+    termPopover.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-describedby", "term-popover");
+    positionTermPopover();
+  }
+  function setupGlossary() {
+    renderGlossary();
+    termPopover = document.createElement("div");
+    termPopover.id = "term-popover";
+    termPopover.className = "term-popover";
+    termPopover.setAttribute("role", "note");
+    termPopover.hidden = true;
+    document.body.appendChild(termPopover);
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".term") : null;
+      if (btn) {
+        if (termOpenBtn === btn && termPinned) {
+          closeTermPopover(false);
+        } else { openTermPopover(btn, true); }
+        return;
+      }
+      if (termPopover.contains(e.target)) {
+        var link = e.target.closest ? e.target.closest("a") : null;
+        var closer = e.target.closest
+          ? e.target.closest(".term-popover-close") : null;
+        if (closer) { closeTermPopover(true); return; }
+        if (link) {
+          var target = document.getElementById(
+            link.getAttribute("href").slice(1));
+          var details = $("definitions");
+          closeTermPopover(false);
+          if (details) { details.open = true; }
+          if (target) {
+            target.scrollIntoView();
+            target.setAttribute("tabindex", "-1");
+            target.focus({ preventScroll: true });
+          }
+          e.preventDefault();
+        }
+        return;
+      }
+      if (termOpenBtn) { closeTermPopover(false); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && termOpenBtn) {
+        closeTermPopover(true);
+      }
+    });
+    /* Hover/focus enhancement: delayed show, never the only path,
+       and never overrides a pinned popover. */
+    document.addEventListener("mouseover", function (e) {
+      var btn = e.target.closest ? e.target.closest(".term") : null;
+      if (!btn || termPinned) { return; }
+      if (termTimer) { clearTimeout(termTimer); }
+      termTimer = setTimeout(function () {
+        if (!termPinned) { openTermPopover(btn, false); }
+      }, 350);
+    });
+    document.addEventListener("mouseout", function (e) {
+      var btn = e.target.closest ? e.target.closest(".term") : null;
+      if (!btn || termPinned) { return; }
+      if (termTimer) { clearTimeout(termTimer); termTimer = null; }
+      if (termOpenBtn === btn &&
+          !(e.relatedTarget && termPopover.contains(e.relatedTarget))) {
+        closeTermPopover(false);
+      }
+    });
+    document.addEventListener("focusin", function (e) {
+      var btn = e.target.closest ? e.target.closest(".term") : null;
+      if (!btn || termPinned) { return; }
+      if (termTimer) { clearTimeout(termTimer); }
+      termTimer = setTimeout(function () {
+        if (!termPinned && document.activeElement === btn) {
+          openTermPopover(btn, false);
+        }
+      }, 350);
+    });
+    document.addEventListener("focusout", function (e) {
+      var btn = e.target.closest ? e.target.closest(".term") : null;
+      if (!btn || termPinned) { return; }
+      if (termTimer) { clearTimeout(termTimer); termTimer = null; }
+      if (termOpenBtn === btn &&
+          !(e.relatedTarget && termPopover.contains(e.relatedTarget))) {
+        closeTermPopover(false);
+      }
+    });
+    window.addEventListener("resize", positionTermPopover);
+    window.addEventListener("scroll", positionTermPopover,
+      { passive: true });
   }
 
   function normalizePerspective(p, id) {
@@ -160,7 +491,7 @@
       breaks: breaks,
       definition: raw.definition || "",
       basis: raw.basis || PERSPECTIVES[normalizePerspective(raw.perspective, id)].basis,
-      vintage: raw.vintage || "",
+      period: raw.vintage || "",
       diverging: raw.diverging !== undefined ? !!raw.diverging : fb[2],
       midpoint: raw.midpoint !== undefined && raw.midpoint !== null
         ? Number(raw.midpoint) : fb[3]
@@ -230,7 +561,7 @@
     }
     return loc.name + where + ": " + fmtValue(v, meta.format) +
       " (" + meta.basis +
-      (meta.vintage ? ", " + meta.vintage : "") + ")";
+      (meta.period ? ", " + meta.period : "") + ")";
   }
   function rankFlagged(entry, loc, id) {
     function truthy(v) {
@@ -509,7 +840,8 @@
     });
     renderAreaLabels();
     renderLegend();
-    /* Definition / basis / vintage line. The tag already names
+    /* Definition / counted-where / data-period line. The tag
+       already names
        the perspective basis, so the detail after the label only
        adds what the tag does not say (no "Place of work \u00B7
        label \u00B7 Place of work" repetition, and the area variant
@@ -519,10 +851,10 @@
     if (state.perspective === "area") {
       basisDetail = state.metric === "area_median_wage"
         ? (state.areaSystem === "msa"
-            ? "BLS metro/nonmetro areas (Virginia part where labeled)"
-            : "workforce areas (LWDA)")
-        : "workforce areas (LWDA; projections are not published " +
-          "for BLS metro areas)";
+            ? "metro/nonmetro areas (Virginia part where labeled)"
+            : "workforce regions (LWDA)")
+        : "workforce regions (LWDA; projections are not published " +
+          "for metro areas)";
     } else if (meta.basis && meta.basis !== tag) {
       basisDetail = meta.basis;
     }
@@ -530,9 +862,14 @@
       '<span class="basis-tag">' + esc(tag) +
       "</span> " + esc(meta.label) +
       (basisDetail ? " \u00B7 " + esc(basisDetail) : "") +
-      (meta.vintage ? " \u00B7 " + esc(meta.vintage) : "") +
+      (meta.period ? " \u00B7 " + esc(meta.period) : "") +
       (meta.unit ? " \u00B7 " + esc(meta.unit) : "");
-    $("metric-definition").textContent = meta.definition || "";
+    /* First "covered" in the definition line is a term-button;
+       the rest of the line stays plain escaped text. */
+    $("metric-definition").innerHTML = esc(meta.definition || "")
+      .replace(/\bcovered\b/i, function (word) {
+        return termButton("covered-jobs", word);
+      });
     $("perspective-definition").textContent =
       PERSPECTIVES[state.perspective].definition;
     $("perspective-lede").textContent =
@@ -588,14 +925,36 @@
       }).join("") + "</svg>";
   }
 
+  /* Row labels are plain text (escaped) unless wrapped as
+     {html: ...} by a caller that built the markup from escaped
+     parts (term-buttons, escaped names). Values are markup the
+     caller already escaped. */
+  function kvLabel(label) {
+    return label && typeof label === "object" ? label.html
+                                              : esc(label);
+  }
   function kv(rows) {
     return '<table class="kv-table"><tbody>' + rows.map(function (r) {
       if (r[0] === null) {
-        return '<tr class="group-row"><td colspan="2">' + esc(r[1]) +
-          "</td></tr>";
+        return '<tr class="group-row"><td colspan="2">' +
+          kvLabel(r[1]) + "</td></tr>";
       }
-      return "<tr><td>" + esc(r[0]) + "</td><td>" + r[1] + "</td></tr>";
+      return "<tr><td>" + kvLabel(r[0]) + "</td><td>" + r[1] +
+        "</td></tr>";
     }).join("") + "</tbody></table>";
+  }
+  function monthLabel(label) {
+    var m = /^(\d{4})-(\d{2})$/.exec(String(label || ""));
+    if (!m) { return String(label || ""); }
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul",
+                  "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return months[Number(m[2]) - 1] + " " + m[1];
+  }
+  function quarterLabel(label) {
+    var m = /^(\d{4})Q([1-4])$/.exec(String(label || ""));
+    if (!m) { return String(label || ""); }
+    var spans = ["Jan-Mar", "Apr-Jun", "Jul-Sep", "Oct-Dec"];
+    return spans[Number(m[2]) - 1] + " " + m[1];
   }
   function moe(v, m, format) {
     if (num(v) === null) { return "not published"; }
@@ -603,7 +962,7 @@
       (num(m) !== null ? " \u00B1 " + fmtValue(m, format).replace(/\/.*$/, "")
                        : "");
   }
-  function vintageOf(key) {
+  function periodOf(key) {
     var v = state.data.meta && state.data.meta.vintages;
     return (v && v[key]) ? " (" + v[key] + ")" : "";
   }
@@ -615,13 +974,16 @@
     if (!loc) { renderStats(); return; }
     var meta = metricMeta(state.metric);
     $("detail-name").textContent = loc.name;
-    var sub = [loc.type === "city" ? "Independent city" : "County"];
-    if (loc.region) { sub.push(loc.region); }
-    if (loc.lwda && loc.lwda.name) { sub.push(loc.lwda.name); }
+    var sub = [loc.type === "city"
+      ? termButton("independent-city", "Independent city")
+      : esc("County")];
+    if (loc.region) { sub.push(esc(loc.region)); }
+    if (loc.lwda && loc.lwda.name) { sub.push(esc(loc.lwda.name)); }
     if (loc.msa && loc.msa.name) {
-      sub.push(loc.msa.name + (loc.msa.va_part ? " (Virginia part)" : ""));
+      sub.push(esc(loc.msa.name +
+        (loc.msa.va_part ? " (Virginia part)" : "")));
     }
-    $("detail-sub").textContent = sub.join(" \u00B7 ");
+    $("detail-sub").innerHTML = sub.join(" \u00B7 ");
     $("detail-total").textContent = fmtValue(currentValue(loc), meta.format);
     var rank = rankText(loc, state.metric);
     $("detail-hourly").textContent = meta.label +
@@ -641,7 +1003,7 @@
     });
     var sectorRows = sectors.slice(0, 8).map(function (s) {
       return [s.name, s.suppressed
-        ? "suppressed (disclosure)"
+        ? "withheld (privacy)"
         : fmtInt(s.employment) + " jobs \u00B7 " +
           fmtValue(s.weekly_wage, "currency_week")];
     });
@@ -656,34 +1018,42 @@
       return [String(row[0]), row[1]];
     });
     html += '<div class="detail-block"><h4>Jobs located here' +
-      esc(vintageOf("qcew")) + "</h4>" + kv([
-      ["Covered jobs located here", fmtInt(w.employment)],
-      ["Establishments", fmtInt(w.establishments)],
-      ["Mean weekly wage (per covered job)", fmtValue(w.weekly_wage, "currency_week")],
-      ["Mean annual pay (per covered job)", fmtValue(w.annual_pay, "currency")],
-      ["Covered jobs per 100 resident workers", fmtValue(w.jobs_per_100, "number1")],
-      ["Employment growth, 1 / 5 / 10 years",
+      esc(periodOf("qcew")) + "</h4>" + kv([
+      [{ html: termButton("covered-jobs", "Covered jobs") +
+          " located here" }, fmtInt(w.employment)],
+      ["Workplaces (establishments)", fmtInt(w.establishments)],
+      [{ html: termButton("mean", "Average (mean)") +
+          " weekly pay per covered job" },
+        fmtValue(w.weekly_wage, "currency_week")],
+      ["Average (mean) yearly pay per covered job",
+        fmtValue(w.annual_pay, "currency")],
+      ["Jobs here per 100 resident workers",
+        fmtValue(w.jobs_per_100, "number1")],
+      ["Job growth here, 1 / 5 / 10 years",
         [w.growth1, w.growth5, w.growth10].map(function (g) {
           return fmtValue(g, "pct_signed");
         }).join(" / ")],
-      [null, "Ownership shares of covered jobs"],
+      [null, "Who the employers are (share of jobs)"],
       ["Federal", fmtValue(shares.federal, "pct")],
       ["State government", fmtValue(shares.state, "pct")],
       ["Local government", fmtValue(shares.local, "pct")],
       ["Private", fmtValue(shares.private, "pct")],
-      [null, "Largest private sectors (employment \u00B7 mean weekly wage)"]
+      [null, "Largest private industries (jobs \u00B7 average weekly pay)"]
     ].concat(sectorRows).concat([
-      ["Suppressed sector cells",
-        suppressedCount + " suppressed (disclosure) \u2014 sectors are " +
-        "not ranked where cells are missing"],
-      w.quarterly ? ["Latest quarter (" + esc(w.quarterly.label || "") +
-        ", over-the-year only)",
+      [{ html: "Industries " +
+          termButton("suppressed", "withheld for privacy") },
+        suppressedCount + " of " + (num(w.sector_count) || 20) +
+        " industries withheld \u2014 a withheld industry could be " +
+        "larger than some shown, so industries are not ranked " +
+        "where figures are missing"],
+      w.quarterly ? ["Latest quarter (" +
+        quarterLabel(w.quarterly.label) + ", vs a year earlier)",
         fmtInt(w.quarterly.employment) + " jobs \u00B7 " +
         fmtValue(w.quarterly.weekly_wage, "currency_week") +
         " \u00B7 jobs " + fmtValue(w.quarterly.oty_emp_pct, "pct_signed") +
-        ", wage " + fmtValue(w.quarterly.oty_wage_pct, "pct_signed") +
+        ", pay " + fmtValue(w.quarterly.oty_wage_pct, "pct_signed") +
         " vs a year earlier"] : ["Latest quarter", "\u2014"],
-      w.cbp ? ["Employment in establishments with 500+ employees" +
+      w.cbp ? ["Jobs at large employers (500+ employees)" +
         (w.cbp.year ? " (" + w.cbp.year + ", private employers)" : ""),
         (num(w.cbp.employment_500plus_share) !== null
           ? fmtValue(w.cbp.employment_500plus_share, "pct")
@@ -691,27 +1061,26 @@
              num(w.cbp.employment_500plus_share_max) === null ||
              w.cbp.employment_500plus_share_max -
                w.cbp.employment_500plus_share_min >= 50)
-            ? "not published (employment by size class is not " +
-              "published; the published bounds are too wide to " +
-              "bound the share usefully)"
-            : "at least " +
+            ? "Not published \u2014 the data only bounds this " +
+              "share too loosely to be useful."
+            : "Somewhere between " +
             fmtValue(w.cbp.employment_500plus_share_min, "pct") +
-            " (bounded " +
-            fmtValue(w.cbp.employment_500plus_share_min, "pct") +
-            "\u2013" +
+            " and " +
             fmtValue(w.cbp.employment_500plus_share_max, "pct") +
-            "; employment by size class is not published)") +
+            " \u2014 the exact share is not published.") +
         (num(w.cbp.establishments) !== null
-          ? " \u00B7 " + fmtInt(w.cbp.establishments) + " establishments"
-          : "")] : ["Employer-size concentration", "\u2014"]
+          ? " \u00B7 " + fmtInt(w.cbp.establishments) + " workplaces"
+          : "")] : ["Jobs at large employers (500+ employees)",
+                      "\u2014"]
     ])) +
     (hist.length > 1
-      ? '<p class="cite-line">Covered employment history ' +
-        sparkline(hist, "Covered employment in " + loc.name, "count") +
+      ? '<p class="cite-line">Covered jobs over time ' +
+        sparkline(hist, "Covered jobs in " + loc.name, "count") +
         " " + esc(hist[0][0]) + "\u2013" + esc(hist[hist.length - 1][0]) +
         "</p>" : "") +
-    '<p class="cite-line">Place of work, QCEW. Mean pay includes ' +
-    "part-time jobs and bonuses; it is not the typical job.</p></div>";
+    '<p class="cite-line">Place of work, federal job count ' +
+    "(QCEW). Average (mean) pay includes part-time jobs and " +
+    "bonuses; it is not the typical job.</p></div>";
 
     /* Workers who live here */
     var latest = r.unemp_latest || {};
@@ -723,26 +1092,33 @@
       .slice(0, 6)
       .map(function (m) { return [m.name, fmtValue(m.share, "pct")]; });
     html += '<div class="detail-block"><h4>Workers who live here' +
-      esc(vintageOf("laus")) + "</h4>" + kv([
-      ["Resident labor force", fmtInt(r.labor_force)],
-      ["Unemployment, annual average" +
+      esc(periodOf("laus")) + "</h4>" + kv([
+      [{ html: "Resident " +
+          termButton("labor-force", "labor force") +
+          " (working or looking for work)" }, fmtInt(r.labor_force)],
+      ["Unemployment, yearly average" +
         (r.unemp_annual_label ? " (" + r.unemp_annual_label + ")" : ""),
         fmtValue(r.unemp_annual, "pct")],
       ["Unemployment, latest month" +
-        (latest.label ? " (" + latest.label +
-          (latest.preliminary ? ", preliminary" : "") + ")" : ""),
-        fmtValue(latest.rate, "pct") +
-        " \u2014 not seasonally adjusted"],
+        (latest.label ? " (" + monthLabel(latest.label) +
+          (latest.preliminary
+            ? ", preliminary \u2014 will be revised" : "") + ")" : ""),
+        fmtValue(latest.rate, "pct") + " \u2014 " +
+        termButton("seasonally-adjusted", "not seasonally adjusted")],
       ["Change from a year ago",
         num(r.unemp_yoy_change) === null
-          ? "unavailable (missing month, not interpolated)"
+          ? "unavailable (missing month, not filled in)"
           : fmtValue(r.unemp_yoy_change, "pp_signed")],
-      ["Median earnings, all resident workers" + vintageOf("acs"),
+      [{ html: termButton("median", "Median") +
+          " earnings, all resident workers" +
+          esc(periodOf("acs")) + " \u00B1 " +
+          termButton("margin-of-error", "margin of error") },
         moe(r.median_earnings, r.median_earnings_moe, "currency")],
-      ["Full-time year-round median, male / female residents",
+      ["Typical pay, full-time year-round workers " +
+        "(men / women who live here)",
         moe(r.ftyr_male, r.ftyr_male_moe, "currency") + " / " +
         moe(r.ftyr_female, r.ftyr_female_moe, "currency")],
-      ["Labor-force participation (residents)",
+      ["Share of adults working or looking for work (residents)",
         moe(r.lfpr, r.lfpr_moe, "pct")],
       ["Bachelor\u2019s degree or higher (residents)",
         moe(r.ba_plus,
@@ -752,24 +1128,28 @@
         moe(r.wfh_share,
             r.wfh_moe !== undefined ? r.wfh_moe : r.wfh_share_moe,
             "pct")],
-      ["Mean commute (residents)",
+      ["Average commute (residents)",
         moe(r.mean_commute_min,
             r.mean_commute_moe !== undefined ? r.mean_commute_moe
               : r.mean_commute_min_moe,
             "minutes")],
-      ["Median household income (residents)",
+      ["Typical (median) household income (residents)",
         moe(r.hh_income, r.hh_income_moe, "currency")],
-      ["ACS unemployment (reference week, pooled \u2014 not LAUS)",
+      ["Survey unemployment (ACS \u2014 different method, " +
+        "do not compare with the rate above)",
         moe(r.acs_unemp_rate, r.acs_unemp_moe, "pct")]
     ].concat(mix.length
-      ? [[null, "Resident industry mix (largest shares)"]].concat(mix)
+      ? [[null, "Industries residents work in (largest shares)"]]
+          .concat(mix)
       : [])) +
     (lausPts.length > 1
       ? '<p class="cite-line">Monthly unemployment, recent ' +
         sparkline(lausPts, "Monthly unemployment rate in " + loc.name, "pct") +
         " (gap = missing month)</p>" : "") +
-    '<p class="cite-line">Place of residence. ACS figures are 5-year ' +
-    "pooled estimates with margins of error where shown.</p></div>";
+    '<p class="cite-line">Place of residence. Survey (ACS) ' +
+    "figures combine five years and carry margins of error " +
+    "where shown (\u00B1). Full-time year-round means 35+ hours " +
+    "a week, 50+ weeks a year.</p></div>";
 
     /* Commute */
     function flowRows(list) {
@@ -780,13 +1160,15 @@
       });
     }
     html += '<div class="detail-block"><h4>Commute' +
-      esc(vintageOf("lodes")) + "</h4>" + kv([
-      ["Resident job-holders", fmtInt(c.resident_jobs)],
-      ["Jobs located here (LODES)", fmtInt(c.workplace_jobs)],
+      esc(periodOf("lodes")) + "</h4>" + kv([
+      ["Residents with jobs", fmtInt(c.resident_jobs)],
+      ["Jobs located here (Census job flows)",
+        fmtInt(c.workplace_jobs)],
       ["Residents working in home locality",
         fmtValue(c.in_locality_share, "pct")],
       ["Residents working in Virginia", fmtValue(c.in_state_share, "pct")],
-      ["Wage-tier gap (resident top-tier minus workplace top-tier)",
+      ["High-pay job gap: residents vs jobs here " +
+        "(share of jobs paying over $3,333/month)",
         fmtValue(c.wage_tier_gap_pp, "pp_signed") +
         " \u00B7 resident " + fmtValue(c.resident_top_tier_share, "pct") +
         " vs workplace " + fmtValue(c.workplace_top_tier_share, "pct")],
@@ -794,11 +1176,11 @@
     ].concat(flowRows(c.destinations)).concat([
       [null, "Top origins of workers here"]
     ]).concat(flowRows(c.origins))) +
-    '<p class="cite-line">LODES job flows: jobs, not people; ' +
-    "self-employment excluded; vintage lags the pay layers. " +
-    "Resident shares use resident job-holders (LODES RAC, " +
-    "Residence Area Characteristics) as the denominator; the " +
-    "top earnings tier is jobs paying more than $3,333/month.</p></div>";
+    '<p class="cite-line">Census job flows (LODES): jobs, not ' +
+    "people; self-employment excluded; this layer runs older " +
+    "than the pay layers. Shares are out of all resident " +
+    "job-holders. The top pay tier is jobs paying more than " +
+    "$3,333 a month.</p></div>";
 
     /* Area & future */
     var lwdaName = loc.lwda ? loc.lwda.name : "workforce area";
@@ -810,43 +1192,66 @@
           ? " \u00B7 " + fmtInt(t.annual_openings) + " openings/year"
           : " \u00B7 openings not published")];
     });
-    html += '<div class="detail-block"><h4>Area &amp; future</h4>' + kv([
-      ["Median wage, all occupations \u2014 " + lwdaName + " (LWDA)",
+    html += '<div class="detail-block"><h4>Your wider region ' +
+      "&amp; outlook</h4>" + kv([
+      [{ html: "Typical (median) pay, all occupations \u2014 " +
+          esc(lwdaName) + " (" +
+          termButton("lwda", "workforce region") + ")" },
         fmtValue(a.lwda_median_wage, "currency")],
-      ["Median wage, all occupations \u2014 " + msaName + " (BLS area)",
+      ["Typical (median) pay, all occupations \u2014 " + msaName +
+        " (metro/nonmetro area)",
         fmtValue(a.msa_median_wage, "currency")],
-      ["Projected employment growth \u2014 " + lwdaName,
+      ["Projected job growth \u2014 " + lwdaName,
         fmtValue(a.proj_growth_pct, "pct_signed")],
-      ["Annual openings per 1,000 jobs \u2014 " + lwdaName +
-        " (major-group total)", fmtValue(a.openings_per_1000, "number1")]
+      [{ html: "Yearly openings per 1,000 jobs \u2014 " +
+          esc(lwdaName) + " (broad-group total; most openings are " +
+          termButton("replacements", "replacements") + ")" },
+        fmtValue(a.openings_per_1000, "number1")]
     ].concat(topGrowth.length
-      ? [[null, "Top projected-growth occupations in " + lwdaName]]
-          .concat(topGrowth) : [])) +
-    '<p class="cite-line">Area figures, not ' + esc(loc.name) +
-    " figures. Openings by detailed occupation and region are not " +
-    "published in downloadable form; growth and major-group/top-list " +
-    "openings are shown as published.</p></div>";
+      ? [[null, "Fastest-growing occupations projected in " +
+          lwdaName]].concat(topGrowth) : [])) +
+    '<p class="cite-line">Region figures, not ' + esc(loc.name) +
+    " figures. Most openings replace people who leave an " +
+    "occupation; only some are brand-new jobs. Openings by " +
+    "detailed occupation and region are not published in " +
+    "downloadable form; growth and broad-group/top-list openings " +
+    "are shown as published.</p></div>";
 
-    /* Pay vs make-it: audit section 8 labels, never blended. */
-    html += '<div class="detail-block"><h4>Pay vs make-it</h4>' +
+    /* Pay vs budget: two ratios, never blended. */
+    html += '<div class="detail-block"><h4>Pay compared with a ' +
+      "basic one-adult budget</h4>" +
+      '<p class="cite-line">How to read the ratios: 1.00\u00D7 ' +
+      "means pay exactly equals the budget; 0.79\u00D7 means pay " +
+      "covers 79% of it.</p>" +
       '<div class="ratio-card"><span class="ratio-value">' +
       fmtValue(p.ratio_qcew_mean, "ratio") + "</span>" +
       "<p><strong>Average pay per job located here vs. one-adult " +
-      "budget</strong> \u2014 QCEW mean annual pay per covered job (" +
+      "budget</strong> \u2014 average (" +
+      termButton("mean", "mean") + ") yearly pay per covered job " +
+      "(federal job count, QCEW, " +
       esc(String((state.data.meta.vintages || {}).qcew || "latest")) +
-      ", place of work, includes part-time jobs and bonuses) \u00F7 EPI " +
-      "one-adult family budget for " + esc(loc.name) +
+      ", place of work, includes part-time jobs and bonuses) " +
+      "\u00F7 " + termButton("epi-budget", "EPI one-adult budget") +
+      " for " + esc(loc.name) +
       ". A mean, not the typical job.</p></div>" +
       '<div class="ratio-card"><span class="ratio-value">' +
       fmtValue(p.ratio_oews_median, "ratio") + "</span>" +
-      "<p><strong>Typical pay in the surrounding labor market vs. " +
-      "one-adult budget</strong> \u2014 OEWS median annual wage, all " +
-      "occupations, " + esc(lwdaName) + " (" +
+      "<p><strong>Typical pay in the surrounding region vs. " +
+      "one-adult budget</strong> \u2014 typical (" +
+      termButton("median", "median") + ") yearly pay, all " +
+      "occupations, " + esc(lwdaName) + " (pay by occupation, " +
+      "OEWS, " +
       esc(String((state.data.meta.vintages || {}).oews || "latest")) +
       ") \u00F7 EPI one-adult budget for " + esc(loc.name) +
-      ". The wage is an area figure, not a " + esc(loc.name) +
-      " figure.</p></div>" +
-      kv([["EPI one-adult budget here", fmtValue(p.epi_budget, "currency")]]) +
+      ". The pay figure is for the region, not " + esc(loc.name) +
+      " alone.</p></div>" +
+      kv([[{ html: termButton("epi-budget",
+              "EPI one-adult budget") + " here" },
+            fmtValue(p.epi_budget, "currency")]]) +
+      '<p class="cite-line">The budget is what one adult needs ' +
+      "to earn here for a modest but adequate living \u2014 " +
+      "housing, food, transport, health care, taxes; no savings, " +
+      "no childcare.</p>" +
       '<p class="cite-line">Two ratios, never blended, and neither ' +
       "answers \u201Ccan a worker afford to live here\u201D on its own. " +
       "Budget: Economic Policy Institute. 2026. Family Budget " +
@@ -855,25 +1260,32 @@
     /* BEA combined area */
     var beaName = bea.name || (loc.bea && loc.bea.name) || "combined area";
     var members = loc.bea && num(loc.bea.member_count);
-    html += '<div class="detail-block"><h4>Income composition (BEA)</h4>' +
-      kv([
-      ["Combined area", esc(beaName) +
-        (members && members > 1
-          ? " (" + members + " localities combined)" : "")],
-      ["Per-capita personal income", fmtValue(bea.per_capita_pi, "currency")],
-      ["Transfer receipts share of personal income",
+    html += '<div class="detail-block"><h4>Where residents\u2019 ' +
+      "income comes from (BEA area)</h4>" + kv([
+      [{ html: termButton("bea", "Combined area") },
+        esc(beaName) + (members && members > 1
+          ? " (" + members + " localities combined and reported " +
+            "together)" : "")],
+      [{ html: termButton("per-capita", "Per-capita") +
+          " personal income (average per person)" },
+        fmtValue(bea.per_capita_pi, "currency")],
+      [{ html: "From government programs (" +
+          termButton("transfer-receipts", "transfer receipts") +
+          "), share of personal income" },
         fmtValue(bea.transfer_share, "pct")],
-      ["Proprietors\u2019 income share",
+      ["Self-employment & small-business income (proprietors), share",
         fmtValue(bea.proprietors_share, "pct")],
       ["Net earnings share", fmtValue(bea.net_earnings_share, "pct")],
-      ["Residence adjustment (earnings of residents working elsewhere, net)",
+      ["Residence adjustment (positive means residents earn more " +
+        "outside the area than outsiders earn inside it)",
         num(bea.residence_adjustment) === null ? "\u2014"
           : (bea.residence_adjustment < 0 ? "-\u2009$" : "$") +
             Math.abs(Math.round(bea.residence_adjustment))
               .toLocaleString("en-US")]
       ]) +
-      '<p class="cite-line">BEA combined-area figure' +
-      esc(vintageOf("bea")) + " \u2014 named as published, never split " +
+      '<p class="cite-line">Combined-area figure (Bureau of ' +
+      "Economic Analysis, BEA)" +
+      esc(periodOf("bea")) + " \u2014 named as published, never split " +
       "into a " + esc(loc.name) + "-only figure.</p></div>";
 
     html += "</div>";
@@ -885,17 +1297,17 @@
     var v = (state.data.meta && state.data.meta.vintages) || {};
     var stats = [
       [fmtValue(s.weekly_wage, "currency_week"),
-       "statewide mean weekly wage, per covered job" +
+       "statewide average weekly pay, per covered job (mean)" +
        (v.qcew ? " (" + v.qcew + ")" : "")],
       [fmtInt(s.employment), "covered jobs located in Virginia"],
       [fmtValue(s.unemp_annual, "pct"),
-       "statewide unemployment, annual average" +
+       "statewide unemployment, yearly average" +
        (v.laus ? " (" + v.laus + ")" : "")],
       [fmtValue(s.median_wage_oews, "currency"),
-       "statewide median wage, all occupations (OEWS" +
+       "statewide typical (median) pay, all occupations (OEWS" +
        (v.oews ? ", " + v.oews : "") + ")"],
       [fmtValue(s.median_earnings_acs, "currency"),
-       "median earnings, Virginia resident workers (ACS" +
+       "typical (median) earnings, Virginia resident workers (ACS" +
        (v.acs ? ", " + v.acs : "") + ")"]
     ].filter(function (row) { return row[0] !== "\u2014" &&
                                      row[0] !== "not published"; });
@@ -917,11 +1329,11 @@
         : "Pick two localities to compare.";
       return;
     }
-    /* [label, basis, valueFn] — basis printed on every row. */
+    /* [label, counted-where, valueFn] — printed on every row. */
     function m(id) {
       var meta = metricMeta(id);
-      return [meta.label, meta.basis + (meta.vintage
-                ? ", " + meta.vintage : ""),
+      return [meta.label, meta.basis + (meta.period
+                ? ", " + meta.period : ""),
               function (loc) {
                 var v = id === "area_median_wage"
                   ? (function () {
@@ -935,69 +1347,78 @@
               }];
     }
     var rows = METRIC_ORDER.map(m).concat([
-      ["Covered jobs located here", "Place of work (QCEW)",
+      ["Covered jobs located here",
+        "Place of work (federal job count, QCEW)",
         function (l) { return fmtInt(get(l.workplace, "employment")); }],
-      ["Resident labor force", "Place of residence (LAUS)",
+      ["Resident labor force (working or looking for work)",
+        "Place of residence (LAUS)",
         function (l) { return fmtInt(get(l.residence, "labor_force")); }],
-      ["Median earnings \u00B1 margin of error",
-        "Place of residence (ACS)",
+      ["Typical (median) earnings \u00B1 margin of error",
+        "Place of residence (resident survey, ACS)",
         function (l) {
           var r = l.residence || {};
           return moe(r.median_earnings, r.median_earnings_moe, "currency");
         }],
-      ["Top work destination for residents", "Residence \u2192 workplace (LODES)",
+      ["Top work destination for residents",
+        "Residence \u2192 workplace (Census job flows, LODES)",
         function (l) {
           var d = get(l.commute, "destinations");
           return d && d[0] ? d[0].name + " (" +
             fmtValue(d[0].share, "pct") + ")" : "\u2014";
         }],
-      ["Wage-tier gap", "Residence vs workplace (LODES)",
+      ["High-pay job gap (jobs over $3,333/month)",
+        "Residence vs workplace (Census job flows, LODES)",
         function (l) {
           return fmtValue(get(l.commute, "wage_tier_gap_pp"), "pp_signed");
         }],
-      ["Workforce area (LWDA)", "Labor-market area",
+      ["Workforce region (LWDA)", "Region",
         function (l) { return l.lwda ? l.lwda.name : "\u2014"; }],
-      ["BLS metro/nonmetro area", "Labor-market area",
+      ["Metro/nonmetro area", "Region",
         function (l) {
           return l.msa ? l.msa.name +
             (l.msa.va_part ? " (Virginia part)" : "") : "\u2014";
         }],
-      ["Median wage, workforce area", "Labor-market area (OEWS, LWDA)",
+      ["Typical (median) pay, workforce region",
+        "Region (pay by occupation, OEWS)",
         function (l) {
           return fmtValue(get(l.area, "lwda_median_wage"), "currency");
         }],
-      ["Median wage, BLS area", "Labor-market area (OEWS, MSA)",
+      ["Typical (median) pay, metro/nonmetro area",
+        "Region (pay by occupation, OEWS)",
         function (l) {
           return fmtValue(get(l.area, "msa_median_wage"), "currency");
         }],
-      ["EPI one-adult budget", "Residence locality (EPI, CC BY-NC-SA)",
+      ["EPI one-adult budget", "Residence locality (EPI budget)",
         function (l) {
           return fmtValue(get(l.pay_vs_make_it, "epi_budget"), "currency");
         }],
-      ["Pay ratio: mean pay per local job \u00F7 budget",
-        "Place of work \u00F7 residence budget (QCEW mean \u00F7 EPI)",
+      ["Pay ratio: average pay per local job \u00F7 budget",
+        "Place of work \u00F7 residence budget (mean \u00F7 EPI)",
         function (l) {
           return fmtValue(get(l.pay_vs_make_it, "ratio_qcew_mean"), "ratio");
         }],
-      ["Pay ratio: area median wage \u00F7 budget",
-        "Labor-market area \u00F7 residence budget (OEWS median \u00F7 EPI)",
+      ["Pay ratio: region typical pay \u00F7 budget",
+        "Region \u00F7 residence budget (median \u00F7 EPI)",
         function (l) {
           return fmtValue(get(l.pay_vs_make_it, "ratio_oews_median"), "ratio");
         }],
-      ["BEA combined area", "Combined area (BEA)",
+      ["Combined income area (BEA)", "Combined area (BEA)",
         function (l) { return get(l.bea, "name") ||
           (l.bea && l.bea.name) || "\u2014"; }],
-      ["Per-capita personal income", "Combined area (BEA)",
+      ["Per-capita personal income (average per person)",
+        "Combined area (BEA)",
         function (l) {
           return fmtValue(get(l.bea, "per_capita_pi"), "currency");
         }],
-      ["Transfer share of personal income", "Combined area (BEA)",
+      ["From government programs (transfer receipts), share",
+        "Combined area (BEA)",
         function (l) {
           return fmtValue(get(l.bea, "transfer_share"), "pct");
         }]
     ]);
     table.querySelector("thead").innerHTML =
-      "<tr><th>Measure</th><th>Basis</th><th>" + esc(a.name) +
+      "<tr><th>Measure</th><th>Counted where</th><th>" +
+      esc(a.name) +
       "</th><th>" + esc(b.name) + "</th></tr>";
     table.querySelector("tbody").innerHTML = rows.map(function (row) {
       return "<tr><td>" + esc(row[0]) + '</td><td class="basis-cell">' +
@@ -1005,27 +1426,39 @@
         esc(row[2](b)) + "</td></tr>";
     }).join("");
     $("compare-caption").textContent = a.name + " vs " + b.name +
-      " \u2014 every row names its geography basis, and each rank " +
-      "names its denominator (localities, or areas for area " +
-      "metrics).";
+      " \u2014 every row says where it is counted, and ranks say " +
+      "what they are out of \u2014 133 localities, or 14/15 " +
+      "regions for region measures.";
   }
 
   function renderExplainers() {
     var meta = state.data.meta || {};
     var v = meta.vintages || {};
-    var order = [["qcew", "BLS QCEW \u2014 covered jobs and mean pay (place of work)"],
-      ["laus", "BLS LAUS \u2014 resident labor force and unemployment"],
-      ["acs", "Census ACS 5-year \u2014 resident earnings and characteristics"],
-      ["lodes", "Census LEHD LODES \u2014 commute job flows"],
-      ["oews", "BLS OEWS via Virginia Works \u2014 occupation pay by area"],
-      ["projections", "Virginia Works projections \u2014 growth and published openings"],
-      ["bea", "BEA CAINC \u2014 combined-area personal income"],
-      ["cbp", "Census County Business Patterns \u2014 establishment size"],
-      ["epi", "Economic Policy Institute. 2026. Family Budget Calculator \u2014 one-adult budgets (CC BY-NC-SA 4.0)"]];
+    /* [key, source name, plain freshness label] */
+    var order = [["qcew",
+        "U.S. Bureau of Labor Statistics (BLS) QCEW \u2014 covered " +
+        "jobs and average pay (place of work)", "jobs & pay"],
+      ["laus", "BLS LAUS \u2014 resident labor force and unemployment",
+        "unemployment"],
+      ["acs", "Census ACS 5-year \u2014 resident earnings and " +
+        "characteristics", "resident survey"],
+      ["lodes", "Census job flows (LODES) \u2014 commuting",
+        "commute flows"],
+      ["oews", "BLS OEWS via Virginia Works \u2014 pay by " +
+        "occupation and region", "occupation pay"],
+      ["projections", "Virginia Works projections \u2014 growth " +
+        "and published openings", "projections"],
+      ["bea", "Bureau of Economic Analysis (BEA) \u2014 " +
+        "combined-area personal income", "income"],
+      ["cbp", "Census County Business Patterns \u2014 workplace " +
+        "size", "workplace size"],
+      ["epi", "Economic Policy Institute. 2026. Family Budget " +
+        "Calculator \u2014 one-adult budgets (CC BY-NC-SA 4.0)",
+        "one-adult budget"]];
     var items = order.filter(function (o) { return v[o[0]]; })
       .map(function (o) {
-        return "<li><strong>" + esc(o[1]) + "</strong> \u2014 vintage " +
-          esc(String(v[o[0]])) + "</li>";
+        return "<li><strong>" + esc(o[1]) + "</strong> \u2014 " +
+          "data period " + esc(String(v[o[0]])) + "</li>";
       });
     if (meta.generated) {
       items.push("<li>Site data generated " + esc(String(meta.generated)) +
@@ -1034,11 +1467,12 @@
         "and data/NOTICE.</li>");
     }
     $("source-list").innerHTML = items.join("") ||
-      "<li>Source vintages load with the data build metadata.</li>";
+      "<li>Source data periods load with the data build " +
+      "metadata.</li>";
     var parts = order.filter(function (o) { return v[o[0]]; })
-      .map(function (o) { return o[0].toUpperCase() + " " + v[o[0]]; });
+      .map(function (o) { return o[2] + " " + v[o[0]]; });
     $("freshness-line").textContent = parts.length
-      ? "Data vintages: " + parts.join(" \u00B7 ") +
+      ? "Data periods: " + parts.join(" \u00B7 ") +
         ". Descriptive only \u2014 not a job board."
       : "Descriptive only \u2014 not a job board.";
 
@@ -1054,14 +1488,16 @@
     $("disagreement-example").innerHTML =
       '<div class="table-scroll"><table class="data-table">' +
       "<caption>Worked example, computed from the same data as the " +
-      "map: mean pay per job located in the locality, median pay in " +
-      "its workforce area, median earnings of its residents, and the " +
-      "two pay-vs-budget ratios.</caption><thead><tr><th>Locality</th>" +
-      "<th>Mean pay per local job (QCEW)</th>" +
-      "<th>Area median wage (OEWS, named area)</th>" +
-      "<th>Resident median earnings (ACS)</th>" +
-      "<th>Ratio: mean \u00F7 budget</th>" +
-      "<th>Ratio: area median \u00F7 budget</th></tr></thead><tbody>" +
+      "map: average (mean) pay per job located in the locality, " +
+      "typical (median) pay in its workforce region, typical " +
+      "earnings of its residents, and the two pay-vs-budget " +
+      "ratios.</caption><thead><tr><th>Locality</th>" +
+      "<th>Average pay per local job, mean (QCEW)</th>" +
+      "<th>Region typical pay, median (OEWS, named region)</th>" +
+      "<th>Resident typical earnings, median (ACS)</th>" +
+      "<th>Ratio: average \u00F7 budget</th>" +
+      "<th>Ratio: region typical \u00F7 budget</th></tr></thead>" +
+      "<tbody>" +
       ex.map(function (loc) {
         return "<tr><td>" + esc(loc.name) + "</td><td>" +
           fmtValue(get(loc.workplace, "annual_pay"), "currency") +
@@ -1303,7 +1739,7 @@
       var v = state.metric === "unemployment"
         ? num(g.unemp_annual) : num(g.weekly_wage);
       return name + ": " + fmtValue(v, meta.format) +
-        " (" + meta.basis + (meta.vintage ? ", " + meta.vintage : "") +
+        " (" + meta.basis + (meta.period ? ", " + meta.period : "") +
         ") \u2014 outside Virginia, context only";
     }
     state.ghostLabelFn = ghostLabel;
@@ -1405,7 +1841,7 @@
     });
     return published;
   }
-  function quantileBreaks(vals, n) {
+  function equalGroupBreaks(vals, n) {
     var s = vals.filter(function (v) { return num(v) !== null; })
       .sort(function (x, y) { return x - y; });
     if (s.length < 2) { return []; }
@@ -1451,24 +1887,25 @@
     $("explorer-body").hidden = false;
     buildExplorerMap();
     var systemLabel = state.explorerSystem === "msa"
-      ? "BLS metro/nonmetro areas" : "workforce areas (LWDA)";
-    var vintage = (state.occData.meta && state.occData.meta.vintage) ||
-      (state.data.meta.vintages || {}).oews || "";
+      ? "metro/nonmetro areas" : "workforce regions (LWDA)";
+    /* Plain data period from the site build, not the explorer
+       payload's internal source-file label. */
+    var period = (state.data.meta.vintages || {}).oews || "";
     $("explorer-title").textContent = occ.title + " (" + occ.code + ")";
     $("explorer-badge").hidden = !occ.high_demand;
     $("explorer-basis").innerHTML =
-      '<span class="basis-tag">Labor-market area</span> ' +
-      esc(systemLabel) + (vintage ? " \u00B7 " + esc(String(vintage)) : "") +
+      '<span class="basis-tag">Region</span> ' +
+      esc(systemLabel) + (period ? " \u00B7 " + esc(String(period)) : "") +
       " \u00B7 " + (state.explorerMeasure === "median"
-        ? "median annual wage" : "employment") +
-      ". Area figures, not locality figures.";
+        ? "typical (median) yearly pay" : "jobs") +
+      ". Region figures, not locality figures.";
     var areas = explorerAreas();
     var measure = state.explorerMeasure;
     var vals = areas.map(function (area) {
       var cell = occCell(occ, area.id);
       return cell.status ? null : num(cell[measure]);
     });
-    var breaks = quantileBreaks(vals, 6);
+    var breaks = equalGroupBreaks(vals, 6);
     var meta = { diverging: false,
                  format: measure === "median" ? "currency" : "count" };
     var nBins = breaks.length + 1;
@@ -1500,7 +1937,7 @@
       }
       title.textContent = area.name + ": " +
         (v === null ? "not published" : fmtValue(v, meta.format)) +
-        " (" + systemLabel + (vintage ? ", " + vintage : "") + ")";
+        " (" + systemLabel + (period ? ", " + period : "") + ")";
     });
     var labelLayer = $("explorer-area-labels");
     if (labelLayer) {
@@ -1528,7 +1965,7 @@
         labelLayer.appendChild(t);
       });
     }
-    /* Legend: quantile ranges for this occupation + not published. */
+    /* Legend: equal-group color ranges + not published. */
     var missing = vals.filter(function (v) { return v === null; }).length;
     var html = "";
     for (var i = 0; i < nBins; i += 1) {
@@ -1543,21 +1980,23 @@
     }
     html += '<span class="legend-item"><span class="swatch nodata-swatch" ' +
       'aria-hidden="true"></span>not published (' + missing +
-      " areas)</span>";
-    html += '<span class="legend-note">Ranges are quantiles of ' +
-      "published areas for this occupation.</span>";
+      (missing === 1 ? " region)" : " regions)") + "</span>";
+    html += '<span class="legend-note">Colors split the ' +
+      "published regions into roughly equal groups for this " +
+      "occupation.</span>";
     $("explorer-legend").innerHTML = html;
     $("explorer-legend").setAttribute("aria-label",
       "Occupation map legend: " + occ.title + ", " +
-      (measure === "median" ? "median annual wage" : "employment") +
+      (measure === "median" ? "typical (median) yearly pay"
+                            : "jobs") +
       " by " + systemLabel + "; " + missing +
-      " areas not published. Color ranges are quantiles of the " +
-      "published areas for this occupation.");
+      " regions not published. Colors split the published " +
+      "regions into roughly equal groups for this occupation.");
 
     /* Projections + openings: LWDA scheme only, said out loud. */
-    var proj = "Projected employment change" +
-      ((state.data.meta.vintages || {}).projections
-        ? " (" + state.data.meta.vintages.projections + ")" : "") +
+    var projPeriod = metricMeta("proj_growth").period;
+    var proj = "Projected job change" +
+      (projPeriod ? " (" + projPeriod + ")" : "") +
       ": statewide " + fmtValue(occ.proj_state_pct, "pct_signed") + ".";
     if (state.explorerSystem === "lwda" && occ.proj_lwda_pct) {
       var sel = state.bySlug[state.selected];
@@ -1566,18 +2005,29 @@
         proj += " In " + selArea.name + ": " +
           fmtValue(occ.proj_lwda_pct[String(selArea.id)], "pct_signed") + ".";
       }
-      proj += " Per-area change is in the table.";
+      proj += " Per-region change is in the table.";
     } else if (state.explorerSystem === "msa") {
-      proj += " Area-level projections are published by workforce " +
-        "area (LWDA), not by BLS metro area \u2014 switch the area " +
-        "system to see them.";
+      proj += " Region-level projections are published by " +
+        "workforce region (LWDA), not by metro area \u2014 switch " +
+        "the region system to see them.";
     }
     $("explorer-proj").textContent = proj;
-    $("explorer-openings").textContent = occ.openings_note ||
-      "Openings: projected openings by detailed occupation and region " +
-      "are not published in downloadable form. This site shows " +
-      "detailed-occupation employment growth and major-group/top-list " +
-      "openings where published, and says which is which.";
+    /* The payload note uses internal shorthand; say it plainly.
+       Most openings are replacements, stated either way. */
+    var openingsNote = occ.openings_note
+      ? String(occ.openings_note)
+          .replace(/LT 2022-2032/g, "2022-2032 projections")
+          .replace(/all 14 LWDAs/g, "all 14 workforce regions")
+          .replace(/major-group/g, "broad-group")
+          .replace(/openings\/yr/g, "openings a year")
+          .replace(/ \(see [^)]*\.csv[^)]*\)/g, "")
+      : "Openings: projected openings by detailed occupation and " +
+        "region are not published in downloadable form. This site " +
+        "shows detailed-occupation job growth and broad-group/" +
+        "top-list openings where published, and says which is which.";
+    $("explorer-openings").textContent = openingsNote +
+      " Most openings replace people who leave an occupation " +
+      "(replacements); only some are brand-new jobs.";
 
     /* Table: state row + all areas, published first. */
     var st = occ.state || {};
@@ -1590,9 +2040,10 @@
     });
     var table = $("explorer-table");
     table.querySelector("thead").innerHTML =
-      "<tr><th>Area (" + esc(systemLabel) + ")</th><th>Employment</th>" +
-      "<th>Median wage</th><th>25th\u201375th percentile</th>" +
-      "<th>Share of area employment</th>" +
+      "<tr><th>Region (" + esc(systemLabel) + ")</th><th>Jobs</th>" +
+      "<th>Typical (median) pay</th><th>Middle half earn (25th" +
+      "\u201375th " + termButton("percentile", "percentile") +
+      ")</th><th>Share of region jobs</th>" +
       (state.explorerSystem === "lwda"
         ? "<th>Projected change</th>" : "") + "</tr>";
     function cellHtml(cell, area) {
@@ -1630,9 +2081,9 @@
           cellHtml(row.cell, row.area) + "</tr>";
       }).join("");
     $("explorer-caption").textContent = occ.title + " (" + occ.code +
-      ") by " + systemLabel + (vintage ? ", " + vintage : "") +
-      ". \u201CNot published\u201D means suppressed or too small to " +
-      "publish \u2014 never zero.";
+      ") by " + systemLabel + (period ? ", " + period : "") +
+      ". \u201CNot published\u201D means withheld for privacy or " +
+      "too few jobs to report \u2014 never zero.";
     var input = $("occupation-search");
     var want = occ.title + " (" + occ.code + ")";
     if (document.activeElement !== input) { input.value = want; }
@@ -1768,7 +2219,8 @@
       });
       if (!partial) {
         status.textContent = "No occupation matches \u201C" + raw +
-          "\u201D \u2014 pick one from the list or search by SOC " +
+          "\u201D \u2014 pick one from the list or search by " +
+          "occupation " +
           "code (for example 15-1252).";
         status.dataset.noMatch = "1";
       } else if (status.dataset.noMatch) {
@@ -1981,6 +2433,7 @@
   }
 
   function init() {
+    setupGlossary();
     var params = new URLSearchParams(location.search);
     Promise.all([
       fetchJson("data/site_data.json?v=" + VERSION, true),
@@ -2024,17 +2477,17 @@
           state.explorerSystem = areaSystem;
         }
       } else if (params.has("area-system")) {
-        notices.push("We couldn\u2019t find an area system called \u201C" +
-          areaSystem + "\u201D \u2014 showing workforce areas (LWDA) " +
+        notices.push("We couldn\u2019t find a region system called \u201C" +
+          areaSystem + "\u201D \u2014 showing workforce regions (LWDA) " +
           "instead.");
       }
       var explorerSystem = params.get("explorer-system");
       if (explorerSystem === "lwda" || explorerSystem === "msa") {
         state.explorerSystem = explorerSystem;
       } else if (params.has("explorer-system")) {
-        notices.push("We couldn\u2019t find an explorer area system " +
+        notices.push("We couldn\u2019t find an explorer region system " +
           "called \u201C" + explorerSystem + "\u201D \u2014 showing " +
-          "workforce areas (LWDA) in the explorer instead.");
+          "workforce regions (LWDA) in the explorer instead.");
       }
       var occupation = params.get("occupation");
       if (occupation) {
@@ -2133,7 +2586,9 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { fmtValue: fmtValue, binIndex: binIndex,
-                       FALLBACK: FALLBACK };
+                       FALLBACK: FALLBACK, GLOSSARY: GLOSSARY,
+                       GLOSSARY_ORDER: GLOSSARY_ORDER,
+                       termButton: termButton };
   }
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", init);
