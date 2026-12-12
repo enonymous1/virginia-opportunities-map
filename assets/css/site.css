@@ -192,6 +192,11 @@ a {
 .site-nav {
   display: flex; gap: 0.25rem; flex: 1;
   overflow-x: auto; scrollbar-width: none;
+  /* Containing block for the visually-hidden "(opens in new tab)"
+     spans in the external links: without it they escape the nav's
+     clipping and the whole page scrolls sideways on mobile
+     (measured 384px, pre-existing; found by the CI fold probe). */
+  position: relative;
 }
 .site-nav::-webkit-scrollbar { display: none; }
 .site-nav a {
@@ -956,40 +961,60 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 .hero-notes { margin: 0.8rem 0 0; }
 .hero-notes .standard-line, .hero-notes .freshness-line { margin: 0.3rem 0; }
 
+/* CI fold fix (2026-12-12): GitHub's runner resolves system-ui to
+   DejaVu Sans, wider than local fallbacks — the h1 wrapped 2->3
+   lines (+26px) and the perspective definition 3->4 (+18px),
+   pushing the mobile map top 695->739px and failing the fold
+   guard. The sizes below make the h1 wrap-robust (2 lines even in
+   DejaVu) and reclaim real headroom: mobile map top 628px local /
+   665px with DejaVu forced, full 178px map visible either way.
+   Tap targets stay >= 40px; nothing is hidden or deleted. */
 @media (max-width: 40rem) {
-  .site-header { padding: 0.25rem 0.75rem 0; top: -2.8rem; }
+  .site-header { padding: 0 0.75rem; top: -2.75rem; }
   .brand { min-height: 2.5rem; }
-  .site-nav { padding-bottom: 0.25rem; }
-  .hero { padding: 0.55rem 0 0.2rem; }
-  .hero h1 { font-size: 1.42rem; margin-bottom: 0.3rem; }
-  .lede { font-size: 0.94rem; line-height: 1.36; }
-  #map-section { padding-top: 0.45rem; }
+  .site-nav { padding-bottom: 0.15rem; }
+  .hero { padding: 0.35rem 0 0.2rem; }
+  .hero h1 { font-size: 1.28rem; margin-bottom: 0.25rem; }
+  .lede { font-size: 0.9rem; line-height: 1.32; }
+  #map-section { padding-top: 0.3rem; }
   .map-card, .detail-card { padding: 0.6rem; }
   .perspective-control button {
     padding: 0.35rem 0.25rem; font-size: 0.82rem; line-height: 1.15;
-    min-height: 2.6rem;
+    min-height: 2.5rem;
   }
-  #perspective-definition { font-size: 0.84rem; line-height: 1.34; }
+  #perspective-definition { font-size: 0.8rem; line-height: 1.3; }
+  /* Metric + search side by side, labels above fields: one row
+     instead of two stacked inline-label rows. Long metric names
+     truncate in the closed select; the dropdown shows them full. */
   .map-card .controls {
-    display: flex; flex-direction: column; align-items: stretch;
-    gap: 0.45rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.35rem 0.55rem;
   }
-  /* Column direction: the desktop flex bases would become heights. */
   .map-card .control, .map-card .control:first-child,
   .map-card .search-control { flex: none; }
-  .map-card .control { font-size: 0.86rem; }
+  .map-card .search-control { grid-column: auto; }
+  #area-system-control { grid-column: 1 / -1; }
+  .map-card .control {
+    flex-direction: column; align-items: stretch; gap: 0.1rem;
+    font-size: 0.86rem;
+  }
   .map-card .control select, .map-card .control input {
-    flex: 1; min-width: 0; width: auto; font-size: 0.9rem;
+    flex: 1; min-width: 0; width: 100%; font-size: 0.9rem;
   }
   .segmented button { padding: 0.35rem 0.6rem; font-size: 0.82rem; }
-  #basis-line, #metric-definition { font-size: 0.82rem; line-height: 1.3; }
+  .definition-lines { margin: 0.2rem 0 0.25rem; }
+  #basis-line, #metric-definition { font-size: 0.79rem; line-height: 1.28; }
+  .map-toolbar { margin-bottom: 0.2rem; }
+  /* Flex wrap, not a 2-column grid: long bin labels plus
+     Selected/Compare tags overflowed fixed columns on 19
+     metric/tag combinations (pre-existing, found by the CI fold
+     probe). Natural-width items wrap instead of spilling. */
   .legend {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: 0.2rem 0.35rem; padding-right: 0;
+    display: flex; flex-wrap: wrap; width: 100%;
+    gap: 0.15rem 0.35rem; padding-right: 0;
     font-size: 0.68rem; line-height: 1.25;
   }
-  .legend-item { min-width: 0; padding: 0.04rem 0.28rem; }
+  .legend-item { min-width: 0; padding: 0 0.28rem; }
   .legend-tag { font-size: 0.6rem; padding: 0 0.25rem; }
   .legend .swatch { width: 0.7rem; height: 0.7rem; }
   .zoom-controls { right: 0.35rem; bottom: 0.35rem; }

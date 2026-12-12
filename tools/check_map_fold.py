@@ -5,8 +5,15 @@ top sat at 861px on a 1440x900 desktop viewport (39px of map
 visible) and 1101px on 390x844 mobile (none visible), so the
 README screenshots showed no map at all. After it: 451px desktop
 (449px visible) and 695px mobile (149px of the 178px-tall map
-visible). Budgets below carry headroom over those measurements;
-raising one needs a stated reason, like the payload budget.
+visible). That mobile headroom proved font-dependent: on GitHub
+Actions, system-ui resolves to DejaVu Sans and the same page
+measured 739px top / 105px visible, failing this guard
+(2026-12-12). The CI fold fix made the h1 wrap-robust and
+reclaimed headroom — 628px mobile top locally, 665px with
+DejaVu Sans forced, full map visible both ways — and the mobile
+top budget tightened 760 -> 700 to lock that in. Budgets below
+carry headroom over those measurements; raising one needs a
+stated reason, like the payload budget.
 
 Method: stage _site, serve it locally, and read layout rects from
 headless Chrome over the DevTools protocol pipe
@@ -43,7 +50,7 @@ import capture_screenshots  # noqa: E402
 # (name, width, height, max map top px, min visible map height px)
 BUDGETS = [
     ("desktop", 1440, 900, 520, 380),
-    ("mobile", 390, 844, 760, 120),
+    ("mobile", 390, 844, 700, 120),
 ]
 
 MEASURE_EXPR = """
