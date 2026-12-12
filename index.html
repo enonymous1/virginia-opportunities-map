@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
   <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=20261211-02" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261211-02">
+  <link rel="icon" href="favicon.svg?v=20261211-03" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211-03">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored values are the MODE
@@ -117,14 +117,6 @@
         Virginia&rsquo;s 133 counties and independent cities &mdash; how many
         there are and what they pay, counted where the job sits, not where
         the worker sleeps.</p>
-      <p class="standard-line">Three geographies, never blended:
-        <strong>jobs located here</strong> (place of work),
-        <strong>workers who live here</strong> (place of residence), and the
-        <strong>labor-market area</strong> around each locality. Every figure
-        names its basis and vintage. Descriptive only &mdash; not a job
-        board and not a &ldquo;best places to work&rdquo; ranking.
-        <a href="#how-to-read">How to read this map</a>.</p>
-      <p class="freshness-line" id="freshness-line">Loading data vintages&hellip;</p>
     </section>
 
     <section id="map-section" class="section" aria-labelledby="map-heading">
@@ -162,17 +154,19 @@
             </div>
           </div>
         </div>
-        <p class="basis-line" id="basis-line"></p>
-        <p class="metric-definition" id="metric-definition"></p>
+        <div class="definition-lines">
+          <p class="basis-line" id="basis-line"></p>
+          <p class="metric-definition" id="metric-definition"></p>
+        </div>
         <div class="map-toolbar">
           <div class="legend" id="legend" role="group" aria-label="Map legend"></div>
+        </div>
+        <div class="map-wrap" id="map-wrap">
           <div class="zoom-controls" role="group" aria-label="Map zoom">
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
             <button type="button" id="zoom-reset">Reset</button>
           </div>
-        </div>
-        <div class="map-wrap" id="map-wrap">
           <svg id="va-map" viewBox="0 0 960 510" role="group"
                aria-label="Choropleth map of Virginia localities"></svg>
           <div class="map-tooltip" id="map-tooltip" hidden></div>
@@ -197,6 +191,17 @@
           Employment and Wage Statistics (OEWS) via Virginia Works.
           Boundaries: U.S. Census Bureau county-equivalents. Full references
           under <a href="#sources">Sources</a>.</p>
+      </div>
+
+      <div class="hero-notes">
+        <p class="standard-line">Three geographies, never blended:
+          <strong>jobs located here</strong> (place of work),
+          <strong>workers who live here</strong> (place of residence), and the
+          <strong>labor-market area</strong> around each locality. Every figure
+          names its basis and vintage. Descriptive only &mdash; not a job
+          board and not a &ldquo;best places to work&rdquo; ranking.
+          <a href="#how-to-read">How to read this map</a>.</p>
+        <p class="freshness-line" id="freshness-line">Loading data vintages&hellip;</p>
       </div>
 
       <article class="detail-card" id="detail-card" aria-labelledby="detail-name">
@@ -595,7 +600,7 @@
       not a ranking of places to work.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261211-02"></script>
-  <script src="assets/js/app.js?v=20261211-02"></script>
+  <script src="assets/js/theme-picker.js?v=20261211-03"></script>
+  <script src="assets/js/app.js?v=20261211-03"></script>
 </body>
 </html>

@@ -903,3 +903,95 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   .detail-blocks { grid-template-columns: 1fr; }
   body { background: #fff; }
 }
+
+/* --- Map above the fold (2026-12-11 fold fix) ---
+   Measured before: desktop map top 861px (39px visible of 558),
+   mobile 1101px (0 visible). The hero keeps only the headline and
+   lede; the three-geographies standard line and the data-vintages
+   line moved below the map card (.hero-notes, nothing deleted).
+   Map controls use inline labels, the basis + metric definitions
+   flow as one paragraph, and zoom overlays the map's empty
+   bottom-right (ocean) corner instead of taking a toolbar row.
+   Guard: tools/check_map_fold.py asserts the map-top budget. */
+.site-header { padding: 0.3rem 1.25rem; }
+.site-nav a { padding: 0.35rem 0.8rem; min-height: 2.5rem; }
+.hero { padding: 1.1rem 0 0.35rem; }
+.hero h1 { font-size: 1.95rem; margin-bottom: 0.35rem; }
+.lede {
+  max-width: 58rem; font-size: 1.08rem; line-height: 1.42; margin: 0;
+}
+#map-section { padding-top: 0.55rem; }
+.map-card, .detail-card { padding: 0.75rem; }
+.perspective-control { margin: 0.1rem 0 0.15rem; }
+.perspective-control button { padding: 0.45rem 0.95rem; min-height: 2.6rem; }
+#perspective-definition {
+  font-size: 0.92rem; line-height: 1.4; margin: 0.2rem 0;
+}
+.map-card .controls { gap: 0.6rem 1rem; margin: 0.3rem 0; }
+.map-card .control {
+  flex-direction: row; align-items: center; gap: 0.5rem;
+}
+.map-card .control > span, .map-card .control > label { white-space: nowrap; }
+.map-card .control select, .map-card .control input {
+  min-height: 2.5rem; padding: 0.42rem 0.55rem;
+}
+.map-card .control:first-child { flex: 1 1 30rem; }
+.map-card .control:first-child select { flex: 1; min-width: 0; width: 100%; }
+.map-card .search-control { flex: 1 1 20rem; max-width: none; }
+.map-card .search-control .combobox { flex: 1; min-width: 0; }
+.definition-lines { margin: 0.3rem 0 0.35rem; }
+#basis-line, #metric-definition {
+  display: inline; font-size: 0.9rem; line-height: 1.4; margin: 0;
+}
+#metric-definition::before { content: " \2014  "; color: var(--muted); }
+.map-toolbar { margin: 0.1rem 0 0.35rem; }
+.legend { font-size: 0.82rem; gap: 0.25rem 0.4rem; }
+.legend-item { padding: 0.08rem 0.35rem; }
+.zoom-controls {
+  position: absolute; right: 0.5rem; bottom: 0.5rem; z-index: 5;
+  padding: 0.25rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 0.55rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.hero-notes { margin: 0.8rem 0 0; }
+.hero-notes .standard-line, .hero-notes .freshness-line { margin: 0.3rem 0; }
+
+@media (max-width: 40rem) {
+  .site-header { padding: 0.25rem 0.75rem 0; top: -2.8rem; }
+  .brand { min-height: 2.5rem; }
+  .site-nav { padding-bottom: 0.25rem; }
+  .hero { padding: 0.55rem 0 0.2rem; }
+  .hero h1 { font-size: 1.42rem; margin-bottom: 0.3rem; }
+  .lede { font-size: 0.94rem; line-height: 1.36; }
+  #map-section { padding-top: 0.45rem; }
+  .map-card, .detail-card { padding: 0.6rem; }
+  .perspective-control button {
+    padding: 0.35rem 0.25rem; font-size: 0.82rem; line-height: 1.15;
+    min-height: 2.6rem;
+  }
+  #perspective-definition { font-size: 0.84rem; line-height: 1.34; }
+  .map-card .controls {
+    display: flex; flex-direction: column; align-items: stretch;
+    gap: 0.45rem;
+  }
+  /* Column direction: the desktop flex bases would become heights. */
+  .map-card .control, .map-card .control:first-child,
+  .map-card .search-control { flex: none; }
+  .map-card .control { font-size: 0.86rem; }
+  .map-card .control select, .map-card .control input {
+    flex: 1; min-width: 0; width: auto; font-size: 0.9rem;
+  }
+  .segmented button { padding: 0.35rem 0.6rem; font-size: 0.82rem; }
+  #basis-line, #metric-definition { font-size: 0.82rem; line-height: 1.3; }
+  .legend {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 0.2rem 0.35rem; padding-right: 0;
+    font-size: 0.68rem; line-height: 1.25;
+  }
+  .legend-item { min-width: 0; padding: 0.04rem 0.28rem; }
+  .legend-tag { font-size: 0.6rem; padding: 0 0.25rem; }
+  .legend .swatch { width: 0.7rem; height: 0.7rem; }
+  .zoom-controls { right: 0.35rem; bottom: 0.35rem; }
+  .zoom-controls button { padding: 0.3rem 0.5rem; }
+}

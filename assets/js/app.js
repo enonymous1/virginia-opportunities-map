@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261211-02";
+  var VERSION = "20261211-03";
   var PERSPECTIVES = {
     workplace: {
       label: "Jobs located here",

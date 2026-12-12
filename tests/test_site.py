@@ -163,3 +163,37 @@ def test_readme_payload_figures_match_measured():
     readme = read("README.md")
     assert f"{total:,} bytes gzip" in readme
     assert f"{explorer:,} bytes gzip" in readme
+
+
+def test_map_fold_structure():
+    """Fold fix structure: hero notes below the map card, zoom
+    overlaying the map, definitions flowing as one paragraph.
+    The measured budget itself is asserted by
+    test_map_above_the_fold below."""
+    index = read("index.html")
+    assert index.index('class="map-card"') < index.index('class="hero-notes"')
+    assert index.index('class="hero-notes"') < index.index('id="detail-card"')
+    assert index.index('id="map-wrap"') < index.index('class="zoom-controls"')
+    assert index.index('class="zoom-controls"') < index.index('id="va-map"')
+    assert 'class="definition-lines"' in index
+    css = read("assets/css/site.css")
+    assert ".zoom-controls {" in css and "position: absolute" in css
+
+
+def test_map_above_the_fold():
+    """Measured guard (tools/check_map_fold.py): map top and
+    visible height budgets at 1440x900 and 390x844. Skips only
+    where the probe cannot run (no Chrome, or non-POSIX pipe)."""
+    import os
+
+    import pytest
+
+    import capture_screenshots
+    import check_map_fold
+
+    if os.name != "posix":
+        pytest.skip("DevTools pipe transport is POSIX-only")
+    browser = capture_screenshots.find_browser()
+    if browser is None:
+        pytest.skip("no Chrome/Chromium available for the fold probe")
+    assert check_map_fold.check(ROOT, browser) == []
