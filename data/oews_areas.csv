@@ -1,0 +1,35 @@
+area_system,area_id,area_name,employment,mean_wage,median_wage,p25_wage,p75_wage,va_part,partition
+lwda,000441,Southwest Region (LWDA I),52680,54930,45530,33330,62610,0,0
+lwda,000442,New River/Mt. Rogers Region (LWDA II),144500,56800,46140,34720,63290,0,0
+lwda,000443,Greater Roanoke Region (LWDA III),160960,60360,47140,35610,68340,0,0
+lwda,000444,Shenandoah Valley Region (LWDA IV),233450,58340,47010,36030,65580,0,0
+lwda,000446,Piedmont Region (LWDA VI),178480,70500,53010,37530,80820,0,0
+lwda,000447,Central Region (LWDA VII),97190,57880,46200,34160,66840,0,0
+lwda,000448,South Central Region (LWDA VIII),53360,55100,45900,34470,61780,0,0
+lwda,000449,Capital Region (LWDA IX),596290,69210,51950,37370,80740,0,0
+lwda,000451,Northern Region (LWDA XI),1048920,88770,65740,44140,111720,0,0
+lwda,000452,Alexandria/Arlington Region (LWDA XII),264950,105090,82860,48170,143200,0,0
+lwda,000453,Bay Consortium Region (LWDA XIII),175230,67340,49590,36680,78730,0,0
+lwda,000455,Crater Region (LWDA V),65050,60850,48560,36520,72500,0,0
+lwda,000456,Hampton Roads (LWDA XIV),756980,64130,49410,36270,78170,0,0
+lwda,000457,West Piedmont Region (LWDA X),66870,52550,43420,32370,60150,0,0
+msa,000001,Southwest Virginia,116480,53370,44440,33120,60610,0,1
+msa,000002,Southside Virginia,103030,54140,45510,33870,61070,0,1
+msa,000003,Northeast Virginia,57660,64250,47010,35000,77580,0,1
+msa,000004,Northwest Virginia,65220,56200,46320,34990,63940,0,1
+msa,013980,"Blacksburg-Christiansburg-Radford, VA Metropolitan Statistical Area",74070,61090,48120,35820,69430,0,1
+msa,016820,"Charlottesville, VA Metropolitan Statistical Area",114780,74000,55180,37860,85600,0,1
+msa,025500,"Harrisonburg, VA Metropolitan Statistical Area",65460,56890,46110,35820,65410,0,1
+msa,028700,"Kingsport-Bristol, TN-VA Metropolitan Statistical Area",119560,56140,45240,34070,63910,0,0
+msa,031340,"Lynchburg, VA Metropolitan Statistical Area",97190,57880,46190,34160,66840,0,1
+msa,040060,"Richmond, VA Metropolitan Statistical Area",660350,68400,51460,37290,80120,0,1
+msa,040220,"Roanoke, VA Metropolitan Statistical Area",153980,60590,47140,35700,68640,0,1
+msa,044420,"Staunton-Stuarts Draft, VA Metropolitan Statistical Area",51640,57310,48040,36230,64560,0,1
+msa,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC Metropolitan Statistical Area",763060,64130,49430,36280,78160,0,0
+msa,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area",3136190,91930,71060,44990,121680,0,0
+msa,049020,"Winchester, VA-WV Metropolitan Statistical Area",67740,60410,47070,36070,70090,0,0
+msa_va_part,S28700,"Kingsport-Bristol, TN-VA Metropolitan Statistical Area VA Part",35460,51560,43200,32710,58170,1,1
+msa_va_part,S47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC Metropolitan Statistical Area VA Part",753260,64280,49470,36300,78300,1,1
+msa_va_part,S47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area VA Part",1482920,89370,65550,44010,116290,1,1
+msa_va_part,S49020,"Winchester, VA-WV Metropolitan Statistical Area VA Part",63450,60960,47200,36220,71410,1,1
+state,000000,Virginia,4109320,74040,55690,37720,89420,0,0

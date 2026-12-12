@@ -1,0 +1,883 @@
+proj_lwda_id,occupation_code,occupation_title,kind,base_emp,proj_emp,replacements,growth_openings,total_openings,annual_openings,avg_annual_salary,suppressed
+000441,00-0000,"Total, All Occupations",major,56241,51505,59553,-4736,54817,5481.7,,0
+000441,11-0000,Management Occupations,major,2600,2431,1940,-169,1771,177.1,,0
+000441,13-0000,Business and Financial Operations Occupations,major,1895,1786,1463,-109,1354,135.4,,0
+000441,15-0000,Computer and Mathematical Occupations,major,851,785,480,-66,414,41.4,,0
+000441,17-0000,Architecture and Engineering Occupations,major,681,674,466,-7,459,45.9,,0
+000441,19-0000,"Life, Physical, and Social Science Occupations",major,431,400,386,-31,355,35.5,,0
+000441,21-0000,Community and Social Service Occupations,major,1459,1365,1133,-94,1039,103.9,,0
+000441,23-0000,Legal Occupations,major,335,350,220,15,235,23.5,,0
+000441,25-0000,Educational Instruction and Library Occupations,major,4848,3999,3831,-849,2982,298.2,,0
+000441,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,441,420,437,-21,416,41.6,,0
+000441,29-0000,Healthcare Practitioners and Technical Occupations,major,3675,3868,2172,193,2365,236.5,,0
+000441,31-0000,Healthcare Support Occupations,major,2628,2965,4020,337,4357,435.7,,0
+000441,33-0000,Protective Service Occupations,major,2712,2337,2364,-375,1989,198.9,,0
+000441,35-0000,Food Preparation and Serving Related Occupations,major,4387,4363,8434,-24,8410,841.0,,0
+000441,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,1486,1364,1917,-122,1795,179.5,,0
+000441,39-0000,Personal Care and Service Occupations,major,709,665,1102,-44,1058,105.8,,0
+000441,41-0000,Sales and Related Occupations,major,5542,4933,7323,-609,6714,671.4,,0
+000441,43-0000,Office and Administrative Support Occupations,major,6960,6047,7341,-913,6428,642.8,,0
+000441,45-0000,"Farming, Fishing, and Forestry Occupations",major,346,333,491,-13,478,47.8,,0
+000441,47-0000,Construction and Extraction Occupations,major,3843,2949,3026,-894,2132,213.2,,0
+000441,49-0000,"Installation, Maintenance, and Repair Occupations",major,2722,2476,2221,-246,1975,197.5,,0
+000441,51-0000,Production Occupations,major,2789,2368,2702,-421,2281,228.1,,0
+000441,53-0000,Transportation and Material Moving Occupations,major,4901,4627,6084,-274,5810,581.0,,0
+000441,11-9013,"Farmers, Ranchers, and Other Agricultural Managers",top_declining,214,177,202,-37,165,16.5,,0
+000441,11-9032,"Education Administrators, Kindergarten through Secondary",top_declining,152,124,91,-28,63,6.3,,0
+000441,11-9199,"Managers, All Other",top_declining,191,150,123,-41,82,8.2,,0
+000441,25-2021,"Elementary School Teachers, Except Special Education",top_declining,724,587,435,-137,298,29.8,,0
+000441,25-2022,"Middle School Teachers, Except Special and Career/Technical",top_declining,441,358,265,-83,182,18.2,,0
+000441,25-2031,"Secondary School Teachers, Except Special and Career/Technic",top_declining,475,387,264,-88,176,17.6,,0
+000441,25-2052,"Special Education Teachers, Kindergarten and Elementary Scho",top_declining,157,126,94,-31,63,6.3,,0
+000441,33-1011,First-Line Supervisors of Correctional Officers,top_declining,241,205,176,-36,140,14.0,,0
+000441,43-4051,Customer Service Representatives,top_declining,1207,937,1440,-270,1170,117.0,,0
+000441,43-5052,Postal Service Mail Carriers,top_declining,167,131,111,-36,75,7.5,,0
+000441,43-5071,"Shipping, Receiving, and Inventory Clerks",top_declining,186,152,171,-34,137,13.7,,0
+000441,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,633,501,628,-132,496,49.6,,0
+000441,47-1011,First-Line Supervisors of Construction Trades and Extraction,top_declining,552,428,386,-124,262,26.2,,0
+000441,47-2073,Operating Engineers and Other Construction Equipment Operato,top_declining,461,321,327,-140,187,18.7,,0
+000441,47-2111,Electricians,top_declining,232,164,173,-68,105,10.5,,0
+000441,49-3042,"Mobile Heavy Equipment Mechanics, Except Engines",top_declining,249,201,185,-48,137,13.7,,0
+000441,51-7041,"Sawing Machine Setters, Operators, and Tenders, Wood",top_declining,131,106,131,-25,106,10.6,,0
+000441,51-8031,Water and Wastewater Treatment Plant and System Operators,top_declining,165,132,139,-33,106,10.6,,0
+000441,51-9061,"Inspectors, Testers, Sorters, Samplers, and Weighers",top_declining,137,101,136,-36,100,10.0,,0
+000441,53-7081,Refuse and Recyclable Material Collectors,top_declining,174,146,195,-28,167,16.7,,0
+000441,11-3031,Financial Managers,top_growth,118,125,81,7,88,8.8,144640,0
+000441,11-9111,Medical and Health Services Managers,top_growth,144,179,112,35,147,14.7,117220,0
+000441,13-1161,Market Research Analysts and Marketing Specialists,top_growth,103,109,95,6,101,10.1,68130,0
+000441,23-1011,Lawyers,top_growth,138,144,54,6,60,6.0,134980,0
+000441,23-2011,Paralegals and Legal Assistants,top_growth,131,146,140,15,155,15.5,42930,0
+000441,29-1051,Pharmacists,top_growth,178,184,67,6,73,7.3,132840,0
+000441,29-1123,Physical Therapists,top_growth,152,181,64,29,93,9.3,99090,0
+000441,29-1171,Nurse Practitioners,top_growth,131,204,74,73,147,14.7,119050,0
+000441,29-2052,Pharmacy Technicians,top_growth,309,359,299,50,349,34.9,38170,0
+000441,31-9092,Medical Assistants,top_growth,171,219,248,48,296,29.6,36870,0
+000441,33-9032,Security Guards,top_growth,238,254,325,16,341,34.1,36150,0
+000441,35-2014,"Cooks, Restaurant",top_growth,341,409,562,68,630,63.0,34860,0
+000441,41-3031,"Securities, Commodities, and Financial Services Sales Agents",top_growth,113,162,100,49,149,14.9,,0
+000441,43-3021,Billing and Posting Clerks,top_growth,119,139,132,20,152,15.2,42650,0
+000441,43-3071,Tellers,top_growth,220,253,240,33,273,27.3,34490,0
+000441,43-4171,Receptionists and Information Clerks,top_growth,455,487,625,32,657,65.7,33390,0
+000441,49-3023,Automotive Service Technicians and Mechanics,top_growth,403,426,349,23,372,37.2,44250,0
+000441,49-9041,Industrial Machinery Mechanics,top_growth,265,276,208,11,219,21.9,63960,0
+000441,53-3032,Heavy and Tractor-Trailer Truck Drivers,top_growth,1070,1116,1135,46,1181,118.1,50240,0
+000441,53-3033,Light Truck Drivers,top_growth,319,346,346,27,373,37.3,33340,0
+000442,00-0000,"Total, All Occupations",major,149317,148763,167635,-554,167081,16708.1,,0
+000442,11-0000,Management Occupations,major,8384,8665,6921,281,7202,720.2,,0
+000442,13-0000,Business and Financial Operations Occupations,major,5920,5963,4727,43,4770,477.0,,0
+000442,15-0000,Computer and Mathematical Occupations,major,2961,3043,1765,82,1847,184.7,,0
+000442,17-0000,Architecture and Engineering Occupations,major,2294,2603,1657,309,1966,196.6,,0
+000442,19-0000,"Life, Physical, and Social Science Occupations",major,1268,1266,1189,-2,1187,118.7,,0
+000442,21-0000,Community and Social Service Occupations,major,2670,2741,2220,71,2291,229.1,,0
+000442,23-0000,Legal Occupations,major,564,597,376,33,409,40.9,,0
+000442,25-0000,Educational Instruction and Library Occupations,major,12194,11574,10328,-620,9708,970.8,,0
+000442,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,1930,1860,1919,-70,1849,184.9,,0
+000442,29-0000,Healthcare Practitioners and Technical Occupations,major,8099,8548,4838,449,5287,528.7,,0
+000442,31-0000,Healthcare Support Occupations,major,5340,6306,8391,966,9357,935.7,,0
+000442,33-0000,Protective Service Occupations,major,3508,3305,3917,-203,3714,371.4,,0
+000442,35-0000,Food Preparation and Serving Related Occupations,major,12584,12972,24354,388,24742,2474.2,,0
+000442,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,4942,4391,6201,-551,5650,565.0,,0
+000442,39-0000,Personal Care and Service Occupations,major,2921,3244,5232,323,5555,555.5,,0
+000442,41-0000,Sales and Related Occupations,major,13876,13225,18823,-651,18172,1817.2,,0
+000442,43-0000,Office and Administrative Support Occupations,major,15545,14059,16804,-1486,15318,1531.8,,0
+000442,45-0000,"Farming, Fishing, and Forestry Occupations",major,2011,2139,3031,128,3159,315.9,,0
+000442,47-0000,Construction and Extraction Occupations,major,5063,4930,4259,-133,4126,412.6,,0
+000442,49-0000,"Installation, Maintenance, and Repair Occupations",major,7594,7667,6550,73,6623,662.3,,0
+000442,51-0000,Production Occupations,major,15887,15951,16582,64,16646,1664.6,,0
+000442,53-0000,Transportation and Material Moving Occupations,major,13762,13714,17551,-48,17503,1750.3,,0
+000442,33-9032,Security Guards,top_declining,567,468,684,-99,585,58.5,,0
+000442,33-9092,"Lifeguards, Ski Patrol, and Other Recreational Protective Se",top_declining,205,178,561,-27,534,53.4,,0
+000442,37-1012,"First-Line Supervisors of Landscaping, Lawn Service, and Gro",top_declining,332,271,306,-61,245,24.5,,0
+000442,37-3011,Landscaping and Groundskeeping Workers,top_declining,1136,971,1342,-165,1177,117.7,,0
+000442,39-3091,Amusement and Recreation Attendants,top_declining,192,125,442,-67,375,37.5,,0
+000442,39-9031,Exercise Trainers and Group Fitness Instructors,top_declining,280,218,456,-62,394,39.4,,0
+000442,43-3031,"Bookkeeping, Accounting, and Auditing Clerks",top_declining,1568,1388,1711,-180,1531,153.1,,0
+000442,43-4051,Customer Service Representatives,top_declining,1683,1501,2138,-182,1956,195.6,,0
+000442,43-4111,"Interviewers, Except Eligibility and Loan",top_declining,121,101,133,-20,113,11.3,,0
+000442,43-5052,Postal Service Mail Carriers,top_declining,321,286,226,-35,191,19.1,,0
+000442,43-5071,"Shipping, Receiving, and Inventory Clerks",top_declining,725,648,692,-77,615,61.5,,0
+000442,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,197,151,177,-46,131,13.1,,0
+000442,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,1895,1563,1917,-332,1585,158.5,,0
+000442,43-9061,"Office Clerks, General",top_declining,2948,2578,3294,-370,2924,292.4,,0
+000442,49-3021,Automotive Body and Related Repairers,top_declining,157,140,127,-17,110,11.0,,0
+000442,51-2021,"Coil Winders, Tapers, and Finishers",top_declining,119,103,117,-16,101,10.1,,0
+000442,51-4021,"Extruding and Drawing Machine Setters, Operators, and Tender",top_declining,209,181,199,-28,171,17.1,,0
+000442,51-4072,"Molding, Coremaking, and Casting Machine Setters, Operators,",top_declining,321,277,264,-44,220,22.0,,0
+000442,51-6031,Sewing Machine Operators,top_declining,136,106,136,-30,106,10.6,,0
+000442,51-8031,Water and Wastewater Treatment Plant and System Operators,top_declining,229,204,202,-25,177,17.7,,0
+000442,11-9111,Medical and Health Services Managers,top_growth,312,386,241,74,315,31.5,108730,0
+000442,13-1081,Logisticians,top_growth,159,191,138,32,170,17.0,83810,0
+000442,13-2072,Loan Officers,top_growth,129,154,96,25,121,12.1,85380,0
+000442,17-2112,Industrial Engineers,top_growth,599,710,358,111,469,46.9,90980,0
+000442,17-2141,Mechanical Engineers,top_growth,232,274,137,42,179,17.9,88750,0
+000442,29-1021,"Dentists, General",top_growth,123,152,38,29,67,6.7,165050,0
+000442,29-1071,Physician Assistants,top_growth,116,164,69,48,117,11.7,129940,0
+000442,29-1131,Veterinarians,top_growth,152,194,57,42,99,9.9,119770,0
+000442,29-1171,Nurse Practitioners,top_growth,265,400,147,135,282,28.2,116620,0
+000442,29-2056,Veterinary Technologists and Technicians,top_growth,158,189,157,31,188,18.8,50940,0
+000442,31-2021,Physical Therapist Assistants,top_growth,173,211,261,38,299,29.9,71770,0
+000442,31-9091,Dental Assistants,top_growth,231,296,360,65,425,42.5,43310,0
+000442,31-9092,Medical Assistants,top_growth,424,502,589,78,667,66.7,38380,0
+000442,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,top_growth,183,237,405,54,459,45.9,35090,0
+000442,35-2014,"Cooks, Restaurant",top_growth,1372,1681,2286,309,2595,259.5,34040,0
+000442,41-3031,"Securities, Commodities, and Financial Services Sales Agents",top_growth,249,320,208,71,279,27.9,64650,0
+000442,43-4131,Loan Interviewers and Clerks,top_growth,108,125,95,17,112,11.2,42940,0
+000442,43-6013,Medical Secretaries and Administrative Assistants,top_growth,223,256,248,33,281,28.1,39620,0
+000442,45-2091,Agricultural Equipment Operators,top_growth,169,200,272,31,303,30.3,,0
+000442,49-9041,Industrial Machinery Mechanics,top_growth,1398,1656,1175,258,1433,143.3,57650,0
+000443,00-0000,"Total, All Occupations",major,177837,179115,194407,1278,195685,19568.5,,0
+000443,11-0000,Management Occupations,major,9077,9702,7222,625,7847,784.7,,0
+000443,13-0000,Business and Financial Operations Occupations,major,10042,10283,7979,241,8220,822.0,,0
+000443,15-0000,Computer and Mathematical Occupations,major,3289,3686,2022,397,2419,241.9,,0
+000443,17-0000,Architecture and Engineering Occupations,major,2521,2710,1713,189,1902,190.2,,0
+000443,19-0000,"Life, Physical, and Social Science Occupations",major,1145,1180,975,35,1010,101.0,,0
+000443,21-0000,Community and Social Service Occupations,major,2948,3156,2530,208,2738,273.8,,0
+000443,23-0000,Legal Occupations,major,1083,1121,768,38,806,80.6,,0
+000443,25-0000,Educational Instruction and Library Occupations,major,8736,8450,7517,-286,7231,723.1,,0
+000443,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,2050,2058,2150,8,2158,215.8,,0
+000443,29-0000,Healthcare Practitioners and Technical Occupations,major,15480,15616,8783,136,8919,891.9,,0
+000443,31-0000,Healthcare Support Occupations,major,7158,8410,11107,1252,12359,1235.9,,0
+000443,33-0000,Protective Service Occupations,major,4349,4366,5186,17,5203,520.3,,0
+000443,35-0000,Food Preparation and Serving Related Occupations,major,12216,13084,23979,868,24847,2484.7,,0
+000443,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,5457,5406,7255,-51,7204,720.4,,0
+000443,39-0000,Personal Care and Service Occupations,major,4307,4424,7506,117,7623,762.3,,0
+000443,41-0000,Sales and Related Occupations,major,17206,16303,21664,-903,20761,2076.1,,0
+000443,43-0000,Office and Administrative Support Occupations,major,22994,21123,25083,-1871,23212,2321.2,,0
+000443,45-0000,"Farming, Fishing, and Forestry Occupations",major,832,1003,1340,171,1511,151.1,,0
+000443,47-0000,Construction and Extraction Occupations,major,8878,8728,7469,-150,7319,731.9,,0
+000443,49-0000,"Installation, Maintenance, and Repair Occupations",major,8230,8312,7143,82,7225,722.5,,0
+000443,51-0000,Production Occupations,major,13311,12805,13868,-506,13362,1336.2,,0
+000443,53-0000,Transportation and Material Moving Occupations,major,16528,17189,21148,661,21809,2180.9,,0
+000443,13-2052,Personal Financial Advisors,top_declining,215,169,118,-46,72,7.2,,0
+000443,41-2011,Cashiers,top_declining,4060,3668,7461,-392,7069,706.9,,0
+000443,41-3031,"Securities, Commodities, and Financial Services Sales Agents",top_declining,390,347,269,-43,226,22.6,,0
+000443,43-3011,Bill and Account Collectors,top_declining,337,279,327,-58,269,26.9,,0
+000443,43-3051,Payroll and Timekeeping Clerks,top_declining,139,119,129,-20,109,10.9,,0
+000443,43-3071,Tellers,top_declining,646,549,607,-97,510,51.0,,0
+000443,43-4051,Customer Service Representatives,top_declining,4690,4214,5979,-476,5503,550.3,,0
+000443,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,292,228,264,-64,200,20.0,,0
+000443,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,2208,1885,2268,-323,1945,194.5,,0
+000443,43-9021,Data Entry Keyers,top_declining,157,114,157,-43,114,11.4,,0
+000443,47-2051,Cement Masons and Concrete Finishers,top_declining,371,337,264,-34,230,23.0,,0
+000443,47-3013,Helpers--Electricians,top_declining,171,154,178,-17,161,16.1,,0
+000443,51-5112,Printing Press Operators,top_declining,135,119,134,-16,118,11.8,,0
+000443,51-6031,Sewing Machine Operators,top_declining,179,156,188,-23,165,16.5,,0
+000443,51-7042,"Woodworking Machine Setters, Operators, and Tenders, Except",top_declining,205,184,180,-21,159,15.9,,0
+000443,51-8031,Water and Wastewater Treatment Plant and System Operators,top_declining,145,130,128,-15,113,11.3,,0
+000443,51-9023,"Mixing and Blending Machine Setters, Operators, and Tenders",top_declining,184,158,174,-26,148,14.8,,0
+000443,51-9032,"Cutting and Slicing Machine Setters, Operators, and Tenders",top_declining,134,108,130,-26,104,10.4,,0
+000443,51-9196,"Paper Goods Machine Setters, Operators, and Tenders",top_declining,485,363,478,-122,356,35.6,,0
+000443,51-9198,Helpers--Production Workers,top_declining,330,263,462,-67,395,39.5,,0
+000443,11-3021,Computer and Information Systems Managers,top_growth,258,290,174,32,206,20.6,169560,0
+000443,11-3031,Financial Managers,top_growth,521,604,375,83,458,45.8,160850,0
+000443,11-9111,Medical and Health Services Managers,top_growth,554,692,431,138,569,56.9,128010,0
+000443,13-1081,Logisticians,top_growth,139,164,120,25,145,14.5,84260,0
+000443,17-2071,Electrical Engineers,top_growth,276,311,155,35,190,19.0,106230,0
+000443,17-2112,Industrial Engineers,top_growth,417,477,245,60,305,30.5,102410,0
+000443,17-2141,Mechanical Engineers,top_growth,327,384,193,57,250,25.0,96840,0
+000443,29-1021,"Dentists, General",top_growth,175,198,52,23,75,7.5,162270,0
+000443,29-1071,Physician Assistants,top_growth,232,299,130,67,197,19.7,126080,0
+000443,29-1131,Veterinarians,top_growth,163,185,57,22,79,7.9,121730,0
+000443,29-1171,Nurse Practitioners,top_growth,375,550,205,175,380,38.0,118840,0
+000443,29-2056,Veterinary Technologists and Technicians,top_growth,118,135,115,17,132,13.2,48550,0
+000443,31-2021,Physical Therapist Assistants,top_growth,180,215,268,35,303,30.3,66790,0
+000443,31-9011,Massage Therapists,top_growth,111,125,157,14,171,17.1,58360,0
+000443,31-9091,Dental Assistants,top_growth,304,370,461,66,527,52.7,43590,0
+000443,31-9092,Medical Assistants,top_growth,659,746,894,87,981,98.1,38600,0
+000443,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,top_growth,235,269,485,34,519,51.9,33390,0
+000443,35-2014,"Cooks, Restaurant",top_growth,1381,1757,2349,376,2725,272.5,33520,0
+000443,49-3042,"Mobile Heavy Equipment Mechanics, Except Engines",top_growth,340,387,298,47,345,34.5,62420,0
+000443,49-9041,Industrial Machinery Mechanics,top_growth,845,950,691,105,796,79.6,60850,0
+000444,00-0000,"Total, All Occupations",major,253222,257729,287505,4507,292012,29201.2,,0
+000444,11-0000,Management Occupations,major,17332,17257,14588,-75,14513,1451.3,,0
+000444,13-0000,Business and Financial Operations Occupations,major,12399,13003,10049,604,10653,1065.3,,0
+000444,15-0000,Computer and Mathematical Occupations,major,4301,4728,2635,427,3062,306.2,,0
+000444,17-0000,Architecture and Engineering Occupations,major,2451,2646,1713,195,1908,190.8,,0
+000444,19-0000,"Life, Physical, and Social Science Occupations",major,1615,1733,1558,118,1676,167.6,,0
+000444,21-0000,Community and Social Service Occupations,major,3604,3848,3042,244,3286,328.6,,0
+000444,23-0000,Legal Occupations,major,985,989,689,4,693,69.3,,0
+000444,25-0000,Educational Instruction and Library Occupations,major,17055,17210,14389,155,14544,1454.4,,0
+000444,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,3126,3167,3141,41,3182,318.2,,0
+000444,29-0000,Healthcare Practitioners and Technical Occupations,major,13123,13810,7566,687,8253,825.3,,0
+000444,31-0000,Healthcare Support Occupations,major,9242,10895,14435,1653,16088,1608.8,,0
+000444,33-0000,Protective Service Occupations,major,3953,4054,4670,101,4771,477.1,,0
+000444,35-0000,Food Preparation and Serving Related Occupations,major,19578,19862,37445,284,37729,3772.9,,0
+000444,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,9385,9673,12705,288,12993,1299.3,,0
+000444,39-0000,Personal Care and Service Occupations,major,5181,5635,9241,454,9695,969.5,,0
+000444,41-0000,Sales and Related Occupations,major,22516,21798,29796,-718,29078,2907.8,,0
+000444,43-0000,Office and Administrative Support Occupations,major,26060,24429,28713,-1631,27082,2708.2,,0
+000444,45-0000,"Farming, Fishing, and Forestry Occupations",major,6491,5807,8994,-684,8310,831.0,,0
+000444,47-0000,Construction and Extraction Occupations,major,11891,12205,10210,314,10524,1052.4,,0
+000444,49-0000,"Installation, Maintenance, and Repair Occupations",major,11551,12111,10120,560,10680,1068.0,,0
+000444,51-0000,Production Occupations,major,22311,21939,24112,-372,23740,2374.0,,0
+000444,53-0000,Transportation and Material Moving Occupations,major,29072,30930,37694,1858,39552,3955.2,,0
+000444,11-1011,Chief Executives,top_declining,448,403,280,-45,235,23.5,,0
+000444,27-1026,Merchandise Displayers and Window Trimmers,top_declining,363,319,396,-44,352,35.2,,0
+000444,35-2011,"Cooks, Fast Food",top_declining,858,742,1198,-116,1082,108.2,,0
+000444,35-2013,"Cooks, Private Household",top_declining,127,114,180,-13,167,16.7,,0
+000444,43-3011,Bill and Account Collectors,top_declining,178,147,172,-31,141,14.1,,0
+000444,43-3051,Payroll and Timekeeping Clerks,top_declining,195,166,180,-29,151,15.1,,0
+000444,43-3071,Tellers,top_declining,552,434,501,-118,383,38.3,,0
+000444,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,387,301,349,-86,263,26.3,,0
+000444,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,2492,2166,2582,-326,2256,225.6,,0
+000444,43-9021,Data Entry Keyers,top_declining,215,179,228,-36,192,19.2,,0
+000444,43-9199,"Office and Administrative Support Workers, All Other",top_declining,224,200,221,-24,197,19.7,,0
+000444,45-2092,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",top_declining,4972,4365,6872,-607,6265,626.5,,0
+000444,45-2093,"Farmworkers, Farm, Ranch, and Aquacultural Animals",top_declining,241,212,333,-29,304,30.4,,0
+000444,51-4072,"Molding, Coremaking, and Casting Machine Setters, Operators,",top_declining,401,360,336,-41,295,29.5,,0
+000444,51-5112,Printing Press Operators,top_declining,688,575,668,-113,555,55.5,,0
+000444,51-5113,Print Binding and Finishing Workers,top_declining,323,247,261,-76,185,18.5,,0
+000444,51-6031,Sewing Machine Operators,top_declining,410,360,432,-50,382,38.2,,0
+000444,51-9032,"Cutting and Slicing Machine Setters, Operators, and Tenders",top_declining,365,316,365,-49,316,31.6,,0
+000444,51-9191,Adhesive Bonding Machine Operators and Tenders,top_declining,167,136,131,-31,100,10.0,,0
+000444,51-9196,"Paper Goods Machine Setters, Operators, and Tenders",top_declining,349,273,350,-76,274,27.4,,0
+000444,11-3021,Computer and Information Systems Managers,top_growth,286,328,196,42,238,23.8,167540,0
+000444,11-3071,"Transportation, Storage, and Distribution Managers",top_growth,303,358,258,55,313,31.3,108050,0
+000444,11-9111,Medical and Health Services Managers,top_growth,514,652,403,138,541,54.1,130850,0
+000444,13-1081,Logisticians,top_growth,286,330,243,44,287,28.7,79870,0
+000444,17-2112,Industrial Engineers,top_growth,413,478,243,65,308,30.8,97780,0
+000444,25-1071,"Health Specialties Teachers, Postsecondary",top_growth,300,347,251,47,298,29.8,106730,0
+000444,25-1072,"Nursing Instructors and Teachers, Postsecondary",top_growth,305,353,256,48,304,30.4,78940,0
+000444,29-1071,Physician Assistants,top_growth,247,335,143,88,231,23.1,124350,0
+000444,29-1131,Veterinarians,top_growth,260,316,94,56,150,15.0,127580,0
+000444,29-1171,Nurse Practitioners,top_growth,407,588,220,181,401,40.1,121700,0
+000444,29-2056,Veterinary Technologists and Technicians,top_growth,200,245,202,45,247,24.7,50570,0
+000444,29-2057,Ophthalmic Medical Technicians,top_growth,141,172,166,31,197,19.7,42300,0
+000444,31-2021,Physical Therapist Assistants,top_growth,144,171,214,27,241,24.1,69340,0
+000444,31-9011,Massage Therapists,top_growth,138,157,197,19,216,21.6,66540,0
+000444,31-9092,Medical Assistants,top_growth,898,1069,1251,171,1422,142.2,40930,0
+000444,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,top_growth,267,326,572,59,631,63.1,35310,0
+000444,33-9091,Crossing Guards and Flaggers,top_growth,172,200,414,28,442,44.2,35530,0
+000444,35-2014,"Cooks, Restaurant",top_growth,2012,2406,3308,394,3702,370.2,35580,0
+000444,39-9031,Exercise Trainers and Group Fitness Instructors,top_growth,430,517,867,87,954,95.4,39920,0
+000444,49-9041,Industrial Machinery Mechanics,top_growth,1635,1967,1386,332,1718,171.8,64140,0
+000446,00-0000,"Total, All Occupations",major,198447,205693,221045,7246,228291,22829.1,,0
+000446,11-0000,Management Occupations,major,16253,17030,14049,777,14826,1482.6,,0
+000446,13-0000,Business and Financial Operations Occupations,major,12739,13472,10389,733,11122,1112.2,,0
+000446,15-0000,Computer and Mathematical Occupations,major,6708,7383,4066,675,4741,474.1,,0
+000446,17-0000,Architecture and Engineering Occupations,major,2531,2619,1711,88,1799,179.9,,0
+000446,19-0000,"Life, Physical, and Social Science Occupations",major,2907,3086,2373,179,2552,255.2,,0
+000446,21-0000,Community and Social Service Occupations,major,2788,3066,2412,278,2690,269.0,,0
+000446,23-0000,Legal Occupations,major,1148,1240,802,92,894,89.4,,0
+000446,25-0000,Educational Instruction and Library Occupations,major,15603,16267,13456,664,14120,1412.0,,0
+000446,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,3678,3791,3649,113,3762,376.2,,0
+000446,29-0000,Healthcare Practitioners and Technical Occupations,major,11950,12769,6682,819,7501,750.1,,0
+000446,31-0000,Healthcare Support Occupations,major,7480,8840,11796,1360,13156,1315.6,,0
+000446,33-0000,Protective Service Occupations,major,3910,4012,4655,102,4757,475.7,,0
+000446,35-0000,Food Preparation and Serving Related Occupations,major,15385,15707,29085,322,29407,2940.7,,0
+000446,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,7366,7102,9555,-264,9291,929.1,,0
+000446,39-0000,Personal Care and Service Occupations,major,5963,6739,10983,776,11759,1175.9,,0
+000446,41-0000,Sales and Related Occupations,major,16780,16956,22223,176,22399,2239.9,,0
+000446,43-0000,Office and Administrative Support Occupations,major,21029,19946,23523,-1083,22440,2244.0,,0
+000446,45-0000,"Farming, Fishing, and Forestry Occupations",major,6111,6349,9104,238,9342,934.2,,0
+000446,47-0000,Construction and Extraction Occupations,major,10613,10954,9133,341,9474,947.4,,0
+000446,49-0000,"Installation, Maintenance, and Repair Occupations",major,7438,7545,6507,107,6614,661.4,,0
+000446,51-0000,Production Occupations,major,6504,6485,6884,-19,6865,686.5,,0
+000446,53-0000,Transportation and Material Moving Occupations,major,13563,14335,18008,772,18780,1878.0,,0
+000446,17-1011,"Architects, Except Landscape and Naval",top_declining,265,246,154,-19,135,13.5,,0
+000446,17-1012,Landscape Architects,top_declining,121,104,86,-17,69,6.9,,0
+000446,25-4031,Library Technicians,top_declining,125,117,201,-8,193,19.3,,0
+000446,27-3041,Editors,top_declining,307,273,292,-34,258,25.8,,0
+000446,33-9032,Security Guards,top_declining,706,657,901,-49,852,85.2,,0
+000446,35-2011,"Cooks, Fast Food",top_declining,694,608,975,-86,889,88.9,,0
+000446,35-2015,"Cooks, Short Order",top_declining,164,154,238,-10,228,22.8,,0
+000446,37-1012,"First-Line Supervisors of Landscaping, Lawn Service, and Gro",top_declining,490,461,482,-29,453,45.3,,0
+000446,43-3051,Payroll and Timekeeping Clerks,top_declining,150,127,139,-23,116,11.6,,0
+000446,43-4051,Customer Service Representatives,top_declining,2501,2349,3257,-152,3105,310.5,,0
+000446,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,430,343,392,-87,305,30.5,,0
+000446,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,1989,1747,2071,-242,1829,182.9,,0
+000446,43-9021,Data Entry Keyers,top_declining,162,122,164,-40,124,12.4,,0
+000446,43-9061,"Office Clerks, General",top_declining,4516,4177,5182,-339,4843,484.3,,0
+000446,43-9199,"Office and Administrative Support Workers, All Other",top_declining,202,189,204,-13,191,19.1,,0
+000446,49-2022,"Telecommunications Equipment Installers and Repairers, Excep",top_declining,205,193,200,-12,188,18.8,,0
+000446,49-2095,"Electrical and Electronics Repairers, Powerhouse, Substation",top_declining,132,118,105,-14,91,9.1,,0
+000446,49-3021,Automotive Body and Related Repairers,top_declining,159,145,130,-14,116,11.6,,0
+000446,51-5112,Printing Press Operators,top_declining,170,152,170,-18,152,15.2,,0
+000446,51-9198,Helpers--Production Workers,top_declining,196,181,294,-15,279,27.9,,0
+000446,11-3031,Financial Managers,top_growth,578,672,416,94,510,51.0,173110,0
+000446,11-9111,Medical and Health Services Managers,top_growth,476,600,373,124,497,49.7,142880,0
+000446,13-1081,Logisticians,top_growth,206,255,182,49,231,23.1,93870,0
+000446,17-2112,Industrial Engineers,top_growth,212,261,130,49,179,17.9,115790,0
+000446,25-1072,"Nursing Instructors and Teachers, Postsecondary",top_growth,106,124,90,18,108,10.8,,0
+000446,29-1021,"Dentists, General",top_growth,258,298,77,40,117,11.7,193450,0
+000446,29-1071,Physician Assistants,top_growth,173,243,103,70,173,17.3,139100,0
+000446,29-1131,Veterinarians,top_growth,229,269,81,40,121,12.1,138070,0
+000446,29-1171,Nurse Practitioners,top_growth,427,674,244,247,491,49.1,126110,0
+000446,29-2056,Veterinary Technologists and Technicians,top_growth,191,223,187,32,219,21.9,55850,0
+000446,31-2021,Physical Therapist Assistants,top_growth,115,144,175,29,204,20.4,71740,0
+000446,31-9011,Massage Therapists,top_growth,116,136,168,20,188,18.8,79040,0
+000446,31-9091,Dental Assistants,top_growth,365,429,544,64,608,60.8,47710,0
+000446,31-9092,Medical Assistants,top_growth,675,814,947,139,1086,108.6,42170,0
+000446,35-2014,"Cooks, Restaurant",top_growth,1669,1999,2746,330,3076,307.6,38330,0
+000446,39-2021,Animal Caretakers,top_growth,751,881,1467,130,1597,159.7,34300,0
+000446,39-9031,Exercise Trainers and Group Fitness Instructors,top_growth,598,713,1202,115,1317,131.7,55030,0
+000446,39-9099,"Personal Care and Service Workers, All Other",top_growth,174,205,338,31,369,36.9,,0
+000446,41-3031,"Securities, Commodities, and Financial Services Sales Agents",top_growth,358,415,282,57,339,33.9,77400,0
+000446,45-2091,Agricultural Equipment Operators,top_growth,453,527,721,74,795,79.5,,0
+000447,00-0000,"Total, All Occupations",major,100762,102350,112691,1588,114279,11427.9,,0
+000447,11-0000,Management Occupations,major,5208,5478,4123,270,4393,439.3,,0
+000447,13-0000,Business and Financial Operations Occupations,major,4976,5135,3987,159,4146,414.6,,0
+000447,15-0000,Computer and Mathematical Occupations,major,2276,2471,1373,195,1568,156.8,,0
+000447,17-0000,Architecture and Engineering Occupations,major,1991,2235,1362,244,1606,160.6,,0
+000447,19-0000,"Life, Physical, and Social Science Occupations",major,741,801,682,60,742,74.2,,0
+000447,21-0000,Community and Social Service Occupations,major,2045,2313,1777,268,2045,204.5,,0
+000447,23-0000,Legal Occupations,major,462,461,298,-1,297,29.7,,0
+000447,25-0000,Educational Instruction and Library Occupations,major,5181,5118,4449,-63,4386,438.6,,0
+000447,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,1160,1144,1130,-16,1114,111.4,,0
+000447,29-0000,Healthcare Practitioners and Technical Occupations,major,6392,6781,3592,389,3981,398.1,,0
+000447,31-0000,Healthcare Support Occupations,major,4301,5538,7039,1237,8276,827.6,,0
+000447,33-0000,Protective Service Occupations,major,1967,1957,2241,-10,2231,223.1,,0
+000447,35-0000,Food Preparation and Serving Related Occupations,major,8511,8463,16307,-48,16259,1625.9,,0
+000447,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,3449,3273,4458,-176,4282,428.2,,0
+000447,39-0000,Personal Care and Service Occupations,major,2431,2548,4189,117,4306,430.6,,0
+000447,41-0000,Sales and Related Occupations,major,11236,11031,14633,-205,14428,1442.8,,0
+000447,43-0000,Office and Administrative Support Occupations,major,11455,10663,12555,-792,11763,1176.3,,0
+000447,45-0000,"Farming, Fishing, and Forestry Occupations",major,614,684,942,70,1012,101.2,,0
+000447,47-0000,Construction and Extraction Occupations,major,5269,5274,4487,5,4492,449.2,,0
+000447,49-0000,"Installation, Maintenance, and Repair Occupations",major,4744,4738,4073,-6,4067,406.7,,0
+000447,51-0000,Production Occupations,major,8671,8377,9015,-294,8721,872.1,,0
+000447,53-0000,Transportation and Material Moving Occupations,major,7682,7867,9979,185,10164,1016.4,,0
+000447,11-1011,Chief Executives,top_declining,155,145,98,-10,88,8.8,,0
+000447,35-2011,"Cooks, Fast Food",top_declining,304,255,419,-49,370,37.0,,0
+000447,35-2021,Food Preparation Workers,top_declining,390,363,669,-27,642,64.2,,0
+000447,35-3031,Waiters and Waitresses,top_declining,1220,1130,2431,-90,2341,234.1,,0
+000447,37-1012,"First-Line Supervisors of Landscaping, Lawn Service, and Gro",top_declining,238,221,233,-17,216,21.6,,0
+000447,43-3031,"Bookkeeping, Accounting, and Auditing Clerks",top_declining,1081,983,1195,-98,1097,109.7,,0
+000447,43-4051,Customer Service Representatives,top_declining,1736,1603,2242,-133,2109,210.9,,0
+000447,43-4111,"Interviewers, Except Eligibility and Loan",top_declining,175,156,199,-19,180,18.0,,0
+000447,43-5052,Postal Service Mail Carriers,top_declining,216,200,155,-16,139,13.9,,0
+000447,43-5071,"Shipping, Receiving, and Inventory Clerks",top_declining,528,471,503,-57,446,44.6,,0
+000447,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,1288,1119,1334,-169,1165,116.5,,0
+000447,43-9061,"Office Clerks, General",top_declining,1374,1243,1560,-131,1429,142.9,,0
+000447,43-9199,"Office and Administrative Support Workers, All Other",top_declining,162,146,161,-16,145,14.5,,0
+000447,51-4031,"Cutting, Punching, and Press Machine Setters, Operators, and",top_declining,136,126,127,-10,117,11.7,,0
+000447,51-4072,"Molding, Coremaking, and Casting Machine Setters, Operators,",top_declining,189,161,154,-28,126,12.6,,0
+000447,51-5112,Printing Press Operators,top_declining,198,173,196,-25,171,17.1,,0
+000447,51-8031,Water and Wastewater Treatment Plant and System Operators,top_declining,138,129,125,-9,116,11.6,,0
+000447,51-9011,Chemical Equipment Operators and Tenders,top_declining,136,127,121,-9,112,11.2,,0
+000447,51-9196,"Paper Goods Machine Setters, Operators, and Tenders",top_declining,345,272,348,-73,275,27.5,,0
+000447,51-9198,Helpers--Production Workers,top_declining,225,192,324,-33,291,29.1,,0
+000447,11-9013,"Farmers, Ranchers, and Other Agricultural Managers",top_growth,426,520,488,94,582,58.2,,0
+000447,11-9111,Medical and Health Services Managers,top_growth,293,378,232,85,317,31.7,130780,0
+000447,13-2052,Personal Financial Advisors,top_growth,134,164,91,30,121,12.1,143100,0
+000447,13-2072,Loan Officers,top_growth,142,160,101,18,119,11.9,74330,0
+000447,17-2051,Civil Engineers,top_growth,164,193,104,29,133,13.3,93460,0
+000447,17-2061,Computer Hardware Engineers,top_growth,129,154,76,25,101,10.1,119450,0
+000447,17-2112,Industrial Engineers,top_growth,451,525,267,74,341,34.1,113170,0
+000447,17-2161,Nuclear Engineers,top_growth,106,119,64,13,77,7.7,120920,0
+000447,21-1093,Social and Human Service Assistants,top_growth,251,286,271,35,306,30.6,39250,0
+000447,29-1021,"Dentists, General",top_growth,115,137,35,22,57,5.7,176480,0
+000447,29-1071,Physician Assistants,top_growth,145,183,81,38,119,11.9,117510,0
+000447,29-1122,Occupational Therapists,top_growth,107,121,61,14,75,7.5,96900,0
+000447,29-1123,Physical Therapists,top_growth,175,201,72,26,98,9.8,100400,0
+000447,29-1171,Nurse Practitioners,top_growth,210,309,115,99,214,21.4,111160,0
+000447,31-9091,Dental Assistants,top_growth,180,236,285,56,341,34.1,44120,0
+000447,31-9092,Medical Assistants,top_growth,536,611,730,75,805,80.5,38880,0
+000447,35-2014,"Cooks, Restaurant",top_growth,797,926,1290,129,1419,141.9,34030,0
+000447,41-3031,"Securities, Commodities, and Financial Services Sales Agents",top_growth,218,271,179,53,232,23.2,66690,0
+000447,45-2092,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",top_growth,346,415,560,69,629,62.9,,0
+000447,49-9041,Industrial Machinery Mechanics,top_growth,690,785,567,95,662,66.2,63870,0
+000448,00-0000,"Total, All Occupations",major,61448,59115,68171,-2333,65838,6583.8,,0
+000448,11-0000,Management Occupations,major,4225,4194,3593,-31,3562,356.2,,0
+000448,13-0000,Business and Financial Operations Occupations,major,2126,1972,1631,-154,1477,147.7,,0
+000448,15-0000,Computer and Mathematical Occupations,major,990,952,568,-38,530,53.0,,0
+000448,17-0000,Architecture and Engineering Occupations,major,383,355,256,-28,228,22.8,,0
+000448,19-0000,"Life, Physical, and Social Science Occupations",major,332,326,295,-6,289,28.9,,0
+000448,21-0000,Community and Social Service Occupations,major,1103,1129,920,26,946,94.6,,0
+000448,23-0000,Legal Occupations,major,222,203,147,-19,128,12.8,,0
+000448,25-0000,Educational Instruction and Library Occupations,major,4597,4108,3651,-489,3162,316.2,,0
+000448,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,747,696,766,-51,715,71.5,,0
+000448,29-0000,Healthcare Practitioners and Technical Occupations,major,3020,3224,1859,204,2063,206.3,,0
+000448,31-0000,Healthcare Support Occupations,major,3666,4604,5983,938,6921,692.1,,0
+000448,33-0000,Protective Service Occupations,major,2198,1954,2050,-244,1806,180.6,,0
+000448,35-0000,Food Preparation and Serving Related Occupations,major,3856,4051,7572,195,7767,776.7,,0
+000448,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,2271,2224,2973,-47,2926,292.6,,0
+000448,39-0000,Personal Care and Service Occupations,major,966,939,1641,-27,1614,161.4,,0
+000448,41-0000,Sales and Related Occupations,major,5246,4753,6851,-493,6358,635.8,,0
+000448,43-0000,Office and Administrative Support Occupations,major,6633,5792,6983,-841,6142,614.2,,0
+000448,45-0000,"Farming, Fishing, and Forestry Occupations",major,2337,2327,3378,-10,3368,336.8,,0
+000448,47-0000,Construction and Extraction Occupations,major,3255,2952,2630,-303,2327,232.7,,0
+000448,49-0000,"Installation, Maintenance, and Repair Occupations",major,2877,2714,2394,-163,2231,223.1,,0
+000448,51-0000,Production Occupations,major,3629,3147,3577,-482,3095,309.5,,0
+000448,53-0000,Transportation and Material Moving Occupations,major,6769,6499,8453,-270,8183,818.3,,0
+000448,13-1111,Management Analysts,top_declining,209,178,156,-31,125,12.5,,0
+000448,25-2021,"Elementary School Teachers, Except Special Education",top_declining,951,837,594,-114,480,48.0,,0
+000448,25-2022,"Middle School Teachers, Except Special and Career/Technical",top_declining,326,287,204,-39,165,16.5,,0
+000448,25-2031,"Secondary School Teachers, Except Special and Career/Technic",top_declining,622,549,359,-73,286,28.6,,0
+000448,25-2052,"Special Education Teachers, Kindergarten and Elementary Scho",top_declining,159,138,99,-21,78,7.8,,0
+000448,33-3012,Correctional Officers and Jailers,top_declining,896,767,717,-129,588,58.8,,0
+000448,33-9032,Security Guards,top_declining,244,204,296,-40,256,25.6,,0
+000448,39-9011,Childcare Workers,top_declining,251,221,390,-30,360,36.0,,0
+000448,41-2031,Retail Salespersons,top_declining,1080,955,1474,-125,1349,134.9,,0
+000448,43-3031,"Bookkeeping, Accounting, and Auditing Clerks",top_declining,692,597,747,-95,652,65.2,,0
+000448,43-4051,Customer Service Representatives,top_declining,791,660,974,-131,843,84.3,,0
+000448,43-5052,Postal Service Mail Carriers,top_declining,163,137,112,-26,86,8.6,,0
+000448,43-5071,"Shipping, Receiving, and Inventory Clerks",top_declining,211,173,193,-38,155,15.5,,0
+000448,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,917,733,914,-184,730,73.0,,0
+000448,43-9061,"Office Clerks, General",top_declining,965,830,1070,-135,935,93.5,,0
+000448,43-9199,"Office and Administrative Support Workers, All Other",top_declining,201,169,193,-32,161,16.1,,0
+000448,49-9051,Electrical Power-Line Installers and Repairers,top_declining,186,164,132,-22,110,11.0,,0
+000448,51-7041,"Sawing Machine Setters, Operators, and Tenders, Wood",top_declining,274,241,286,-33,253,25.3,,0
+000448,51-7042,"Woodworking Machine Setters, Operators, and Tenders, Except",top_declining,137,120,119,-17,102,10.2,,0
+000448,51-9061,"Inspectors, Testers, Sorters, Samplers, and Weighers",top_declining,209,176,220,-33,187,18.7,,0
+000448,11-3031,Financial Managers,top_growth,134,143,93,9,102,10.2,126130,0
+000448,11-9013,"Farmers, Ranchers, and Other Agricultural Managers",top_growth,1596,1651,1675,55,1730,173.0,,0
+000448,11-9111,Medical and Health Services Managers,top_growth,120,161,97,41,138,13.8,139490,0
+000448,13-1161,Market Research Analysts and Marketing Specialists,top_growth,145,149,132,4,136,13.6,83530,0
+000448,21-1093,Social and Human Service Assistants,top_growth,210,223,219,13,232,23.2,39760,0
+000448,29-1051,Pharmacists,top_growth,102,106,38,4,42,4.2,132250,0
+000448,29-1141,Registered Nurses,top_growth,676,683,366,7,373,37.3,83470,0
+000448,29-2052,Pharmacy Technicians,top_growth,158,175,149,17,166,16.6,39980,0
+000448,29-2061,Licensed Practical and Licensed Vocational Nurses,top_growth,433,491,349,58,407,40.7,59710,0
+000448,31-9092,Medical Assistants,top_growth,165,227,249,62,311,31.1,39250,0
+000448,35-1012,First-Line Supervisors of Food Preparation and Serving Worke,top_growth,405,426,607,21,628,62.8,42300,0
+000448,35-2014,"Cooks, Restaurant",top_growth,331,419,562,88,650,65.0,35920,0
+000448,35-3041,"Food Servers, Nonrestaurant",top_growth,111,133,199,22,221,22.1,30410,0
+000448,37-1012,"First-Line Supervisors of Landscaping, Lawn Service, and Gro",top_growth,129,131,132,2,134,13.4,51910,0
+000448,37-3011,Landscaping and Groundskeeping Workers,top_growth,617,628,792,11,803,80.3,36260,0
+000448,43-3071,Tellers,top_growth,197,200,202,3,205,20.5,40170,0
+000448,43-4171,Receptionists and Information Clerks,top_growth,325,340,441,15,456,45.6,33500,0
+000448,49-9041,Industrial Machinery Mechanics,top_growth,247,253,193,6,199,19.9,59850,0
+000448,53-3031,Driver/Sales Workers,top_growth,150,166,165,16,181,18.1,38060,0
+000448,53-3033,Light Truck Drivers,top_growth,535,540,558,5,563,56.3,44080,0
+000449,00-0000,"Total, All Occupations",major,655735,679208,709837,23473,733310,73331.0,,0
+000449,11-0000,Management Occupations,major,41386,43261,32034,1875,33909,3390.9,,0
+000449,13-0000,Business and Financial Operations Occupations,major,63155,66699,50625,3544,54169,5416.9,,0
+000449,15-0000,Computer and Mathematical Occupations,major,28335,31645,17305,3310,20615,2061.5,,0
+000449,17-0000,Architecture and Engineering Occupations,major,8612,8784,5714,172,5886,588.6,,0
+000449,19-0000,"Life, Physical, and Social Science Occupations",major,5931,6342,5237,411,5648,564.8,,0
+000449,21-0000,Community and Social Service Occupations,major,15245,18048,14586,2803,17389,1738.9,,0
+000449,23-0000,Legal Occupations,major,7010,7160,4389,150,4539,453.9,,0
+000449,25-0000,Educational Instruction and Library Occupations,major,30455,31909,27614,1454,29068,2906.8,,0
+000449,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,11100,11496,10969,396,11365,1136.5,,0
+000449,29-0000,Healthcare Practitioners and Technical Occupations,major,40994,44050,23387,3056,26443,2644.3,,0
+000449,31-0000,Healthcare Support Occupations,major,19738,23936,31087,4198,35285,3528.5,,0
+000449,33-0000,Protective Service Occupations,major,14946,15340,17936,394,18330,1833.0,,0
+000449,35-0000,Food Preparation and Serving Related Occupations,major,44983,46597,87947,1614,89561,8956.1,,0
+000449,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,19931,19990,26432,59,26491,2649.1,,0
+000449,39-0000,Personal Care and Service Occupations,major,17298,19159,31590,1861,33451,3345.1,,0
+000449,41-0000,Sales and Related Occupations,major,64371,63329,80393,-1042,79351,7935.1,,0
+000449,43-0000,Office and Administrative Support Occupations,major,84074,79165,92975,-4909,88066,8806.6,,0
+000449,45-0000,"Farming, Fishing, and Forestry Occupations",major,3243,2501,4179,-742,3437,343.7,,0
+000449,47-0000,Construction and Extraction Occupations,major,31345,32914,27231,1569,28800,2880.0,,0
+000449,49-0000,"Installation, Maintenance, and Repair Occupations",major,26672,27191,23495,519,24014,2401.4,,0
+000449,51-0000,Production Occupations,major,21579,21446,23340,-133,23207,2320.7,,0
+000449,53-0000,Transportation and Material Moving Occupations,major,55332,58246,71372,2914,74286,7428.6,,0
+000449,11-9013,"Farmers, Ranchers, and Other Agricultural Managers",top_declining,2901,2095,2577,-806,1771,177.1,,0
+000449,25-3011,"Adult Basic Education, Adult Secondary Education, and Englis",top_declining,279,243,311,-36,275,27.5,,0
+000449,27-1023,Floral Designers,top_declining,120,101,127,-19,108,10.8,,0
+000449,41-3011,Advertising Sales Agents,top_declining,473,411,464,-62,402,40.2,,0
+000449,43-3011,Bill and Account Collectors,top_declining,1024,873,1007,-151,856,85.6,,0
+000449,43-3051,Payroll and Timekeeping Clerks,top_declining,514,428,472,-86,386,38.6,,0
+000449,43-3071,Tellers,top_declining,888,775,845,-113,732,73.2,,0
+000449,43-4011,Brokerage Clerks,top_declining,365,320,387,-45,342,34.2,,0
+000449,43-4071,File Clerks,top_declining,225,194,255,-31,224,22.4,,0
+000449,43-4151,Order Clerks,top_declining,320,261,329,-59,270,27.0,,0
+000449,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,2354,1866,2142,-488,1654,165.4,,0
+000449,43-6012,Legal Secretaries and Administrative Assistants,top_declining,586,430,572,-156,416,41.6,,0
+000449,43-9021,Data Entry Keyers,top_declining,689,509,692,-180,512,51.2,,0
+000449,43-9022,Word Processors and Typists,top_declining,187,114,198,-73,125,12.5,,0
+000449,45-2092,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",top_declining,2408,1758,3066,-650,2416,241.6,,0
+000449,49-9094,Locksmiths and Safe Repairers,top_declining,143,120,143,-23,120,12.0,,0
+000449,51-5113,Print Binding and Finishing Workers,top_declining,129,110,110,-19,91,9.1,,0
+000449,51-9032,"Cutting and Slicing Machine Setters, Operators, and Tenders",top_declining,355,301,351,-54,297,29.7,,0
+000449,51-9041,"Extruding, Forming, Pressing, and Compacting Machine Setters",top_declining,405,354,374,-51,323,32.3,,0
+000449,51-9196,"Paper Goods Machine Setters, Operators, and Tenders",top_declining,877,737,909,-140,769,76.9,,0
+000449,11-9111,Medical and Health Services Managers,top_growth,1669,2171,1329,502,1831,183.1,142970,0
+000449,13-1081,Logisticians,top_growth,995,1182,859,187,1046,104.6,91120,0
+000449,15-2031,Operations Research Analysts,top_growth,1143,1398,761,255,1016,101.6,100160,0
+000449,15-2041,Statisticians,top_growth,223,292,152,69,221,22.1,86410,0
+000449,21-1013,Marriage and Family Therapists,top_growth,130,168,94,38,132,13.2,81640,0
+000449,21-1093,Social and Human Service Assistants,top_growth,4249,5426,4896,1177,6073,607.3,44420,0
+000449,25-1071,"Health Specialties Teachers, Postsecondary",top_growth,1224,1461,1044,237,1281,128.1,127760,0
+000449,25-1072,"Nursing Instructors and Teachers, Postsecondary",top_growth,252,299,214,47,261,26.1,81790,0
+000449,25-2011,"Preschool Teachers, Except Special Education",top_growth,1494,1783,1717,289,2006,200.6,38520,0
+000449,25-4013,Museum Technicians and Conservators,top_growth,127,161,170,34,204,20.4,52370,0
+000449,29-1071,Physician Assistants,top_growth,631,840,362,209,571,57.1,128740,0
+000449,29-1131,Veterinarians,top_growth,430,525,156,95,251,25.1,133060,0
+000449,29-1171,Nurse Practitioners,top_growth,1373,2134,777,761,1538,153.8,121000,0
+000449,29-2056,Veterinary Technologists and Technicians,top_growth,353,434,355,81,436,43.6,54690,0
+000449,31-2011,Occupational Therapy Assistants,top_growth,138,165,207,27,234,23.4,70400,0
+000449,31-2021,Physical Therapist Assistants,top_growth,333,400,497,67,564,56.4,72660,0
+000449,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,top_growth,556,681,1193,125,1318,131.8,36830,0
+000449,35-2014,"Cooks, Restaurant",top_growth,4917,5960,8143,1043,9186,918.6,36550,0
+000449,39-2021,Animal Caretakers,top_growth,1347,1640,2685,293,2978,297.8,32630,0
+000449,39-9041,Residential Advisors,top_growth,440,523,831,83,914,91.4,43030,0
+000451,00-0000,"Total, All Occupations",major,1160493,1258763,1218198,98270,1316468,131646.8,,0
+000451,11-0000,Management Occupations,major,93110,102421,72098,9311,81409,8140.9,,0
+000451,13-0000,Business and Financial Operations Occupations,major,144206,158753,119701,14547,134248,13424.8,,0
+000451,15-0000,Computer and Mathematical Occupations,major,129807,152689,80441,22882,103323,10332.3,,0
+000451,17-0000,Architecture and Engineering Occupations,major,20303,22074,13324,1771,15095,1509.5,,0
+000451,19-0000,"Life, Physical, and Social Science Occupations",major,12354,13967,9696,1613,11309,1130.9,,0
+000451,21-0000,Community and Social Service Occupations,major,12094,14139,10647,2045,12692,1269.2,,0
+000451,23-0000,Legal Occupations,major,11757,12184,7802,427,8229,822.9,,0
+000451,25-0000,Educational Instruction and Library Occupations,major,67587,73588,63253,6001,69254,6925.4,,0
+000451,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,19167,20371,18870,1204,20074,2007.4,,0
+000451,29-0000,Healthcare Practitioners and Technical Occupations,major,51892,58798,29871,6906,36777,3677.7,,0
+000451,31-0000,Healthcare Support Occupations,major,33804,40731,53297,6927,60224,6022.4,,0
+000451,33-0000,Protective Service Occupations,major,28183,30187,37228,2004,39232,3923.2,,0
+000451,35-0000,Food Preparation and Serving Related Occupations,major,76282,77452,145093,1170,146263,14626.3,,0
+000451,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,40322,41166,54083,844,54927,5492.7,,0
+000451,39-0000,Personal Care and Service Occupations,major,29983,34521,54134,4538,58672,5867.2,,0
+000451,41-0000,Sales and Related Occupations,major,106400,108811,134228,2411,136639,13663.9,,0
+000451,43-0000,Office and Administrative Support Occupations,major,113970,111985,128078,-1985,126093,12609.3,,0
+000451,45-0000,"Farming, Fishing, and Forestry Occupations",major,2392,2098,3265,-294,2971,297.1,,0
+000451,47-0000,Construction and Extraction Occupations,major,49758,54497,43980,4739,48719,4871.9,,0
+000451,49-0000,"Installation, Maintenance, and Repair Occupations",major,35956,38500,32467,2544,35011,3501.1,,0
+000451,51-0000,Production Occupations,major,16733,16921,18715,188,18903,1890.3,,0
+000451,53-0000,Transportation and Material Moving Occupations,major,64433,72910,87927,8477,96404,9640.4,,0
+000451,27-1023,Floral Designers,top_declining,274,243,297,-31,266,26.6,,0
+000451,35-2011,"Cooks, Fast Food",top_declining,4326,3693,6003,-633,5370,537.0,,0
+000451,41-9041,Telemarketers,top_declining,294,219,345,-75,270,27.0,,0
+000451,43-3011,Bill and Account Collectors,top_declining,866,746,856,-120,736,73.6,,0
+000451,43-3051,Payroll and Timekeeping Clerks,top_declining,554,490,523,-64,459,45.9,,0
+000451,43-3071,Tellers,top_declining,1936,1501,1746,-435,1311,131.1,,0
+000451,43-4011,Brokerage Clerks,top_declining,117,104,124,-13,111,11.1,,0
+000451,43-4071,File Clerks,top_declining,436,387,502,-49,453,45.3,,0
+000451,43-4151,Order Clerks,top_declining,338,276,348,-62,286,28.6,,0
+000451,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,3621,2983,3352,-638,2714,271.4,,0
+000451,43-6012,Legal Secretaries and Administrative Assistants,top_declining,343,253,335,-90,245,24.5,,0
+000451,43-9021,Data Entry Keyers,top_declining,1048,806,1071,-242,829,82.9,,0
+000451,43-9022,Word Processors and Typists,top_declining,230,151,251,-79,172,17.2,,0
+000451,43-9071,"Office Machine Operators, Except Computer",top_declining,469,421,597,-48,549,54.9,,0
+000451,45-2092,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",top_declining,1780,1504,2417,-276,2141,214.1,,0
+000451,49-2011,"Computer, Automated Teller, and Office Machine Repairers",top_declining,676,602,613,-74,539,53.9,,0
+000451,51-5113,Print Binding and Finishing Workers,top_declining,155,137,134,-18,116,11.6,,0
+000451,51-6021,"Pressers, Textile, Garment, and Related Materials",top_declining,216,175,246,-41,205,20.5,,0
+000451,51-8092,Gas Plant Operators,top_declining,271,241,232,-30,202,20.2,,0
+000451,53-7063,Machine Feeders and Offbearers,top_declining,248,207,353,-41,312,31.2,,0
+000451,11-9111,Medical and Health Services Managers,top_growth,2282,3108,1865,826,2691,269.1,150580,0
+000451,15-2031,Operations Research Analysts,top_growth,3088,3943,2106,855,2961,296.1,131350,0
+000451,15-2041,Statisticians,top_growth,408,556,284,148,432,43.2,133160,0
+000451,25-1071,"Health Specialties Teachers, Postsecondary",top_growth,541,679,475,138,613,61.3,148480,0
+000451,25-1072,"Nursing Instructors and Teachers, Postsecondary",top_growth,467,582,408,115,523,52.3,88740,0
+000451,29-1071,Physician Assistants,top_growth,1160,1614,683,454,1137,113.7,152760,0
+000451,29-1123,Physical Therapists,top_growth,1409,1754,609,345,954,95.4,110250,0
+000451,29-1127,Speech-Language Pathologists,top_growth,846,1046,499,200,699,69.9,104130,0
+000451,29-1171,Nurse Practitioners,top_growth,1681,2707,972,1026,1998,199.8,128670,0
+000451,29-1181,Audiologists,top_growth,101,126,55,25,80,8.0,,0
+000451,29-2057,Ophthalmic Medical Technicians,top_growth,394,513,484,119,603,60.3,46930,0
+000451,31-2011,Occupational Therapy Assistants,top_growth,159,209,252,50,302,30.2,83530,0
+000451,31-2021,Physical Therapist Assistants,top_growth,488,683,793,195,988,98.8,79270,0
+000451,31-9011,Massage Therapists,top_growth,798,1016,1210,218,1428,142.8,69680,0
+000451,31-9092,Medical Assistants,top_growth,4071,5120,5848,1049,6897,689.7,46360,0
+000451,39-2011,Animal Trainers,top_growth,189,240,297,51,348,34.8,86720,0
+000451,39-2021,Animal Caretakers,top_growth,2832,3504,5696,672,6368,636.8,36360,0
+000451,39-9031,Exercise Trainers and Group Fitness Instructors,top_growth,3145,3905,6461,760,7221,722.1,46760,0
+000451,49-9041,Industrial Machinery Mechanics,top_growth,1190,1497,1033,307,1340,134.0,72770,0
+000451,53-2031,Flight Attendants,top_growth,1251,1559,1841,308,2149,214.9,78550,0
+000452,00-0000,"Total, All Occupations",major,289341,318897,296135,29556,325691,32569.1,,0
+000452,11-0000,Management Occupations,major,33993,37318,26071,3325,29396,2939.6,,0
+000452,13-0000,Business and Financial Operations Occupations,major,51220,58115,43677,6895,50572,5057.2,,0
+000452,15-0000,Computer and Mathematical Occupations,major,31330,37342,19803,6012,25815,2581.5,,0
+000452,17-0000,Architecture and Engineering Occupations,major,5316,5581,3463,265,3728,372.8,,0
+000452,19-0000,"Life, Physical, and Social Science Occupations",major,5648,6468,4447,820,5267,526.7,,0
+000452,21-0000,Community and Social Service Occupations,major,,,,,,,,1
+000452,23-0000,Legal Occupations,major,9301,10204,7731,903,8634,863.4,,0
+000452,25-0000,Educational Instruction and Library Occupations,major,10662,11582,10010,920,10930,1093.0,,0
+000452,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,7967,8377,7476,410,7886,788.6,,0
+000452,29-0000,Healthcare Practitioners and Technical Occupations,major,8205,9111,4768,906,5674,567.4,,0
+000452,31-0000,Healthcare Support Occupations,major,4329,5151,6734,822,7556,755.6,,0
+000452,33-0000,Protective Service Occupations,major,8203,9661,10040,1458,11498,1149.8,,0
+000452,35-0000,Food Preparation and Serving Related Occupations,major,18681,19423,35392,742,36134,3613.4,,0
+000452,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,10347,11257,14724,910,15634,1563.4,,0
+000452,39-0000,Personal Care and Service Occupations,major,7478,8357,13103,879,13982,1398.2,,0
+000452,41-0000,Sales and Related Occupations,major,18916,19719,23431,803,24234,2423.4,,0
+000452,43-0000,Office and Administrative Support Occupations,major,24602,24243,27861,-359,27502,2750.2,,0
+000452,45-0000,"Farming, Fishing, and Forestry Occupations",major,,,,,,,,1
+000452,47-0000,Construction and Extraction Occupations,major,4664,5106,4123,442,4565,456.5,,0
+000452,49-0000,"Installation, Maintenance, and Repair Occupations",major,7462,8148,6715,686,7401,740.1,,0
+000452,51-0000,Production Occupations,major,3195,3342,3768,147,3915,391.5,,0
+000452,53-0000,Transportation and Material Moving Occupations,major,14813,16909,20051,2096,22147,2214.7,,0
+000452,13-2041,Credit Analysts,top_declining,123,117,82,-6,76,7.6,,0
+000452,13-2053,Insurance Underwriters,top_declining,185,180,126,-5,121,12.1,,0
+000452,17-1011,"Architects, Except Landscape and Naval",top_declining,420,401,247,-19,228,22.8,,0
+000452,17-1022,Surveyors,top_declining,113,110,69,-3,66,6.6,,0
+000452,17-3011,Architectural and Civil Drafters,top_declining,162,150,144,-12,132,13.2,,0
+000452,17-3031,Surveying and Mapping Technicians,top_declining,137,132,156,-5,151,15.1,,0
+000452,27-1025,Interior Designers,top_declining,217,200,185,-17,168,16.8,,0
+000452,27-3041,Editors,top_declining,1007,980,1001,-27,974,97.4,,0
+000452,27-4012,Broadcast Technicians,top_declining,121,104,98,-17,81,8.1,,0
+000452,35-2011,"Cooks, Fast Food",top_declining,872,759,1221,-113,1108,110.8,,0
+000452,41-2011,Cashiers,top_declining,3471,3348,6583,-123,6460,646.0,,0
+000452,41-3011,Advertising Sales Agents,top_declining,243,223,244,-20,224,22.4,,0
+000452,43-3011,Bill and Account Collectors,top_declining,296,262,297,-34,263,26.3,,0
+000452,43-3071,Tellers,top_declining,390,333,367,-57,310,31.0,,0
+000452,43-5071,"Shipping, Receiving, and Inventory Clerks",top_declining,803,766,790,-37,753,75.3,,0
+000452,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,1024,847,950,-177,773,77.3,,0
+000452,43-6012,Legal Secretaries and Administrative Assistants,top_declining,175,135,175,-40,135,13.5,,0
+000452,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,1424,1319,1520,-105,1415,141.5,,0
+000452,43-9021,Data Entry Keyers,top_declining,366,287,377,-79,298,29.8,,0
+000452,43-9199,"Office and Administrative Support Workers, All Other",top_declining,300,289,308,-11,297,29.7,,0
+000452,11-9111,Medical and Health Services Managers,top_growth,394,527,318,133,451,45.1,155910,0
+000452,13-1081,Logisticians,top_growth,1078,1350,958,272,1230,123.0,128860,0
+000452,13-1161,Market Research Analysts and Marketing Specialists,top_growth,3080,3685,3027,605,3632,363.2,99790,0
+000452,13-2051,Financial and Investment Analysts,top_growth,1493,1771,1020,278,1298,129.8,116000,0
+000452,13-2052,Personal Financial Advisors,top_growth,613,872,456,259,715,71.5,172140,0
+000452,13-2061,Financial Examiners,top_growth,150,186,118,36,154,15.4,135560,0
+000452,15-2031,Operations Research Analysts,top_growth,1782,2218,1199,436,1635,163.5,144590,0
+000452,15-2041,Statisticians,top_growth,158,223,112,65,177,17.7,142390,0
+000452,27-3091,Interpreters and Translators,top_growth,235,308,266,73,339,33.9,94910,0
+000452,29-1071,Physician Assistants,top_growth,140,193,82,53,135,13.5,154450,0
+000452,29-1123,Physical Therapists,top_growth,189,228,80,39,119,11.9,106760,0
+000452,29-1171,Nurse Practitioners,top_growth,232,366,132,134,266,26.6,124830,0
+000452,29-2056,Veterinary Technologists and Technicians,top_growth,110,174,129,64,193,19.3,59730,0
+000452,31-9092,Medical Assistants,top_growth,696,867,995,171,1166,116.6,46130,0
+000452,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,top_growth,129,211,328,82,410,41.0,,0
+000452,33-9032,Security Guards,top_growth,3027,3918,4589,891,5480,548.0,56020,0
+000452,35-2014,"Cooks, Restaurant",top_growth,2793,3406,4641,613,5254,525.4,41370,0
+000452,39-2021,Animal Caretakers,top_growth,751,964,1542,213,1755,175.5,35570,0
+000452,39-9099,"Personal Care and Service Workers, All Other",top_growth,208,257,414,49,463,46.3,35440,0
+000452,53-3033,Light Truck Drivers,top_growth,1016,1224,1163,208,1371,137.1,52080,0
+000453,00-0000,"Total, All Occupations",major,187370,198338,213434,10968,224402,22440.2,,0
+000453,11-0000,Management Occupations,major,14084,14726,12035,642,12677,1267.7,,0
+000453,13-0000,Business and Financial Operations Occupations,major,13096,14251,10879,1155,12034,1203.4,,0
+000453,15-0000,Computer and Mathematical Occupations,major,8652,9946,5440,1294,6734,673.4,,0
+000453,17-0000,Architecture and Engineering Occupations,major,4750,4982,3097,232,3329,332.9,,0
+000453,19-0000,"Life, Physical, and Social Science Occupations",major,1867,2007,1472,140,1612,161.2,,0
+000453,21-0000,Community and Social Service Occupations,major,2475,2891,2223,416,2639,263.9,,0
+000453,23-0000,Legal Occupations,major,941,967,688,26,714,71.4,,0
+000453,25-0000,Educational Instruction and Library Occupations,major,11801,12317,10253,516,10769,1076.9,,0
+000453,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,2017,2144,2076,127,2203,220.3,,0
+000453,29-0000,Healthcare Practitioners and Technical Occupations,major,9036,10373,5306,1337,6643,664.3,,0
+000453,31-0000,Healthcare Support Occupations,major,7191,9402,11903,2211,14114,1411.4,,0
+000453,33-0000,Protective Service Occupations,major,4543,4781,5263,238,5501,550.1,,0
+000453,35-0000,Food Preparation and Serving Related Occupations,major,15514,16496,30468,982,31450,3145.0,,0
+000453,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,6007,5919,7949,-88,7861,786.1,,0
+000453,39-0000,Personal Care and Service Occupations,major,4743,5289,8490,546,9036,903.6,,0
+000453,41-0000,Sales and Related Occupations,major,18776,18615,25142,-161,24981,2498.1,,0
+000453,43-0000,Office and Administrative Support Occupations,major,19798,19474,22263,-324,21939,2193.9,,0
+000453,45-0000,"Farming, Fishing, and Forestry Occupations",major,4928,4882,7150,-46,7104,710.4,,0
+000453,47-0000,Construction and Extraction Occupations,major,7868,8293,6798,425,7223,722.3,,0
+000453,49-0000,"Installation, Maintenance, and Repair Occupations",major,7806,7976,6862,170,7032,703.2,,0
+000453,51-0000,Production Occupations,major,5795,5659,6456,-136,6320,632.0,,0
+000453,53-0000,Transportation and Material Moving Occupations,major,15682,16948,21221,1266,22487,2248.7,,0
+000453,11-1011,Chief Executives,top_declining,423,397,269,-26,243,24.3,,0
+000453,35-2011,"Cooks, Fast Food",top_declining,798,724,1139,-74,1065,106.5,,0
+000453,41-1011,First-Line Supervisors of Retail Sales Workers,top_declining,2472,2360,2367,-112,2255,225.5,,0
+000453,41-2011,Cashiers,top_declining,5375,5001,10018,-374,9644,964.4,,0
+000453,41-2022,Parts Salespersons,top_declining,522,485,585,-37,548,54.8,,0
+000453,43-3031,"Bookkeeping, Accounting, and Auditing Clerks",top_declining,1684,1611,1908,-73,1835,183.5,,0
+000453,43-3071,Tellers,top_declining,392,357,380,-35,345,34.5,,0
+000453,43-4051,Customer Service Representatives,top_declining,2826,2730,3732,-96,3636,363.6,,0
+000453,43-5071,"Shipping, Receiving, and Inventory Clerks",top_declining,661,614,643,-47,596,59.6,,0
+000453,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,234,192,216,-42,174,17.4,,0
+000453,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,1626,1460,1710,-166,1544,154.4,,0
+000453,43-9061,"Office Clerks, General",top_declining,3177,3043,3707,-134,3573,357.3,,0
+000453,43-9199,"Office and Administrative Support Workers, All Other",top_declining,223,213,228,-10,218,21.8,,0
+000453,45-2092,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",top_declining,3637,3535,5278,-102,5176,517.6,,0
+000453,47-3013,Helpers--Electricians,top_declining,142,138,154,-4,150,15.0,,0
+000453,49-2022,"Telecommunications Equipment Installers and Repairers, Excep",top_declining,142,138,141,-4,137,13.7,,0
+000453,49-3023,Automotive Service Technicians and Mechanics,top_declining,1492,1399,1217,-93,1124,112.4,,0
+000453,49-3093,Tire Repairers and Changers,top_declining,112,106,120,-6,114,11.4,,0
+000453,51-4121,"Welders, Cutters, Solderers, and Brazers",top_declining,220,183,194,-37,157,15.7,,0
+000453,51-9198,Helpers--Production Workers,top_declining,587,565,897,-22,875,87.5,,0
+000453,11-3031,Financial Managers,top_growth,455,536,330,81,411,41.1,172720,0
+000453,11-9111,Medical and Health Services Managers,top_growth,362,496,296,134,430,43.0,139960,0
+000453,11-9151,Social and Community Service Managers,top_growth,119,141,100,22,122,12.2,91420,0
+000453,13-1081,Logisticians,top_growth,427,509,369,82,451,45.1,110620,0
+000453,13-2052,Personal Financial Advisors,top_growth,138,161,92,23,115,11.5,130550,0
+000453,15-2031,Operations Research Analysts,top_growth,283,343,188,60,248,24.8,138140,0
+000453,21-1093,Social and Human Service Assistants,top_growth,470,556,519,86,605,60.5,45340,0
+000453,25-2011,"Preschool Teachers, Except Special Education",top_growth,590,705,678,115,793,79.3,41320,0
+000453,29-1071,Physician Assistants,top_growth,229,344,141,115,256,25.6,146990,0
+000453,29-1123,Physical Therapists,top_growth,302,378,131,76,207,20.7,103850,0
+000453,29-1127,Speech-Language Pathologists,top_growth,180,227,107,47,154,15.4,91510,0
+000453,29-1131,Veterinarians,top_growth,162,234,64,72,136,13.6,136550,0
+000453,29-1171,Nurse Practitioners,top_growth,281,499,173,218,391,39.1,128660,0
+000453,31-2021,Physical Therapist Assistants,top_growth,143,199,231,56,287,28.7,68640,0
+000453,31-9011,Massage Therapists,top_growth,101,125,151,24,175,17.5,68800,0
+000453,31-9091,Dental Assistants,top_growth,380,441,562,61,623,62.3,50420,0
+000453,31-9092,Medical Assistants,top_growth,795,1050,1174,255,1429,142.9,43640,0
+000453,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,top_growth,201,294,478,93,571,57.1,38920,0
+000453,35-2014,"Cooks, Restaurant",top_growth,1755,2216,2973,461,3434,343.4,38950,0
+000453,43-6013,Medical Secretaries and Administrative Assistants,top_growth,570,676,645,106,751,75.1,46540,0
+000455,00-0000,"Total, All Occupations",major,70467,73062,80305,2595,82900,8290.0,,0
+000455,11-0000,Management Occupations,major,3636,3795,2885,159,3044,304.4,,0
+000455,13-0000,Business and Financial Operations Occupations,major,4466,4746,3697,280,3977,397.7,,0
+000455,15-0000,Computer and Mathematical Occupations,major,1157,1312,738,155,893,89.3,,0
+000455,17-0000,Architecture and Engineering Occupations,major,905,933,589,28,617,61.7,,0
+000455,19-0000,"Life, Physical, and Social Science Occupations",major,738,756,637,18,655,65.5,,0
+000455,21-0000,Community and Social Service Occupations,major,1645,1917,1549,272,1821,182.1,,0
+000455,23-0000,Legal Occupations,major,258,255,168,-3,165,16.5,,0
+000455,25-0000,Educational Instruction and Library Occupations,major,4008,3963,3420,-45,3375,337.5,,0
+000455,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,508,532,499,24,523,52.3,,0
+000455,29-0000,Healthcare Practitioners and Technical Occupations,major,4090,4451,2477,361,2838,283.8,,0
+000455,31-0000,Healthcare Support Occupations,major,3006,3923,4975,917,5892,589.2,,0
+000455,33-0000,Protective Service Occupations,major,3060,2998,3017,-62,2955,295.5,,0
+000455,35-0000,Food Preparation and Serving Related Occupations,major,5759,5883,11152,124,11276,1127.6,,0
+000455,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,2145,2387,3031,242,3273,327.3,,0
+000455,39-0000,Personal Care and Service Occupations,major,1507,1749,2656,242,2898,289.8,,0
+000455,41-0000,Sales and Related Occupations,major,6013,5976,8325,-37,8288,828.8,,0
+000455,43-0000,Office and Administrative Support Occupations,major,6777,6539,7500,-238,7262,726.2,,0
+000455,45-0000,"Farming, Fishing, and Forestry Occupations",major,513,473,712,-40,672,67.2,,0
+000455,47-0000,Construction and Extraction Occupations,major,3290,3275,2790,-15,2775,277.5,,0
+000455,49-0000,"Installation, Maintenance, and Repair Occupations",major,3164,3193,2739,29,2768,276.8,,0
+000455,51-0000,Production Occupations,major,4336,3969,4472,-367,4105,410.5,,0
+000455,53-0000,Transportation and Material Moving Occupations,major,9486,10037,12277,551,12828,1282.8,,0
+000455,25-2052,"Special Education Teachers, Kindergarten and Elementary Scho",top_declining,124,120,81,-4,77,7.7,,0
+000455,33-9032,Security Guards,top_declining,474,396,575,-78,497,49.7,,0
+000455,35-2021,Food Preparation Workers,top_declining,253,243,441,-10,431,43.1,,0
+000455,35-9021,Dishwashers,top_declining,263,253,444,-10,434,43.4,,0
+000455,41-1011,First-Line Supervisors of Retail Sales Workers,top_declining,859,816,820,-43,777,77.7,,0
+000455,41-2011,Cashiers,top_declining,1972,1852,3692,-120,3572,357.2,,0
+000455,41-2022,Parts Salespersons,top_declining,193,173,213,-20,193,19.3,,0
+000455,43-3031,"Bookkeeping, Accounting, and Auditing Clerks",top_declining,624,592,704,-32,672,67.2,,0
+000455,43-4051,Customer Service Representatives,top_declining,743,698,968,-45,923,92.3,,0
+000455,43-4081,"Hotel, Motel, and Resort Desk Clerks",top_declining,183,175,285,-8,277,27.7,,0
+000455,43-5052,Postal Service Mail Carriers,top_declining,158,148,114,-10,104,10.4,,0
+000455,43-5071,"Shipping, Receiving, and Inventory Clerks",top_declining,365,329,350,-36,314,31.4,,0
+000455,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,736,657,773,-79,694,69.4,,0
+000455,43-9061,"Office Clerks, General",top_declining,1017,967,1182,-50,1132,113.2,,0
+000455,51-1011,First-Line Supervisors of Production and Operating Workers,top_declining,518,487,465,-31,434,43.4,,0
+000455,51-4121,"Welders, Cutters, Solderers, and Brazers",top_declining,261,240,242,-21,221,22.1,,0
+000455,51-8031,Water and Wastewater Treatment Plant and System Operators,top_declining,133,128,121,-5,116,11.6,,0
+000455,51-9061,"Inspectors, Testers, Sorters, Samplers, and Weighers",top_declining,238,215,258,-23,235,23.5,,0
+000455,51-9196,"Paper Goods Machine Setters, Operators, and Tenders",top_declining,169,125,166,-44,122,12.2,,0
+000455,51-9198,Helpers--Production Workers,top_declining,281,240,405,-41,364,36.4,,0
+000455,11-3031,Financial Managers,top_growth,131,146,93,15,108,10.8,167830,0
+000455,11-9111,Medical and Health Services Managers,top_growth,192,252,154,60,214,21.4,144730,0
+000455,13-1081,Logisticians,top_growth,324,374,275,50,325,32.5,101910,0
+000455,13-1111,Management Analysts,top_growth,512,605,449,93,542,54.2,109660,0
+000455,13-1161,Market Research Analysts and Marketing Specialists,top_growth,183,232,186,49,235,23.5,83100,0
+000455,17-2051,Civil Engineers,top_growth,114,128,71,14,85,8.5,106540,0
+000455,21-1093,Social and Human Service Assistants,top_growth,586,731,666,145,811,81.1,45240,0
+000455,29-1123,Physical Therapists,top_growth,105,126,45,21,66,6.6,107150,0
+000455,29-1171,Nurse Practitioners,top_growth,124,218,76,94,170,17.0,121160,0
+000455,29-2052,Pharmacy Technicians,top_growth,219,258,213,39,252,25.2,42730,0
+000455,29-2061,Licensed Practical and Licensed Vocational Nurses,top_growth,390,438,313,48,361,36.1,62940,0
+000455,31-9092,Medical Assistants,top_growth,191,270,293,79,372,37.2,40600,0
+000455,35-2014,"Cooks, Restaurant",top_growth,465,557,766,92,858,85.8,36230,0
+000455,37-3011,Landscaping and Groundskeeping Workers,top_growth,457,541,635,84,719,71.9,37230,0
+000455,39-9011,Childcare Workers,top_growth,249,280,438,31,469,46.9,29270,0
+000455,39-9031,Exercise Trainers and Group Fitness Instructors,top_growth,161,211,341,50,391,39.1,39150,0
+000455,43-4171,Receptionists and Information Clerks,top_growth,344,394,490,50,540,54.0,36460,0
+000455,43-6013,Medical Secretaries and Administrative Assistants,top_growth,121,141,135,20,155,15.5,43210,0
+000455,53-3031,Driver/Sales Workers,top_growth,221,252,246,31,277,27.7,,0
+000455,53-3033,Light Truck Drivers,top_growth,669,748,736,79,815,81.5,37730,0
+000456,00-0000,"Total, All Occupations",major,808490,836650,897622,28160,925782,92578.2,,0
+000456,11-0000,Management Occupations,major,43945,46212,34365,2267,36632,3663.2,,0
+000456,13-0000,Business and Financial Operations Occupations,major,60453,64117,49483,3664,53147,5314.7,,0
+000456,15-0000,Computer and Mathematical Occupations,major,28660,31579,17520,2919,20439,2043.9,,0
+000456,17-0000,Architecture and Engineering Occupations,major,17892,18703,12492,811,13303,1330.3,,0
+000456,19-0000,"Life, Physical, and Social Science Occupations",major,7640,8330,6888,690,7578,757.8,,0
+000456,21-0000,Community and Social Service Occupations,major,13688,15007,11810,1319,13129,1312.9,,0
+000456,23-0000,Legal Occupations,major,5394,5456,3515,62,3577,357.7,,0
+000456,25-0000,Educational Instruction and Library Occupations,major,44496,44529,38109,33,38142,3814.2,,0
+000456,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,11381,11748,11076,367,11443,1144.3,,0
+000456,29-0000,Healthcare Practitioners and Technical Occupations,major,52673,55921,29892,3248,33140,3314.0,,0
+000456,31-0000,Healthcare Support Occupations,major,30885,37135,48625,6250,54875,5487.5,,0
+000456,33-0000,Protective Service Occupations,major,19167,19188,21945,21,21966,2196.6,,0
+000456,35-0000,Food Preparation and Serving Related Occupations,major,69514,71266,134518,1752,136270,13627.0,,0
+000456,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,26549,27225,35874,676,36550,3655.0,,0
+000456,39-0000,Personal Care and Service Occupations,major,22906,24383,41871,1477,43348,4334.8,,0
+000456,41-0000,Sales and Related Occupations,major,76567,75347,99733,-1220,98513,9851.3,,0
+000456,43-0000,Office and Administrative Support Occupations,major,88955,84111,98928,-4844,94084,9408.4,,0
+000456,45-0000,"Farming, Fishing, and Forestry Occupations",major,2807,2627,3952,-180,3772,377.2,,0
+000456,47-0000,Construction and Extraction Occupations,major,43364,45148,37519,1784,39303,3930.3,,0
+000456,49-0000,"Installation, Maintenance, and Repair Occupations",major,36281,37701,32393,1420,33813,3381.3,,0
+000456,51-0000,Production Occupations,major,39370,42005,42815,2635,45450,4545.0,,0
+000456,53-0000,Transportation and Material Moving Occupations,major,65903,68912,84299,3009,87308,8730.8,,0
+000456,25-3011,"Adult Basic Education, Adult Secondary Education, and Englis",top_declining,248,210,273,-38,235,23.5,,0
+000456,27-1023,Floral Designers,top_declining,214,177,224,-37,187,18.7,,0
+000456,35-2011,"Cooks, Fast Food",top_declining,2622,2304,3688,-318,3370,337.0,,0
+000456,41-9041,Telemarketers,top_declining,1153,773,1295,-380,915,91.5,,0
+000456,43-3011,Bill and Account Collectors,top_declining,1171,1000,1152,-171,981,98.1,,0
+000456,43-3051,Payroll and Timekeeping Clerks,top_declining,567,484,526,-83,443,44.3,,0
+000456,43-4011,Brokerage Clerks,top_declining,320,261,328,-59,269,26.9,,0
+000456,43-4071,File Clerks,top_declining,370,320,421,-50,371,37.1,,0
+000456,43-4151,Order Clerks,top_declining,274,230,285,-44,241,24.1,,0
+000456,43-6011,Executive Secretaries and Executive Administrative Assistant,top_declining,1485,1167,1346,-318,1028,102.8,,0
+000456,43-6012,Legal Secretaries and Administrative Assistants,top_declining,517,385,508,-132,376,37.6,,0
+000456,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,7503,6673,7857,-830,7027,702.7,,0
+000456,43-9021,Data Entry Keyers,top_declining,707,512,704,-195,509,50.9,,0
+000456,43-9022,Word Processors and Typists,top_declining,190,118,203,-72,131,13.1,,0
+000456,43-9071,"Office Machine Operators, Except Computer",top_declining,115,102,146,-13,133,13.3,,0
+000456,51-4072,"Molding, Coremaking, and Casting Machine Setters, Operators,",top_declining,227,204,190,-23,167,16.7,,0
+000456,51-5112,Printing Press Operators,top_declining,665,569,652,-96,556,55.6,,0
+000456,51-6031,Sewing Machine Operators,top_declining,393,346,414,-47,367,36.7,,0
+000456,51-6052,"Tailors, Dressmakers, and Custom Sewers",top_declining,197,177,254,-20,234,23.4,,0
+000456,51-9196,"Paper Goods Machine Setters, Operators, and Tenders",top_declining,394,301,391,-93,298,29.8,,0
+000456,11-9111,Medical and Health Services Managers,top_growth,2107,2708,1666,601,2267,226.7,129330,0
+000456,13-2061,Financial Examiners,top_growth,198,259,160,61,221,22.1,71510,0
+000456,15-2031,Operations Research Analysts,top_growth,529,633,348,104,452,45.2,110080,0
+000456,21-1094,Community Health Workers,top_growth,404,478,434,74,508,50.8,46810,0
+000456,29-1041,Optometrists,top_growth,310,365,100,55,155,15.5,293890,0
+000456,29-1071,Physician Assistants,top_growth,1067,1469,624,402,1026,102.6,130960,0
+000456,29-1131,Veterinarians,top_growth,648,811,237,163,400,40.0,120600,0
+000456,29-1171,Nurse Practitioners,top_growth,1300,2082,749,782,1531,153.1,117620,0
+000456,29-2056,Veterinary Technologists and Technicians,top_growth,594,742,604,148,752,75.2,50610,0
+000456,29-2057,Ophthalmic Medical Technicians,top_growth,305,366,357,61,418,41.8,41700,0
+000456,31-2021,Physical Therapist Assistants,top_growth,579,727,885,148,1033,103.3,69430,0
+000456,31-9091,Dental Assistants,top_growth,1603,1948,2431,345,2776,277.6,45470,0
+000456,31-9092,Medical Assistants,top_growth,3125,3820,4419,695,5114,511.4,40020,0
+000456,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,top_growth,776,977,1690,201,1891,189.1,34680,0
+000456,35-2014,"Cooks, Restaurant",top_growth,7963,9653,13188,1690,14878,1487.8,35650,0
+000456,39-2011,Animal Trainers,top_growth,135,160,204,25,229,22.9,67420,0
+000456,47-2211,Sheet Metal Workers,top_growth,1744,2072,1729,328,2057,205.7,58600,0
+000456,49-2093,"Electrical and Electronics Installers and Repairers, Transpo",top_growth,491,587,452,96,548,54.8,77040,0
+000456,49-3051,Motorboat Mechanics and Service Technicians,top_growth,1079,1278,1157,199,1356,135.6,73750,0
+000456,49-9041,Industrial Machinery Mechanics,top_growth,2069,2518,1765,449,2214,221.4,64090,0
+000457,00-0000,"Total, All Occupations",major,71322,68904,79937,-2418,77519,7751.9,,0
+000457,11-0000,Management Occupations,major,3830,4026,3233,196,3429,342.9,,0
+000457,13-0000,Business and Financial Operations Occupations,major,2506,2521,2001,15,2016,201.6,,0
+000457,15-0000,Computer and Mathematical Occupations,major,980,1032,593,52,645,64.5,,0
+000457,17-0000,Architecture and Engineering Occupations,major,527,489,342,-38,304,30.4,,0
+000457,19-0000,"Life, Physical, and Social Science Occupations",major,327,339,292,12,304,30.4,,0
+000457,21-0000,Community and Social Service Occupations,major,1503,1543,1255,40,1295,129.5,,0
+000457,23-0000,Legal Occupations,major,274,264,174,-10,164,16.4,,0
+000457,25-0000,Educational Instruction and Library Occupations,major,4086,3749,3334,-337,2997,299.7,,0
+000457,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",major,626,598,609,-28,581,58.1,,0
+000457,29-0000,Healthcare Practitioners and Technical Occupations,major,3913,4080,2288,167,2455,245.5,,0
+000457,31-0000,Healthcare Support Occupations,major,5100,6186,8143,1086,9229,922.9,,0
+000457,33-0000,Protective Service Occupations,major,1743,1609,1692,-134,1558,155.8,,0
+000457,35-0000,Food Preparation and Serving Related Occupations,major,5150,5112,9843,-38,9805,980.5,,0
+000457,37-0000,Building and Grounds Cleaning and Maintenance Occupations,major,2363,2227,3067,-136,2931,293.1,,0
+000457,39-0000,Personal Care and Service Occupations,major,1157,1094,1893,-63,1830,183.0,,0
+000457,41-0000,Sales and Related Occupations,major,6299,6115,8430,-184,8246,824.6,,0
+000457,43-0000,Office and Administrative Support Occupations,major,8155,7173,8655,-982,7673,767.3,,0
+000457,45-0000,"Farming, Fishing, and Forestry Occupations",major,1118,1257,1732,139,1871,187.1,,0
+000457,47-0000,Construction and Extraction Occupations,major,2408,2244,1982,-164,1818,181.8,,0
+000457,49-0000,"Installation, Maintenance, and Repair Occupations",major,3432,3252,2905,-180,2725,272.5,,0
+000457,51-0000,Production Occupations,major,8409,6892,8113,-1517,6596,659.6,,0
+000457,53-0000,Transportation and Material Moving Occupations,major,7416,7102,9361,-314,9047,904.7,,0
+000457,11-3051,Industrial Production Managers,top_declining,123,105,77,-18,59,5.9,,0
+000457,33-3012,Correctional Officers and Jailers,top_declining,452,393,364,-59,305,30.5,,0
+000457,35-2011,"Cooks, Fast Food",top_declining,226,192,313,-34,279,27.9,,0
+000457,43-1011,First-Line Supervisors of Office and Administrative Support,top_declining,725,642,652,-83,569,56.9,,0
+000457,43-3011,Bill and Account Collectors,top_declining,147,116,140,-31,109,10.9,,0
+000457,43-4051,Customer Service Representatives,top_declining,1296,1104,1612,-192,1420,142.0,,0
+000457,43-5052,Postal Service Mail Carriers,top_declining,201,174,140,-27,113,11.3,,0
+000457,43-5061,"Production, Planning, and Expediting Clerks",top_declining,181,157,171,-24,147,14.7,,0
+000457,43-5071,"Shipping, Receiving, and Inventory Clerks",top_declining,529,446,491,-83,408,40.8,,0
+000457,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",top_declining,834,690,845,-144,701,70.1,,0
+000457,43-9061,"Office Clerks, General",top_declining,1121,980,1253,-141,1112,111.2,,0
+000457,49-9043,"Maintenance Workers, Machinery",top_declining,189,168,165,-21,144,14.4,,0
+000457,51-1011,First-Line Supervisors of Production and Operating Workers,top_declining,801,673,682,-128,554,55.4,,0
+000457,51-4121,"Welders, Cutters, Solderers, and Brazers",top_declining,355,229,281,-126,155,15.5,,0
+000457,51-6031,Sewing Machine Operators,top_declining,258,208,261,-50,211,21.1,,0
+000457,51-9041,"Extruding, Forming, Pressing, and Compacting Machine Setters",top_declining,198,155,174,-43,131,13.1,,0
+000457,51-9051,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",top_declining,175,139,171,-36,135,13.5,,0
+000457,51-9061,"Inspectors, Testers, Sorters, Samplers, and Weighers",top_declining,548,456,572,-92,480,48.0,,0
+000457,51-9198,Helpers--Production Workers,top_declining,248,199,348,-49,299,29.9,,0
+000457,53-7064,"Packers and Packagers, Hand",top_declining,344,306,464,-38,426,42.6,,0
+000457,11-3031,Financial Managers,top_growth,126,150,92,24,116,11.6,136650,0
+000457,11-9111,Medical and Health Services Managers,top_growth,149,193,119,44,163,16.3,127140,0
+000457,13-1111,Management Analysts,top_growth,199,216,166,17,183,18.3,102180,0
+000457,13-1161,Market Research Analysts and Marketing Specialists,top_growth,159,170,148,11,159,15.9,78830,0
+000457,13-2072,Loan Officers,top_growth,101,122,75,21,96,9.6,80740,0
+000457,29-1051,Pharmacists,top_growth,140,161,56,21,77,7.7,137700,0
+000457,29-1123,Physical Therapists,top_growth,161,173,64,12,76,7.6,103560,0
+000457,29-1171,Nurse Practitioners,top_growth,129,196,72,67,139,13.9,123840,0
+000457,29-2052,Pharmacy Technicians,top_growth,213,267,215,54,269,26.9,39280,0
+000457,29-2061,Licensed Practical and Licensed Vocational Nurses,top_growth,460,506,366,46,412,41.2,60410,0
+000457,31-9091,Dental Assistants,top_growth,147,170,217,23,240,24.0,43930,0
+000457,31-9092,Medical Assistants,top_growth,227,266,314,39,353,35.3,38380,0
+000457,35-2014,"Cooks, Restaurant",top_growth,482,565,784,83,867,86.7,35300,0
+000457,35-3041,"Food Servers, Nonrestaurant",top_growth,119,140,211,21,232,23.2,30960,0
+000457,41-1012,First-Line Supervisors of Non-Retail Sales Workers,top_growth,139,147,115,8,123,12.3,97120,0
+000457,41-4012,"Sales Representatives, Wholesale and Manufacturing, Except T",top_growth,529,571,484,42,526,52.6,75100,0
+000457,43-3071,Tellers,top_growth,237,258,251,21,272,27.2,39770,0
+000457,43-6013,Medical Secretaries and Administrative Assistants,top_growth,104,110,111,6,117,11.7,41380,0
+000457,49-9041,Industrial Machinery Mechanics,top_growth,401,420,316,19,335,33.5,62240,0
+000457,53-3031,Driver/Sales Workers,top_growth,177,192,192,15,207,20.7,36220,0

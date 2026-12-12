@@ -1,0 +1,1711 @@
+period_label,occupation_code,occupation_title,base_emp,proj_emp,change,change_pct,replacements,growth_openings,total_openings,annual_openings,avg_annual_salary,suppressed
+LT 2022-2032,00-0000,"Total, All Occupations",4248545,4438622,190077,4.47,4612916,190077,4802993,480299.3,,0
+LT 2022-2032,11-0000,Management Occupations,298471,315982,17511,5.87,235573,17511,253084,25308.4,,0
+LT 2022-2032,11-1011,Chief Executives,,,,,,,,,,1
+LT 2022-2032,11-1021,General and Operations Managers,91698,96878,5180,5.65,,,,,,0
+LT 2022-2032,11-1031,Legislators,,,,,,,,,,1
+LT 2022-2032,11-2011,Advertising and Promotions Managers,326,338,12,3.68,,,,,,0
+LT 2022-2032,11-2021,Marketing Managers,5962,6410,448,7.51,,,,,,0
+LT 2022-2032,11-2022,Sales Managers,7488,7899,411,5.49,,,,,,0
+LT 2022-2032,11-2032,Public Relations Managers,2355,2517,162,6.88,,,,,,0
+LT 2022-2032,11-2033,Fundraising Managers,461,489,28,6.07,,,,,,0
+LT 2022-2032,11-3012,Administrative Services Managers,2517,2690,173,6.87,,,,,,0
+LT 2022-2032,11-3013,Facilities Managers,2114,2234,120,5.68,,,,,,0
+LT 2022-2032,11-3021,Computer and Information Systems Managers,14659,16636,1977,13.49,,,,,,0
+LT 2022-2032,11-3031,Financial Managers,17978,20812,2834,15.76,,,,,,0
+LT 2022-2032,11-3051,Industrial Production Managers,2624,2697,73,2.78,,,,,,0
+LT 2022-2032,11-3061,Purchasing Managers,3627,3878,251,6.92,,,,,,0
+LT 2022-2032,11-3071,"Transportation, Storage, and Distribution Managers",2845,3178,333,11.7,,,,,,0
+LT 2022-2032,11-3111,Compensation and Benefits Managers,414,428,14,3.38,,,,,,0
+LT 2022-2032,11-3121,Human Resources Managers,5301,5659,358,6.75,,,,,,0
+LT 2022-2032,11-3131,Training and Development Managers,1031,1103,72,6.98,,,,,,0
+LT 2022-2032,11-9013,"Farmers, Ranchers, and Other Agricultural Managers",29705,28520,-1185,-3.99,,,,,,0
+LT 2022-2032,11-9021,Construction Managers,10035,10862,827,8.24,,,,,,0
+LT 2022-2032,11-9031,"Education and Childcare Administrators, Preschool and Daycar",1400,1552,152,10.86,,,,,,0
+LT 2022-2032,11-9032,"Education Administrators, Kindergarten through Secondary",7691,7737,46,0.6,,,,,,0
+LT 2022-2032,11-9033,"Education Administrators, Postsecondary",2765,2845,80,2.89,,,,,,0
+LT 2022-2032,11-9039,"Education Administrators, All Other",1398,1454,56,4.01,,,,,,0
+LT 2022-2032,11-9041,Architectural and Engineering Managers,3635,3811,176,4.84,,,,,,0
+LT 2022-2032,11-9051,Food Service Managers,5998,5976,-22,-0.37,,,,,,0
+LT 2022-2032,11-9071,Gambling Managers,,,,,,,,,,1
+LT 2022-2032,11-9072,"Entertainment And Recreation Managers, Except Gambling",,,,,,,,,,1
+LT 2022-2032,11-9081,Lodging Managers,1098,1182,84,7.65,,,,,,0
+LT 2022-2032,11-9111,Medical and Health Services Managers,9617,12670,3053,31.75,7711,3053,10764,1076.4,138500,0
+LT 2022-2032,11-9121,Natural Sciences Managers,1414,1486,72,5.09,,,,,,0
+LT 2022-2032,11-9131,Postmasters and Mail Superintendents,350,333,-17,-4.86,,,,,,0
+LT 2022-2032,11-9141,"Property, Real Estate, and Community Association Managers",5435,5609,174,3.2,,,,,,0
+LT 2022-2032,11-9151,Social and Community Service Managers,3154,3568,414,13.13,,,,,,0
+LT 2022-2032,11-9161,Emergency Management Directors,389,407,18,4.63,,,,,,0
+LT 2022-2032,11-9171,Funeral Home Managers,511,534,23,4.5,,,,,,0
+LT 2022-2032,11-9179,"Personal Service Managers, All Other",202,212,10,4.95,,,,,,0
+LT 2022-2032,11-9199,"Managers, All Other",42119,43806,1687,4.01,,,,,,0
+LT 2022-2032,13-0000,Business and Financial Operations Occupations,390793,419311,28518,7.3,320207,28518,348725,34872.5,,0
+LT 2022-2032,13-1011,"Agents and Business Managers of Artists, Performers, and Ath",,,,,,,,,,1
+LT 2022-2032,13-1020,Buyers and Purchasing Agents,23285,22258,-1027,-4.41,,,,,,0
+LT 2022-2032,13-1031,"Claims Adjusters, Examiners, and Investigators",4239,4079,-160,-3.77,,,,,,0
+LT 2022-2032,13-1032,"Insurance Appraisers, Auto Damage",514,491,-23,-4.47,,,,,,0
+LT 2022-2032,13-1041,Compliance Officers,11650,12475,825,7.08,,,,,,0
+LT 2022-2032,13-1051,Cost Estimators,8089,8113,24,0.3,,,,,,0
+LT 2022-2032,13-1071,Human Resources Specialists,30987,33724,2737,8.83,,,,,,0
+LT 2022-2032,13-1074,Farm Labor Contractors,,,,,,,,,,1
+LT 2022-2032,13-1075,Labor Relations Specialists,972,983,11,1.13,,,,,,0
+LT 2022-2032,13-1081,Logisticians,8979,10713,1734,19.31,,,,,,0
+LT 2022-2032,13-1082,Project Management Specialists,31244,33734,2490,7.97,,,,,,0
+LT 2022-2032,13-1111,Management Analysts,78250,86172,7922,10.12,,,,,,0
+LT 2022-2032,13-1121,"Meeting, Convention, and Event Planners",4256,4702,446,10.48,,,,,,0
+LT 2022-2032,13-1131,Fundraisers,2551,2721,170,6.66,,,,,,0
+LT 2022-2032,13-1141,"Compensation, Benefits, and Job Analysis Specialists",2700,2943,243,9.0,,,,,,0
+LT 2022-2032,13-1151,Training and Development Specialists,14099,15084,985,6.99,,,,,,0
+LT 2022-2032,13-1161,Market Research Analysts and Marketing Specialists,23882,27442,3560,14.91,,,,,,0
+LT 2022-2032,13-1199,"Business Operations Specialists, All Other",40607,42871,2264,5.58,,,,,,0
+LT 2022-2032,13-2011,Accountants and Auditors,53119,56383,3264,6.14,,,,,,0
+LT 2022-2032,13-2020,Property Appraisers and Assessors,1884,1957,73,3.87,,,,,,0
+LT 2022-2032,13-2031,Budget Analysts,2789,2953,164,5.88,,,,,,0
+LT 2022-2032,13-2041,Credit Analysts,2276,2154,-122,-5.36,,,,,,0
+LT 2022-2032,13-2051,Financial and Investment Analysts,10056,11014,958,9.53,,,,,,0
+LT 2022-2032,13-2052,Personal Financial Advisors,6442,7250,808,12.54,,,,,,0
+LT 2022-2032,13-2053,Insurance Underwriters,2644,2526,-118,-4.46,,,,,,0
+LT 2022-2032,13-2054,Financial Risk Specialists,1491,1640,149,9.99,,,,,,0
+LT 2022-2032,13-2061,Financial Examiners,2150,2599,449,20.88,1665,449,2114,211.4,104870,0
+LT 2022-2032,13-2071,Credit Counselors,1323,1403,80,6.05,,,,,,0
+LT 2022-2032,13-2072,Loan Officers,10264,10330,66,0.64,,,,,,0
+LT 2022-2032,13-2081,"Tax Examiners and Collectors, and Revenue Agents",1433,1504,71,4.95,,,,,,0
+LT 2022-2032,13-2082,Tax Preparers,3209,3306,97,3.02,,,,,,0
+LT 2022-2032,13-2099,"Financial Specialists, All Other",4979,5292,313,6.29,,,,,,0
+LT 2022-2032,15-0000,Computer and Mathematical Occupations,249727,287961,38234,15.31,154428,38234,192662,19266.2,,0
+LT 2022-2032,15-1200,Computer Occupations,235895,270472,34577,14.66,,,,,,0
+LT 2022-2032,15-1211,Computer Systems Analysts,24790,26681,1891,7.63,,,,,,0
+LT 2022-2032,15-1212,Information Security Analysts,18394,24057,5663,30.79,,,,,,0
+LT 2022-2032,15-1221,Computer and Information Research Scientists,2725,3270,545,20.0,,,,,,0
+LT 2022-2032,15-1231,Computer Network Support Specialists,6889,7202,313,4.54,,,,,,0
+LT 2022-2032,15-1232,Computer User Support Specialists,22533,23565,1032,4.58,,,,,,0
+LT 2022-2032,15-1241,Computer Network Architects,10091,10187,96,0.95,,,,,,0
+LT 2022-2032,15-1242,Database Administrators,5650,6162,512,9.06,,,,,,0
+LT 2022-2032,15-1243,Database Architects,6923,7335,412,5.95,,,,,,0
+LT 2022-2032,15-1244,Network and Computer Systems Administrators,15980,16281,301,1.88,,,,,,0
+LT 2022-2032,15-1251,Computer Programmers,3154,2737,-417,-13.22,,,,,,0
+LT 2022-2032,15-1252,Software Developers,86614,105116,18502,21.36,,,,,,0
+LT 2022-2032,15-1253,Software Quality Assurance Analysts and Testers,8226,9580,1354,16.46,,,,,,0
+LT 2022-2032,15-1254,Web Developers,5179,6021,842,16.26,,,,,,0
+LT 2022-2032,15-1255,Web and Digital Interface Designers,3901,4464,563,14.43,,,,,,0
+LT 2022-2032,15-1299,"Computer Occupations, All Other",14846,17814,2968,19.99,,,,,,0
+LT 2022-2032,15-2011,Actuaries,,,,,,,,,,1
+LT 2022-2032,15-2021,Mathematicians,,,,,,,,,,1
+LT 2022-2032,15-2031,Operations Research Analysts,7093,8692,1599,22.54,4729,1599,6328,632.8,122680,0
+LT 2022-2032,15-2041,Statisticians,1009,1360,351,34.79,700,351,1051,105.1,111760,0
+LT 2022-2032,15-2051,Data Scientists,4652,6271,1619,34.8,,,,,,0
+LT 2022-2032,15-2099,"Mathematical Science Occupations, All Other",363,380,17,4.68,,,,,,0
+LT 2022-2032,17-0000,Architecture and Engineering Occupations,71132,75038,3906,5.49,47797,3906,51703,5170.3,,0
+LT 2022-2032,17-1011,"Architects, Except Landscape and Naval",2778,2821,43,1.55,,,,,,0
+LT 2022-2032,17-1012,Landscape Architects,937,929,-8,-0.85,,,,,,0
+LT 2022-2032,17-1021,Cartographers and Photogrammetrists,818,855,37,4.52,,,,,,0
+LT 2022-2032,17-1022,Surveyors,1537,1555,18,1.17,,,,,,0
+LT 2022-2032,17-2011,Aerospace Engineers,2528,2752,224,8.86,,,,,,0
+LT 2022-2032,17-2021,Agricultural Engineers,,,,,,,,,,1
+LT 2022-2032,17-2031,Bioengineers and Biomedical Engineers,365,379,14,3.84,,,,,,0
+LT 2022-2032,17-2041,Chemical Engineers,413,439,26,6.3,,,,,,0
+LT 2022-2032,17-2051,Civil Engineers,10135,10645,510,5.03,,,,,,0
+LT 2022-2032,17-2061,Computer Hardware Engineers,2512,2537,25,1.0,,,,,,0
+LT 2022-2032,17-2071,Electrical Engineers,5333,5557,224,4.2,,,,,,0
+LT 2022-2032,17-2072,"Electronics Engineers, Except Computer",3271,3537,266,8.13,,,,,,0
+LT 2022-2032,17-2081,Environmental Engineers,1256,1332,76,6.05,,,,,,0
+LT 2022-2032,17-2111,"Health and Safety Engineers, Except Mining Safety Engineers",339,358,19,5.6,,,,,,0
+LT 2022-2032,17-2112,Industrial Engineers,5233,6021,788,15.06,,,,,,0
+LT 2022-2032,17-2121,Marine Engineers and Naval Architects,1068,1108,40,3.75,,,,,,0
+LT 2022-2032,17-2131,Materials Engineers,458,501,43,9.39,,,,,,0
+LT 2022-2032,17-2141,Mechanical Engineers,6470,7323,853,13.18,,,,,,0
+LT 2022-2032,17-2151,"Mining and Geological Engineers, Including Mining Safety Eng",143,122,-21,-14.69,73,-21,52,5.2,,0
+LT 2022-2032,17-2161,Nuclear Engineers,1700,1739,39,2.29,,,,,,0
+LT 2022-2032,17-2171,Petroleum Engineers,,,,,,,,,,1
+LT 2022-2032,17-2199,"Engineers, All Other",6275,6534,259,4.13,,,,,,0
+LT 2022-2032,17-3011,Architectural and Civil Drafters,1855,1813,-42,-2.26,,,,,,0
+LT 2022-2032,17-3012,Electrical and Electronics Drafters,338,338,0,0.0,,,,,,0
+LT 2022-2032,17-3013,Mechanical Drafters,925,868,-57,-6.16,,,,,,0
+LT 2022-2032,17-3019,"Drafters, All Other",183,172,-11,-6.01,,,,,,0
+LT 2022-2032,17-3021,Aerospace Engineering and Operations Technologists and Techn,214,235,21,9.81,,,,,,0
+LT 2022-2032,17-3022,Civil Engineering Technologists and Technicians,1267,1293,26,2.05,,,,,,0
+LT 2022-2032,17-3023,Electrical and Electronics Engineering Technologists and Tec,4430,4610,180,4.06,,,,,,0
+LT 2022-2032,17-3024,Electro-Mechanical and Mechatronics Technologists and Techni,427,414,-13,-3.04,,,,,,0
+LT 2022-2032,17-3025,Environmental Engineering Technologists and Technicians,205,203,-2,-0.98,,,,,,0
+LT 2022-2032,17-3026,Industrial Engineering Technologists and Technicians,1094,1168,74,6.76,,,,,,0
+LT 2022-2032,17-3027,Mechanical Engineering Technologists and Technicians,581,602,21,3.61,,,,,,0
+LT 2022-2032,17-3028,Calibration Technologists and Technicians,129,142,13,10.08,,,,,,0
+LT 2022-2032,17-3029,"Engineering Technologists and Technicians, Except Drafters,",3418,3596,178,5.21,,,,,,0
+LT 2022-2032,17-3031,Surveying and Mapping Technicians,2378,2418,40,1.68,,,,,,0
+LT 2022-2032,19-0000,"Life, Physical, and Social Science Occupations",44123,47630,3507,7.95,36965,3507,40472,4047.2,,0
+LT 2022-2032,19-1011,Animal Scientists,,,,,,,,,,1
+LT 2022-2032,19-1012,Food Scientists and Technologists,,,,,,,,,,1
+LT 2022-2032,19-1013,Soil and Plant Scientists,387,411,24,6.2,,,,,,0
+LT 2022-2032,19-1021,Biochemists and Biophysicists,,,,,,,,,,1
+LT 2022-2032,19-1022,Microbiologists,163,171,8,4.91,,,,,,0
+LT 2022-2032,19-1023,Zoologists and Wildlife Biologists,294,311,17,5.78,,,,,,0
+LT 2022-2032,19-1029,"Biological Scientists, All Other",909,965,56,6.16,,,,,,0
+LT 2022-2032,19-1031,Conservation Scientists,561,607,46,8.2,,,,,,0
+LT 2022-2032,19-1032,Foresters,393,398,5,1.27,,,,,,0
+LT 2022-2032,19-1041,Epidemiologists,272,359,87,31.99,159,87,246,24.6,95940,0
+LT 2022-2032,19-1042,"Medical Scientists, Except Epidemiologists",1715,1884,169,9.85,,,,,,0
+LT 2022-2032,19-1099,"Life Scientists, All Other",358,376,18,5.03,,,,,,0
+LT 2022-2032,19-2011,Astronomers,,,,,,,,,,1
+LT 2022-2032,19-2012,Physicists,938,984,46,4.9,,,,,,0
+LT 2022-2032,19-2021,Atmospheric and Space Scientists,149,155,6,4.03,,,,,,0
+LT 2022-2032,19-2031,Chemists,1411,1474,63,4.46,,,,,,0
+LT 2022-2032,19-2032,Materials Scientists,,,,,,,,,,1
+LT 2022-2032,19-2041,"Environmental Scientists and Specialists, Including Health",3250,3535,285,8.77,,,,,,0
+LT 2022-2032,19-2042,"Geoscientists, Except Hydrologists and Geographers",588,625,37,6.29,,,,,,0
+LT 2022-2032,19-2043,Hydrologists,143,145,2,1.4,,,,,,0
+LT 2022-2032,19-2099,"Physical Scientists, All Other",1574,1644,70,4.45,,,,,,0
+LT 2022-2032,19-3011,Economists,812,873,61,7.51,,,,,,0
+LT 2022-2032,19-3022,Survey Researchers,164,157,-7,-4.27,,,,,,0
+LT 2022-2032,19-3032,Industrial-Organizational Psychologists,,,,,,,,,,1
+LT 2022-2032,19-3033,Clinical and Counseling Psychologists,1724,1920,196,11.37,,,,,,0
+LT 2022-2032,19-3034,School Psychologists,1334,1376,42,3.15,,,,,,0
+LT 2022-2032,19-3039,"Psychologists, All Other",2322,2574,252,10.85,,,,,,0
+LT 2022-2032,19-3041,Sociologists,,,,,,,,,,1
+LT 2022-2032,19-3051,Urban and Regional Planners,1272,1336,64,5.03,,,,,,0
+LT 2022-2032,19-3091,Anthropologists and Archeologists,173,178,5,2.89,,,,,,0
+LT 2022-2032,19-3092,Geographers,,,,,,,,,,1
+LT 2022-2032,19-3093,Historians,252,263,11,4.37,,,,,,0
+LT 2022-2032,19-3094,Political Scientists,752,820,68,9.04,,,,,,0
+LT 2022-2032,19-3099,"Social Scientists and Related Workers, All Other",4226,4462,236,5.58,,,,,,0
+LT 2022-2032,19-4012,Agricultural Technicians,242,253,11,4.55,,,,,,0
+LT 2022-2032,19-4013,Food Science Technicians,274,292,18,6.57,,,,,,0
+LT 2022-2032,19-4021,Biological Technicians,1476,1537,61,4.13,,,,,,0
+LT 2022-2032,19-4031,Chemical Technicians,632,643,11,1.74,,,,,,0
+LT 2022-2032,19-4042,"Environmental Science and Protection Technicians, Including",1019,1066,47,4.61,,,,,,0
+LT 2022-2032,19-4043,"Geological Technicians, Except Hydrologic Technicians",,,,,,,,,,1
+LT 2022-2032,19-4044,Hydrologic Technicians,,,,,,,,,,1
+LT 2022-2032,19-4051,Nuclear Technicians,361,356,-5,-1.39,,,,,,0
+LT 2022-2032,19-4061,Social Science Research Assistants,846,892,46,5.44,,,,,,0
+LT 2022-2032,19-4071,Forest and Conservation Technicians,412,430,18,4.37,,,,,,0
+LT 2022-2032,19-4092,Forensic Science Technicians,552,631,79,14.31,,,,,,0
+LT 2022-2032,19-4099,"Life, Physical, and Social Science Technicians, All Other",1120,1148,28,2.5,,,,,,0
+LT 2022-2032,19-5011,Occupational Health and Safety Specialists,,,,,,,,,,1
+LT 2022-2032,19-5012,Occupational Health and Safety Technicians,,,,,,,,,,1
+LT 2022-2032,21-0000,Community and Social Service Occupations,65623,74322,8699,13.26,58277,8699,66976,6697.6,,0
+LT 2022-2032,21-1012,"Educational, Guidance, and Career Counselors and Advisors",7685,8077,392,5.1,,,,,,0
+LT 2022-2032,21-1013,Marriage and Family Therapists,,,,,,,,,,1
+LT 2022-2032,21-1015,Rehabilitation Counselors,2089,2232,143,6.85,,,,,,0
+LT 2022-2032,21-1018,"Substance Abuse, Behavioral Disorder, and Mental Health Coun",15002,18374,3372,22.48,,,,,,0
+LT 2022-2032,21-1019,"Counselors, All Other",,,,,,,,,,1
+LT 2022-2032,21-1021,"Child, Family, and School Social Workers",9194,9967,773,8.41,,,,,,0
+LT 2022-2032,21-1022,Healthcare Social Workers,3177,3561,384,12.09,,,,,,0
+LT 2022-2032,21-1023,Mental Health and Substance Abuse Social Workers,4525,5122,597,13.19,,,,,,0
+LT 2022-2032,21-1029,"Social Workers, All Other",977,1063,86,8.8,,,,,,0
+LT 2022-2032,21-1091,Health Education Specialists,1197,1296,99,8.27,,,,,,0
+LT 2022-2032,21-1092,Probation Officers and Correctional Treatment Specialists,3334,3547,213,6.39,,,,,,0
+LT 2022-2032,21-1093,Social and Human Service Assistants,11290,13114,1824,16.16,,,,,,0
+LT 2022-2032,21-1094,Community Health Workers,1274,1525,251,19.7,,,,,,0
+LT 2022-2032,21-1099,"Community and Social Service Specialists, All Other",2397,2540,143,5.97,,,,,,0
+LT 2022-2032,21-2011,Clergy,1342,1452,110,8.2,,,,,,0
+LT 2022-2032,21-2021,"Directors, Religious Activities and Education",694,731,37,5.33,,,,,,0
+LT 2022-2032,21-2099,"Religious Workers, All Other",232,258,26,11.21,,,,,,0
+LT 2022-2032,23-0000,Legal Occupations,40184,41451,1267,3.15,28048,1267,29315,2931.5,,0
+LT 2022-2032,23-1011,Lawyers,20073,21043,970,4.83,,,,,,0
+LT 2022-2032,23-1012,Judicial Law Clerks,,,,,,,,,,1
+LT 2022-2032,23-1021,"Administrative Law Judges, Adjudicators, and Hearing Officer",580,608,28,4.83,,,,,,0
+LT 2022-2032,23-1022,"Arbitrators, Mediators, and Conciliators",,,,,,,,,,1
+LT 2022-2032,23-1023,"Judges, Magistrate Judges, and Magistrates",,,,,,,,,,1
+LT 2022-2032,23-2011,Paralegals and Legal Assistants,10660,10621,-39,-0.37,,,,,,0
+LT 2022-2032,23-2093,"Title Examiners, Abstractors, and Searchers",1378,1295,-83,-6.02,,,,,,0
+LT 2022-2032,23-2099,"Legal Support Workers, All Other",7261,7625,364,5.01,,,,,,0
+LT 2022-2032,25-0000,Educational Instruction and Library Occupations,240424,247269,6845,2.85,212834,6845,219679,21967.9,,0
+LT 2022-2032,25-1011,"Business Teachers, Postsecondary",2585,2748,163,6.31,,,,,,0
+LT 2022-2032,25-1021,"Computer Science Teachers, Postsecondary",1523,1595,72,4.73,,,,,,0
+LT 2022-2032,25-1022,"Mathematical Science Teachers, Postsecondary",1344,1379,35,2.6,,,,,,0
+LT 2022-2032,25-1031,"Architecture Teachers, Postsecondary",238,245,7,2.94,,,,,,0
+LT 2022-2032,25-1032,"Engineering Teachers, Postsecondary",1249,1357,108,8.65,,,,,,0
+LT 2022-2032,25-1041,"Agricultural Sciences Teachers, Postsecondary",,,,,,,,,,1
+LT 2022-2032,25-1042,"Biological Science Teachers, Postsecondary",2490,2688,198,7.95,,,,,,0
+LT 2022-2032,25-1043,"Forestry and Conservation Science Teachers, Postsecondary",,,,,,,,,,1
+LT 2022-2032,25-1051,"Atmospheric, Earth, Marine, and Space Sciences Teachers, Pos",,,,,,,,,,1
+LT 2022-2032,25-1052,"Chemistry Teachers, Postsecondary",813,837,24,2.95,,,,,,0
+LT 2022-2032,25-1053,"Environmental Science Teachers, Postsecondary",319,330,11,3.45,,,,,,0
+LT 2022-2032,25-1054,"Physics Teachers, Postsecondary",479,495,16,3.34,,,,,,0
+LT 2022-2032,25-1061,"Anthropology and Archeology Teachers, Postsecondary",,,,,,,,,,1
+LT 2022-2032,25-1062,"Area, Ethnic, and Cultural Studies Teachers, Postsecondary",122,126,4,3.28,,,,,,0
+LT 2022-2032,25-1063,"Economics Teachers, Postsecondary",315,326,11,3.49,,,,,,0
+LT 2022-2032,25-1064,"Geography Teachers, Postsecondary",104,108,4,3.85,,,,,,0
+LT 2022-2032,25-1065,"Political Science Teachers, Postsecondary",689,710,21,3.05,,,,,,0
+LT 2022-2032,25-1066,"Psychology Teachers, Postsecondary",1063,1113,50,4.7,,,,,,0
+LT 2022-2032,25-1067,"Sociology Teachers, Postsecondary",476,491,15,3.15,,,,,,0
+LT 2022-2032,25-1069,"Social Sciences Teachers, Postsecondary, All Other",117,119,2,1.71,,,,,,0
+LT 2022-2032,25-1071,"Health Specialties Teachers, Postsecondary",5816,6960,1144,19.67,,,,,,0
+LT 2022-2032,25-1072,"Nursing Instructors and Teachers, Postsecondary",,,,,,,,,,1
+LT 2022-2032,25-1081,"Education Teachers, Postsecondary",1648,1700,52,3.16,,,,,,0
+LT 2022-2032,25-1082,"Library Science Teachers, Postsecondary",143,148,5,3.5,,,,,,0
+LT 2022-2032,25-1111,"Criminal Justice and Law Enforcement Teachers, Postsecondary",356,364,8,2.25,,,,,,0
+LT 2022-2032,25-1112,"Law Teachers, Postsecondary",400,409,9,2.25,,,,,,0
+LT 2022-2032,25-1113,"Social Work Teachers, Postsecondary",315,326,11,3.49,,,,,,0
+LT 2022-2032,25-1121,"Art, Drama, and Music Teachers, Postsecondary",2615,2681,66,2.52,,,,,,0
+LT 2022-2032,25-1122,"Communications Teachers, Postsecondary",688,707,19,2.76,,,,,,0
+LT 2022-2032,25-1123,"English Language and Literature Teachers, Postsecondary",1769,1781,12,0.68,,,,,,0
+LT 2022-2032,25-1124,"Foreign Language and Literature Teachers, Postsecondary",856,862,6,0.7,,,,,,0
+LT 2022-2032,25-1125,"History Teachers, Postsecondary",755,760,5,0.66,,,,,,0
+LT 2022-2032,25-1126,"Philosophy and Religion Teachers, Postsecondary",548,560,12,2.19,,,,,,0
+LT 2022-2032,25-1192,"Family and Consumer Sciences Teachers, Postsecondary",,,,,,,,,,1
+LT 2022-2032,25-1193,"Recreation and Fitness Studies Teachers, Postsecondary",,,,,,,,,,1
+LT 2022-2032,25-1194,"Career/Technical Education Teachers, Postsecondary",2879,2884,5,0.17,,,,,,0
+LT 2022-2032,25-1199,"Postsecondary Teachers, All Other",1326,1365,39,2.94,,,,,,0
+LT 2022-2032,25-2011,"Preschool Teachers, Except Special Education",,,,,,,,,,1
+LT 2022-2032,25-2012,"Kindergarten Teachers, Except Special Education",4528,4562,34,0.75,,,,,,0
+LT 2022-2032,25-2021,"Elementary School Teachers, Except Special Education",35934,35980,46,0.13,,,,,,0
+LT 2022-2032,25-2022,"Middle School Teachers, Except Special and Career/Technical",18395,18441,46,0.25,,,,,,0
+LT 2022-2032,25-2023,"Career/Technical Education Teachers, Middle School",849,843,-6,-0.71,,,,,,0
+LT 2022-2032,25-2031,"Secondary School Teachers, Except Special and Career/Technic",28160,28288,128,0.45,,,,,,0
+LT 2022-2032,25-2032,"Career/Technical Education Teachers, Secondary School",3580,3550,-30,-0.84,,,,,,0
+LT 2022-2032,25-2051,"Special Education Teachers, Preschool",,,,,,,,,,1
+LT 2022-2032,25-2052,"Special Education Teachers, Kindergarten and Elementary Scho",6002,5961,-41,-0.68,,,,,,0
+LT 2022-2032,25-2057,"Special Education Teachers, Middle School",2876,2855,-21,-0.73,,,,,,0
+LT 2022-2032,25-2058,"Special Education Teachers, Secondary School",5287,5281,-6,-0.11,,,,,,0
+LT 2022-2032,25-2059,"Special Education Teachers, All Other",1854,1896,42,2.27,,,,,,0
+LT 2022-2032,25-3011,"Adult Basic Education, Adult Secondary Education, and Englis",1274,1106,-168,-13.19,,,,,,0
+LT 2022-2032,25-3021,Self-Enrichment Teachers,8245,8589,344,4.17,,,,,,0
+LT 2022-2032,25-3031,"Substitute Teachers, Short-Term",17344,18019,675,3.89,,,,,,0
+LT 2022-2032,25-3041,Tutors,3130,3225,95,3.04,,,,,,0
+LT 2022-2032,25-3099,"Teachers and Instructors, All Other",3948,4103,155,3.93,,,,,,0
+LT 2022-2032,25-4011,Archivists,123,133,10,8.13,,,,,,0
+LT 2022-2032,25-4012,Curators,416,459,43,10.34,,,,,,0
+LT 2022-2032,25-4013,Museum Technicians and Conservators,646,719,73,11.3,,,,,,0
+LT 2022-2032,25-4022,Librarians and Media Collections Specialists,4461,4569,108,2.42,,,,,,0
+LT 2022-2032,25-4031,Library Technicians,1661,1561,-100,-6.02,,,,,,0
+LT 2022-2032,25-9021,Farm and Home Management Educators,706,690,-16,-2.27,,,,,,0
+LT 2022-2032,25-9031,Instructional Coordinators,6212,6420,208,3.35,,,,,,0
+LT 2022-2032,25-9044,"Teaching Assistants, Postsecondary",2565,2656,91,3.55,,,,,,0
+LT 2022-2032,25-9045,"Teaching Assistants, Except Postsecondary",30773,31364,591,1.92,,,,,,0
+LT 2022-2032,25-9099,"Educational Instruction and Library Workers, All Other",1565,1610,45,2.88,,,,,,0
+LT 2022-2032,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",65537,68456,2919,4.45,64516,2919,67435,6743.5,,0
+LT 2022-2032,27-1011,Art Directors,1684,1804,120,7.13,,,,,,0
+LT 2022-2032,27-1012,Craft Artists,,,,,,,,,,1
+LT 2022-2032,27-1013,"Fine Artists, Including Painters, Sculptors, and Illustrator",284,302,18,6.34,,,,,,0
+LT 2022-2032,27-1014,Special Effects Artists and Animators,864,875,11,1.27,,,,,,0
+LT 2022-2032,27-1019,"Artists and Related Workers, All Other",293,315,22,7.51,,,,,,0
+LT 2022-2032,27-1021,Commercial and Industrial Designers,589,607,18,3.06,,,,,,0
+LT 2022-2032,27-1022,Fashion Designers,,,,,,,,,,1
+LT 2022-2032,27-1023,Floral Designers,1181,993,-188,-15.92,1248,-188,1060,106.0,,0
+LT 2022-2032,27-1024,Graphic Designers,6631,6866,235,3.54,,,,,,0
+LT 2022-2032,27-1025,Interior Designers,2196,2247,51,2.32,,,,,,0
+LT 2022-2032,27-1026,Merchandise Displayers and Window Trimmers,4749,4867,118,2.48,,,,,,0
+LT 2022-2032,27-1027,Set and Exhibit Designers,307,334,27,8.79,,,,,,0
+LT 2022-2032,27-1029,"Designers, All Other",459,480,21,4.58,,,,,,0
+LT 2022-2032,27-2011,Actors,1088,1164,76,6.99,,,,,,0
+LT 2022-2032,27-2012,Producers and Directors,2931,3066,135,4.61,,,,,,0
+LT 2022-2032,27-2021,Athletes and Sports Competitors,,,,,,,,,,1
+LT 2022-2032,27-2022,Coaches and Scouts,7569,8351,782,10.33,,,,,,0
+LT 2022-2032,27-2023,"Umpires, Referees, and Other Sports Officials",374,414,40,10.7,,,,,,0
+LT 2022-2032,27-2031,Dancers,,,,,,,,,,1
+LT 2022-2032,27-2032,Choreographers,132,147,15,11.36,,,,,,0
+LT 2022-2032,27-2041,Music Directors and Composers,320,338,18,5.62,,,,,,0
+LT 2022-2032,27-2042,Musicians and Singers,975,1057,82,8.41,,,,,,0
+LT 2022-2032,27-2091,"Disc Jockeys, Except Radio",252,295,43,17.06,,,,,,0
+LT 2022-2032,27-2099,"Entertainers and Performers, Sports and Related Workers, All",,,,,,,,,,1
+LT 2022-2032,27-3011,Broadcast Announcers and Radio Disc Jockeys,553,487,-66,-11.93,,,,,,0
+LT 2022-2032,27-3023,"News Analysts, Reporters, and Journalists",1227,1133,-94,-7.66,,,,,,0
+LT 2022-2032,27-3031,Public Relations Specialists,7972,8551,579,7.26,,,,,,0
+LT 2022-2032,27-3041,Editors,3612,3426,-186,-5.15,,,,,,0
+LT 2022-2032,27-3042,Technical Writers,3098,3303,205,6.62,,,,,,0
+LT 2022-2032,27-3043,Writers and Authors,4472,4728,256,5.72,,,,,,0
+LT 2022-2032,27-3091,Interpreters and Translators,2228,2350,122,5.48,,,,,,0
+LT 2022-2032,27-3092,Court Reporters and Simultaneous Captioners,321,317,-4,-1.25,,,,,,0
+LT 2022-2032,27-3099,"Media and Communication Workers, All Other",162,173,11,6.79,,,,,,0
+LT 2022-2032,27-4011,Audio and Video Technicians,1684,1774,90,5.34,,,,,,0
+LT 2022-2032,27-4012,Broadcast Technicians,565,548,-17,-3.01,,,,,,0
+LT 2022-2032,27-4014,Sound Engineering Technicians,275,281,6,2.18,,,,,,0
+LT 2022-2032,27-4015,Lighting Technicians,318,308,-10,-3.14,,,,,,0
+LT 2022-2032,27-4021,Photographers,3918,4141,223,5.69,,,,,,0
+LT 2022-2032,27-4031,"Camera Operators, Television, Video, and Film",645,669,24,3.72,,,,,,0
+LT 2022-2032,27-4032,Film and Video Editors,422,472,50,11.85,,,,,,0
+LT 2022-2032,27-4099,"Media and Communication Equipment Workers, All Other",513,542,29,5.65,,,,,,0
+LT 2022-2032,29-0000,Healthcare Practitioners and Technical Occupations,228269,251134,22865,10.02,132130,22865,154995,15499.5,,0
+LT 2022-2032,29-1011,Chiropractors,1524,1707,183,12.01,,,,,,0
+LT 2022-2032,29-1021,"Dentists, General",5786,6625,839,14.5,,,,,,0
+LT 2022-2032,29-1022,Oral and Maxillofacial Surgeons,,,,,,,,,,1
+LT 2022-2032,29-1023,Orthodontists,168,196,28,16.67,,,,,,0
+LT 2022-2032,29-1024,Prosthodontists,,,,,,,,,,1
+LT 2022-2032,29-1029,"Dentists, All Other Specialists",141,160,19,13.48,,,,,,0
+LT 2022-2032,29-1031,Dietitians and Nutritionists,1860,1959,99,5.32,,,,,,0
+LT 2022-2032,29-1041,Optometrists,1298,1495,197,15.18,,,,,,0
+LT 2022-2032,29-1051,Pharmacists,7374,7671,297,4.03,,,,,,0
+LT 2022-2032,29-1071,Physician Assistants,4390,5917,1527,34.78,2538,1527,4065,406.5,138840,0
+LT 2022-2032,29-1081,Podiatrists,623,676,53,8.51,,,,,,0
+LT 2022-2032,29-1122,Occupational Therapists,3263,3632,369,11.31,,,,,,0
+LT 2022-2032,29-1123,Physical Therapists,6880,8107,1227,17.83,,,,,,0
+LT 2022-2032,29-1124,Radiation Therapists,626,648,22,3.51,,,,,,0
+LT 2022-2032,29-1125,Recreational Therapists,463,477,14,3.02,,,,,,0
+LT 2022-2032,29-1126,Respiratory Therapists,2629,2826,197,7.49,,,,,,0
+LT 2022-2032,29-1127,Speech-Language Pathologists,3250,3893,643,19.78,1885,643,2528,252.8,96180,0
+LT 2022-2032,29-1128,Exercise Physiologists,612,656,44,7.19,,,,,,0
+LT 2022-2032,29-1129,"Therapists, All Other",156,174,18,11.54,,,,,,0
+LT 2022-2032,29-1131,Veterinarians,3170,4007,837,26.4,1169,837,2006,200.6,133020,0
+LT 2022-2032,29-1141,Registered Nurses,70192,73236,3044,4.34,,,,,,0
+LT 2022-2032,29-1151,Nurse Anesthetists,550,611,61,11.09,,,,,,0
+LT 2022-2032,29-1161,Nurse Midwives,,,,,,,,,,1
+LT 2022-2032,29-1171,Nurse Practitioners,7166,11160,3994,55.74,4058,3994,8052,805.2,122180,0
+LT 2022-2032,29-1181,Audiologists,409,473,64,15.65,,,,,,0
+LT 2022-2032,29-1211,Anesthesiologists,272,303,31,11.4,,,,,,0
+LT 2022-2032,29-1212,Cardiologists,409,453,44,10.76,,,,,,0
+LT 2022-2032,29-1213,Dermatologists,,,,,,,,,,1
+LT 2022-2032,29-1214,Emergency Medicine Physicians,1602,1749,147,9.18,,,,,,0
+LT 2022-2032,29-1215,Family Medicine Physicians,4842,5381,539,11.13,,,,,,0
+LT 2022-2032,29-1216,General Internal Medicine Physicians,834,890,56,6.71,,,,,,0
+LT 2022-2032,29-1217,Neurologists,141,154,13,9.22,,,,,,0
+LT 2022-2032,29-1218,Obstetricians and Gynecologists,,,,,,,,,,1
+LT 2022-2032,29-1221,"Pediatricians, General",759,817,58,7.64,,,,,,0
+LT 2022-2032,29-1222,"Physicians, Pathologists",129,140,11,8.53,,,,,,0
+LT 2022-2032,29-1223,Psychiatrists,564,615,51,9.04,,,,,,0
+LT 2022-2032,29-1224,Radiologists,629,690,61,9.7,,,,,,0
+LT 2022-2032,29-1229,"Physicians, All Other",7281,7671,390,5.36,,,,,,0
+LT 2022-2032,29-1241,"Ophthalmologists, Except Pediatric",156,176,20,12.82,,,,,,0
+LT 2022-2032,29-1242,"Orthopedic Surgeons, Except Pediatric",761,846,85,11.17,,,,,,0
+LT 2022-2032,29-1243,Pediatric Surgeons,,,,,,,,,,1
+LT 2022-2032,29-1249,"Surgeons, All Other",710,756,46,6.48,,,,,,0
+LT 2022-2032,29-1291,Acupuncturists,,,,,,,,,,1
+LT 2022-2032,29-1292,Dental Hygienists,5381,6402,1021,18.97,,,,,,0
+LT 2022-2032,29-1299,"Healthcare Diagnosing or Treating Practitioners, All Other",654,699,45,6.88,,,,,,0
+LT 2022-2032,29-2010,Clinical Laboratory Technologists and Technicians,10039,10648,609,6.07,,,,,,0
+LT 2022-2032,29-2031,Cardiovascular Technologists and Technicians,1603,1617,14,0.87,,,,,,0
+LT 2022-2032,29-2032,Diagnostic Medical Sonographers,2039,2294,255,12.51,,,,,,0
+LT 2022-2032,29-2033,Nuclear Medicine Technologists,424,418,-6,-1.42,,,,,,0
+LT 2022-2032,29-2034,Radiologic Technologists and Technicians,5241,5516,275,5.25,,,,,,0
+LT 2022-2032,29-2035,Magnetic Resonance Imaging Technologists,1173,1251,78,6.65,,,,,,0
+LT 2022-2032,29-2036,Medical Dosimetrists,170,185,15,8.82,,,,,,0
+LT 2022-2032,29-2042,Emergency Medical Technicians,4582,4640,58,1.27,,,,,,0
+LT 2022-2032,29-2043,Paramedics,1738,1768,30,1.73,,,,,,0
+LT 2022-2032,29-2051,Dietetic Technicians,508,530,22,4.33,,,,,,0
+LT 2022-2032,29-2052,Pharmacy Technicians,10585,11503,918,8.67,,,,,,0
+LT 2022-2032,29-2053,Psychiatric Technicians,2962,3108,146,4.93,,,,,,0
+LT 2022-2032,29-2055,Surgical Technologists,1841,1899,58,3.15,,,,,,0
+LT 2022-2032,29-2056,Veterinary Technologists and Technicians,2801,3534,733,26.17,2865,733,3598,359.8,55050,0
+LT 2022-2032,29-2057,Ophthalmic Medical Technicians,1759,2139,380,21.6,2078,380,2458,245.8,44110,0
+LT 2022-2032,29-2061,Licensed Practical and Licensed Vocational Nurses,18883,20239,1356,7.18,,,,,,0
+LT 2022-2032,29-2072,Medical Records Specialists,4713,5333,620,13.16,,,,,,0
+LT 2022-2032,29-2081,"Opticians, Dispensing",2226,2371,145,6.51,,,,,,0
+LT 2022-2032,29-2091,Orthotists and Prosthetists,229,274,45,19.65,,,,,,0
+LT 2022-2032,29-2092,Hearing Aid Specialists,431,530,99,22.97,318,99,417,41.7,70520,0
+LT 2022-2032,29-2099,"Health Technologists and Technicians, All Other",3050,3270,220,7.21,,,,,,0
+LT 2022-2032,29-9021,Health Information Technologists and Medical Registrars,,,,,,,,,,1
+LT 2022-2032,29-9091,Athletic Trainers,653,739,86,13.17,,,,,,0
+LT 2022-2032,29-9092,Genetic Counselors,,,,,,,,,,1
+LT 2022-2032,29-9093,Surgical Assistants,683,717,34,4.98,,,,,,0
+LT 2022-2032,29-9099,"Healthcare Practitioners and Technical Workers, All Other",764,852,88,11.52,,,,,,0
+LT 2022-2032,31-0000,Healthcare Support Occupations,142449,175218,32769,23.0,227155,32769,259924,25992.4,,0
+LT 2022-2032,31-1100,"Home Health and Personal Care Aides; and Nursing Assistants,",99636,124664,25028,25.12,,,,,,0
+LT 2022-2032,31-1120,Home Health and Personal Care Aides,60252,81129,20877,34.65,,,,,,0
+LT 2022-2032,31-1131,Nursing Assistants,37642,41750,4108,10.91,,,,,,0
+LT 2022-2032,31-1132,Orderlies,1027,1056,29,2.82,,,,,,0
+LT 2022-2032,31-1133,Psychiatric Aides,715,729,14,1.96,,,,,,0
+LT 2022-2032,31-2011,Occupational Therapy Assistants,994,1227,233,23.44,1519,233,1752,175.2,72290,0
+LT 2022-2032,31-2012,Occupational Therapy Aides,151,164,13,8.61,,,,,,0
+LT 2022-2032,31-2021,Physical Therapist Assistants,2767,3563,796,28.77,4292,796,5088,508.8,72570,0
+LT 2022-2032,31-2022,Physical Therapist Aides,974,999,25,2.57,,,,,,0
+LT 2022-2032,31-9011,Massage Therapists,2870,3480,610,21.25,4237,610,4847,484.7,64400,0
+LT 2022-2032,31-9091,Dental Assistants,8147,9617,1470,18.04,,,,,,0
+LT 2022-2032,31-9092,Medical Assistants,15371,18488,3117,20.28,21546,3117,24663,2466.3,42260,0
+LT 2022-2032,31-9093,Medical Equipment Preparers,1675,1718,43,2.57,,,,,,0
+LT 2022-2032,31-9094,Medical Transcriptionists,1066,1011,-55,-5.16,,,,,,0
+LT 2022-2032,31-9095,Pharmacy Aides,303,305,2,0.66,,,,,,0
+LT 2022-2032,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,3957,5018,1061,26.81,8653,1061,9714,971.4,37410,0
+LT 2022-2032,31-9097,Phlebotomists,3194,3535,341,10.68,,,,,,0
+LT 2022-2032,31-9099,"Healthcare Support Workers, All Other",1344,1429,85,6.32,,,,,,0
+LT 2022-2032,33-0000,Protective Service Occupations,103927,107204,3277,3.15,123456,3277,126733,12673.3,,0
+LT 2022-2032,33-1011,First-Line Supervisors of Correctional Officers,2504,2502,-2,-0.08,,,,,,0
+LT 2022-2032,33-1012,First-Line Supervisors of Police and Detectives,3387,3550,163,4.81,,,,,,0
+LT 2022-2032,33-1021,First-Line Supervisors of Firefighting and Prevention Worker,2237,2352,115,5.14,,,,,,0
+LT 2022-2032,33-1091,First-line Supervisors of Security Workers,1635,1639,4,0.24,,,,,,0
+LT 2022-2032,33-1099,"First-Line Supervisors of Protective Service Workers, All Ot",953,1054,101,10.6,,,,,,0
+LT 2022-2032,33-2011,Firefighters,10368,10906,538,5.19,,,,,,0
+LT 2022-2032,33-2021,Fire Inspectors and Investigators,,,,,,,,,,1
+LT 2022-2032,33-2022,Forest Fire Inspectors and Prevention Specialists,,,,,,,,,,1
+LT 2022-2032,33-3011,Bailiffs,478,477,-1,-0.21,,,,,,0
+LT 2022-2032,33-3012,Correctional Officers and Jailers,12007,11406,-601,-5.01,,,,,,0
+LT 2022-2032,33-3021,Detectives and Criminal Investigators,3619,3766,147,4.06,,,,,,0
+LT 2022-2032,33-3031,Fish and Game Wardens,204,199,-5,-2.45,,,,,,0
+LT 2022-2032,33-3041,Parking Enforcement Workers,,,,,,,,,,1
+LT 2022-2032,33-3051,Police and Sheriff's Patrol Officers,17757,18631,874,4.92,,,,,,0
+LT 2022-2032,33-3052,Transit and Railroad Police,309,323,14,4.53,,,,,,0
+LT 2022-2032,33-9011,Animal Control Workers,,,,,,,,,,1
+LT 2022-2032,33-9021,Private Detectives and Investigators,1720,1834,114,6.63,,,,,,0
+LT 2022-2032,33-9031,Gambling Surveillance Officers and Gambling Investigators,,,,,,,,,,1
+LT 2022-2032,33-9032,Security Guards,32141,32798,657,2.04,,,,,,0
+LT 2022-2032,33-9091,Crossing Guards and Flaggers,3115,3662,547,17.56,,,,,,0
+LT 2022-2032,33-9092,"Lifeguards, Ski Patrol, and Other Recreational Protective Se",5354,5798,444,8.29,,,,,,0
+LT 2022-2032,33-9093,Transportation Security Screeners,1857,1951,94,5.06,,,,,,0
+LT 2022-2032,33-9094,School Bus Monitors,1290,1177,-113,-8.76,,,,,,0
+LT 2022-2032,33-9099,"Protective Service Workers, All Other",2216,2313,97,4.38,,,,,,0
+LT 2022-2032,35-0000,Food Preparation and Serving Related Occupations,316176,320139,3963,1.25,604676,3963,608639,60863.9,,0
+LT 2022-2032,35-1011,Chefs and Head Cooks,3939,4106,167,4.24,,,,,,0
+LT 2022-2032,35-1012,First-Line Supervisors of Food Preparation and Serving Worke,33362,34574,1212,3.63,,,,,,0
+LT 2022-2032,35-2011,"Cooks, Fast Food",13969,11995,-1974,-14.13,19438,-1974,17464,1746.4,,0
+LT 2022-2032,35-2012,"Cooks, Institution and Cafeteria",9533,9761,228,2.39,,,,,,0
+LT 2022-2032,35-2013,"Cooks, Private Household",939,897,-42,-4.47,,,,,,0
+LT 2022-2032,35-2014,"Cooks, Restaurant",35845,42652,6807,18.99,,,,,,0
+LT 2022-2032,35-2015,"Cooks, Short Order",2795,2630,-165,-5.9,,,,,,0
+LT 2022-2032,35-2019,"Cooks, All Other",406,436,30,7.39,,,,,,0
+LT 2022-2032,35-2021,Food Preparation Workers,18479,17630,-849,-4.59,,,,,,0
+LT 2022-2032,35-3011,Bartenders,10171,10465,294,2.89,,,,,,0
+LT 2022-2032,35-3023,Fast Food and Counter Workers,96570,97075,505,0.52,,,,,,0
+LT 2022-2032,35-3031,Waiters and Waitresses,53324,50952,-2372,-4.45,,,,,,0
+LT 2022-2032,35-3041,"Food Servers, Nonrestaurant",6041,6286,245,4.06,,,,,,0
+LT 2022-2032,35-9011,Dining Room and Cafeteria Attendants and Bartender Helpers,9174,9464,290,3.16,,,,,,0
+LT 2022-2032,35-9021,Dishwashers,10180,9857,-323,-3.17,,,,,,0
+LT 2022-2032,35-9031,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",10827,10711,-116,-1.07,,,,,,0
+LT 2022-2032,35-9099,"Food Preparation and Serving Related Workers, All Other",622,648,26,4.18,,,,,,0
+LT 2022-2032,37-0000,Building and Grounds Cleaning and Maintenance Occupations,142632,145486,2854,2.0,191841,2854,194695,19469.5,,0
+LT 2022-2032,37-1011,First-Line Supervisors of Housekeeping and Janitorial Worker,7526,7759,233,3.1,,,,,,0
+LT 2022-2032,37-1012,"First-Line Supervisors of Landscaping, Lawn Service, and Gro",7856,8087,231,2.94,,,,,,0
+LT 2022-2032,37-2011,"Janitors and Cleaners, Except Maids and Housekeeping Cleaner",61983,62747,764,1.23,,,,,,0
+LT 2022-2032,37-2012,Maids and Housekeeping Cleaners,28237,28531,294,1.04,,,,,,0
+LT 2022-2032,37-2019,"Building Cleaning Workers, All Other",280,284,4,1.43,,,,,,0
+LT 2022-2032,37-2021,Pest Control Workers,3148,3274,126,4.0,,,,,,0
+LT 2022-2032,37-3011,Landscaping and Groundskeeping Workers,29917,31029,1112,3.72,,,,,,0
+LT 2022-2032,37-3012,"Pesticide Handlers, Sprayers, and Applicators, Vegetation",486,498,12,2.47,,,,,,0
+LT 2022-2032,37-3013,Tree Trimmers and Pruners,3072,3148,76,2.47,,,,,,0
+LT 2022-2032,37-3019,"Grounds Maintenance Workers, All Other",127,129,2,1.57,,,,,,0
+LT 2022-2032,39-0000,Personal Care and Service Occupations,105807,118279,12472,11.79,191355,12472,203827,20382.7,,0
+LT 2022-2032,39-1013,First-Line Supervisors of Gambling Services Workers,,,,,,,,,,1
+LT 2022-2032,39-1014,First-line Supervisors of Entertainment And Recreation Worke,,,,,,,,,,1
+LT 2022-2032,39-1022,First-line Supervisors of Personal Service Workers,5123,5790,667,13.02,,,,,,0
+LT 2022-2032,39-2011,Animal Trainers,722,865,143,19.81,1099,143,1242,124.2,,0
+LT 2022-2032,39-2021,Animal Caretakers,9817,11843,2026,20.64,19472,2026,21498,2149.8,33820,0
+LT 2022-2032,39-3011,Gambling Dealers,,,,,,,,,,1
+LT 2022-2032,39-3012,Gambling and Sports Book Writers and Runners,,,,,,,,,,1
+LT 2022-2032,39-3019,"Gambling Service Workers, All Other",,,,,,,,,,1
+LT 2022-2032,39-3021,Motion Picture Projectionists,,,,,,,,,,1
+LT 2022-2032,39-3031,"Ushers, Lobby Attendants, and Ticket Takers",2223,2383,160,7.2,,,,,,0
+LT 2022-2032,39-3091,Amusement and Recreation Attendants,9754,10176,422,4.33,,,,,,0
+LT 2022-2032,39-3092,Costume Attendants,,,,,,,,,,1
+LT 2022-2032,39-3093,"Locker Room, Coatroom, and Dressing Room Attendants",254,269,15,5.91,,,,,,0
+LT 2022-2032,39-3099,"Entertainment Attendants and Related Workers, All Other",,,,,,,,,,1
+LT 2022-2032,39-4011,Embalmers,117,121,4,3.42,,,,,,0
+LT 2022-2032,39-4012,Crematory Operators,114,120,6,5.26,,,,,,0
+LT 2022-2032,39-4021,Funeral Attendants,1387,1457,70,5.05,,,,,,0
+LT 2022-2032,39-4031,"Morticians, Undertakers, and Funeral Arrangers",866,920,54,6.24,,,,,,0
+LT 2022-2032,39-5011,Barbers,1762,1939,177,10.05,,,,,,0
+LT 2022-2032,39-5012,"Hairdressers, Hairstylists, and Cosmetologists",16292,17989,1697,10.42,,,,,,0
+LT 2022-2032,39-5091,"Makeup Artists, Theatrical and Performance",,,,,,,,,,1
+LT 2022-2032,39-5092,Manicurists and Pedicurists,5585,6204,619,11.08,,,,,,0
+LT 2022-2032,39-5093,Shampooers,,,,,,,,,,1
+LT 2022-2032,39-5094,Skincare Specialists,1739,1960,221,12.71,,,,,,0
+LT 2022-2032,39-6011,Baggage Porters and Bellhops,414,445,31,7.49,,,,,,0
+LT 2022-2032,39-6012,Concierges,2549,2723,174,6.83,,,,,,0
+LT 2022-2032,39-7010,Tour and Travel Guides,2071,2287,216,10.43,,,,,,0
+LT 2022-2032,39-9011,Childcare Workers,18351,19325,974,5.31,,,,,,0
+LT 2022-2032,39-9031,Exercise Trainers and Group Fitness Instructors,10791,12397,1606,14.88,,,,,,0
+LT 2022-2032,39-9032,Recreation Workers,6390,6808,418,6.54,,,,,,0
+LT 2022-2032,39-9041,Residential Advisors,2844,3067,223,7.84,,,,,,0
+LT 2022-2032,39-9099,"Personal Care and Service Workers, All Other",2645,3119,474,17.92,,,,,,0
+LT 2022-2032,41-0000,Sales and Related Occupations,393831,387415,-6416,-1.63,504120,-6416,497704,49770.4,,0
+LT 2022-2032,41-1011,First-Line Supervisors of Retail Sales Workers,43646,41593,-2053,-4.7,,,,,,0
+LT 2022-2032,41-1012,First-Line Supervisors of Non-Retail Sales Workers,14770,14628,-142,-0.96,,,,,,0
+LT 2022-2032,41-2011,Cashiers,90728,84023,-6705,-7.39,,,,,,0
+LT 2022-2032,41-2012,Gambling Change Persons and Booth Cashiers,,,,,,,,,,1
+LT 2022-2032,41-2021,Counter and Rental Clerks,12849,13009,160,1.25,,,,,,0
+LT 2022-2032,41-2022,Parts Salespersons,,,,,,,,,,1
+LT 2022-2032,41-2031,Retail Salespersons,99170,98751,-419,-0.42,,,,,,0
+LT 2022-2032,41-3011,Advertising Sales Agents,2111,1933,-178,-8.43,,,,,,0
+LT 2022-2032,41-3021,Insurance Sales Agents,12942,13687,745,5.76,,,,,,0
+LT 2022-2032,41-3031,"Securities, Commodities, and Financial Services Sales Agents",10942,11461,519,4.74,,,,,,0
+LT 2022-2032,41-3041,Travel Agents,1000,1171,171,17.1,,,,,,0
+LT 2022-2032,41-3091,"Sales Representatives of Services, Except Advertising, Insur",37268,38561,1293,3.47,,,,,,0
+LT 2022-2032,41-4011,"Sales Representatives, Wholesale and Manufacturing, Technica",5676,6073,397,6.99,,,,,,0
+LT 2022-2032,41-4012,"Sales Representatives, Wholesale and Manufacturing, Except T",26584,27371,787,2.96,,,,,,0
+LT 2022-2032,41-9011,Demonstrators and Product Promoters,1122,1212,90,8.02,,,,,,0
+LT 2022-2032,41-9012,Models,,,,,,,,,,1
+LT 2022-2032,41-9021,Real Estate Brokers,3464,3482,18,0.52,,,,,,0
+LT 2022-2032,41-9022,Real Estate Sales Agents,14394,14606,212,1.47,,,,,,0
+LT 2022-2032,41-9031,Sales Engineers,1554,1647,93,5.98,,,,,,0
+LT 2022-2032,41-9041,Telemarketers,4404,3133,-1271,-28.86,5071,-1271,3800,380.0,,0
+LT 2022-2032,41-9091,"Door-to-Door Sales Workers, News and Street Vendors, and Rel",,,,,,,,,,1
+LT 2022-2032,41-9099,"Sales and Related Workers, All Other",2532,2568,36,1.42,,,,,,0
+LT 2022-2032,43-0000,Office and Administrative Support Occupations,458279,435194,-23085,-5.04,508223,-23085,485138,48513.8,,0
+LT 2022-2032,43-1011,First-Line Supervisors of Office and Administrative Support,40904,39316,-1588,-3.88,,,,,,0
+LT 2022-2032,43-2011,"Switchboard Operators, Including Answering Service",480,347,-133,-27.71,406,-133,273,27.3,,0
+LT 2022-2032,43-2021,Telephone Operators,,,,,,,,,,1
+LT 2022-2032,43-2099,"Communications Equipment Operators, All Other",,,,,,,,,,1
+LT 2022-2032,43-3011,Bill and Account Collectors,4360,3768,-592,-13.58,,,,,,0
+LT 2022-2032,43-3021,Billing and Posting Clerks,8168,8260,92,1.13,,,,,,0
+LT 2022-2032,43-3031,"Bookkeeping, Accounting, and Auditing Clerks",40582,38444,-2138,-5.27,,,,,,0
+LT 2022-2032,43-3041,Gambling Cage Workers,,,,,,,,,,1
+LT 2022-2032,43-3051,Payroll and Timekeeping Clerks,2729,2315,-414,-15.17,2527,-414,2113,211.3,,0
+LT 2022-2032,43-3061,Procurement Clerks,,,,,,,,,,1
+LT 2022-2032,43-3071,Tellers,8090,6695,-1395,-17.24,7511,-1395,6116,611.6,,0
+LT 2022-2032,43-3099,"Financial Clerks, All Other",1499,1507,8,0.53,,,,,,0
+LT 2022-2032,43-4011,Brokerage Clerks,1132,1014,-118,-10.42,,,,,,0
+LT 2022-2032,43-4021,Correspondence Clerks,314,302,-12,-3.82,,,,,,0
+LT 2022-2032,43-4031,"Court, Municipal, and License Clerks",3036,3187,151,4.97,,,,,,0
+LT 2022-2032,43-4041,"Credit Authorizers, Checkers, and Clerks",431,402,-29,-6.73,,,,,,0
+LT 2022-2032,43-4051,Customer Service Representatives,72122,67339,-4783,-6.63,,,,,,0
+LT 2022-2032,43-4061,"Eligibility Interviewers, Government Programs",4436,4674,238,5.37,,,,,,0
+LT 2022-2032,43-4071,File Clerks,1564,1350,-214,-13.68,,,,,,0
+LT 2022-2032,43-4081,"Hotel, Motel, and Resort Desk Clerks",7095,6885,-210,-2.96,,,,,,0
+LT 2022-2032,43-4111,"Interviewers, Except Eligibility and Loan",5351,5143,-208,-3.89,,,,,,0
+LT 2022-2032,43-4121,"Library Assistants, Clerical",2173,2064,-109,-5.02,,,,,,0
+LT 2022-2032,43-4131,Loan Interviewers and Clerks,7490,7269,-221,-2.95,,,,,,0
+LT 2022-2032,43-4141,New Accounts Clerks,413,369,-44,-10.65,,,,,,0
+LT 2022-2032,43-4151,Order Clerks,1732,1437,-295,-17.03,1792,-295,1497,149.7,,0
+LT 2022-2032,43-4161,"Human Resources Assistants, Except Payroll and Timekeeping",2044,1951,-93,-4.55,,,,,,0
+LT 2022-2032,43-4171,Receptionists and Information Clerks,27661,28606,945,3.42,,,,,,0
+LT 2022-2032,43-4181,Reservation and Transportation Ticket Agents and Travel Cler,2866,2947,81,2.83,,,,,,0
+LT 2022-2032,43-4199,"Information and Record Clerks, All Other",3727,3900,173,4.64,,,,,,0
+LT 2022-2032,43-5011,Cargo and Freight Agents,1509,1705,196,12.99,,,,,,0
+LT 2022-2032,43-5021,Couriers and Messengers,4039,4358,319,7.9,,,,,,0
+LT 2022-2032,43-5031,Public Safety Telecommunicators,2736,2855,119,4.35,,,,,,0
+LT 2022-2032,43-5032,"Dispatchers, Except Police, Fire, and Ambulance",5448,5360,-88,-1.62,,,,,,0
+LT 2022-2032,43-5041,"Meter Readers, Utilities",499,461,-38,-7.62,,,,,,0
+LT 2022-2032,43-5051,Postal Service Clerks,2051,1956,-95,-4.63,,,,,,0
+LT 2022-2032,43-5052,Postal Service Mail Carriers,7652,7299,-353,-4.61,,,,,,0
+LT 2022-2032,43-5053,"Postal Service Mail Sorters, Processors, and Processing Mach",2582,2340,-242,-9.37,,,,,,0
+LT 2022-2032,43-5061,"Production, Planning, and Expediting Clerks",7268,7644,376,5.17,,,,,,0
+LT 2022-2032,43-5071,"Shipping, Receiving, and Inventory Clerks",18797,17611,-1186,-6.31,,,,,,0
+LT 2022-2032,43-5111,"Weighers, Measurers, Checkers, and Samplers, Recordkeeping",1546,1465,-81,-5.24,,,,,,0
+LT 2022-2032,43-6011,Executive Secretaries and Executive Administrative Assistant,10471,8341,-2130,-20.34,9550,-2130,7420,742.0,,0
+LT 2022-2032,43-6012,Legal Secretaries and Administrative Assistants,2189,1631,-558,-25.49,2152,-558,1594,159.4,,0
+LT 2022-2032,43-6013,Medical Secretaries and Administrative Assistants,12250,13813,1563,12.76,,,,,,0
+LT 2022-2032,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",35421,31552,-3869,-10.92,,,,,,0
+LT 2022-2032,43-9021,Data Entry Keyers,4047,3072,-975,-24.09,4114,-975,3139,313.9,,0
+LT 2022-2032,43-9022,Word Processors and Typists,782,506,-276,-35.29,849,-276,573,57.3,,0
+LT 2022-2032,43-9031,Desktop Publishers,217,190,-27,-12.44,,,,,,0
+LT 2022-2032,43-9041,Insurance Claims and Policy Processing Clerks,6907,6573,-334,-4.84,,,,,,0
+LT 2022-2032,43-9051,"Mail Clerks and Mail Machine Operators, Except Postal Servic",1918,1866,-52,-2.71,,,,,,0
+LT 2022-2032,43-9061,"Office Clerks, General",71736,67862,-3874,-5.4,,,,,,0
+LT 2022-2032,43-9071,"Office Machine Operators, Except Computer",921,803,-118,-12.81,,,,,,0
+LT 2022-2032,43-9081,Proofreaders and Copy Markers,184,181,-3,-1.63,,,,,,0
+LT 2022-2032,43-9111,Statistical Assistants,,,,,,,,,,1
+LT 2022-2032,43-9199,"Office and Administrative Support Workers, All Other",5191,4792,-399,-7.69,,,,,,0
+LT 2022-2032,45-0000,"Farming, Fishing, and Forestry Occupations",33638,32606,-1032,-3.07,48290,-1032,47258,4725.8,,0
+LT 2022-2032,45-1011,"First-Line Supervisors of Farming, Fishing, and Forestry Wor",1977,2046,69,3.49,,,,,,0
+LT 2022-2032,45-2011,Agricultural Inspectors,,,,,,,,,,1
+LT 2022-2032,45-2021,Animal Breeders,,,,,,,,,,1
+LT 2022-2032,45-2041,"Graders and Sorters, Agricultural Products",936,895,-41,-4.38,,,,,,0
+LT 2022-2032,45-2091,Agricultural Equipment Operators,2407,2595,188,7.81,,,,,,0
+LT 2022-2032,45-2092,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",24260,23095,-1165,-4.8,,,,,,0
+LT 2022-2032,45-2093,"Farmworkers, Farm, Ranch, and Aquacultural Animals",913,907,-6,-0.66,,,,,,0
+LT 2022-2032,45-2099,"Agricultural Workers, All Other",222,228,6,2.7,,,,,,0
+LT 2022-2032,45-3031,Fishing and Hunting Workers,,,,,,,,,,1
+LT 2022-2032,45-4011,Forest and Conservation Workers,,,,,,,,,,1
+LT 2022-2032,45-4021,Fallers,575,545,-30,-5.22,,,,,,0
+LT 2022-2032,45-4022,Logging Equipment Operators,1332,1293,-39,-2.93,,,,,,0
+LT 2022-2032,45-4023,Log Graders and Scalers,208,192,-16,-7.69,,,,,,0
+LT 2022-2032,45-4029,"Logging Workers, All Other",,,,,,,,,,1
+LT 2022-2032,47-0000,Construction and Extraction Occupations,193426,200356,6930,3.58,166893,6930,173823,17382.3,,0
+LT 2022-2032,47-1011,First-Line Supervisors of Construction Trades and Extraction,26077,27232,1155,4.43,,,,,,0
+LT 2022-2032,47-2011,Boilermakers,523,556,33,6.31,,,,,,0
+LT 2022-2032,47-2021,Brickmasons and Blockmasons,2639,2665,26,0.99,,,,,,0
+LT 2022-2032,47-2022,Stonemasons,,,,,,,,,,1
+LT 2022-2032,47-2031,Carpenters,22920,24263,1343,5.86,,,,,,0
+LT 2022-2032,47-2041,Carpet Installers,133,121,-12,-9.02,,,,,,0
+LT 2022-2032,47-2042,"Floor Layers, Except Carpet, Wood, and Hard Tiles",574,620,46,8.01,,,,,,0
+LT 2022-2032,47-2043,Floor Sanders and Finishers,184,183,-1,-0.54,,,,,,0
+LT 2022-2032,47-2044,Tile and Stone Setters,971,1023,52,5.36,,,,,,0
+LT 2022-2032,47-2051,Cement Masons and Concrete Finishers,6020,5794,-226,-3.75,,,,,,0
+LT 2022-2032,47-2061,Construction Laborers,33004,35004,2000,6.06,,,,,,0
+LT 2022-2032,47-2071,"Paving, Surfacing, and Tamping Equipment Operators",1420,1478,58,4.08,,,,,,0
+LT 2022-2032,47-2072,Pile Driver Operators,110,114,4,3.64,,,,,,0
+LT 2022-2032,47-2073,Operating Engineers and Other Construction Equipment Operato,11070,11293,223,2.01,,,,,,0
+LT 2022-2032,47-2081,Drywall and Ceiling Tile Installers,3902,4001,99,2.54,,,,,,0
+LT 2022-2032,47-2111,Electricians,23507,25047,1540,6.55,,,,,,0
+LT 2022-2032,47-2121,Glaziers,1114,1132,18,1.62,,,,,,0
+LT 2022-2032,47-2131,"Insulation Workers, Floor, Ceiling, and Wall",361,366,5,1.39,,,,,,0
+LT 2022-2032,47-2132,"Insulation Workers, Mechanical",980,1007,27,2.76,,,,,,0
+LT 2022-2032,47-2141,"Painters, Construction and Maintenance",8517,8706,189,2.22,,,,,,0
+LT 2022-2032,47-2142,Paperhangers,,,,,,,,,,1
+LT 2022-2032,47-2151,Pipelayers,1093,1070,-23,-2.1,,,,,,0
+LT 2022-2032,47-2152,"Plumbers, Pipefitters, and Steamfitters",13416,13881,465,3.47,,,,,,0
+LT 2022-2032,47-2161,Plasterers and Stucco Masons,123,126,3,2.44,,,,,,0
+LT 2022-2032,47-2171,Reinforcing Iron and Rebar Workers,1290,1316,26,2.02,,,,,,0
+LT 2022-2032,47-2181,Roofers,2804,2850,46,1.64,,,,,,0
+LT 2022-2032,47-2211,Sheet Metal Workers,3589,3902,313,8.72,,,,,,0
+LT 2022-2032,47-2221,Structural Iron and Steel Workers,1453,1496,43,2.96,,,,,,0
+LT 2022-2032,47-2231,Solar Photovoltaic Installers,151,207,56,37.09,156,56,212,21.2,52270,0
+LT 2022-2032,47-3011,"Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and",497,447,-50,-10.06,,,,,,0
+LT 2022-2032,47-3012,Helpers--Carpenters,1519,1489,-30,-1.97,,,,,,0
+LT 2022-2032,47-3013,Helpers--Electricians,3442,3294,-148,-4.3,,,,,,0
+LT 2022-2032,47-3014,"Helpers--Painters, Paperhangers, Plasterers, and Stucco Maso",199,201,2,1.01,,,,,,0
+LT 2022-2032,47-3015,"Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters",1644,1678,34,2.07,,,,,,0
+LT 2022-2032,47-3016,Helpers--Roofers,288,293,5,1.74,,,,,,0
+LT 2022-2032,47-3019,"Helpers, Construction Trades, All Other",806,842,36,4.47,,,,,,0
+LT 2022-2032,47-4011,Construction and Building Inspectors,4720,4594,-126,-2.67,,,,,,0
+LT 2022-2032,47-4021,Elevator and Escalator Installers and Repairers,876,889,13,1.48,,,,,,0
+LT 2022-2032,47-4031,Fence Erectors,551,556,5,0.91,,,,,,0
+LT 2022-2032,47-4041,Hazardous Materials Removal Workers,1704,1685,-19,-1.12,,,,,,0
+LT 2022-2032,47-4051,Highway Maintenance Workers,4132,4533,401,9.7,,,,,,0
+LT 2022-2032,47-4061,Rail-Track Laying and Maintenance Equipment Operators,517,504,-13,-2.51,,,,,,0
+LT 2022-2032,47-4071,Septic Tank Servicers and Sewer Pipe Cleaners,773,809,36,4.66,,,,,,0
+LT 2022-2032,47-4090,Miscellaneous Construction and Related Workers,773,791,18,2.33,,,,,,0
+LT 2022-2032,47-5011,"Derrick Operators, Oil and Gas",,,,,,,,,,1
+LT 2022-2032,47-5012,"Rotary Drill Operators, Oil and Gas",127,119,-8,-6.3,,,,,,0
+LT 2022-2032,47-5013,"Service Unit Operators, Oil and Gas",,,,,,,,,,1
+LT 2022-2032,47-5022,"Excavating and Loading Machine and Dragline Operators, Surfa",1226,791,-435,-35.48,,,,,,0
+LT 2022-2032,47-5023,"Earth Drillers, Except Oil and Gas",612,611,-1,-0.16,,,,,,0
+LT 2022-2032,47-5032,"Explosives Workers, Ordnance Handling Experts, and Blasters",146,136,-10,-6.85,,,,,,0
+LT 2022-2032,47-5041,Continuous Mining Machine Operators,218,112,-106,-48.62,176,-106,70,7.0,,0
+LT 2022-2032,47-5043,"Roof Bolters, Mining",,,,,,,,,,1
+LT 2022-2032,47-5044,"Loading and Moving Machine Operators, Underground Mining",,,,,,,,,,1
+LT 2022-2032,47-5049,"Underground Mining Machine Operators, All Other",,,,,,,,,,1
+LT 2022-2032,47-5051,"Rock Splitters, Quarry",,,,,,,,,,1
+LT 2022-2032,47-5071,"Roustabouts, Oil and Gas",,,,,,,,,,1
+LT 2022-2032,47-5081,Helpers--Extraction Workers,124,115,-9,-7.26,,,,,,0
+LT 2022-2032,47-5099,"Extraction Workers, All Other",,,,,,,,,,1
+LT 2022-2032,49-0000,"Installation, Maintenance, and Repair Occupations",165896,171450,5554,3.35,146558,5554,152112,15211.2,,0
+LT 2022-2032,49-1011,"First-Line Supervisors of Mechanics, Installers, and Repaire",16863,17229,366,2.17,,,,,,0
+LT 2022-2032,49-2011,"Computer, Automated Teller, and Office Machine Repairers",2066,1871,-195,-9.44,,,,,,0
+LT 2022-2032,49-2021,"Radio, Cellular, and Tower Equipment Installers and Repairer",668,690,22,3.29,,,,,,0
+LT 2022-2032,49-2022,"Telecommunications Equipment Installers and Repairers, Excep",4149,4108,-41,-0.99,,,,,,0
+LT 2022-2032,49-2091,Avionics Technicians,301,315,14,4.65,,,,,,0
+LT 2022-2032,49-2092,"Electric Motor, Power Tool, and Related Repairers",661,682,21,3.18,,,,,,0
+LT 2022-2032,49-2093,"Electrical and Electronics Installers and Repairers, Transpo",676,743,67,9.91,,,,,,0
+LT 2022-2032,49-2094,"Electrical and Electronics Repairers, Commercial and Industr",1338,1347,9,0.67,,,,,,0
+LT 2022-2032,49-2095,"Electrical and Electronics Repairers, Powerhouse, Substation",868,802,-66,-7.6,,,,,,0
+LT 2022-2032,49-2096,"Electronic Equipment Installers and Repairers, Motor Vehicle",158,115,-43,-27.22,114,-43,71,7.1,,0
+LT 2022-2032,49-2097,Audiovisual Equipment Installers and Repairers,282,269,-13,-4.61,,,,,,0
+LT 2022-2032,49-2098,Security and Fire Alarm Systems Installers,2630,2750,120,4.56,,,,,,0
+LT 2022-2032,49-3011,Aircraft Mechanics and Service Technicians,3109,3278,169,5.44,,,,,,0
+LT 2022-2032,49-3021,Automotive Body and Related Repairers,3481,3499,18,0.52,,,,,,0
+LT 2022-2032,49-3022,Automotive Glass Installers and Repairers,681,688,7,1.03,,,,,,0
+LT 2022-2032,49-3023,Automotive Service Technicians and Mechanics,23148,22782,-366,-1.58,,,,,,0
+LT 2022-2032,49-3031,Bus and Truck Mechanics and Diesel Engine Specialists,6988,7102,114,1.63,,,,,,0
+LT 2022-2032,49-3041,Farm Equipment Mechanics and Service Technicians,923,1057,134,14.52,,,,,,0
+LT 2022-2032,49-3042,"Mobile Heavy Equipment Mechanics, Except Engines",4816,5080,264,5.48,,,,,,0
+LT 2022-2032,49-3043,Rail Car Repairers,817,927,110,13.46,,,,,,0
+LT 2022-2032,49-3051,Motorboat Mechanics and Service Technicians,1589,1739,150,9.44,,,,,,0
+LT 2022-2032,49-3052,Motorcycle Mechanics,347,325,-22,-6.34,,,,,,0
+LT 2022-2032,49-3053,Outdoor Power Equipment and Other Small Engine Mechanics,1247,1269,22,1.76,,,,,,0
+LT 2022-2032,49-3091,Bicycle Repairers,104,116,12,11.54,,,,,,0
+LT 2022-2032,49-3092,Recreational Vehicle Service Technicians,270,278,8,2.96,,,,,,0
+LT 2022-2032,49-3093,Tire Repairers and Changers,2380,2294,-86,-3.61,,,,,,0
+LT 2022-2032,49-9011,Mechanical Door Repairers,545,603,58,10.64,,,,,,0
+LT 2022-2032,49-9012,"Control and Valve Installers and Repairers, Except Mechanica",1064,1092,28,2.63,,,,,,0
+LT 2022-2032,49-9021,"Heating, Air Conditioning, and Refrigeration Mechanics and I",13783,14613,830,6.02,,,,,,0
+LT 2022-2032,49-9031,Home Appliance Repairers,1454,1401,-53,-3.65,,,,,,0
+LT 2022-2032,49-9041,Industrial Machinery Mechanics,12079,14072,1993,16.5,,,,,,0
+LT 2022-2032,49-9043,"Maintenance Workers, Machinery",883,866,-17,-1.93,,,,,,0
+LT 2022-2032,49-9044,Millwrights,338,329,-9,-2.66,,,,,,0
+LT 2022-2032,49-9045,"Refractory Materials Repairers, Except Brickmasons",,,,,,,,,,1
+LT 2022-2032,49-9051,Electrical Power-Line Installers and Repairers,3264,3214,-50,-1.53,,,,,,0
+LT 2022-2032,49-9052,Telecommunications Line Installers and Repairers,3851,3962,111,2.88,,,,,,0
+LT 2022-2032,49-9061,Camera and Photographic Equipment Repairers,,,,,,,,,,1
+LT 2022-2032,49-9062,Medical Equipment Repairers,1245,1435,190,15.26,,,,,,0
+LT 2022-2032,49-9063,Musical Instrument Repairers and Tuners,419,398,-21,-5.01,,,,,,0
+LT 2022-2032,49-9064,Watch and Clock Repairers,,,,,,,,,,1
+LT 2022-2032,49-9069,"Precision Instrument and Equipment Repairers, All Other",219,225,6,2.74,,,,,,0
+LT 2022-2032,49-9071,"Maintenance and Repair Workers, General",33918,35245,1327,3.91,,,,,,0
+LT 2022-2032,49-9081,Wind Turbine Service Technicians,,,,,,,,,,1
+LT 2022-2032,49-9091,"Coin, Vending, and Amusement Machine Servicers and Repairers",1122,1134,12,1.07,,,,,,0
+LT 2022-2032,49-9092,Commercial Divers,218,260,42,19.27,,,,,,0
+LT 2022-2032,49-9094,Locksmiths and Safe Repairers,584,539,-45,-7.71,,,,,,0
+LT 2022-2032,49-9095,Manufactured Building and Mobile Home Installers,,,,,,,,,,1
+LT 2022-2032,49-9096,Riggers,1593,1713,120,7.53,,,,,,0
+LT 2022-2032,49-9097,Signal and Track Switch Repairers,293,285,-8,-2.73,,,,,,0
+LT 2022-2032,49-9098,"Helpers--Installation, Maintenance, and Repair Workers",4259,4421,162,3.8,,,,,,0
+LT 2022-2032,49-9099,"Installation, Maintenance, and Repair Workers, All Other",4007,4124,117,2.92,,,,,,0
+LT 2022-2032,51-0000,Production Occupations,172548,170695,-1853,-1.07,184018,-1853,182165,18216.5,,0
+LT 2022-2032,51-1011,First-Line Supervisors of Production and Operating Workers,14969,15250,281,1.88,,,,,,0
+LT 2022-2032,51-2011,"Aircraft Structure, Surfaces, Rigging, and Systems Assembler",,,,,,,,,,1
+LT 2022-2032,51-2021,"Coil Winders, Tapers, and Finishers",381,345,-36,-9.45,,,,,,0
+LT 2022-2032,51-2028,"Electrical, Electronic, and Electromechanical Assemblers, Ex",4618,5313,695,15.05,,,,,,0
+LT 2022-2032,51-2031,Engine and Other Machine Assemblers,685,633,-52,-7.59,,,,,,0
+LT 2022-2032,51-2041,Structural Metal Fabricators and Fitters,1492,1348,-144,-9.65,,,,,,0
+LT 2022-2032,51-2051,Fiberglass Laminators and Fabricators,463,483,20,4.32,,,,,,0
+LT 2022-2032,51-2061,Timing Device Assemblers and Adjusters,,,,,,,,,,1
+LT 2022-2032,51-2090,Miscellaneous Assemblers and Fabricators,24133,22827,-1306,-5.41,,,,,,0
+LT 2022-2032,51-3011,Bakers,4254,4494,240,5.64,,,,,,0
+LT 2022-2032,51-3021,Butchers and Meat Cutters,2646,2637,-9,-0.34,,,,,,0
+LT 2022-2032,51-3022,"Meat, Poultry, and Fish Cutters and Trimmers",2416,2514,98,4.06,,,,,,0
+LT 2022-2032,51-3023,Slaughterers and Meat Packers,604,613,9,1.49,,,,,,0
+LT 2022-2032,51-3091,"Food and Tobacco Roasting, Baking, and Drying Machine Operat",653,628,-25,-3.83,,,,,,0
+LT 2022-2032,51-3092,Food Batchmakers,2426,2683,257,10.59,,,,,,0
+LT 2022-2032,51-3093,Food Cooking Machine Operators and Tenders,607,634,27,4.45,,,,,,0
+LT 2022-2032,51-3099,"Food Processing Workers, All Other",812,855,43,5.3,,,,,,0
+LT 2022-2032,51-4021,"Extruding and Drawing Machine Setters, Operators, and Tender",1618,1425,-193,-11.93,,,,,,0
+LT 2022-2032,51-4022,"Forging Machine Setters, Operators, and Tenders, Metal and P",420,373,-47,-11.19,,,,,,0
+LT 2022-2032,51-4023,"Rolling Machine Setters, Operators, and Tenders, Metal and P",265,229,-36,-13.58,,,,,,0
+LT 2022-2032,51-4031,"Cutting, Punching, and Press Machine Setters, Operators, and",1538,1418,-120,-7.8,,,,,,0
+LT 2022-2032,51-4032,"Drilling and Boring Machine Tool Setters, Operators, and Ten",,,,,,,,,,1
+LT 2022-2032,51-4033,"Grinding, Lapping, Polishing, and Buffing Machine Tool Sette",416,375,-41,-9.86,,,,,,0
+LT 2022-2032,51-4034,"Lathe and Turning Machine Tool Setters, Operators, and Tende",112,106,-6,-5.36,,,,,,0
+LT 2022-2032,51-4035,"Milling and Planing Machine Setters, Operators, and Tenders,",107,91,-16,-14.95,,,,,,0
+LT 2022-2032,51-4041,Machinists,8471,9186,715,8.44,,,,,,0
+LT 2022-2032,51-4051,Metal-Refining Furnace Operators and Tenders,245,230,-15,-6.12,,,,,,0
+LT 2022-2032,51-4052,"Pourers and Casters, Metal",,,,,,,,,,1
+LT 2022-2032,51-4061,"Model Makers, Metal and Plastic",,,,,,,,,,1
+LT 2022-2032,51-4062,"Patternmakers, Metal and Plastic",,,,,,,,,,1
+LT 2022-2032,51-4071,Foundry Mold and Coremakers,,,,,,,,,,1
+LT 2022-2032,51-4072,"Molding, Coremaking, and Casting Machine Setters, Operators,",1666,1467,-199,-11.94,,,,,,0
+LT 2022-2032,51-4081,"Multiple Machine Tool Setters, Operators, and Tenders, Metal",1529,1494,-35,-2.29,,,,,,0
+LT 2022-2032,51-4111,Tool and Die Makers,558,507,-51,-9.14,,,,,,0
+LT 2022-2032,51-4121,"Welders, Cutters, Solderers, and Brazers",9832,10529,697,7.09,,,,,,0
+LT 2022-2032,51-4122,"Welding, Soldering, and Brazing Machine Setters, Operators,",420,421,1,0.24,,,,,,0
+LT 2022-2032,51-4191,"Heat Treating Equipment Setters, Operators, and Tenders, Met",165,148,-17,-10.3,,,,,,0
+LT 2022-2032,51-4192,"Layout Workers, Metal and Plastic",2293,2323,30,1.31,,,,,,0
+LT 2022-2032,51-4193,"Plating Machine Setters, Operators, and Tenders, Metal and P",388,381,-7,-1.8,,,,,,0
+LT 2022-2032,51-4194,"Tool Grinders, Filers, and Sharpeners",144,135,-9,-6.25,,,,,,0
+LT 2022-2032,51-4199,"Metal Workers and Plastic Workers, All Other",179,169,-10,-5.59,,,,,,0
+LT 2022-2032,51-5100,Printing Workers,4978,4334,-644,-12.94,,,,,,0
+LT 2022-2032,51-5111,Prepress Technicians and Workers,562,460,-102,-18.15,632,-102,530,53.0,,0
+LT 2022-2032,51-5112,Printing Press Operators,3506,3140,-366,-10.44,,,,,,0
+LT 2022-2032,51-5113,Print Binding and Finishing Workers,910,734,-176,-19.34,755,-176,579,57.9,,0
+LT 2022-2032,51-6011,Laundry and Dry-Cleaning Workers,4029,4039,10,0.25,,,,,,0
+LT 2022-2032,51-6021,"Pressers, Textile, Garment, and Related Materials",675,533,-142,-21.04,761,-142,619,61.9,,0
+LT 2022-2032,51-6031,Sewing Machine Operators,2344,2042,-302,-12.88,,,,,,0
+LT 2022-2032,51-6041,Shoe and Leather Workers and Repairers,,,,,,,,,,1
+LT 2022-2032,51-6042,Shoe Machine Operators and Tenders,,,,,,,,,,1
+LT 2022-2032,51-6051,"Sewers, Hand",,,,,,,,,,1
+LT 2022-2032,51-6052,"Tailors, Dressmakers, and Custom Sewers",1237,1013,-224,-18.11,1529,-224,1305,130.5,,0
+LT 2022-2032,51-6061,Textile Bleaching and Dyeing Machine Operators and Tenders,,,,,,,,,,1
+LT 2022-2032,51-6062,"Textile Cutting Machine Setters, Operators, and Tenders",286,278,-8,-2.8,,,,,,0
+LT 2022-2032,51-6063,"Textile Knitting and Weaving Machine Setters, Operators, and",396,376,-20,-5.05,,,,,,0
+LT 2022-2032,51-6064,"Textile Winding, Twisting, and Drawing Out Machine Setters,",1177,1153,-24,-2.04,,,,,,0
+LT 2022-2032,51-6091,"Extruding and Forming Machine Setters, Operators, and Tender",348,347,-1,-0.29,,,,,,0
+LT 2022-2032,51-6092,Fabric and Apparel Patternmakers,,,,,,,,,,1
+LT 2022-2032,51-6093,Upholsterers,679,682,3,0.44,,,,,,0
+LT 2022-2032,51-6099,"Textile, Apparel, and Furnishings Workers, All Other",364,363,-1,-0.27,,,,,,0
+LT 2022-2032,51-7011,Cabinetmakers and Bench Carpenters,2524,2522,-2,-0.08,,,,,,0
+LT 2022-2032,51-7021,Furniture Finishers,367,371,4,1.09,,,,,,0
+LT 2022-2032,51-7031,"Model Makers, Wood",,,,,,,,,,1
+LT 2022-2032,51-7032,"Patternmakers, Wood",,,,,,,,,,1
+LT 2022-2032,51-7041,"Sawing Machine Setters, Operators, and Tenders, Wood",1963,1895,-68,-3.46,,,,,,0
+LT 2022-2032,51-7042,"Woodworking Machine Setters, Operators, and Tenders, Except",1893,1818,-75,-3.96,,,,,,0
+LT 2022-2032,51-7099,"Woodworkers, All Other",,,,,,,,,,1
+LT 2022-2032,51-8011,Nuclear Power Reactor Operators,,,,,,,,,,1
+LT 2022-2032,51-8012,Power Distributors and Dispatchers,242,231,-11,-4.55,,,,,,0
+LT 2022-2032,51-8013,Power Plant Operators,348,305,-43,-12.36,,,,,,0
+LT 2022-2032,51-8021,Stationary Engineers and Boiler Operators,466,459,-7,-1.5,,,,,,0
+LT 2022-2032,51-8031,Water and Wastewater Treatment Plant and System Operators,3084,2907,-177,-5.74,,,,,,0
+LT 2022-2032,51-8091,Chemical Plant and System Operators,,,,,,,,,,1
+LT 2022-2032,51-8092,Gas Plant Operators,731,651,-80,-10.94,,,,,,0
+LT 2022-2032,51-8093,"Petroleum Pump System Operators, Refinery Operators, and Gau",100,119,19,19.0,,,,,,0
+LT 2022-2032,51-8099,"Plant and System Operators, All Other",336,334,-2,-0.6,,,,,,0
+LT 2022-2032,51-9011,Chemical Equipment Operators and Tenders,886,809,-77,-8.69,,,,,,0
+LT 2022-2032,51-9012,"Separating, Filtering, Clarifying, Precipitating, and Still",1486,1531,45,3.03,,,,,,0
+LT 2022-2032,51-9021,"Crushing, Grinding, and Polishing Machine Setters, Operators",357,327,-30,-8.4,,,,,,0
+LT 2022-2032,51-9022,"Grinding and Polishing Workers, Hand",349,270,-79,-22.64,314,-79,235,23.5,,0
+LT 2022-2032,51-9023,"Mixing and Blending Machine Setters, Operators, and Tenders",2444,2430,-14,-0.57,,,,,,0
+LT 2022-2032,51-9031,"Cutters and Trimmers, Hand",,,,,,,,,,1
+LT 2022-2032,51-9032,"Cutting and Slicing Machine Setters, Operators, and Tenders",1427,1292,-135,-9.46,,,,,,0
+LT 2022-2032,51-9041,"Extruding, Forming, Pressing, and Compacting Machine Setters",1618,1507,-111,-6.86,,,,,,0
+LT 2022-2032,51-9051,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",554,516,-38,-6.86,,,,,,0
+LT 2022-2032,51-9061,"Inspectors, Testers, Sorters, Samplers, and Weighers",9302,9092,-210,-2.26,,,,,,0
+LT 2022-2032,51-9071,Jewelers and Precious Stone and Metal Workers,841,849,8,0.95,,,,,,0
+LT 2022-2032,51-9081,Dental Laboratory Technicians,851,812,-39,-4.58,,,,,,0
+LT 2022-2032,51-9082,Medical Appliance Technicians,215,221,6,2.79,,,,,,0
+LT 2022-2032,51-9083,Ophthalmic Laboratory Technicians,333,355,22,6.61,,,,,,0
+LT 2022-2032,51-9111,Packaging and Filling Machine Operators and Tenders,6723,7060,337,5.01,,,,,,0
+LT 2022-2032,51-9123,"Painting, Coating, and Decorating Workers",232,233,1,0.43,,,,,,0
+LT 2022-2032,51-9124,"Coating, Painting, and Spraying Machine Setters, Operators,",6293,6989,696,11.06,,,,,,0
+LT 2022-2032,51-9141,Semiconductor Processing Technicians,,,,,,,,,,1
+LT 2022-2032,51-9151,Photographic Process Workers and Processing Machine Operator,130,116,-14,-10.77,,,,,,0
+LT 2022-2032,51-9161,Computer Numerically Controlled Tool Operators,2337,2121,-216,-9.24,,,,,,0
+LT 2022-2032,51-9162,Computer Numerically Controlled Tool Programmers,409,487,78,19.07,,,,,,0
+LT 2022-2032,51-9191,Adhesive Bonding Machine Operators and Tenders,525,468,-57,-10.86,,,,,,0
+LT 2022-2032,51-9192,"Cleaning, Washing, and Metal Pickling Equipment Operators an",231,237,6,2.6,,,,,,0
+LT 2022-2032,51-9193,Cooling and Freezing Equipment Operators and Tenders,130,138,8,6.15,,,,,,0
+LT 2022-2032,51-9194,Etchers and Engravers,333,331,-2,-0.6,,,,,,0
+LT 2022-2032,51-9195,"Molders, Shapers, and Casters, Except Metal and Plastic",905,920,15,1.66,,,,,,0
+LT 2022-2032,51-9196,"Paper Goods Machine Setters, Operators, and Tenders",2902,2495,-407,-14.02,,,,,,0
+LT 2022-2032,51-9197,Tire Builders,1052,884,-168,-15.97,972,-168,804,80.4,,0
+LT 2022-2032,51-9198,Helpers--Production Workers,6175,5767,-408,-6.61,,,,,,0
+LT 2022-2032,51-9199,"Production Workers, All Other",2116,2173,57,2.69,,,,,,0
+LT 2022-2032,53-0000,Transportation and Material Moving Occupations,325653,346026,20373,6.26,425556,20373,445929,44592.9,,0
+LT 2022-2032,53-1041,Aircraft Cargo Handling Supervisors,121,137,16,13.22,,,,,,0
+LT 2022-2032,53-1047,FirstLine Supervisors of Transportation & Material Moving Wo,15308,16097,789,5.15,,,,,,0
+LT 2022-2032,53-2011,"Airline Pilots, Copilots, and Flight Engineers",3007,3137,130,4.32,,,,,,0
+LT 2022-2032,53-2012,Commercial Pilots,735,782,47,6.39,,,,,,0
+LT 2022-2032,53-2021,Air Traffic Controllers,1157,1239,82,7.09,,,,,,0
+LT 2022-2032,53-2022,Airfield Operations Specialists,211,226,15,7.11,,,,,,0
+LT 2022-2032,53-2031,Flight Attendants,2830,3182,352,12.44,,,,,,0
+LT 2022-2032,53-3011,"Ambulance Drivers and Attendants, Except Emergency Medical T",277,251,-26,-9.39,,,,,,0
+LT 2022-2032,53-3031,Driver/Sales Workers,11914,13092,1178,9.89,,,,,,0
+LT 2022-2032,53-3032,Heavy and Tractor-Trailer Truck Drivers,47858,48774,916,1.91,,,,,,0
+LT 2022-2032,53-3033,Light Truck Drivers,29525,33415,3890,13.18,,,,,,0
+LT 2022-2032,53-3051,"Bus Drivers, School",13615,13581,-34,-0.25,,,,,,0
+LT 2022-2032,53-3052,"Bus Drivers, Transit and Intercity",4056,4392,336,8.28,,,,,,0
+LT 2022-2032,53-3053,Shuttle Drivers and Chauffeurs,7082,7518,436,6.16,,,,,,0
+LT 2022-2032,53-3054,Taxi Drivers,1027,1245,218,21.23,,,,,,0
+LT 2022-2032,53-3099,"Motor Vehicle Operators, All Other",1489,1578,89,5.98,,,,,,0
+LT 2022-2032,53-4011,Locomotive Engineers,903,833,-70,-7.75,,,,,,0
+LT 2022-2032,53-4013,"Rail Yard Engineers, Dinkey Operators, and Hostlers",,,,,,,,,,1
+LT 2022-2032,53-4022,"Railroad Brake, Signal, and Switch Operators and Locomotive",,,,,,,,,,1
+LT 2022-2032,53-4031,Railroad Conductors and Yardmasters,,,,,,,,,,1
+LT 2022-2032,53-4041,Subway and Streetcar Operators,392,412,20,5.1,,,,,,0
+LT 2022-2032,53-4099,"Rail Transportation Workers, All Other",,,,,,,,,,1
+LT 2022-2032,53-5011,Sailors and Marine Oilers,2392,2481,89,3.72,,,,,,0
+LT 2022-2032,53-5021,"Captains, Mates, and Pilots of Water Vessels",2445,2541,96,3.93,,,,,,0
+LT 2022-2032,53-5022,Motorboat Operators,,,,,,,,,,1
+LT 2022-2032,53-5031,Ship Engineers,,,,,,,,,,1
+LT 2022-2032,53-6011,Bridge and Lock Tenders,,,,,,,,,,1
+LT 2022-2032,53-6021,Parking Attendants,2121,2115,-6,-0.28,,,,,,0
+LT 2022-2032,53-6031,Automotive and Watercraft Service Attendants,1795,1809,14,0.78,,,,,,0
+LT 2022-2032,53-6032,Aircraft Service Attendants,355,383,28,7.89,,,,,,0
+LT 2022-2032,53-6041,Traffic Technicians,190,196,6,3.16,,,,,,0
+LT 2022-2032,53-6051,Transportation Inspectors,369,381,12,3.25,,,,,,0
+LT 2022-2032,53-6061,Passenger Attendants,104,108,4,3.85,,,,,,0
+LT 2022-2032,53-6099,"Transportation Workers, All Other",384,411,27,7.03,,,,,,0
+LT 2022-2032,53-7011,Conveyor Operators and Tenders,568,621,53,9.33,,,,,,0
+LT 2022-2032,53-7021,Crane and Tower Operators,1412,1445,33,2.34,,,,,,0
+LT 2022-2032,53-7031,Dredge Operators,,,,,,,,,,1
+LT 2022-2032,53-7041,Hoist and Winch Operators,,,,,,,,,,1
+LT 2022-2032,53-7051,Industrial Truck and Tractor Operators,17087,17736,649,3.8,,,,,,0
+LT 2022-2032,53-7061,Cleaners of Vehicles and Equipment,8480,8697,217,2.56,,,,,,0
+LT 2022-2032,53-7062,"Laborers and Freight, Stock, and Material Movers, Hand",52197,56091,3894,7.46,,,,,,0
+LT 2022-2032,53-7063,Machine Feeders and Offbearers,1667,1624,-43,-2.58,,,,,,0
+LT 2022-2032,53-7064,"Packers and Packagers, Hand",7586,7574,-12,-0.16,,,,,,0
+LT 2022-2032,53-7065,Stockers and Order Fillers,78611,85528,6917,8.8,,,,,,0
+LT 2022-2032,53-7071,Gas Compressor and Gas Pumping Station Operators,,,,,,,,,,1
+LT 2022-2032,53-7072,"Pump Operators, Except Wellhead Pumpers",146,150,4,2.74,,,,,,0
+LT 2022-2032,53-7073,Wellhead Pumpers,,,,,,,,,,1
+LT 2022-2032,53-7081,Refuse and Recyclable Material Collectors,2832,2851,19,0.67,,,,,,0
+LT 2022-2032,53-7121,"Tank Car, Truck, and Ship Loaders",,,,,,,,,,1
+LT 2022-2032,53-7199,"Material Moving Workers, All Other",332,344,12,3.61,,,,,,0
+ST 2025-2027,00-0000,"Total, All Occupations",4319847,4382412,62565,1.45,920875,62565,983440,491720.0,,0
+ST 2025-2027,11-0000,Management Occupations,305043,309283,4240,1.39,45412,4240,49652,24826.0,,0
+ST 2025-2027,11-1011,Chief Executives,,,,,,,,,,1
+ST 2025-2027,11-1021,General and Operations Managers,101546,103088,1542,1.52,,,,,,0
+ST 2025-2027,11-1031,Legislators,,,,,,,,,,1
+ST 2025-2027,11-2011,Advertising and Promotions Managers,,,,,,,,,,1
+ST 2025-2027,11-2021,Marketing Managers,7503,7643,140,1.87,,,,,,0
+ST 2025-2027,11-2022,Sales Managers,9710,9801,91,0.94,,,,,,0
+ST 2025-2027,11-2032,Public Relations Managers,,,,,,,,,,1
+ST 2025-2027,11-2033,Fundraising Managers,708,724,16,2.26,,,,,,0
+ST 2025-2027,11-3012,Administrative Services Managers,2764,2792,28,1.01,,,,,,0
+ST 2025-2027,11-3013,Facilities Managers,2737,2788,51,1.86,,,,,,0
+ST 2025-2027,11-3021,Computer and Information Systems Managers,19255,19745,490,2.54,,,,,,0
+ST 2025-2027,11-3031,Financial Managers,21297,22000,703,3.3,,,,,,0
+ST 2025-2027,11-3051,Industrial Production Managers,2649,2634,-15,-0.57,,,,,,0
+ST 2025-2027,11-3061,Purchasing Managers,3744,3741,-3,-0.08,,,,,,0
+ST 2025-2027,11-3071,"Transportation, Storage, and Distribution Managers",3108,3182,74,2.38,,,,,,0
+ST 2025-2027,11-3111,Compensation and Benefits Managers,468,474,6,1.28,,,,,,0
+ST 2025-2027,11-3121,Human Resources Managers,5970,6040,70,1.17,,,,,,0
+ST 2025-2027,11-3131,Training and Development Managers,1067,1092,25,2.34,,,,,,0
+ST 2025-2027,11-9013,"Farmers, Ranchers, and Other Agricultural Managers",,,,,,,,,,1
+ST 2025-2027,11-9021,Construction Managers,11291,11732,441,3.91,,,,,,0
+ST 2025-2027,11-9031,"Education and Childcare Administrators, Preschool and Daycar",1692,1755,63,3.72,,,,,,0
+ST 2025-2027,11-9032,"Education Administrators, Kindergarten through Secondary",8224,8366,142,1.73,,,,,,0
+ST 2025-2027,11-9033,"Education Administrators, Postsecondary",,,,,,,,,,1
+ST 2025-2027,11-9039,"Education Administrators, All Other",1362,1351,-11,-0.81,,,,,,0
+ST 2025-2027,11-9041,Architectural and Engineering Managers,4287,4315,28,0.65,,,,,,0
+ST 2025-2027,11-9051,Food Service Managers,6284,6274,-10,-0.16,,,,,,0
+ST 2025-2027,11-9071,Gambling Managers,,,,,,,,,,1
+ST 2025-2027,11-9072,"Entertainment And Recreation Managers, Except Gambling",176,180,4,2.27,,,,,,0
+ST 2025-2027,11-9081,Lodging Managers,874,909,35,4.0,,,,,,0
+ST 2025-2027,11-9111,Medical and Health Services Managers,10466,11137,671,6.41,,,,,,0
+ST 2025-2027,11-9121,Natural Sciences Managers,1496,1476,-20,-1.34,,,,,,0
+ST 2025-2027,11-9131,Postmasters and Mail Superintendents,341,335,-6,-1.76,,,,,,0
+ST 2025-2027,11-9141,"Property, Real Estate, and Community Association Managers",7924,8153,229,2.89,,,,,,0
+ST 2025-2027,11-9151,Social and Community Service Managers,3623,3724,101,2.79,,,,,,0
+ST 2025-2027,11-9161,Emergency Management Directors,408,411,3,0.74,,,,,,0
+ST 2025-2027,11-9171,Funeral Home Managers,612,615,3,0.49,,,,,,0
+ST 2025-2027,11-9179,"Personal Service Managers, All Other",258,262,4,1.55,,,,,,0
+ST 2025-2027,11-9199,"Managers, All Other",48309,47486,-823,-1.7,,,,,,0
+ST 2025-2027,13-0000,Business and Financial Operations Occupations,416396,422295,5899,1.42,65996,5899,71895,35947.5,,0
+ST 2025-2027,13-1011,"Agents and Business Managers of Artists, Performers, and Ath",190,187,-3,-1.58,,,,,,0
+ST 2025-2027,13-1020,Buyers and Purchasing Agents,22701,22324,-377,-1.66,,,,,,0
+ST 2025-2027,13-1031,"Claims Adjusters, Examiners, and Investigators",6882,6838,-44,-0.64,,,,,,0
+ST 2025-2027,13-1032,"Insurance Appraisers, Auto Damage",,,,,,,,,,1
+ST 2025-2027,13-1041,Compliance Officers,15197,15307,110,0.72,,,,,,0
+ST 2025-2027,13-1051,Cost Estimators,6129,6239,110,1.79,,,,,,0
+ST 2025-2027,13-1071,Human Resources Specialists,29550,29723,173,0.59,,,,,,0
+ST 2025-2027,13-1074,Farm Labor Contractors,,,,,,,,,,1
+ST 2025-2027,13-1075,Labor Relations Specialists,1080,1101,21,1.94,,,,,,0
+ST 2025-2027,13-1081,Logisticians,8913,9118,205,2.3,,,,,,0
+ST 2025-2027,13-1082,Project Management Specialists,47490,48777,1287,2.71,,,,,,0
+ST 2025-2027,13-1111,Management Analysts,75739,77170,1431,1.89,,,,,,0
+ST 2025-2027,13-1121,"Meeting, Convention, and Event Planners",4643,4754,111,2.39,,,,,,0
+ST 2025-2027,13-1131,Fundraisers,3555,3649,94,2.64,,,,,,0
+ST 2025-2027,13-1141,"Compensation, Benefits, and Job Analysis Specialists",3262,3331,69,2.12,,,,,,0
+ST 2025-2027,13-1151,Training and Development Specialists,14713,15053,340,2.31,,,,,,0
+ST 2025-2027,13-1161,Market Research Analysts and Marketing Specialists,25617,26429,812,3.17,,,,,,0
+ST 2025-2027,13-1199,"Business Operations Specialists, All Other",48451,48183,-268,-0.55,,,,,,0
+ST 2025-2027,13-2011,Accountants and Auditors,53176,54213,1037,1.95,,,,,,0
+ST 2025-2027,13-2020,Property Appraisers and Assessors,1674,1716,42,2.51,,,,,,0
+ST 2025-2027,13-2031,Budget Analysts,3072,3073,1,0.03,,,,,,0
+ST 2025-2027,13-2041,Credit Analysts,1990,1975,-15,-0.75,,,,,,0
+ST 2025-2027,13-2051,Financial and Investment Analysts,9349,9607,258,2.76,,,,,,0
+ST 2025-2027,13-2052,Personal Financial Advisors,6363,6693,330,5.19,,,,,,0
+ST 2025-2027,13-2053,Insurance Underwriters,2910,2916,6,0.21,,,,,,0
+ST 2025-2027,13-2054,Financial Risk Specialists,1414,1445,31,2.19,,,,,,0
+ST 2025-2027,13-2061,Financial Examiners,1584,1632,48,3.03,,,,,,0
+ST 2025-2027,13-2071,Credit Counselors,855,874,19,2.22,,,,,,0
+ST 2025-2027,13-2072,Loan Officers,9202,9250,48,0.52,,,,,,0
+ST 2025-2027,13-2081,"Tax Examiners and Collectors, and Revenue Agents",1774,1777,3,0.17,,,,,,0
+ST 2025-2027,13-2082,Tax Preparers,2980,3070,90,3.02,,,,,,0
+ST 2025-2027,13-2099,"Financial Specialists, All Other",5853,5783,-70,-1.2,,,,,,0
+ST 2025-2027,15-0000,Computer and Mathematical Occupations,243901,251582,7681,3.15,28466,7681,36147,18073.5,,0
+ST 2025-2027,15-1200,Computer Occupations,228972,235890,6918,3.02,,,,,,0
+ST 2025-2027,15-1211,Computer Systems Analysts,23278,23816,538,2.31,,,,,,0
+ST 2025-2027,15-1212,Information Security Analysts,18710,19880,1170,6.25,,,,,,0
+ST 2025-2027,15-1221,Computer and Information Research Scientists,3382,3504,122,3.61,,,,,,0
+ST 2025-2027,15-1231,Computer Network Support Specialists,5764,5836,72,1.25,,,,,,0
+ST 2025-2027,15-1232,Computer User Support Specialists,21063,21253,190,0.9,,,,,,0
+ST 2025-2027,15-1241,Computer Network Architects,9240,9242,2,0.02,,,,,,0
+ST 2025-2027,15-1242,Database Administrators,4228,4327,99,2.34,,,,,,0
+ST 2025-2027,15-1243,Database Architects,7095,7207,112,1.58,,,,,,0
+ST 2025-2027,15-1244,Network and Computer Systems Administrators,13658,13787,129,0.94,,,,,,0
+ST 2025-2027,15-1251,Computer Programmers,4508,4427,-81,-1.8,,,,,,0
+ST 2025-2027,15-1252,Software Developers,85153,89047,3894,4.57,,,,,,0
+ST 2025-2027,15-1253,Software Quality Assurance Analysts and Testers,9928,10301,373,3.76,,,,,,0
+ST 2025-2027,15-1254,Web Developers,4703,4856,153,3.25,,,,,,0
+ST 2025-2027,15-1255,Web and Digital Interface Designers,3067,3163,96,3.13,,,,,,0
+ST 2025-2027,15-1299,"Computer Occupations, All Other",15195,15244,49,0.32,,,,,,0
+ST 2025-2027,15-2011,Actuaries,703,738,35,4.98,,,,,,0
+ST 2025-2027,15-2021,Mathematicians,430,414,-16,-3.72,,,,,,0
+ST 2025-2027,15-2031,Operations Research Analysts,6371,6620,249,3.91,,,,,,0
+ST 2025-2027,15-2041,Statisticians,828,871,43,5.19,,,,,,0
+ST 2025-2027,15-2051,Data Scientists,6316,6776,460,7.28,,,,,,0
+ST 2025-2027,15-2099,"Mathematical Science Occupations, All Other",281,273,-8,-2.85,,,,,,0
+ST 2025-2027,17-0000,Architecture and Engineering Occupations,74632,75477,845,1.13,9876,845,10721,5360.5,,0
+ST 2025-2027,17-1011,"Architects, Except Landscape and Naval",3229,3315,86,2.66,,,,,,0
+ST 2025-2027,17-1012,Landscape Architects,807,827,20,2.48,,,,,,0
+ST 2025-2027,17-1021,Cartographers and Photogrammetrists,776,793,17,2.19,,,,,,0
+ST 2025-2027,17-1022,Surveyors,1526,1576,50,3.28,,,,,,0
+ST 2025-2027,17-2011,Aerospace Engineers,3092,3112,20,0.65,,,,,,0
+ST 2025-2027,17-2021,Agricultural Engineers,,,,,,,,,,1
+ST 2025-2027,17-2031,Bioengineers and Biomedical Engineers,553,568,15,2.71,,,,,,0
+ST 2025-2027,17-2041,Chemical Engineers,764,780,16,2.09,,,,,,0
+ST 2025-2027,17-2051,Civil Engineers,11710,12040,330,2.82,,,,,,0
+ST 2025-2027,17-2061,Computer Hardware Engineers,1914,1909,-5,-0.26,,,,,,0
+ST 2025-2027,17-2071,Electrical Engineers,5916,5989,73,1.23,,,,,,0
+ST 2025-2027,17-2072,"Electronics Engineers, Except Computer",2356,2346,-10,-0.42,,,,,,0
+ST 2025-2027,17-2081,Environmental Engineers,1258,1284,26,2.07,,,,,,0
+ST 2025-2027,17-2111,"Health and Safety Engineers, Except Mining Safety Engineers",316,314,-2,-0.63,,,,,,0
+ST 2025-2027,17-2112,Industrial Engineers,5673,5796,123,2.17,,,,,,0
+ST 2025-2027,17-2121,Marine Engineers and Naval Architects,368,360,-8,-2.17,,,,,,0
+ST 2025-2027,17-2131,Materials Engineers,585,597,12,2.05,,,,,,0
+ST 2025-2027,17-2141,Mechanical Engineers,7217,7401,184,2.55,,,,,,0
+ST 2025-2027,17-2151,"Mining and Geological Engineers, Including Mining Safety Eng",123,127,4,3.25,,,,,,0
+ST 2025-2027,17-2161,Nuclear Engineers,1118,1105,-13,-1.16,,,,,,0
+ST 2025-2027,17-2171,Petroleum Engineers,,,,,,,,,,1
+ST 2025-2027,17-2199,"Engineers, All Other",6568,6426,-142,-2.16,,,,,,0
+ST 2025-2027,17-3011,Architectural and Civil Drafters,2376,2427,51,2.15,,,,,,0
+ST 2025-2027,17-3012,Electrical and Electronics Drafters,436,440,4,0.92,,,,,,0
+ST 2025-2027,17-3013,Mechanical Drafters,546,542,-4,-0.73,,,,,,0
+ST 2025-2027,17-3019,"Drafters, All Other",,,,,,,,,,1
+ST 2025-2027,17-3021,Aerospace Engineering and Operations Technologists and Techn,251,255,4,1.59,,,,,,0
+ST 2025-2027,17-3022,Civil Engineering Technologists and Technicians,1384,1397,13,0.94,,,,,,0
+ST 2025-2027,17-3023,Electrical and Electronics Engineering Technologists and Tec,4266,4240,-26,-0.61,,,,,,0
+ST 2025-2027,17-3024,Electro-Mechanical and Mechatronics Technologists and Techni,422,424,2,0.47,,,,,,0
+ST 2025-2027,17-3025,Environmental Engineering Technologists and Technicians,,,,,,,,,,1
+ST 2025-2027,17-3026,Industrial Engineering Technologists and Technicians,1382,1388,6,0.43,,,,,,0
+ST 2025-2027,17-3027,Mechanical Engineering Technologists and Technicians,570,572,2,0.35,,,,,,0
+ST 2025-2027,17-3028,Calibration Technologists and Technicians,438,440,2,0.46,,,,,,0
+ST 2025-2027,17-3029,"Engineering Technologists and Technicians, Except Drafters,",3244,3153,-91,-2.81,,,,,,0
+ST 2025-2027,17-3031,Surveying and Mapping Technicians,2470,2543,73,2.96,,,,,,0
+ST 2025-2027,19-0000,"Life, Physical, and Social Science Occupations",49909,50777,868,1.74,8029,868,8897,4448.5,,0
+ST 2025-2027,19-1011,Animal Scientists,,,,,,,,,,1
+ST 2025-2027,19-1012,Food Scientists and Technologists,,,,,,,,,,1
+ST 2025-2027,19-1013,Soil and Plant Scientists,217,219,2,0.92,,,,,,0
+ST 2025-2027,19-1021,Biochemists and Biophysicists,140,144,4,2.86,,,,,,0
+ST 2025-2027,19-1022,Microbiologists,165,163,-2,-1.21,,,,,,0
+ST 2025-2027,19-1023,Zoologists and Wildlife Biologists,383,378,-5,-1.31,,,,,,0
+ST 2025-2027,19-1029,"Biological Scientists, All Other",2160,2212,52,2.41,,,,,,0
+ST 2025-2027,19-1031,Conservation Scientists,729,750,21,2.88,,,,,,0
+ST 2025-2027,19-1032,Foresters,410,404,-6,-1.46,,,,,,0
+ST 2025-2027,19-1041,Epidemiologists,239,248,9,3.77,,,,,,0
+ST 2025-2027,19-1042,"Medical Scientists, Except Epidemiologists",4979,5201,222,4.46,,,,,,0
+ST 2025-2027,19-1099,"Life Scientists, All Other",496,499,3,0.6,,,,,,0
+ST 2025-2027,19-2011,Astronomers,,,,,,,,,,1
+ST 2025-2027,19-2012,Physicists,1534,1545,11,0.72,,,,,,0
+ST 2025-2027,19-2021,Atmospheric and Space Scientists,154,151,-3,-1.95,,,,,,0
+ST 2025-2027,19-2031,Chemists,1360,1361,1,0.07,,,,,,0
+ST 2025-2027,19-2032,Materials Scientists,175,164,-11,-6.29,,,,,,0
+ST 2025-2027,19-2041,"Environmental Scientists and Specialists, Including Health",2708,2727,19,0.7,,,,,,0
+ST 2025-2027,19-2042,"Geoscientists, Except Hydrologists and Geographers",317,316,-1,-0.32,,,,,,0
+ST 2025-2027,19-2043,Hydrologists,,,,,,,,,,1
+ST 2025-2027,19-2099,"Physical Scientists, All Other",1904,1863,-41,-2.15,,,,,,0
+ST 2025-2027,19-3011,Economists,970,980,10,1.03,,,,,,0
+ST 2025-2027,19-3022,Survey Researchers,142,146,4,2.82,,,,,,0
+ST 2025-2027,19-3032,Industrial-Organizational Psychologists,,,,,,,,,,1
+ST 2025-2027,19-3033,Clinical and Counseling Psychologists,,,,,,,,,,1
+ST 2025-2027,19-3034,School Psychologists,1211,1234,23,1.9,,,,,,0
+ST 2025-2027,19-3039,"Psychologists, All Other",2052,2047,-5,-0.24,,,,,,0
+ST 2025-2027,19-3041,Sociologists,,,,,,,,,,1
+ST 2025-2027,19-3051,Urban and Regional Planners,1867,1908,41,2.2,,,,,,0
+ST 2025-2027,19-3091,Anthropologists and Archeologists,283,292,9,3.18,,,,,,0
+ST 2025-2027,19-3092,Geographers,,,,,,,,,,1
+ST 2025-2027,19-3093,Historians,192,189,-3,-1.56,,,,,,0
+ST 2025-2027,19-3094,Political Scientists,699,693,-6,-0.86,,,,,,0
+ST 2025-2027,19-3099,"Social Scientists and Related Workers, All Other",4544,4513,-31,-0.68,,,,,,0
+ST 2025-2027,19-4012,Agricultural Technicians,263,268,5,1.9,,,,,,0
+ST 2025-2027,19-4013,Food Science Technicians,272,273,1,0.37,,,,,,0
+ST 2025-2027,19-4021,Biological Technicians,2050,2106,56,2.73,,,,,,0
+ST 2025-2027,19-4031,Chemical Technicians,1038,1053,15,1.45,,,,,,0
+ST 2025-2027,19-4042,"Environmental Science and Protection Technicians, Including",1093,1126,33,3.02,,,,,,0
+ST 2025-2027,19-4043,"Geological Technicians, Except Hydrologic Technicians",,,,,,,,,,1
+ST 2025-2027,19-4044,Hydrologic Technicians,,,,,,,,,,1
+ST 2025-2027,19-4051,Nuclear Technicians,296,299,3,1.01,,,,,,0
+ST 2025-2027,19-4061,Social Science Research Assistants,542,562,20,3.69,,,,,,0
+ST 2025-2027,19-4071,Forest and Conservation Technicians,359,355,-4,-1.11,,,,,,0
+ST 2025-2027,19-4092,Forensic Science Technicians,748,768,20,2.67,,,,,,0
+ST 2025-2027,19-4099,"Life, Physical, and Social Science Technicians, All Other",3049,3088,39,1.28,,,,,,0
+ST 2025-2027,19-5011,Occupational Health and Safety Specialists,3866,3937,71,1.84,,,,,,0
+ST 2025-2027,19-5012,Occupational Health and Safety Technicians,845,891,46,5.44,,,,,,0
+ST 2025-2027,21-0000,Community and Social Service Occupations,64908,67075,2167,3.34,10838,2167,13005,6502.5,,0
+ST 2025-2027,21-1012,"Educational, Guidance, and Career Counselors and Advisors",9047,9282,235,2.6,,,,,,0
+ST 2025-2027,21-1013,Marriage and Family Therapists,1005,1041,36,3.58,,,,,,0
+ST 2025-2027,21-1015,Rehabilitation Counselors,2155,2203,48,2.23,,,,,,0
+ST 2025-2027,21-1018,"Substance Abuse, Behavioral Disorder, and Mental Health Coun",18700,19757,1057,5.65,,,,,,0
+ST 2025-2027,21-1019,"Counselors, All Other",1384,1429,45,3.25,,,,,,0
+ST 2025-2027,21-1021,"Child, Family, and School Social Workers",8160,8376,216,2.65,,,,,,0
+ST 2025-2027,21-1022,Healthcare Social Workers,2760,2856,96,3.48,,,,,,0
+ST 2025-2027,21-1023,Mental Health and Substance Abuse Social Workers,3236,3360,124,3.83,,,,,,0
+ST 2025-2027,21-1029,"Social Workers, All Other",1226,1216,-10,-0.82,,,,,,0
+ST 2025-2027,21-1091,Health Education Specialists,856,874,18,2.1,,,,,,0
+ST 2025-2027,21-1092,Probation Officers and Correctional Treatment Specialists,2835,2800,-35,-1.23,,,,,,0
+ST 2025-2027,21-1093,Social and Human Service Assistants,8311,8591,280,3.37,,,,,,0
+ST 2025-2027,21-1094,Community Health Workers,1077,1093,16,1.49,,,,,,0
+ST 2025-2027,21-1099,"Community and Social Service Specialists, All Other",2156,2140,-16,-0.74,,,,,,0
+ST 2025-2027,21-2011,Clergy,1547,1592,45,2.91,,,,,,0
+ST 2025-2027,21-2021,"Directors, Religious Activities and Education",,,,,,,,,,1
+ST 2025-2027,21-2099,"Religious Workers, All Other",,,,,,,,,,1
+ST 2025-2027,23-0000,Legal Occupations,39357,39476,119,0.3,4981,119,5100,2550.0,,0
+ST 2025-2027,23-1011,Lawyers,21386,21626,240,1.12,,,,,,0
+ST 2025-2027,23-1012,Judicial Law Clerks,,,,,,,,,,1
+ST 2025-2027,23-1021,"Administrative Law Judges, Adjudicators, and Hearing Officer",629,606,-23,-3.66,,,,,,0
+ST 2025-2027,23-1022,"Arbitrators, Mediators, and Conciliators",,,,,,,,,,1
+ST 2025-2027,23-1023,"Judges, Magistrate Judges, and Magistrates",,,,,,,,,,1
+ST 2025-2027,23-2011,Paralegals and Legal Assistants,8743,8828,85,0.97,,,,,,0
+ST 2025-2027,23-2093,"Title Examiners, Abstractors, and Searchers",1975,2005,30,1.52,,,,,,0
+ST 2025-2027,23-2099,"Legal Support Workers, All Other",4728,4562,-166,-3.51,,,,,,0
+ST 2025-2027,25-0000,Educational Instruction and Library Occupations,257764,262907,5143,2.0,46232,5143,51375,25687.5,,0
+ST 2025-2027,25-1011,"Business Teachers, Postsecondary",2892,2978,86,2.97,,,,,,0
+ST 2025-2027,25-1021,"Computer Science Teachers, Postsecondary",1995,2047,52,2.61,,,,,,0
+ST 2025-2027,25-1022,"Mathematical Science Teachers, Postsecondary",1449,1481,32,2.21,,,,,,0
+ST 2025-2027,25-1031,"Architecture Teachers, Postsecondary",322,329,7,2.17,,,,,,0
+ST 2025-2027,25-1032,"Engineering Teachers, Postsecondary",1077,1114,37,3.44,,,,,,0
+ST 2025-2027,25-1041,"Agricultural Sciences Teachers, Postsecondary",253,259,6,2.37,,,,,,0
+ST 2025-2027,25-1042,"Biological Science Teachers, Postsecondary",1914,1977,63,3.29,,,,,,0
+ST 2025-2027,25-1043,"Forestry and Conservation Science Teachers, Postsecondary",,,,,,,,,,1
+ST 2025-2027,25-1051,"Atmospheric, Earth, Marine, and Space Sciences Teachers, Pos",248,252,4,1.61,,,,,,0
+ST 2025-2027,25-1052,"Chemistry Teachers, Postsecondary",670,685,15,2.24,,,,,,0
+ST 2025-2027,25-1053,"Environmental Science Teachers, Postsecondary",360,369,9,2.5,,,,,,0
+ST 2025-2027,25-1054,"Physics Teachers, Postsecondary",615,629,14,2.28,,,,,,0
+ST 2025-2027,25-1061,"Anthropology and Archeology Teachers, Postsecondary",152,155,3,1.97,,,,,,0
+ST 2025-2027,25-1062,"Area, Ethnic, and Cultural Studies Teachers, Postsecondary",345,353,8,2.32,,,,,,0
+ST 2025-2027,25-1063,"Economics Teachers, Postsecondary",470,481,11,2.34,,,,,,0
+ST 2025-2027,25-1064,"Geography Teachers, Postsecondary",,,,,,,,,,1
+ST 2025-2027,25-1065,"Political Science Teachers, Postsecondary",801,819,18,2.25,,,,,,0
+ST 2025-2027,25-1066,"Psychology Teachers, Postsecondary",1085,1114,29,2.67,,,,,,0
+ST 2025-2027,25-1067,"Sociology Teachers, Postsecondary",449,459,10,2.23,,,,,,0
+ST 2025-2027,25-1069,"Social Sciences Teachers, Postsecondary, All Other",,,,,,,,,,1
+ST 2025-2027,25-1071,"Health Specialties Teachers, Postsecondary",5739,6031,292,5.09,,,,,,0
+ST 2025-2027,25-1072,"Nursing Instructors and Teachers, Postsecondary",1978,2080,102,5.16,,,,,,0
+ST 2025-2027,25-1081,"Education Teachers, Postsecondary",1525,1560,35,2.3,,,,,,0
+ST 2025-2027,25-1082,"Library Science Teachers, Postsecondary",105,108,3,2.86,,,,,,0
+ST 2025-2027,25-1111,"Criminal Justice and Law Enforcement Teachers, Postsecondary",283,289,6,2.12,,,,,,0
+ST 2025-2027,25-1112,"Law Teachers, Postsecondary",486,497,11,2.26,,,,,,0
+ST 2025-2027,25-1113,"Social Work Teachers, Postsecondary",285,291,6,2.11,,,,,,0
+ST 2025-2027,25-1121,"Art, Drama, and Music Teachers, Postsecondary",2669,2727,58,2.17,,,,,,0
+ST 2025-2027,25-1122,"Communications Teachers, Postsecondary",724,740,16,2.21,,,,,,0
+ST 2025-2027,25-1123,"English Language and Literature Teachers, Postsecondary",1808,1840,32,1.77,,,,,,0
+ST 2025-2027,25-1124,"Foreign Language and Literature Teachers, Postsecondary",907,924,17,1.87,,,,,,0
+ST 2025-2027,25-1125,"History Teachers, Postsecondary",823,838,15,1.82,,,,,,0
+ST 2025-2027,25-1126,"Philosophy and Religion Teachers, Postsecondary",593,606,13,2.19,,,,,,0
+ST 2025-2027,25-1192,"Family and Consumer Sciences Teachers, Postsecondary",,,,,,,,,,1
+ST 2025-2027,25-1193,"Recreation and Fitness Studies Teachers, Postsecondary",349,356,7,2.01,,,,,,0
+ST 2025-2027,25-1194,"Career/Technical Education Teachers, Postsecondary",2613,2627,14,0.54,,,,,,0
+ST 2025-2027,25-1199,"Postsecondary Teachers, All Other",1642,1678,36,2.19,,,,,,0
+ST 2025-2027,25-2011,"Preschool Teachers, Except Special Education",12405,13022,617,4.97,,,,,,0
+ST 2025-2027,25-2012,"Kindergarten Teachers, Except Special Education",3725,3789,64,1.72,,,,,,0
+ST 2025-2027,25-2021,"Elementary School Teachers, Except Special Education",38364,39007,643,1.68,,,,,,0
+ST 2025-2027,25-2022,"Middle School Teachers, Except Special and Career/Technical",18782,19100,318,1.69,,,,,,0
+ST 2025-2027,25-2023,"Career/Technical Education Teachers, Middle School",574,583,9,1.57,,,,,,0
+ST 2025-2027,25-2031,"Secondary School Teachers, Except Special and Career/Technic",29106,29617,511,1.76,,,,,,0
+ST 2025-2027,25-2032,"Career/Technical Education Teachers, Secondary School",3652,3707,55,1.51,,,,,,0
+ST 2025-2027,25-2051,"Special Education Teachers, Preschool",588,597,9,1.53,,,,,,0
+ST 2025-2027,25-2052,"Special Education Teachers, Kindergarten and Elementary Scho",7105,7211,106,1.49,,,,,,0
+ST 2025-2027,25-2057,"Special Education Teachers, Middle School",2952,2997,45,1.52,,,,,,0
+ST 2025-2027,25-2058,"Special Education Teachers, Secondary School",6120,6221,101,1.65,,,,,,0
+ST 2025-2027,25-2059,"Special Education Teachers, All Other",697,712,15,2.15,,,,,,0
+ST 2025-2027,25-3011,"Adult Basic Education, Adult Secondary Education, and Englis",848,835,-13,-1.53,,,,,,0
+ST 2025-2027,25-3021,Self-Enrichment Teachers,9638,9727,89,0.92,,,,,,0
+ST 2025-2027,25-3031,"Substitute Teachers, Short-Term",24333,24848,515,2.12,,,,,,0
+ST 2025-2027,25-3041,Tutors,4194,4282,88,2.1,,,,,,0
+ST 2025-2027,25-3099,"Teachers and Instructors, All Other",3899,3877,-22,-0.56,,,,,,0
+ST 2025-2027,25-4011,Archivists,137,137,0,0.0,,,,,,0
+ST 2025-2027,25-4012,Curators,471,476,5,1.06,,,,,,0
+ST 2025-2027,25-4013,Museum Technicians and Conservators,385,384,-1,-0.26,,,,,,0
+ST 2025-2027,25-4022,Librarians and Media Collections Specialists,4784,4873,89,1.86,,,,,,0
+ST 2025-2027,25-4031,Library Technicians,2693,2709,16,0.59,,,,,,0
+ST 2025-2027,25-9021,Farm and Home Management Educators,606,613,7,1.16,,,,,,0
+ST 2025-2027,25-9031,Instructional Coordinators,5525,5603,78,1.41,,,,,,0
+ST 2025-2027,25-9044,"Teaching Assistants, Postsecondary",1692,1733,41,2.42,,,,,,0
+ST 2025-2027,25-9045,"Teaching Assistants, Except Postsecondary",34983,35667,684,1.96,,,,,,0
+ST 2025-2027,25-9099,"Educational Instruction and Library Workers, All Other",1563,1562,-1,-0.06,,,,,,0
+ST 2025-2027,27-0000,"Arts, Design, Entertainment, Sports, and Media Occupations",72619,73359,740,1.02,14083,740,14823,7411.5,,0
+ST 2025-2027,27-1011,Art Directors,2019,2036,17,0.84,,,,,,0
+ST 2025-2027,27-1012,Craft Artists,,,,,,,,,,1
+ST 2025-2027,27-1013,"Fine Artists, Including Painters, Sculptors, and Illustrator",,,,,,,,,,1
+ST 2025-2027,27-1014,Special Effects Artists and Animators,653,658,5,0.77,,,,,,0
+ST 2025-2027,27-1019,"Artists and Related Workers, All Other",324,313,-11,-3.4,,,,,,0
+ST 2025-2027,27-1021,Commercial and Industrial Designers,473,476,3,0.63,,,,,,0
+ST 2025-2027,27-1022,Fashion Designers,,,,,,,,,,1
+ST 2025-2027,27-1023,Floral Designers,,,,,,,,,,1
+ST 2025-2027,27-1024,Graphic Designers,6781,6827,46,0.68,,,,,,0
+ST 2025-2027,27-1025,Interior Designers,2258,2320,62,2.75,,,,,,0
+ST 2025-2027,27-1026,Merchandise Displayers and Window Trimmers,5698,5858,160,2.81,,,,,,0
+ST 2025-2027,27-1027,Set and Exhibit Designers,268,263,-5,-1.87,,,,,,0
+ST 2025-2027,27-1029,"Designers, All Other",246,251,5,2.03,,,,,,0
+ST 2025-2027,27-2011,Actors,1425,1425,0,0.0,,,,,,0
+ST 2025-2027,27-2012,Producers and Directors,2896,2899,3,0.1,,,,,,0
+ST 2025-2027,27-2021,Athletes and Sports Competitors,,,,,,,,,,1
+ST 2025-2027,27-2022,Coaches and Scouts,8157,8284,127,1.56,,,,,,0
+ST 2025-2027,27-2023,"Umpires, Referees, and Other Sports Officials",552,546,-6,-1.09,,,,,,0
+ST 2025-2027,27-2031,Dancers,,,,,,,,,,1
+ST 2025-2027,27-2032,Choreographers,,,,,,,,,,1
+ST 2025-2027,27-2041,Music Directors and Composers,430,431,1,0.23,,,,,,0
+ST 2025-2027,27-2042,Musicians and Singers,1301,1296,-5,-0.38,,,,,,0
+ST 2025-2027,27-2091,"Disc Jockeys, Except Radio",,,,,,,,,,1
+ST 2025-2027,27-2099,"Entertainers and Performers, Sports and Related Workers, All",343,340,-3,-0.87,,,,,,0
+ST 2025-2027,27-3011,Broadcast Announcers and Radio Disc Jockeys,415,403,-12,-2.89,,,,,,0
+ST 2025-2027,27-3023,"News Analysts, Reporters, and Journalists",1767,1727,-40,-2.26,,,,,,0
+ST 2025-2027,27-3031,Public Relations Specialists,9752,9942,190,1.95,,,,,,0
+ST 2025-2027,27-3041,Editors,3565,3552,-13,-0.36,,,,,,0
+ST 2025-2027,27-3042,Technical Writers,2627,2669,42,1.6,,,,,,0
+ST 2025-2027,27-3043,Writers and Authors,4263,4268,5,0.12,,,,,,0
+ST 2025-2027,27-3091,Interpreters and Translators,3386,3481,95,2.81,,,,,,0
+ST 2025-2027,27-3092,Court Reporters and Simultaneous Captioners,,,,,,,,,,1
+ST 2025-2027,27-3099,"Media and Communication Workers, All Other",,,,,,,,,,1
+ST 2025-2027,27-4011,Audio and Video Technicians,3012,2997,-15,-0.5,,,,,,0
+ST 2025-2027,27-4012,Broadcast Technicians,726,716,-10,-1.38,,,,,,0
+ST 2025-2027,27-4014,Sound Engineering Technicians,168,166,-2,-1.19,,,,,,0
+ST 2025-2027,27-4015,Lighting Technicians,,,,,,,,,,1
+ST 2025-2027,27-4021,Photographers,4823,4925,102,2.11,,,,,,0
+ST 2025-2027,27-4031,"Camera Operators, Television, Video, and Film",748,746,-2,-0.27,,,,,,0
+ST 2025-2027,27-4032,Film and Video Editors,,,,,,,,,,1
+ST 2025-2027,27-4099,"Media and Communication Equipment Workers, All Other",466,450,-16,-3.43,,,,,,0
+ST 2025-2027,29-0000,Healthcare Practitioners and Technical Occupations,236818,243569,6751,2.85,26634,6751,33385,16692.5,,0
+ST 2025-2027,29-1011,Chiropractors,1304,1414,110,8.44,,,,,,0
+ST 2025-2027,29-1021,"Dentists, General",4429,4570,141,3.18,,,,,,0
+ST 2025-2027,29-1022,Oral and Maxillofacial Surgeons,,,,,,,,,,1
+ST 2025-2027,29-1023,Orthodontists,298,308,10,3.36,,,,,,0
+ST 2025-2027,29-1024,Prosthodontists,,,,,,,,,,1
+ST 2025-2027,29-1029,"Dentists, All Other Specialists",,,,,,,,,,1
+ST 2025-2027,29-1031,Dietitians and Nutritionists,1576,1598,22,1.4,,,,,,0
+ST 2025-2027,29-1041,Optometrists,1258,1335,77,6.12,,,,,,0
+ST 2025-2027,29-1051,Pharmacists,7146,7179,33,0.46,,,,,,0
+ST 2025-2027,29-1071,Physician Assistants,3703,3902,199,5.37,,,,,,0
+ST 2025-2027,29-1081,Podiatrists,329,347,18,5.47,,,,,,0
+ST 2025-2027,29-1122,Occupational Therapists,3836,4039,203,5.29,,,,,,0
+ST 2025-2027,29-1123,Physical Therapists,7354,7816,462,6.28,,,,,,0
+ST 2025-2027,29-1124,Radiation Therapists,833,846,13,1.56,,,,,,0
+ST 2025-2027,29-1125,Recreational Therapists,577,594,17,2.95,,,,,,0
+ST 2025-2027,29-1126,Respiratory Therapists,3047,3194,147,4.82,,,,,,0
+ST 2025-2027,29-1127,Speech-Language Pathologists,4062,4304,242,5.96,,,,,,0
+ST 2025-2027,29-1128,Exercise Physiologists,484,493,9,1.86,,,,,,0
+ST 2025-2027,29-1129,"Therapists, All Other",525,569,44,8.38,,,,,,0
+ST 2025-2027,29-1131,Veterinarians,2973,3146,173,5.82,,,,,,0
+ST 2025-2027,29-1141,Registered Nurses,79745,81566,1821,2.28,,,,,,0
+ST 2025-2027,29-1151,Nurse Anesthetists,1057,1095,38,3.6,,,,,,0
+ST 2025-2027,29-1161,Nurse Midwives,,,,,,,,,,1
+ST 2025-2027,29-1171,Nurse Practitioners,6654,7307,653,9.81,,,,,,0
+ST 2025-2027,29-1181,Audiologists,318,330,12,3.77,,,,,,0
+ST 2025-2027,29-1211,Anesthesiologists,180,183,3,1.67,,,,,,0
+ST 2025-2027,29-1212,Cardiologists,553,557,4,0.72,,,,,,0
+ST 2025-2027,29-1213,Dermatologists,,,,,,,,,,1
+ST 2025-2027,29-1214,Emergency Medicine Physicians,,,,,,,,,,1
+ST 2025-2027,29-1215,Family Medicine Physicians,3692,3750,58,1.57,,,,,,0
+ST 2025-2027,29-1216,General Internal Medicine Physicians,947,957,10,1.06,,,,,,0
+ST 2025-2027,29-1217,Neurologists,,,,,,,,,,1
+ST 2025-2027,29-1218,Obstetricians and Gynecologists,,,,,,,,,,1
+ST 2025-2027,29-1221,"Pediatricians, General",1318,1319,1,0.08,,,,,,0
+ST 2025-2027,29-1222,"Physicians, Pathologists",,,,,,,,,,1
+ST 2025-2027,29-1223,Psychiatrists,411,424,13,3.16,,,,,,0
+ST 2025-2027,29-1224,Radiologists,,,,,,,,,,1
+ST 2025-2027,29-1229,"Physicians, All Other",8247,8301,54,0.65,,,,,,0
+ST 2025-2027,29-1241,"Ophthalmologists, Except Pediatric",,,,,,,,,,1
+ST 2025-2027,29-1242,"Orthopedic Surgeons, Except Pediatric",,,,,,,,,,1
+ST 2025-2027,29-1243,Pediatric Surgeons,,,,,,,,,,1
+ST 2025-2027,29-1249,"Surgeons, All Other",296,296,0,0.0,,,,,,0
+ST 2025-2027,29-1291,Acupuncturists,,,,,,,,,,1
+ST 2025-2027,29-1292,Dental Hygienists,3707,3844,137,3.7,,,,,,0
+ST 2025-2027,29-1299,"Healthcare Diagnosing or Treating Practitioners, All Other",569,549,-20,-3.51,,,,,,0
+ST 2025-2027,29-2010,Clinical Laboratory Technologists and Technicians,8783,8901,118,1.34,,,,,,0
+ST 2025-2027,29-2031,Cardiovascular Technologists and Technicians,2236,2284,48,2.15,,,,,,0
+ST 2025-2027,29-2032,Diagnostic Medical Sonographers,2355,2453,98,4.16,,,,,,0
+ST 2025-2027,29-2033,Nuclear Medicine Technologists,467,474,7,1.5,,,,,,0
+ST 2025-2027,29-2034,Radiologic Technologists and Technicians,5302,5404,102,1.92,,,,,,0
+ST 2025-2027,29-2035,Magnetic Resonance Imaging Technologists,1200,1230,30,2.5,,,,,,0
+ST 2025-2027,29-2036,Medical Dosimetrists,122,125,3,2.46,,,,,,0
+ST 2025-2027,29-2042,Emergency Medical Technicians,3780,3895,115,3.04,,,,,,0
+ST 2025-2027,29-2043,Paramedics,1703,1758,55,3.23,,,,,,0
+ST 2025-2027,29-2051,Dietetic Technicians,399,399,0,0.0,,,,,,0
+ST 2025-2027,29-2052,Pharmacy Technicians,10033,10097,64,0.64,,,,,,0
+ST 2025-2027,29-2053,Psychiatric Technicians,4482,4621,139,3.1,,,,,,0
+ST 2025-2027,29-2055,Surgical Technologists,2280,2324,44,1.93,,,,,,0
+ST 2025-2027,29-2056,Veterinary Technologists and Technicians,2954,3123,169,5.72,,,,,,0
+ST 2025-2027,29-2057,Ophthalmic Medical Technicians,2351,2477,126,5.36,,,,,,0
+ST 2025-2027,29-2061,Licensed Practical and Licensed Vocational Nurses,17343,17821,478,2.76,,,,,,0
+ST 2025-2027,29-2072,Medical Records Specialists,5109,5241,132,2.58,,,,,,0
+ST 2025-2027,29-2081,"Opticians, Dispensing",2531,2598,67,2.65,,,,,,0
+ST 2025-2027,29-2091,Orthotists and Prosthetists,180,187,7,3.89,,,,,,0
+ST 2025-2027,29-2092,Hearing Aid Specialists,167,175,8,4.79,,,,,,0
+ST 2025-2027,29-2099,"Health Technologists and Technicians, All Other",3855,3919,64,1.66,,,,,,0
+ST 2025-2027,29-9021,Health Information Technologists and Medical Registrars,617,642,25,4.05,,,,,,0
+ST 2025-2027,29-9091,Athletic Trainers,931,968,37,3.97,,,,,,0
+ST 2025-2027,29-9092,Genetic Counselors,130,135,5,3.85,,,,,,0
+ST 2025-2027,29-9093,Surgical Assistants,1289,1329,40,3.1,,,,,,0
+ST 2025-2027,29-9099,"Healthcare Practitioners and Technical Workers, All Other",515,519,4,0.78,,,,,,0
+ST 2025-2027,31-0000,Healthcare Support Occupations,164502,172170,7668,4.66,48123,7668,55791,27895.5,,0
+ST 2025-2027,31-1100,"Home Health and Personal Care Aides; and Nursing Assistants,",114031,119585,5554,4.87,,,,,,0
+ST 2025-2027,31-1120,Home Health and Personal Care Aides,66456,70056,3600,5.42,,,,,,0
+ST 2025-2027,31-1131,Nursing Assistants,44893,46738,1845,4.11,,,,,,0
+ST 2025-2027,31-1132,Orderlies,1769,1823,54,3.05,,,,,,0
+ST 2025-2027,31-1133,Psychiatric Aides,913,968,55,6.02,,,,,,0
+ST 2025-2027,31-2011,Occupational Therapy Assistants,1325,1455,130,9.81,,,,,,0
+ST 2025-2027,31-2012,Occupational Therapy Aides,,,,,,,,,,1
+ST 2025-2027,31-2021,Physical Therapist Assistants,3552,3896,344,9.68,,,,,,0
+ST 2025-2027,31-2022,Physical Therapist Aides,,,,,,,,,,1
+ST 2025-2027,31-9011,Massage Therapists,3328,3560,232,6.97,,,,,,0
+ST 2025-2027,31-9091,Dental Assistants,11356,11755,399,3.51,,,,,,0
+ST 2025-2027,31-9092,Medical Assistants,16363,16919,556,3.4,,,,,,0
+ST 2025-2027,31-9093,Medical Equipment Preparers,2121,2168,47,2.22,,,,,,0
+ST 2025-2027,31-9094,Medical Transcriptionists,638,633,-5,-0.78,,,,,,0
+ST 2025-2027,31-9095,Pharmacy Aides,346,340,-6,-1.73,,,,,,0
+ST 2025-2027,31-9096,Veterinary Assistants and Laboratory Animal Caretakers,5115,5425,310,6.06,,,,,,0
+ST 2025-2027,31-9097,Phlebotomists,3126,3152,26,0.83,,,,,,0
+ST 2025-2027,31-9099,"Healthcare Support Workers, All Other",2026,2039,13,0.64,,,,,,0
+ST 2025-2027,33-0000,Protective Service Occupations,111007,112088,1081,0.97,27276,1081,28357,14178.5,,0
+ST 2025-2027,33-1011,First-Line Supervisors of Correctional Officers,2321,2278,-43,-1.85,,,,,,0
+ST 2025-2027,33-1012,First-Line Supervisors of Police and Detectives,3652,3681,29,0.79,,,,,,0
+ST 2025-2027,33-1021,First-Line Supervisors of Firefighting and Prevention Worker,3195,3276,81,2.54,,,,,,0
+ST 2025-2027,33-1091,First-line Supervisors of Security Workers,1494,1511,17,1.14,,,,,,0
+ST 2025-2027,33-1099,"First-Line Supervisors of Protective Service Workers, All Ot",663,666,3,0.45,,,,,,0
+ST 2025-2027,33-2011,Firefighters,10851,11095,244,2.25,,,,,,0
+ST 2025-2027,33-2021,Fire Inspectors and Investigators,113,114,1,0.88,,,,,,0
+ST 2025-2027,33-3011,Bailiffs,334,341,7,2.1,,,,,,0
+ST 2025-2027,33-3012,Correctional Officers and Jailers,11716,11514,-202,-1.72,,,,,,0
+ST 2025-2027,33-3021,Detectives and Criminal Investigators,3258,3195,-63,-1.93,,,,,,0
+ST 2025-2027,33-3031,Fish and Game Wardens,211,202,-9,-4.27,,,,,,0
+ST 2025-2027,33-3041,Parking Enforcement Workers,,,,,,,,,,1
+ST 2025-2027,33-3051,Police and Sheriff's Patrol Officers,19471,19877,406,2.09,,,,,,0
+ST 2025-2027,33-3052,Transit and Railroad Police,,,,,,,,,,1
+ST 2025-2027,33-9011,Animal Control Workers,,,,,,,,,,1
+ST 2025-2027,33-9021,Private Detectives and Investigators,1054,1071,17,1.61,,,,,,0
+ST 2025-2027,33-9031,Gambling Surveillance Officers and Gambling Investigators,,,,,,,,,,1
+ST 2025-2027,33-9032,Security Guards,33992,34590,598,1.76,,,,,,0
+ST 2025-2027,33-9091,Crossing Guards and Flaggers,2992,3045,53,1.77,,,,,,0
+ST 2025-2027,33-9092,"Lifeguards, Ski Patrol, and Other Recreational Protective Se",6464,6417,-47,-0.73,,,,,,0
+ST 2025-2027,33-9093,Transportation Security Screeners,1801,1735,-66,-3.66,,,,,,0
+ST 2025-2027,33-9094,School Bus Monitors,1901,1898,-3,-0.16,,,,,,0
+ST 2025-2027,33-9099,"Protective Service Workers, All Other",4920,4853,-67,-1.36,,,,,,0
+ST 2025-2027,35-0000,Food Preparation and Serving Related Occupations,322749,322901,152,0.05,122895,152,123047,61523.5,,0
+ST 2025-2027,35-1011,Chefs and Head Cooks,3837,3867,30,0.78,,,,,,0
+ST 2025-2027,35-1012,First-Line Supervisors of Food Preparation and Serving Worke,25576,25727,151,0.59,,,,,,0
+ST 2025-2027,35-2011,"Cooks, Fast Food",16620,16066,-554,-3.33,,,,,,0
+ST 2025-2027,35-2012,"Cooks, Institution and Cafeteria",11120,11358,238,2.14,,,,,,0
+ST 2025-2027,35-2013,"Cooks, Private Household",,,,,,,,,,1
+ST 2025-2027,35-2014,"Cooks, Restaurant",39282,40620,1338,3.41,,,,,,0
+ST 2025-2027,35-2015,"Cooks, Short Order",,,,,,,,,,1
+ST 2025-2027,35-2019,"Cooks, All Other",572,579,7,1.22,,,,,,0
+ST 2025-2027,35-2021,Food Preparation Workers,13206,13014,-192,-1.45,,,,,,0
+ST 2025-2027,35-3011,Bartenders,15271,15282,11,0.07,,,,,,0
+ST 2025-2027,35-3023,Fast Food and Counter Workers,95837,95571,-266,-0.28,,,,,,0
+ST 2025-2027,35-3031,Waiters and Waitresses,59274,58529,-745,-1.26,,,,,,0
+ST 2025-2027,35-3041,"Food Servers, Nonrestaurant",7737,7998,261,3.37,,,,,,0
+ST 2025-2027,35-9011,Dining Room and Cafeteria Attendants and Bartender Helpers,,,,,,,,,,1
+ST 2025-2027,35-9021,Dishwashers,10336,10255,-81,-0.78,,,,,,0
+ST 2025-2027,35-9031,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",10084,10017,-67,-0.66,,,,,,0
+ST 2025-2027,35-9099,"Food Preparation and Serving Related Workers, All Other",,,,,,,,,,1
+ST 2025-2027,37-0000,Building and Grounds Cleaning and Maintenance Occupations,145224,148976,3752,2.58,39337,3752,43089,21544.5,,0
+ST 2025-2027,37-1011,First-Line Supervisors of Housekeeping and Janitorial Worker,8401,8659,258,3.07,,,,,,0
+ST 2025-2027,37-1012,"First-Line Supervisors of Landscaping, Lawn Service, and Gro",6050,6214,164,2.71,,,,,,0
+ST 2025-2027,37-2011,"Janitors and Cleaners, Except Maids and Housekeeping Cleaner",66252,67792,1540,2.32,,,,,,0
+ST 2025-2027,37-2012,Maids and Housekeeping Cleaners,28194,28995,801,2.84,,,,,,0
+ST 2025-2027,37-2019,"Building Cleaning Workers, All Other",259,267,8,3.09,,,,,,0
+ST 2025-2027,37-2021,Pest Control Workers,3054,3173,119,3.9,,,,,,0
+ST 2025-2027,37-3011,Landscaping and Groundskeeping Workers,31428,32239,811,2.58,,,,,,0
+ST 2025-2027,37-3012,"Pesticide Handlers, Sprayers, and Applicators, Vegetation",305,314,9,2.95,,,,,,0
+ST 2025-2027,37-3013,Tree Trimmers and Pruners,1152,1196,44,3.82,,,,,,0
+ST 2025-2027,37-3019,"Grounds Maintenance Workers, All Other",129,127,-2,-1.55,,,,,,0
+ST 2025-2027,39-0000,Personal Care and Service Occupations,115912,119345,3433,2.96,39994,3433,43427,21713.5,,0
+ST 2025-2027,39-1013,First-Line Supervisors of Gambling Services Workers,,,,,,,,,,1
+ST 2025-2027,39-1014,First-line Supervisors of Entertainment And Recreation Worke,,,,,,,,,,1
+ST 2025-2027,39-1022,First-line Supervisors of Personal Service Workers,4699,4825,126,2.68,,,,,,0
+ST 2025-2027,39-2011,Animal Trainers,1378,1454,76,5.52,,,,,,0
+ST 2025-2027,39-2021,Animal Caretakers,10466,10907,441,4.21,,,,,,0
+ST 2025-2027,39-3011,Gambling Dealers,,,,,,,,,,1
+ST 2025-2027,39-3012,Gambling and Sports Book Writers and Runners,,,,,,,,,,1
+ST 2025-2027,39-3019,"Gambling Service Workers, All Other",,,,,,,,,,1
+ST 2025-2027,39-3021,Motion Picture Projectionists,,,,,,,,,,1
+ST 2025-2027,39-3031,"Ushers, Lobby Attendants, and Ticket Takers",2164,2167,3,0.14,,,,,,0
+ST 2025-2027,39-3091,Amusement and Recreation Attendants,8952,8661,-291,-3.25,,,,,,0
+ST 2025-2027,39-3092,Costume Attendants,,,,,,,,,,1
+ST 2025-2027,39-3093,"Locker Room, Coatroom, and Dressing Room Attendants",211,212,1,0.47,,,,,,0
+ST 2025-2027,39-3099,"Entertainment Attendants and Related Workers, All Other",,,,,,,,,,1
+ST 2025-2027,39-4011,Embalmers,,,,,,,,,,1
+ST 2025-2027,39-4012,Crematory Operators,,,,,,,,,,1
+ST 2025-2027,39-4021,Funeral Attendants,1434,1444,10,0.7,,,,,,0
+ST 2025-2027,39-4031,"Morticians, Undertakers, and Funeral Arrangers",499,504,5,1.0,,,,,,0
+ST 2025-2027,39-5011,Barbers,,,,,,,,,,1
+ST 2025-2027,39-5012,"Hairdressers, Hairstylists, and Cosmetologists",17488,17787,299,1.71,,,,,,0
+ST 2025-2027,39-5091,"Makeup Artists, Theatrical and Performance",,,,,,,,,,1
+ST 2025-2027,39-5092,Manicurists and Pedicurists,6031,6141,110,1.82,,,,,,0
+ST 2025-2027,39-5093,Shampooers,1192,1219,27,2.27,,,,,,0
+ST 2025-2027,39-5094,Skincare Specialists,1820,1858,38,2.09,,,,,,0
+ST 2025-2027,39-6011,Baggage Porters and Bellhops,894,903,9,1.01,,,,,,0
+ST 2025-2027,39-6012,Concierges,2348,2416,68,2.9,,,,,,0
+ST 2025-2027,39-7010,Tour and Travel Guides,1444,1433,-11,-0.76,,,,,,0
+ST 2025-2027,39-9011,Childcare Workers,21841,22182,341,1.56,,,,,,0
+ST 2025-2027,39-9031,Exercise Trainers and Group Fitness Instructors,14368,14180,-188,-1.31,,,,,,0
+ST 2025-2027,39-9032,Recreation Workers,8209,8381,172,2.1,,,,,,0
+ST 2025-2027,39-9041,Residential Advisors,2424,2530,106,4.37,,,,,,0
+ST 2025-2027,39-9099,"Personal Care and Service Workers, All Other",2238,2283,45,2.01,,,,,,0
+ST 2025-2027,41-0000,Sales and Related Occupations,425112,426079,967,0.23,108828,967,109795,54897.5,,0
+ST 2025-2027,41-1011,First-Line Supervisors of Retail Sales Workers,45921,45773,-148,-0.32,,,,,,0
+ST 2025-2027,41-1012,First-Line Supervisors of Non-Retail Sales Workers,12897,12846,-51,-0.4,,,,,,0
+ST 2025-2027,41-2011,Cashiers,60501,59366,-1135,-1.88,,,,,,0
+ST 2025-2027,41-2012,Gambling Change Persons and Booth Cashiers,,,,,,,,,,1
+ST 2025-2027,41-2021,Counter and Rental Clerks,14073,14296,223,1.58,,,,,,0
+ST 2025-2027,41-2022,Parts Salespersons,,,,,,,,,,1
+ST 2025-2027,41-2031,Retail Salespersons,161154,162260,1106,0.69,,,,,,0
+ST 2025-2027,41-3011,Advertising Sales Agents,2086,2042,-44,-2.11,,,,,,0
+ST 2025-2027,41-3021,Insurance Sales Agents,15515,15852,337,2.17,,,,,,0
+ST 2025-2027,41-3031,"Securities, Commodities, and Financial Services Sales Agents",11191,11405,214,1.91,,,,,,0
+ST 2025-2027,41-3041,Travel Agents,1241,1203,-38,-3.06,,,,,,0
+ST 2025-2027,41-3091,"Sales Representatives of Services, Except Advertising, Insur",41143,41507,364,0.88,,,,,,0
+ST 2025-2027,41-4011,"Sales Representatives, Wholesale and Manufacturing, Technica",6479,6408,-71,-1.1,,,,,,0
+ST 2025-2027,41-4012,"Sales Representatives, Wholesale and Manufacturing, Except T",17611,17596,-15,-0.09,,,,,,0
+ST 2025-2027,41-9011,Demonstrators and Product Promoters,1971,1908,-63,-3.2,,,,,,0
+ST 2025-2027,41-9012,Models,,,,,,,,,,1
+ST 2025-2027,41-9021,Real Estate Brokers,3739,3833,94,2.51,,,,,,0
+ST 2025-2027,41-9022,Real Estate Sales Agents,11571,11832,261,2.26,,,,,,0
+ST 2025-2027,41-9031,Sales Engineers,1131,1120,-11,-0.97,,,,,,0
+ST 2025-2027,41-9041,Telemarketers,6647,6369,-278,-4.18,,,,,,0
+ST 2025-2027,41-9091,"Door-to-Door Sales Workers, News and Street Vendors, and Rel",,,,,,,,,,1
+ST 2025-2027,41-9099,"Sales and Related Workers, All Other",1067,1078,11,1.03,,,,,,0
+ST 2025-2027,43-0000,Office and Administrative Support Occupations,429812,429076,-736,-0.17,97116,-736,96380,48190.0,,0
+ST 2025-2027,43-1011,First-Line Supervisors of Office and Administrative Support,33454,33528,74,0.22,,,,,,0
+ST 2025-2027,43-2011,"Switchboard Operators, Including Answering Service",,,,,,,,,,1
+ST 2025-2027,43-2021,Telephone Operators,,,,,,,,,,1
+ST 2025-2027,43-2099,"Communications Equipment Operators, All Other",,,,,,,,,,1
+ST 2025-2027,43-3011,Bill and Account Collectors,3789,3721,-68,-1.79,,,,,,0
+ST 2025-2027,43-3021,Billing and Posting Clerks,8213,8317,104,1.27,,,,,,0
+ST 2025-2027,43-3031,"Bookkeeping, Accounting, and Auditing Clerks",37441,37410,-31,-0.08,,,,,,0
+ST 2025-2027,43-3041,Gambling Cage Workers,,,,,,,,,,1
+ST 2025-2027,43-3051,Payroll and Timekeeping Clerks,2872,2806,-66,-2.3,,,,,,0
+ST 2025-2027,43-3061,Procurement Clerks,1042,1008,-34,-3.26,,,,,,0
+ST 2025-2027,43-3071,Tellers,7844,7618,-226,-2.88,,,,,,0
+ST 2025-2027,43-3099,"Financial Clerks, All Other",,,,,,,,,,1
+ST 2025-2027,43-4011,Brokerage Clerks,1100,1098,-2,-0.18,,,,,,0
+ST 2025-2027,43-4021,Correspondence Clerks,,,,,,,,,,1
+ST 2025-2027,43-4031,"Court, Municipal, and License Clerks",4564,4519,-45,-0.99,,,,,,0
+ST 2025-2027,43-4041,"Credit Authorizers, Checkers, and Clerks",446,443,-3,-0.67,,,,,,0
+ST 2025-2027,43-4051,Customer Service Representatives,56628,56073,-555,-0.98,,,,,,0
+ST 2025-2027,43-4061,"Eligibility Interviewers, Government Programs",3853,3935,82,2.13,,,,,,0
+ST 2025-2027,43-4071,File Clerks,1418,1399,-19,-1.34,,,,,,0
+ST 2025-2027,43-4081,"Hotel, Motel, and Resort Desk Clerks",6929,7115,186,2.68,,,,,,0
+ST 2025-2027,43-4111,"Interviewers, Except Eligibility and Loan",2904,2892,-12,-0.41,,,,,,0
+ST 2025-2027,43-4121,"Library Assistants, Clerical",2173,2186,13,0.6,,,,,,0
+ST 2025-2027,43-4131,Loan Interviewers and Clerks,5020,5010,-10,-0.2,,,,,,0
+ST 2025-2027,43-4141,New Accounts Clerks,,,,,,,,,,1
+ST 2025-2027,43-4151,Order Clerks,1189,1155,-34,-2.86,,,,,,0
+ST 2025-2027,43-4161,"Human Resources Assistants, Except Payroll and Timekeeping",2264,2234,-30,-1.33,,,,,,0
+ST 2025-2027,43-4171,Receptionists and Information Clerks,25554,25841,287,1.12,,,,,,0
+ST 2025-2027,43-4181,Reservation and Transportation Ticket Agents and Travel Cler,2906,2929,23,0.79,,,,,,0
+ST 2025-2027,43-4199,"Information and Record Clerks, All Other",4338,4331,-7,-0.16,,,,,,0
+ST 2025-2027,43-5011,Cargo and Freight Agents,1290,1293,3,0.23,,,,,,0
+ST 2025-2027,43-5021,Couriers and Messengers,7245,7307,62,0.86,,,,,,0
+ST 2025-2027,43-5031,Public Safety Telecommunicators,2915,2992,77,2.64,,,,,,0
+ST 2025-2027,43-5032,"Dispatchers, Except Police, Fire, and Ambulance",5500,5539,39,0.71,,,,,,0
+ST 2025-2027,43-5041,"Meter Readers, Utilities",430,430,0,0.0,,,,,,0
+ST 2025-2027,43-5051,Postal Service Clerks,2024,1990,-34,-1.68,,,,,,0
+ST 2025-2027,43-5052,Postal Service Mail Carriers,7477,7351,-126,-1.69,,,,,,0
+ST 2025-2027,43-5053,"Postal Service Mail Sorters, Processors, and Processing Mach",2454,2389,-65,-2.65,,,,,,0
+ST 2025-2027,43-5061,"Production, Planning, and Expediting Clerks",7166,7253,87,1.21,,,,,,0
+ST 2025-2027,43-5071,"Shipping, Receiving, and Inventory Clerks",21528,21341,-187,-0.87,,,,,,0
+ST 2025-2027,43-5111,"Weighers, Measurers, Checkers, and Samplers, Recordkeeping",1690,1727,37,2.19,,,,,,0
+ST 2025-2027,43-6011,Executive Secretaries and Executive Administrative Assistant,9680,9365,-315,-3.25,,,,,,0
+ST 2025-2027,43-6012,Legal Secretaries and Administrative Assistants,2817,2725,-92,-3.27,,,,,,0
+ST 2025-2027,43-6013,Medical Secretaries and Administrative Assistants,21221,21765,544,2.56,,,,,,0
+ST 2025-2027,43-6014,"Secretaries and Administrative Assistants, Except Legal, Med",35605,35265,-340,-0.95,,,,,,0
+ST 2025-2027,43-9021,Data Entry Keyers,3015,2877,-138,-4.58,,,,,,0
+ST 2025-2027,43-9022,Word Processors and Typists,369,338,-31,-8.4,,,,,,0
+ST 2025-2027,43-9031,Desktop Publishers,,,,,,,,,,1
+ST 2025-2027,43-9041,Insurance Claims and Policy Processing Clerks,4855,4856,1,0.02,,,,,,0
+ST 2025-2027,43-9051,"Mail Clerks and Mail Machine Operators, Except Postal Servic",1570,1534,-36,-2.29,,,,,,0
+ST 2025-2027,43-9061,"Office Clerks, General",64954,64966,12,0.02,,,,,,0
+ST 2025-2027,43-9071,"Office Machine Operators, Except Computer",618,598,-20,-3.24,,,,,,0
+ST 2025-2027,43-9081,Proofreaders and Copy Markers,202,200,-2,-0.99,,,,,,0
+ST 2025-2027,43-9111,Statistical Assistants,,,,,,,,,,1
+ST 2025-2027,43-9199,"Office and Administrative Support Workers, All Other",6035,5885,-150,-2.49,,,,,,0
+ST 2025-2027,45-0000,"Farming, Fishing, and Forestry Occupations",5543,5476,-67,-1.21,1583,-67,1516,758.0,,0
+ST 2025-2027,45-1011,"First-Line Supervisors of Farming, Fishing, and Forestry Wor",,,,,,,,,,1
+ST 2025-2027,45-2011,Agricultural Inspectors,255,246,-9,-3.53,,,,,,0
+ST 2025-2027,45-2021,Animal Breeders,,,,,,,,,,1
+ST 2025-2027,45-2041,"Graders and Sorters, Agricultural Products",285,279,-6,-2.11,,,,,,0
+ST 2025-2027,45-2091,Agricultural Equipment Operators,178,183,5,2.81,,,,,,0
+ST 2025-2027,45-2092,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",1291,1294,3,0.23,,,,,,0
+ST 2025-2027,45-2093,"Farmworkers, Farm, Ranch, and Aquacultural Animals",781,767,-14,-1.79,,,,,,0
+ST 2025-2027,45-2099,"Agricultural Workers, All Other",,,,,,,,,,1
+ST 2025-2027,45-3031,Fishing and Hunting Workers,,,,,,,,,,1
+ST 2025-2027,45-4011,Forest and Conservation Workers,,,,,,,,,,1
+ST 2025-2027,45-4021,Fallers,241,237,-4,-1.66,,,,,,0
+ST 2025-2027,45-4022,Logging Equipment Operators,1224,1199,-25,-2.04,,,,,,0
+ST 2025-2027,45-4023,Log Graders and Scalers,,,,,,,,,,1
+ST 2025-2027,45-4029,"Logging Workers, All Other",,,,,,,,,,1
+ST 2025-2027,47-0000,Construction and Extraction Occupations,196719,201956,5237,2.66,33885,5237,39122,19561.0,,0
+ST 2025-2027,47-1011,First-Line Supervisors of Construction Trades and Extraction,25034,25810,776,3.1,,,,,,0
+ST 2025-2027,47-2011,Boilermakers,203,199,-4,-1.97,,,,,,0
+ST 2025-2027,47-2021,Brickmasons and Blockmasons,2129,2191,62,2.91,,,,,,0
+ST 2025-2027,47-2022,Stonemasons,143,146,3,2.1,,,,,,0
+ST 2025-2027,47-2031,Carpenters,25172,25964,792,3.15,,,,,,0
+ST 2025-2027,47-2041,Carpet Installers,244,245,1,0.41,,,,,,0
+ST 2025-2027,47-2042,"Floor Layers, Except Carpet, Wood, and Hard Tiles",953,991,38,3.99,,,,,,0
+ST 2025-2027,47-2043,Floor Sanders and Finishers,311,319,8,2.57,,,,,,0
+ST 2025-2027,47-2044,Tile and Stone Setters,827,860,33,3.99,,,,,,0
+ST 2025-2027,47-2051,Cement Masons and Concrete Finishers,4810,4908,98,2.04,,,,,,0
+ST 2025-2027,47-2061,Construction Laborers,36719,37803,1084,2.95,,,,,,0
+ST 2025-2027,47-2071,"Paving, Surfacing, and Tamping Equipment Operators",2164,2231,67,3.1,,,,,,0
+ST 2025-2027,47-2072,Pile Driver Operators,129,133,4,3.1,,,,,,0
+ST 2025-2027,47-2073,Operating Engineers and Other Construction Equipment Operato,11312,11634,322,2.85,,,,,,0
+ST 2025-2027,47-2081,Drywall and Ceiling Tile Installers,2337,2414,77,3.29,,,,,,0
+ST 2025-2027,47-2111,Electricians,25584,26303,719,2.81,,,,,,0
+ST 2025-2027,47-2121,Glaziers,684,708,24,3.51,,,,,,0
+ST 2025-2027,47-2131,"Insulation Workers, Floor, Ceiling, and Wall",,,,,,,,,,1
+ST 2025-2027,47-2132,"Insulation Workers, Mechanical",567,573,6,1.06,,,,,,0
+ST 2025-2027,47-2141,"Painters, Construction and Maintenance",9160,9387,227,2.48,,,,,,0
+ST 2025-2027,47-2142,Paperhangers,,,,,,,,,,1
+ST 2025-2027,47-2151,Pipelayers,1210,1223,13,1.07,,,,,,0
+ST 2025-2027,47-2152,"Plumbers, Pipefitters, and Steamfitters",12452,12743,291,2.34,,,,,,0
+ST 2025-2027,47-2161,Plasterers and Stucco Masons,167,172,5,2.99,,,,,,0
+ST 2025-2027,47-2171,Reinforcing Iron and Rebar Workers,572,591,19,3.32,,,,,,0
+ST 2025-2027,47-2181,Roofers,2818,2906,88,3.12,,,,,,0
+ST 2025-2027,47-2211,Sheet Metal Workers,3099,3131,32,1.03,,,,,,0
+ST 2025-2027,47-2221,Structural Iron and Steel Workers,1084,1114,30,2.77,,,,,,0
+ST 2025-2027,47-2231,Solar Photovoltaic Installers,1107,1118,11,0.99,,,,,,0
+ST 2025-2027,47-3011,"Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and",500,502,2,0.4,,,,,,0
+ST 2025-2027,47-3012,Helpers--Carpenters,1608,1644,36,2.24,,,,,,0
+ST 2025-2027,47-3013,Helpers--Electricians,3227,3294,67,2.08,,,,,,0
+ST 2025-2027,47-3014,"Helpers--Painters, Paperhangers, Plasterers, and Stucco Maso",,,,,,,,,,1
+ST 2025-2027,47-3015,"Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters",1564,1617,53,3.39,,,,,,0
+ST 2025-2027,47-3016,Helpers--Roofers,,,,,,,,,,1
+ST 2025-2027,47-3019,"Helpers, Construction Trades, All Other",,,,,,,,,,1
+ST 2025-2027,47-4011,Construction and Building Inspectors,5737,5820,83,1.45,,,,,,0
+ST 2025-2027,47-4021,Elevator and Escalator Installers and Repairers,602,620,18,2.99,,,,,,0
+ST 2025-2027,47-4031,Fence Erectors,,,,,,,,,,1
+ST 2025-2027,47-4041,Hazardous Materials Removal Workers,1320,1350,30,2.27,,,,,,0
+ST 2025-2027,47-4051,Highway Maintenance Workers,3715,3676,-39,-1.05,,,,,,0
+ST 2025-2027,47-4061,Rail-Track Laying and Maintenance Equipment Operators,,,,,,,,,,1
+ST 2025-2027,47-4071,Septic Tank Servicers and Sewer Pipe Cleaners,1062,1108,46,4.33,,,,,,0
+ST 2025-2027,47-4090,Miscellaneous Construction and Related Workers,730,747,17,2.33,,,,,,0
+ST 2025-2027,47-5011,"Derrick Operators, Oil and Gas",,,,,,,,,,1
+ST 2025-2027,47-5012,"Rotary Drill Operators, Oil and Gas",,,,,,,,,,1
+ST 2025-2027,47-5013,"Service Unit Operators, Oil and Gas",,,,,,,,,,1
+ST 2025-2027,47-5022,"Excavating and Loading Machine and Dragline Operators, Surfa",1526,1555,29,1.9,,,,,,0
+ST 2025-2027,47-5023,"Earth Drillers, Except Oil and Gas",421,431,10,2.38,,,,,,0
+ST 2025-2027,47-5032,"Explosives Workers, Ordnance Handling Experts, and Blasters",129,130,1,0.78,,,,,,0
+ST 2025-2027,47-5041,Continuous Mining Machine Operators,207,216,9,4.35,,,,,,0
+ST 2025-2027,47-5043,"Roof Bolters, Mining",159,155,-4,-2.52,,,,,,0
+ST 2025-2027,47-5044,"Loading and Moving Machine Operators, Underground Mining",167,166,-1,-0.6,,,,,,0
+ST 2025-2027,47-5049,"Underground Mining Machine Operators, All Other",,,,,,,,,,1
+ST 2025-2027,47-5051,"Rock Splitters, Quarry",,,,,,,,,,1
+ST 2025-2027,47-5071,"Roustabouts, Oil and Gas",,,,,,,,,,1
+ST 2025-2027,47-5081,Helpers--Extraction Workers,136,138,2,1.47,,,,,,0
+ST 2025-2027,47-5099,"Extraction Workers, All Other",,,,,,,,,,1
+ST 2025-2027,49-0000,"Installation, Maintenance, and Repair Occupations",168321,170948,2627,1.56,29479,2627,32106,16053.0,,0
+ST 2025-2027,49-1011,"First-Line Supervisors of Mechanics, Installers, and Repaire",17435,17715,280,1.61,,,,,,0
+ST 2025-2027,49-2011,"Computer, Automated Teller, and Office Machine Repairers",2432,2390,-42,-1.73,,,,,,0
+ST 2025-2027,49-2021,"Radio, Cellular, and Tower Equipment Installers and Repairer",776,771,-5,-0.64,,,,,,0
+ST 2025-2027,49-2022,"Telecommunications Equipment Installers and Repairers, Excep",3053,2972,-81,-2.65,,,,,,0
+ST 2025-2027,49-2091,Avionics Technicians,505,513,8,1.58,,,,,,0
+ST 2025-2027,49-2092,"Electric Motor, Power Tool, and Related Repairers",297,297,0,0.0,,,,,,0
+ST 2025-2027,49-2093,"Electrical and Electronics Installers and Repairers, Transpo",147,142,-5,-3.4,,,,,,0
+ST 2025-2027,49-2094,"Electrical and Electronics Repairers, Commercial and Industr",1801,1801,0,0.0,,,,,,0
+ST 2025-2027,49-2095,"Electrical and Electronics Repairers, Powerhouse, Substation",799,812,13,1.63,,,,,,0
+ST 2025-2027,49-2096,"Electronic Equipment Installers and Repairers, Motor Vehicle",373,362,-11,-2.95,,,,,,0
+ST 2025-2027,49-2097,Audiovisual Equipment Installers and Repairers,672,669,-3,-0.45,,,,,,0
+ST 2025-2027,49-2098,Security and Fire Alarm Systems Installers,2028,2094,66,3.25,,,,,,0
+ST 2025-2027,49-3011,Aircraft Mechanics and Service Technicians,2387,2403,16,0.67,,,,,,0
+ST 2025-2027,49-3021,Automotive Body and Related Repairers,4453,4506,53,1.19,,,,,,0
+ST 2025-2027,49-3022,Automotive Glass Installers and Repairers,,,,,,,,,,1
+ST 2025-2027,49-3023,Automotive Service Technicians and Mechanics,20983,21117,134,0.64,,,,,,0
+ST 2025-2027,49-3031,Bus and Truck Mechanics and Diesel Engine Specialists,9499,9601,102,1.07,,,,,,0
+ST 2025-2027,49-3041,Farm Equipment Mechanics and Service Technicians,786,814,28,3.56,,,,,,0
+ST 2025-2027,49-3042,"Mobile Heavy Equipment Mechanics, Except Engines",6721,6965,244,3.63,,,,,,0
+ST 2025-2027,49-3043,Rail Car Repairers,,,,,,,,,,1
+ST 2025-2027,49-3051,Motorboat Mechanics and Service Technicians,1132,1130,-2,-0.18,,,,,,0
+ST 2025-2027,49-3052,Motorcycle Mechanics,534,536,2,0.37,,,,,,0
+ST 2025-2027,49-3053,Outdoor Power Equipment and Other Small Engine Mechanics,1486,1495,9,0.61,,,,,,0
+ST 2025-2027,49-3091,Bicycle Repairers,402,408,6,1.49,,,,,,0
+ST 2025-2027,49-3092,Recreational Vehicle Service Technicians,291,295,4,1.37,,,,,,0
+ST 2025-2027,49-3093,Tire Repairers and Changers,2228,2234,6,0.27,,,,,,0
+ST 2025-2027,49-9011,Mechanical Door Repairers,654,688,34,5.2,,,,,,0
+ST 2025-2027,49-9012,"Control and Valve Installers and Repairers, Except Mechanica",947,958,11,1.16,,,,,,0
+ST 2025-2027,49-9021,"Heating, Air Conditioning, and Refrigeration Mechanics and I",14786,15276,490,3.31,,,,,,0
+ST 2025-2027,49-9031,Home Appliance Repairers,1265,1285,20,1.58,,,,,,0
+ST 2025-2027,49-9041,Industrial Machinery Mechanics,10162,10408,246,2.42,,,,,,0
+ST 2025-2027,49-9043,"Maintenance Workers, Machinery",681,684,3,0.44,,,,,,0
+ST 2025-2027,49-9044,Millwrights,740,749,9,1.22,,,,,,0
+ST 2025-2027,49-9045,"Refractory Materials Repairers, Except Brickmasons",,,,,,,,,,1
+ST 2025-2027,49-9051,Electrical Power-Line Installers and Repairers,2790,2861,71,2.54,,,,,,0
+ST 2025-2027,49-9052,Telecommunications Line Installers and Repairers,4099,4015,-84,-2.05,,,,,,0
+ST 2025-2027,49-9061,Camera and Photographic Equipment Repairers,,,,,,,,,,1
+ST 2025-2027,49-9062,Medical Equipment Repairers,2443,2566,123,5.03,,,,,,0
+ST 2025-2027,49-9063,Musical Instrument Repairers and Tuners,260,256,-4,-1.54,,,,,,0
+ST 2025-2027,49-9064,Watch and Clock Repairers,,,,,,,,,,1
+ST 2025-2027,49-9069,"Precision Instrument and Equipment Repairers, All Other",208,208,0,0.0,,,,,,0
+ST 2025-2027,49-9071,"Maintenance and Repair Workers, General",34398,35132,734,2.13,,,,,,0
+ST 2025-2027,49-9081,Wind Turbine Service Technicians,,,,,,,,,,1
+ST 2025-2027,49-9091,"Coin, Vending, and Amusement Machine Servicers and Repairers",499,475,-24,-4.81,,,,,,0
+ST 2025-2027,49-9092,Commercial Divers,126,132,6,4.76,,,,,,0
+ST 2025-2027,49-9094,Locksmiths and Safe Repairers,527,530,3,0.57,,,,,,0
+ST 2025-2027,49-9096,Riggers,1321,1313,-8,-0.61,,,,,,0
+ST 2025-2027,49-9097,Signal and Track Switch Repairers,173,168,-5,-2.89,,,,,,0
+ST 2025-2027,49-9098,"Helpers--Installation, Maintenance, and Repair Workers",4112,4222,110,2.68,,,,,,0
+ST 2025-2027,49-9099,"Installation, Maintenance, and Repair Workers, All Other",5563,5639,76,1.37,,,,,,0
+ST 2025-2027,51-0000,Production Occupations,168073,165494,-2579,-1.53,35766,-2579,33187,16593.5,,0
+ST 2025-2027,51-1011,First-Line Supervisors of Production and Operating Workers,13218,13150,-68,-0.51,,,,,,0
+ST 2025-2027,51-2011,"Aircraft Structure, Surfaces, Rigging, and Systems Assembler",,,,,,,,,,1
+ST 2025-2027,51-2021,"Coil Winders, Tapers, and Finishers",357,360,3,0.84,,,,,,0
+ST 2025-2027,51-2028,"Electrical, Electronic, and Electromechanical Assemblers, Ex",4714,4847,133,2.82,,,,,,0
+ST 2025-2027,51-2031,Engine and Other Machine Assemblers,1940,1868,-72,-3.71,,,,,,0
+ST 2025-2027,51-2041,Structural Metal Fabricators and Fitters,1153,1089,-64,-5.55,,,,,,0
+ST 2025-2027,51-2051,Fiberglass Laminators and Fabricators,257,256,-1,-0.39,,,,,,0
+ST 2025-2027,51-2061,Timing Device Assemblers and Adjusters,,,,,,,,,,1
+ST 2025-2027,51-2090,Miscellaneous Assemblers and Fabricators,29381,28771,-610,-2.08,,,,,,0
+ST 2025-2027,51-3011,Bakers,4880,4917,37,0.76,,,,,,0
+ST 2025-2027,51-3021,Butchers and Meat Cutters,740,736,-4,-0.54,,,,,,0
+ST 2025-2027,51-3022,"Meat, Poultry, and Fish Cutters and Trimmers",1888,1868,-20,-1.06,,,,,,0
+ST 2025-2027,51-3023,Slaughterers and Meat Packers,618,610,-8,-1.29,,,,,,0
+ST 2025-2027,51-3091,"Food and Tobacco Roasting, Baking, and Drying Machine Operat",467,455,-12,-2.57,,,,,,0
+ST 2025-2027,51-3092,Food Batchmakers,2690,2699,9,0.33,,,,,,0
+ST 2025-2027,51-3093,Food Cooking Machine Operators and Tenders,716,710,-6,-0.84,,,,,,0
+ST 2025-2027,51-3099,"Food Processing Workers, All Other",1530,1531,1,0.07,,,,,,0
+ST 2025-2027,51-4021,"Extruding and Drawing Machine Setters, Operators, and Tender",928,918,-10,-1.08,,,,,,0
+ST 2025-2027,51-4022,"Forging Machine Setters, Operators, and Tenders, Metal and P",313,303,-10,-3.19,,,,,,0
+ST 2025-2027,51-4023,"Rolling Machine Setters, Operators, and Tenders, Metal and P",576,565,-11,-1.91,,,,,,0
+ST 2025-2027,51-4031,"Cutting, Punching, and Press Machine Setters, Operators, and",2633,2556,-77,-2.92,,,,,,0
+ST 2025-2027,51-4032,"Drilling and Boring Machine Tool Setters, Operators, and Ten",,,,,,,,,,1
+ST 2025-2027,51-4033,"Grinding, Lapping, Polishing, and Buffing Machine Tool Sette",846,829,-17,-2.01,,,,,,0
+ST 2025-2027,51-4034,"Lathe and Turning Machine Tool Setters, Operators, and Tende",225,219,-6,-2.67,,,,,,0
+ST 2025-2027,51-4035,"Milling and Planing Machine Setters, Operators, and Tenders,",110,104,-6,-5.45,,,,,,0
+ST 2025-2027,51-4041,Machinists,5334,5344,10,0.19,,,,,,0
+ST 2025-2027,51-4051,Metal-Refining Furnace Operators and Tenders,122,121,-1,-0.82,,,,,,0
+ST 2025-2027,51-4052,"Pourers and Casters, Metal",,,,,,,,,,1
+ST 2025-2027,51-4061,"Model Makers, Metal and Plastic",,,,,,,,,,1
+ST 2025-2027,51-4062,"Patternmakers, Metal and Plastic",,,,,,,,,,1
+ST 2025-2027,51-4071,Foundry Mold and Coremakers,,,,,,,,,,1
+ST 2025-2027,51-4072,"Molding, Coremaking, and Casting Machine Setters, Operators,",1012,984,-28,-2.77,,,,,,0
+ST 2025-2027,51-4081,"Multiple Machine Tool Setters, Operators, and Tenders, Metal",1233,1223,-10,-0.81,,,,,,0
+ST 2025-2027,51-4111,Tool and Die Makers,414,405,-9,-2.17,,,,,,0
+ST 2025-2027,51-4121,"Welders, Cutters, Solderers, and Brazers",10780,10880,100,0.93,,,,,,0
+ST 2025-2027,51-4122,"Welding, Soldering, and Brazing Machine Setters, Operators,",546,541,-5,-0.92,,,,,,0
+ST 2025-2027,51-4191,"Heat Treating Equipment Setters, Operators, and Tenders, Met",131,128,-3,-2.29,,,,,,0
+ST 2025-2027,51-4192,"Layout Workers, Metal and Plastic",620,613,-7,-1.13,,,,,,0
+ST 2025-2027,51-4193,"Plating Machine Setters, Operators, and Tenders, Metal and P",315,307,-8,-2.54,,,,,,0
+ST 2025-2027,51-4194,"Tool Grinders, Filers, and Sharpeners",116,115,-1,-0.86,,,,,,0
+ST 2025-2027,51-4199,"Metal Workers and Plastic Workers, All Other",182,173,-9,-4.95,,,,,,0
+ST 2025-2027,51-5100,Printing Workers,3925,3656,-269,-6.85,,,,,,0
+ST 2025-2027,51-5111,Prepress Technicians and Workers,431,394,-37,-8.58,,,,,,0
+ST 2025-2027,51-5112,Printing Press Operators,2510,2354,-156,-6.22,,,,,,0
+ST 2025-2027,51-5113,Print Binding and Finishing Workers,984,908,-76,-7.72,,,,,,0
+ST 2025-2027,51-6011,Laundry and Dry-Cleaning Workers,4959,4993,34,0.69,,,,,,0
+ST 2025-2027,51-6021,"Pressers, Textile, Garment, and Related Materials",305,292,-13,-4.26,,,,,,0
+ST 2025-2027,51-6031,Sewing Machine Operators,1905,1843,-62,-3.25,,,,,,0
+ST 2025-2027,51-6041,Shoe and Leather Workers and Repairers,103,103,0,0.0,,,,,,0
+ST 2025-2027,51-6042,Shoe Machine Operators and Tenders,,,,,,,,,,1
+ST 2025-2027,51-6051,"Sewers, Hand",,,,,,,,,,1
+ST 2025-2027,51-6052,"Tailors, Dressmakers, and Custom Sewers",784,767,-17,-2.17,,,,,,0
+ST 2025-2027,51-6061,Textile Bleaching and Dyeing Machine Operators and Tenders,,,,,,,,,,1
+ST 2025-2027,51-6062,"Textile Cutting Machine Setters, Operators, and Tenders",,,,,,,,,,1
+ST 2025-2027,51-6063,"Textile Knitting and Weaving Machine Setters, Operators, and",387,296,-91,-23.51,,,,,,0
+ST 2025-2027,51-6064,"Textile Winding, Twisting, and Drawing Out Machine Setters,",1617,1415,-202,-12.49,,,,,,0
+ST 2025-2027,51-6091,"Extruding and Forming Machine Setters, Operators, and Tender",900,861,-39,-4.33,,,,,,0
+ST 2025-2027,51-6092,Fabric and Apparel Patternmakers,,,,,,,,,,1
+ST 2025-2027,51-6093,Upholsterers,426,386,-40,-9.39,,,,,,0
+ST 2025-2027,51-6099,"Textile, Apparel, and Furnishings Workers, All Other",268,250,-18,-6.72,,,,,,0
+ST 2025-2027,51-7011,Cabinetmakers and Bench Carpenters,1779,1578,-201,-11.3,,,,,,0
+ST 2025-2027,51-7021,Furniture Finishers,267,230,-37,-13.86,,,,,,0
+ST 2025-2027,51-7031,"Model Makers, Wood",,,,,,,,,,1
+ST 2025-2027,51-7032,"Patternmakers, Wood",,,,,,,,,,1
+ST 2025-2027,51-7041,"Sawing Machine Setters, Operators, and Tenders, Wood",1763,1766,3,0.17,,,,,,0
+ST 2025-2027,51-7042,"Woodworking Machine Setters, Operators, and Tenders, Except",1584,1522,-62,-3.91,,,,,,0
+ST 2025-2027,51-7099,"Woodworkers, All Other",,,,,,,,,,1
+ST 2025-2027,51-8011,Nuclear Power Reactor Operators,,,,,,,,,,1
+ST 2025-2027,51-8012,Power Distributors and Dispatchers,215,213,-2,-0.93,,,,,,0
+ST 2025-2027,51-8013,Power Plant Operators,724,730,6,0.83,,,,,,0
+ST 2025-2027,51-8021,Stationary Engineers and Boiler Operators,438,430,-8,-1.83,,,,,,0
+ST 2025-2027,51-8031,Water and Wastewater Treatment Plant and System Operators,3444,3463,19,0.55,,,,,,0
+ST 2025-2027,51-8091,Chemical Plant and System Operators,,,,,,,,,,1
+ST 2025-2027,51-8092,Gas Plant Operators,,,,,,,,,,1
+ST 2025-2027,51-8093,"Petroleum Pump System Operators, Refinery Operators, and Gau",,,,,,,,,,1
+ST 2025-2027,51-8099,"Plant and System Operators, All Other",257,258,1,0.39,,,,,,0
+ST 2025-2027,51-9011,Chemical Equipment Operators and Tenders,1641,1583,-58,-3.53,,,,,,0
+ST 2025-2027,51-9012,"Separating, Filtering, Clarifying, Precipitating, and Still",1143,1123,-20,-1.75,,,,,,0
+ST 2025-2027,51-9021,"Crushing, Grinding, and Polishing Machine Setters, Operators",595,588,-7,-1.18,,,,,,0
+ST 2025-2027,51-9022,"Grinding and Polishing Workers, Hand",398,382,-16,-4.02,,,,,,0
+ST 2025-2027,51-9023,"Mixing and Blending Machine Setters, Operators, and Tenders",2003,1973,-30,-1.5,,,,,,0
+ST 2025-2027,51-9031,"Cutters and Trimmers, Hand",,,,,,,,,,1
+ST 2025-2027,51-9032,"Cutting and Slicing Machine Setters, Operators, and Tenders",721,709,-12,-1.66,,,,,,0
+ST 2025-2027,51-9041,"Extruding, Forming, Pressing, and Compacting Machine Setters",1801,1757,-44,-2.44,,,,,,0
+ST 2025-2027,51-9051,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",316,308,-8,-2.53,,,,,,0
+ST 2025-2027,51-9061,"Inspectors, Testers, Sorters, Samplers, and Weighers",10433,10256,-177,-1.7,,,,,,0
+ST 2025-2027,51-9071,Jewelers and Precious Stone and Metal Workers,637,633,-4,-0.63,,,,,,0
+ST 2025-2027,51-9081,Dental Laboratory Technicians,1070,1062,-8,-0.75,,,,,,0
+ST 2025-2027,51-9082,Medical Appliance Technicians,140,142,2,1.43,,,,,,0
+ST 2025-2027,51-9083,Ophthalmic Laboratory Technicians,443,457,14,3.16,,,,,,0
+ST 2025-2027,51-9111,Packaging and Filling Machine Operators and Tenders,6657,6600,-57,-0.86,,,,,,0
+ST 2025-2027,51-9123,"Painting, Coating, and Decorating Workers",283,283,0,0.0,,,,,,0
+ST 2025-2027,51-9124,"Coating, Painting, and Spraying Machine Setters, Operators,",4070,4060,-10,-0.25,,,,,,0
+ST 2025-2027,51-9141,Semiconductor Processing Technicians,,,,,,,,,,1
+ST 2025-2027,51-9151,Photographic Process Workers and Processing Machine Operator,151,149,-2,-1.32,,,,,,0
+ST 2025-2027,51-9161,Computer Numerically Controlled Tool Operators,2920,2869,-51,-1.75,,,,,,0
+ST 2025-2027,51-9162,Computer Numerically Controlled Tool Programmers,477,495,18,3.77,,,,,,0
+ST 2025-2027,51-9191,Adhesive Bonding Machine Operators and Tenders,209,203,-6,-2.87,,,,,,0
+ST 2025-2027,51-9192,"Cleaning, Washing, and Metal Pickling Equipment Operators an",208,206,-2,-0.96,,,,,,0
+ST 2025-2027,51-9193,Cooling and Freezing Equipment Operators and Tenders,155,158,3,1.94,,,,,,0
+ST 2025-2027,51-9194,Etchers and Engravers,196,195,-1,-0.51,,,,,,0
+ST 2025-2027,51-9195,"Molders, Shapers, and Casters, Except Metal and Plastic",460,465,5,1.09,,,,,,0
+ST 2025-2027,51-9196,"Paper Goods Machine Setters, Operators, and Tenders",2251,2198,-53,-2.35,,,,,,0
+ST 2025-2027,51-9197,Tire Builders,569,545,-24,-4.22,,,,,,0
+ST 2025-2027,51-9198,Helpers--Production Workers,3451,3349,-102,-2.96,,,,,,0
+ST 2025-2027,51-9199,"Production Workers, All Other",5391,5347,-44,-0.82,,,,,,0
+ST 2025-2027,53-0000,Transportation and Material Moving Occupations,305526,312103,6577,2.15,76046,6577,82623,41311.5,,0
+ST 2025-2027,53-1041,Aircraft Cargo Handling Supervisors,183,186,3,1.64,,,,,,0
+ST 2025-2027,53-1047,FirstLine Supervisors of Transportation & Material Moving Wo,11769,12009,240,2.04,,,,,,0
+ST 2025-2027,53-2011,"Airline Pilots, Copilots, and Flight Engineers",,,,,,,,,,1
+ST 2025-2027,53-2012,Commercial Pilots,1145,1168,23,2.01,,,,,,0
+ST 2025-2027,53-2021,Air Traffic Controllers,1201,1162,-39,-3.25,,,,,,0
+ST 2025-2027,53-2022,Airfield Operations Specialists,,,,,,,,,,1
+ST 2025-2027,53-2031,Flight Attendants,3190,3289,99,3.1,,,,,,0
+ST 2025-2027,53-3011,"Ambulance Drivers and Attendants, Except Emergency Medical T",263,269,6,2.28,,,,,,0
+ST 2025-2027,53-3031,Driver/Sales Workers,9003,9162,159,1.77,,,,,,0
+ST 2025-2027,53-3032,Heavy and Tractor-Trailer Truck Drivers,56968,58037,1069,1.88,,,,,,0
+ST 2025-2027,53-3033,Light Truck Drivers,24245,24887,642,2.65,,,,,,0
+ST 2025-2027,53-3051,"Bus Drivers, School",13783,13992,209,1.52,,,,,,0
+ST 2025-2027,53-3052,"Bus Drivers, Transit and Intercity",4328,4449,121,2.8,,,,,,0
+ST 2025-2027,53-3053,Shuttle Drivers and Chauffeurs,7111,7285,174,2.45,,,,,,0
+ST 2025-2027,53-3054,Taxi Drivers,4807,5089,282,5.87,,,,,,0
+ST 2025-2027,53-3099,"Motor Vehicle Operators, All Other",1035,1043,8,0.77,,,,,,0
+ST 2025-2027,53-4011,Locomotive Engineers,775,752,-23,-2.97,,,,,,0
+ST 2025-2027,53-4013,"Rail Yard Engineers, Dinkey Operators, and Hostlers",,,,,,,,,,1
+ST 2025-2027,53-4022,"Railroad Brake, Signal, and Switch Operators and Locomotive",,,,,,,,,,1
+ST 2025-2027,53-4031,Railroad Conductors and Yardmasters,,,,,,,,,,1
+ST 2025-2027,53-4041,Subway and Streetcar Operators,,,,,,,,,,1
+ST 2025-2027,53-4099,"Rail Transportation Workers, All Other",,,,,,,,,,1
+ST 2025-2027,53-5011,Sailors and Marine Oilers,2478,2395,-83,-3.35,,,,,,0
+ST 2025-2027,53-5021,"Captains, Mates, and Pilots of Water Vessels",2055,2005,-50,-2.43,,,,,,0
+ST 2025-2027,53-5022,Motorboat Operators,,,,,,,,,,1
+ST 2025-2027,53-5031,Ship Engineers,,,,,,,,,,1
+ST 2025-2027,53-6011,Bridge and Lock Tenders,,,,,,,,,,1
+ST 2025-2027,53-6021,Parking Attendants,1821,1820,-1,-0.05,,,,,,0
+ST 2025-2027,53-6031,Automotive and Watercraft Service Attendants,1929,1949,20,1.04,,,,,,0
+ST 2025-2027,53-6032,Aircraft Service Attendants,790,790,0,0.0,,,,,,0
+ST 2025-2027,53-6041,Traffic Technicians,115,117,2,1.74,,,,,,0
+ST 2025-2027,53-6051,Transportation Inspectors,412,408,-4,-0.97,,,,,,0
+ST 2025-2027,53-6061,Passenger Attendants,,,,,,,,,,1
+ST 2025-2027,53-6099,"Transportation Workers, All Other",,,,,,,,,,1
+ST 2025-2027,53-7011,Conveyor Operators and Tenders,873,891,18,2.06,,,,,,0
+ST 2025-2027,53-7021,Crane and Tower Operators,1233,1253,20,1.62,,,,,,0
+ST 2025-2027,53-7031,Dredge Operators,,,,,,,,,,1
+ST 2025-2027,53-7041,Hoist and Winch Operators,,,,,,,,,,1
+ST 2025-2027,53-7051,Industrial Truck and Tractor Operators,20788,21651,863,4.15,,,,,,0
+ST 2025-2027,53-7061,Cleaners of Vehicles and Equipment,9443,9579,136,1.44,,,,,,0
+ST 2025-2027,53-7062,"Laborers and Freight, Stock, and Material Movers, Hand",52566,53448,882,1.68,,,,,,0
+ST 2025-2027,53-7063,Machine Feeders and Offbearers,1499,1504,5,0.33,,,,,,0
+ST 2025-2027,53-7064,"Packers and Packagers, Hand",7768,7884,116,1.49,,,,,,0
+ST 2025-2027,53-7065,Stockers and Order Fillers,49986,51512,1526,3.05,,,,,,0
+ST 2025-2027,53-7071,Gas Compressor and Gas Pumping Station Operators,,,,,,,,,,1
+ST 2025-2027,53-7072,"Pump Operators, Except Wellhead Pumpers",187,191,4,2.14,,,,,,0
+ST 2025-2027,53-7073,Wellhead Pumpers,,,,,,,,,,1
+ST 2025-2027,53-7081,Refuse and Recyclable Material Collectors,4074,4208,134,3.29,,,,,,0
+ST 2025-2027,53-7121,"Tank Car, Truck, and Ship Loaders",,,,,,,,,,1
+ST 2025-2027,53-7199,"Material Moving Workers, All Other",171,172,1,0.58,,,,,,0
