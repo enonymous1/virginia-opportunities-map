@@ -1,0 +1,277 @@
+"""Assert the nav scrollspy pill reflects the section on screen.
+
+Regression guard for the 2026-12-12 scrollspy bug: clicking
+Methodology (or Locality) left the previous pill lit, Sources
+could never light (it was missing from the spy list), and a cold
+click below the lazy-loaded occupation explorer landed short
+because the explorer render pushed the target down after the
+anchor jump. The fix is deterministic scroll math in app.js
+(last section past a trigger line under the sticky header,
+Sources at page bottom, cold clicks wait for the explorer).
+
+Method mirrors check_map_fold.py: stage _site, serve locally,
+drive headless Chrome over the DevTools pipe at exact desktop
+and mobile viewports, click every nav item, scroll across each
+section boundary, and load hash deep links.
+
+Usage (single line, PowerShell-safe):
+    python tools/check_scrollspy.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import http.server
+import json
+import os
+import sys
+import threading
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_site  # noqa: E402
+import capture_screenshots  # noqa: E402
+import check_map_fold  # noqa: E402
+
+VIEWPORTS = [("desktop", 1440, 900), ("mobile", 390, 844)]
+NAV = [
+    ("Map", "map-section"),
+    ("Locality", "detail-card"),
+    ("Compare", "compare-section"),
+    ("Occupations", "explorer-section"),
+    ("Methodology", "explainers"),
+    ("Sources", "sources"),
+]
+
+STATE_EXPR = """
+(() => {
+  const tops = {};
+  for (const id of ["map-section", "detail-card", "compare-section",
+                    "explorer-section", "explainers", "sources"]) {
+    const el = document.getElementById(id);
+    if (el) {
+      const b = el.getBoundingClientRect();
+      tops[id] = {top: Math.round(b.top),
+                  docTop: Math.round(b.top + scrollY)};
+    }
+  }
+  return JSON.stringify({
+    scrollY: Math.round(scrollY),
+    maxScroll: document.documentElement.scrollHeight - innerHeight,
+    hash: location.hash,
+    active: [...document.querySelectorAll(
+      '.site-nav a[aria-current]')].map(a => a.textContent.trim()),
+    headerBottom: Math.round(
+      document.querySelector('.site-header')
+        .getBoundingClientRect().bottom),
+    heroH1: document.querySelector('.hero h1')?.textContent.trim(),
+    heroLede: document.querySelector('.hero .lede')?.textContent.trim(),
+    cardHeading: document.getElementById('map-heading')
+      ?.textContent.trim(),
+    cardDesc: document.getElementById('perspective-definition')
+      ?.textContent.trim(),
+    tops
+  });
+})()
+"""
+
+
+class Probe:
+    def __init__(self, root: Path, browser: str):
+        build_site.build(root, root / "_site")
+        self.port = capture_screenshots.find_available_port(8793)
+
+        class QuietHandler(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *args: object) -> None:
+                pass
+
+        handler = functools.partial(QuietHandler, directory=str(root / "_site"))
+        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", self.port), handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.cdp = check_map_fold.CdpPipe(browser)
+        targets = self.cdp.call("Target.getTargets")["targetInfos"]
+        page = next(t for t in targets if t["type"] == "page")
+        self.session = self.cdp.call(
+            "Target.attachToTarget",
+            {"targetId": page["targetId"], "flatten": True},
+        )["sessionId"]
+        self.cdp.call("Page.enable", session=self.session)
+        self.cdp.call("Runtime.enable", session=self.session)
+        self.errors: list[str] = []
+
+    def close(self) -> None:
+        self.cdp.close()
+        self.server.shutdown()
+        self.server.server_close()
+
+    def ev(self, expr: str):
+        result = self.cdp.call(
+            "Runtime.evaluate",
+            {"expression": expr, "returnByValue": True},
+            session=self.session,
+        )
+        if "exceptionDetails" in result:
+            raise RuntimeError(json.dumps(result["exceptionDetails"])[:400])
+        return result["result"].get("value")
+
+    def state(self) -> dict:
+        return json.loads(self.ev(STATE_EXPR))
+
+    def settle(self, timeout: float = 8) -> dict:
+        last = None
+        stable = 0
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            current = self.state()
+            if current["scrollY"] == last:
+                stable += 1
+            else:
+                stable = 0
+                last = current["scrollY"]
+            if stable >= 3:
+                return current
+            time.sleep(0.12)
+        return self.state()
+
+    def navigate(self, width: int, height: int, suffix: str) -> dict:
+        self.cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": False},
+            session=self.session,
+        )
+        self.cdp.call(
+            "Page.navigate",
+            {"url": f"http://127.0.0.1:{self.port}/index.html{suffix}"},
+            session=self.session,
+        )
+        deadline = time.time() + 30
+        while time.time() < deadline:
+            ready = self.ev(
+                "!!(document.querySelector('#legend')?.children.length && "
+                "document.querySelector('#basis-line')?.textContent.trim())"
+            )
+            if ready:
+                return self.settle()
+            time.sleep(0.2)
+        raise TimeoutError("page never rendered the legend")
+
+    def click_nav(self, label: str) -> dict:
+        self.ev(
+            "[...document.querySelectorAll('.site-nav a')]"
+            f".find(a => a.textContent.trim() === {json.dumps(label)}).click()"
+        )
+        return self.settle()
+
+    def expect(self, where: str, state: dict, label: str) -> None:
+        print(
+            f"check_scrollspy: {where}: scrollY={state['scrollY']} "
+            f"active={state['active']} (want [{label!r}])"
+        )
+        if state["active"] != [label]:
+            self.errors.append(f"{where}: active pill is {state['active']}, want [{label!r}]")
+
+    def run_viewport(self, name: str, width: int, height: int) -> None:
+        # Cold click below the lazy explorer, with compare params
+        # (the reported screenshot's URL shape).
+        state = self.navigate(width, height, "?compare=spotsylvania-county,arlington-county")
+        self.expect(f"{name} load", state, "Map")
+        state = self.click_nav("Methodology")
+        self.expect(f"{name} cold click Methodology", state, "Methodology")
+        top = state["tops"]["explainers"]["top"]
+        if not 0 <= top <= 200:
+            self.errors.append(
+                f"{name} cold click Methodology: heading landed at "
+                f"viewport top {top}px, want 0..200"
+            )
+        # Every nav item, in order.
+        for label, _section in NAV:
+            state = self.click_nav(label)
+            self.expect(f"{name} click {label}", state, label)
+        # Boundary scrolls: heading just below the trigger line
+        # keeps the previous pill; just past it flips.
+        for index in range(1, len(NAV)):
+            label, section = NAV[index]
+            previous = NAV[index - 1][0]
+            state = self.state()
+            trigger = state["headerBottom"] + 20
+            doc_top = state["tops"][section]["docTop"]
+            self.ev(f"scrollTo(0, {doc_top - trigger - 40})")
+            state = self.settle()
+            self.expect(f"{name} scroll above {label}", state, previous)
+            self.ev(f"scrollTo(0, {doc_top - trigger + 40})")
+            state = self.settle()
+            self.expect(f"{name} scroll past {label}", state, label)
+        self.ev("scrollTo(0, document.documentElement.scrollHeight)")
+        self.expect(f"{name} scroll bottom", self.settle(), "Sources")
+        self.ev("scrollTo(0, 0)")
+        self.expect(f"{name} scroll top", self.settle(), "Map")
+        # Hash deep-link loads land on the section, pill lit.
+        for label, section in [("Methodology", "explainers"), ("Sources", "sources")]:
+            state = self.navigate(width, height, f"#{section}")
+            self.expect(f"{name} hash load #{section}", state, label)
+            top = state["tops"][section]["top"]
+            if not 0 <= top <= 200:
+                self.errors.append(
+                    f"{name} hash load #{section}: heading at viewport top {top}px, want 0..200"
+                )
+        # Perspective toggle: hero static, card heading/description
+        # dynamic (2026-12-12 hero/card split).
+        state = self.navigate(width, height, "?perspective=residence")
+        hero = (state["heroH1"], state["heroLede"])
+        seen = {(state["cardHeading"], state["cardDesc"])}
+        for perspective in ("workplace", "area", "residence"):
+            self.ev(f"document.querySelector('[data-perspective=\"{perspective}\"]').click()")
+            state = self.settle()
+            if (state["heroH1"], state["heroLede"]) != hero:
+                self.errors.append(f"{name} perspective {perspective}: hero text changed")
+            seen.add((state["cardHeading"], state["cardDesc"]))
+        print(f"check_scrollspy: {name} perspective card variants: {sorted(h for h, _d in seen)}")
+        if len(seen) != 3:
+            self.errors.append(
+                f"{name}: card heading/description did not change "
+                f"per perspective ({len(seen)} variants)"
+            )
+
+
+def check(root: Path, browser: str) -> list[str]:
+    probe = Probe(root, browser)
+    try:
+        for name, width, height in VIEWPORTS:
+            probe.run_viewport(name, width, height)
+        return probe.errors
+    finally:
+        probe.close()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=capture_screenshots.repo_root())
+    args = parser.parse_args(argv)
+    if os.name != "posix":
+        print(
+            "check_scrollspy: the DevTools pipe transport is POSIX-only; "
+            "run this guard on Linux/macOS or in CI.",
+            file=sys.stderr,
+        )
+        return 1
+    browser = capture_screenshots.find_browser()
+    if browser is None:
+        print("check_scrollspy: no Chrome/Chromium found.", file=sys.stderr)
+        return 1
+    try:
+        errors = check(args.root, browser)
+    except (RuntimeError, TimeoutError) as exc:
+        print(f"check_scrollspy: {exc}", file=sys.stderr)
+        return 1
+    for error in errors:
+        print(f"check_scrollspy: ERROR {error}", file=sys.stderr)
+    if errors:
+        return 1
+    print("check_scrollspy: nav pill matches the section on screen")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

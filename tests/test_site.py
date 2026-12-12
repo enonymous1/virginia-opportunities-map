@@ -247,6 +247,47 @@ def test_map_above_the_fold():
     assert check_map_fold.check(ROOT, browser) == []
 
 
+def test_nav_scrollspy_and_static_hero():
+    """Measured guard (tools/check_scrollspy.py): clicking every
+    nav item lights its own pill at both viewports (incl. the
+    cold click below the lazy explorer), boundary/bottom/hash
+    states are reflective, exactly one aria-current, and the
+    perspective toggle changes only the in-card heading and
+    description, never the static hero. Skips only where the
+    probe cannot run."""
+    import os
+
+    import pytest
+
+    import capture_screenshots
+    import check_scrollspy
+
+    if os.name != "posix":
+        pytest.skip("DevTools pipe transport is POSIX-only")
+    browser = capture_screenshots.find_browser()
+    if browser is None:
+        pytest.skip("no Chrome/Chromium available for the scrollspy probe")
+    assert check_scrollspy.check(ROOT, browser) == []
+
+
+def test_hero_static_card_heading_structure():
+    """Hero above the card is static; the dynamic perspective
+    heading (H2) and description live inside the card."""
+    index = read("index.html")
+    assert 'id="perspective-lede"' not in index
+    hero = index[index.index('<section class="hero">') : index.index("</section>")]
+    assert hero.count("<h1>") == 1
+    assert "Three views of work" in hero
+    card = index.index('class="map-card"')
+    heading = index.index('id="map-heading"')
+    toggle = index.index('class="perspective-control"')
+    assert card < heading < toggle
+    assert 'class="perspective-heading"' in index
+    app = read("assets/js/app.js")
+    assert "perspective-lede" not in app
+    assert '"sources"' in app.split("SPY_SECTIONS")[1][:200]
+
+
 def _ui_strings():
     """Visible UI text only: index.html text (no tags/scripts),
     app.js string literals (no comments/code), and the metric

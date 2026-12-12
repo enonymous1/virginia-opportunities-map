@@ -764,6 +764,11 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 .segmented { display: inline-flex; flex-wrap: nowrap; gap: 0; }
 .segmented button { padding: 0.4rem 0.85rem; min-height: 2.5rem; font-weight: 550; }
 .perspective-definition { color: var(--muted); max-width: 62rem; margin: 0.35rem 0; }
+/* Dynamic perspective heading lives inside the map card with
+   its toggle; the hero above the card is static. */
+.perspective-heading {
+  font-size: 1.18rem; line-height: 1.25; margin: 0 0 0.4rem;
+}
 .basis-line { font-size: 0.9rem; color: var(--text); margin: 0.25rem 0; }
 .basis-line .basis-tag {
   font-weight: 700; border: 1px solid currentColor; border-radius: 999px;
@@ -945,7 +950,7 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
      group wraps to its own sticky row below). */
   .theme-picker { margin-left: auto; }
   .site-nav { padding-bottom: 0.15rem; }
-  .hero { padding: 0.35rem 0 0.2rem; }
+  .hero { padding: 0.25rem 0 0.15rem; }
   .hero h1 { font-size: 1.28rem; margin-bottom: 0.25rem; }
   .lede { font-size: 0.9rem; line-height: 1.32; }
   #map-section { padding-top: 0.3rem; }
@@ -955,6 +960,12 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
     min-height: 2.5rem;
   }
   #perspective-definition { font-size: 0.8rem; line-height: 1.3; }
+  .perspective-heading { font-size: 1rem; margin-bottom: 0.25rem; }
+  /* Card heading + longer description moved inside the card
+     (2026-12-12); reclaim their height on mobile so the fold
+     budget keeps DejaVu headroom. */
+  .map-card { padding-top: 0.45rem; }
+  #perspective-definition { margin: 0.2rem 0; }
   /* Metric + search side by side, labels above fields: one row
      instead of two stacked inline-label rows. Long metric names
      truncate in the closed select; the dropdown shows them full. */

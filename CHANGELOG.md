@@ -6,7 +6,21 @@ Semantic Versioning where the project is versioned.
 
 ## [Unreleased]
 
+### Fixed
+
+- Nav scrollspy pill now reflects the section on screen:
+  clicking Methodology or Locality no longer leaves the
+  previous pill lit, Sources can light (it was missing from
+  the spy list), cold clicks below the lazy-loaded occupation
+  explorer wait for it before jumping, hash deep links land
+  on their section, and the section hash survives URL sync.
+  Guarded by `tools/check_scrollspy.py`.
+
 ### Changed
+
+- Hero above the map card is static (title + three-views
+  lede); the perspective heading and description moved
+  inside the card with the toggle that changes them.
 
 - Navbar is a right-aligned joined pill group hugging the theme
   button (AdminLTE/Bootstrap nav-pills pattern adapted to the

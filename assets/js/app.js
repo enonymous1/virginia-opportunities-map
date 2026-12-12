@@ -12,38 +12,35 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-05";
+  var VERSION = "20261212-06";
+  /* heading/description render INSIDE the map card, under the
+     static hero: switching perspective must not rewrite text
+     above/outside the card the toggle lives in (2026-12-12). */
   var PERSPECTIVES = {
     workplace: {
       label: "Jobs located here",
       basis: "Place of work",
-      lede: "Jobs located in each of Virginia\u2019s 133 counties and " +
-        "independent cities \u2014 how many there are and what they pay, " +
-        "counted where the job sits, not where the worker sleeps.",
-      definition: "Place of work: jobs and their pay, counted in the " +
-        "locality where the job sits. A commuter\u2019s job counts " +
-        "here, not at home."
+      heading: "Where the jobs are",
+      description: "Jobs in each locality \u2014 how many, and " +
+        "what they pay \u2014 counted where the job sits. A " +
+        "commuter\u2019s job counts here, not at home."
     },
     residence: {
       label: "Workers who live here",
       basis: "Place of residence",
-      lede: "Workers who live in each of Virginia\u2019s 133 counties " +
-        "and independent cities \u2014 unemployment, earnings, and " +
-        "commuting, counted where people live, wherever they work.",
-      definition: "Place of residence: people who live in the " +
-        "locality \u2014 working or looking for work, earnings, and " +
-        "commuting \u2014 wherever their job is."
+      heading: "Where the workers live",
+      description: "Unemployment, earnings, and commuting for " +
+        "people who live in each locality, counted where they " +
+        "live, wherever they work."
     },
     area: {
       label: "Wider region",
       basis: "Wider region",
-      lede: "The wider region around each locality \u2014 typical " +
-        "(median) pay, projected growth, and openings. Occupation pay " +
-        "is published for regions, not counties, so every figure " +
-        "names its region.",
-      definition: "Region: each locality is colored by its workforce " +
-        "region (LWDA) or metro/nonmetro area value. These are region " +
-        "figures, not locality figures."
+      heading: "The wider region around each locality",
+      description: "Typical (median) pay, projected growth, and " +
+        "openings for the wider region. Occupation pay is " +
+        "published for regions, not counties \u2014 every figure " +
+        "names its region."
     }
   };
   /* id -> [perspective, format, diverging, midpoint]. Labels and
@@ -658,8 +655,10 @@
       p.set("explorer-system", state.explorerSystem);
     }
     var q = p.toString();
+    /* Preserve the section hash: replacing it away left the URL
+       naming no section while the nav pill highlighted one. */
     history.replaceState(null, "",
-      q ? "?" + q : location.pathname);
+      (q ? "?" + q : location.pathname) + location.hash);
   }
 
   /* Pressed states for both area-system toggles (+ explorer
@@ -871,10 +870,10 @@
       .replace(/\bcovered\b/i, function (word) {
         return termButton("covered-jobs", word);
       });
+    $("map-heading").textContent =
+      PERSPECTIVES[state.perspective].heading;
     $("perspective-definition").textContent =
-      PERSPECTIVES[state.perspective].definition;
-    $("perspective-lede").textContent =
-      PERSPECTIVES[state.perspective].lede;
+      PERSPECTIVES[state.perspective].description;
     document.querySelectorAll("[data-perspective]").forEach(function (b) {
       var active = b.dataset.perspective === state.perspective;
       b.setAttribute("aria-checked", active ? "true" : "false");
@@ -3231,10 +3230,11 @@
     syncAreaToggles();
   }
   function loadExplorer() {
-    if (state.occData || state.occLoading) { return; }
+    if (state.occData) { return Promise.resolve(); }
+    if (state.occPromise) { return state.occPromise; }
     state.occLoading = true;
     $("explorer-status").textContent = "Loading occupation data\u2026";
-    fetch("data/oews_occupations.json?v=" + VERSION)
+    state.occPromise = fetch("data/oews_occupations.json?v=" + VERSION)
       .then(function (r) {
         if (!r.ok) { throw new Error("oews_occupations.json " + r.status); }
         return r.json();
@@ -3266,12 +3266,92 @@
       })
       .catch(function (err) {
         state.occLoading = false;
+        state.occPromise = null;
         $("explorer-status").textContent =
           "Occupation data failed to load (" + err.message + "). " +
           "The map, locality panel, and downloadable CSVs still work; " +
           "reload to retry the explorer.";
         $("explorer-body").hidden = true;
       });
+    return state.occPromise;
+  }
+
+  /* Scrollspy: the active nav pill is the LAST section whose top
+     has passed a trigger line just under the sticky header (so a
+     clicked section, landing at its 4rem scroll-margin, counts as
+     current), defaulting to Map at the top and to Sources at the
+     page bottom. The previous IntersectionObserver version picked
+     the FIRST section still overlapping the viewport and omitted
+     Sources entirely, so clicking Methodology or Locality left
+     the previous pill lit (2026-12-12). Deterministic scroll
+     math, rAF-throttled, replaces it; exactly one aria-current
+     at all times. Guard: tools/check_scrollspy.py. */
+  var SPY_SECTIONS = ["map-section", "detail-card", "compare-section",
+                      "explorer-section", "explainers", "sources"];
+  function setActiveNav(id) {
+    document.querySelectorAll('.site-nav a[href^="#"]')
+      .forEach(function (a) {
+        if (a.getAttribute("href") === "#" + id) {
+          a.setAttribute("aria-current", "true");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+  }
+  function updateScrollspy() {
+    var header = document.querySelector(".site-header");
+    var trigger = (header
+      ? header.getBoundingClientRect().bottom : 0) + 20;
+    var current = SPY_SECTIONS[0];
+    SPY_SECTIONS.forEach(function (id) {
+      var el = $(id);
+      if (el && el.getBoundingClientRect().top <= trigger) {
+        current = id;
+      }
+    });
+    var maxScroll = document.documentElement.scrollHeight -
+      window.innerHeight;
+    if (maxScroll > 0 && window.scrollY >= maxScroll - 2) {
+      current = SPY_SECTIONS[SPY_SECTIONS.length - 1];
+    }
+    setActiveNav(current);
+  }
+  function openDetailsFor(el) {
+    var d = el && (el.closest("details.explainer") ||
+      (el.tagName === "DETAILS" ? el : null));
+    if (d) { d.open = true; }
+  }
+  /* Scroll to a nav section and light its pill. Sections below
+     the occupation explorer wait for its lazy load first: jumping
+     before it renders lands short, then the explorer's height
+     pushes the target ~2,000px further down (the cold-click
+     Methodology bug). */
+  function goToSection(id) {
+    var el = $(id);
+    if (!el) { return; }
+    openDetailsFor(el);
+    setActiveNav(id);
+    var belowExplorer = SPY_SECTIONS.indexOf(id) >
+      SPY_SECTIONS.indexOf("explorer-section");
+    if (belowExplorer && !state.occData) {
+      loadExplorer().then(function () {
+        if (location.hash !== "#" + id) { return; }
+        openDetailsFor(el);
+        el.scrollIntoView();
+        updateScrollspy();
+      });
+    } else {
+      el.scrollIntoView();
+      updateScrollspy();
+    }
+  }
+  function restoreHashTarget() {
+    var id = location.hash.slice(1);
+    if (!id || !$(id)) { updateScrollspy(); return; }
+    if (SPY_SECTIONS.indexOf(id) !== -1) { goToSection(id); return; }
+    openDetailsFor($(id));
+    $(id).scrollIntoView();
+    updateScrollspy();
   }
 
   function buildMetricOptions() {
@@ -3541,51 +3621,41 @@
         .forEach(function (d, i) { d.open = printState[i]; });
       printState = null;
     });
-    function openHashTarget() {
-      var id = location.hash.slice(1);
-      if (!id) { return; }
-      var el = document.getElementById(id);
-      if (!el) { return; }
-      var d = el.closest("details.explainer") ||
-        (el.tagName === "DETAILS" ? el : null);
-      if (d && !d.open) { d.open = true; el.scrollIntoView(); }
-    }
-    window.addEventListener("hashchange", openHashTarget);
+    window.addEventListener("hashchange", restoreHashTarget);
     document.querySelectorAll('.site-nav a[href^="#"]')
       .forEach(function (a) {
-        a.addEventListener("click", function () {
-          var el = document.querySelector(a.getAttribute("href"));
-          var d = el && (el.closest("details.explainer") ||
-            (el.tagName === "DETAILS" ? el : null));
-          if (d) { d.open = true; }
+        a.addEventListener("click", function (e) {
+          var id = a.getAttribute("href").slice(1);
+          var el = $(id);
+          openDetailsFor(el);
+          /* Light the clicked pill immediately; the scroll
+             handler keeps it honest from the landing position. */
+          setActiveNav(id);
+          var belowExplorer = SPY_SECTIONS.indexOf(id) >
+            SPY_SECTIONS.indexOf("explorer-section");
+          if (belowExplorer && !state.occData) {
+            /* Wait for the explorer render, then jump (see
+               goToSection); pushState sets the hash without the
+               browser's premature anchor jump. */
+            e.preventDefault();
+            history.pushState(null, "", "#" + id);
+            goToSection(id);
+          }
         });
       });
-    openHashTarget();
-    var spySections = ["map-section", "detail-card", "compare-section",
-                       "explorer-section", "explainers"];
-    if ("IntersectionObserver" in window) {
-      var spy = new IntersectionObserver(function () {
-        var current = null;
-        spySections.forEach(function (id) {
-          var el = $(id);
-          if (!el || current) { return; }
-          var r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight * 0.45 && r.bottom > 80) {
-            current = id;
-          }
-        });
-        document.querySelectorAll(".site-nav a").forEach(function (a) {
-          if (a.getAttribute("href") === "#" + current) {
-            a.setAttribute("aria-current", "true");
-          } else {
-            a.removeAttribute("aria-current");
-          }
-        });
-      }, { rootMargin: "-30% 0px -55% 0px" });
-      spySections.forEach(function (id) {
-        if ($(id)) { spy.observe($(id)); }
+    var spyTicking = false;
+    function queueScrollspy() {
+      if (spyTicking) { return; }
+      spyTicking = true;
+      window.requestAnimationFrame(function () {
+        spyTicking = false;
+        updateScrollspy();
       });
     }
+    window.addEventListener("scroll", queueScrollspy,
+                            { passive: true });
+    window.addEventListener("resize", queueScrollspy);
+    updateScrollspy();
   }
 
   function fetchJson(url, required) {
@@ -3738,6 +3808,12 @@
       /* A deep link naming an occupation is an explicit request:
          load the explorer now instead of waiting for scroll. */
       if (params.has("occupation")) { loadExplorer(); }
+      /* The browser's anchor jump happened before the data
+         rendered (and before the explorer lazy-loads), so it
+         lands short on deep links below the fold; re-land on
+         the hash target now that heights are final, and set
+         the nav pill from the real position. */
+      restoreHashTarget();
     }).catch(function (err) {
       $("detail-placeholder").innerHTML =
         "<h3>Data failed to load</h3><p class=\"detail-sub\">" +

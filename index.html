@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
   <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=20261212-05" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261212-05">
+  <link rel="icon" href="favicon.svg?v=20261212-06" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261212-06">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored value is the MODE
@@ -84,22 +84,22 @@
   <main>
     <section class="hero">
       <h1>Where is the work in Virginia, and what does it pay?</h1>
-      <p class="lede" id="perspective-lede">Jobs located in each of
-        Virginia&rsquo;s 133 counties and independent cities &mdash; how many
-        there are and what they pay, counted where the job sits, not where
-        the worker sleeps.</p>
+      <p class="lede">Three views of work in Virginia&rsquo;s 133
+        localities: jobs located in each place, workers who live
+        there, and the wider region.</p>
     </section>
 
     <section id="map-section" class="section" aria-labelledby="map-heading">
-      <h2 id="map-heading" class="visually-hidden">Map</h2>
       <p id="deep-link-notice" class="deep-link-notice" role="status" hidden></p>
       <div class="map-card">
+        <h2 id="map-heading" class="perspective-heading">Where the jobs are</h2>
         <div class="perspective-control" role="radiogroup" aria-label="Perspective: which geography the map measures">
           <button type="button" role="radio" data-perspective="workplace" aria-checked="true" tabindex="0">Jobs located here</button>
           <button type="button" role="radio" data-perspective="residence" aria-checked="false" tabindex="-1">Workers who live here</button>
           <button type="button" role="radio" data-perspective="area" aria-checked="false" tabindex="-1">Wider region</button>
         </div>
-        <p class="perspective-definition" id="perspective-definition"></p>
+        <p class="perspective-definition" id="perspective-definition"
+           aria-live="polite" aria-atomic="true"></p>
         <div class="controls" role="group" aria-label="Map controls">
           <label class="control">
             <span>Map shows</span>
@@ -533,7 +533,7 @@
       not a ranking of places to work.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261212-05"></script>
-  <script src="assets/js/app.js?v=20261212-05"></script>
+  <script src="assets/js/theme-picker.js?v=20261212-06"></script>
+  <script src="assets/js/app.js?v=20261212-06"></script>
 </body>
 </html>
