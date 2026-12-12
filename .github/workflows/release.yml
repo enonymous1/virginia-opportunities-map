@@ -1,0 +1,120 @@
+name: Release
+
+# Cutting a release is pushing a tag, AFTER pushing main:
+#   git push origin main
+#   git tag v1.0.0-rc.1   (pre-release, proves this workflow)
+#   git push origin v1.0.0-rc.1
+#   git tag v1.0.0        (same commit, once the rc assets check out)
+#   git push origin v1.0.0
+# The tag must match the newest CHANGELOG.md heading (a '-' suffix is
+# allowed for pre-releases); the verify job enforces this and re-runs
+# the full gate before anything is published.
+#
+# Release assets: a source zip (git archive of the tagged tree) plus
+# SHA256SUMS.txt.
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check tag matches newest CHANGELOG heading
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          tag = os.environ["TAG"].removeprefix("v").split("-")[0]
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          match = re.search(r"^## ([0-9]+\.[0-9]+\.[0-9]+)", text, re.M)
+          if match is None:
+              print("CHANGELOG.md has no version heading", file=sys.stderr)
+              sys.exit(1)
+          if match.group(1) != tag:
+              print(
+                  f"Tag {os.environ['TAG']} does not match newest "
+                  f"CHANGELOG heading {match.group(1)}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          print(f"Tag {os.environ['TAG']} matches CHANGELOG {tag}")
+          PY
+
+      # Same gate as check.yml (kept in step by hand: this job also
+      # runs the tag/CHANGELOG check above, so it cannot simply call
+      # the reusable workflow). Add a check there, add it here.
+      - name: Install dev tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: Ruff
+        run: python -m ruff check --no-cache .
+      - name: Pytest
+        run: python -m pytest
+      - name: Validate data
+        run: python tools/validate_data.py
+      - name: Check generated data is in sync
+        run: python tools/build_data.py --check
+      - name: Site checks
+        run: python tools/check_site.py
+      - name: Build staging smoke test
+        run: python tools/build_site.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: JavaScript syntax check
+        run: node --check assets/js/theme-picker.js
+      - name: App JavaScript syntax check
+        run: node --check assets/js/app.js
+
+  release:
+    name: Create release
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Package source zip and checksum
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          git archive --format=zip \
+            --prefix="virginia-opportunities-map-${version}/" \
+            -o "virginia-opportunities-map-${version}.zip" HEAD
+          sha256sum "virginia-opportunities-map-${version}.zip" > SHA256SUMS.txt
+          ls -l "virginia-opportunities-map-${version}.zip" SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            virginia-opportunities-map-*.zip
+            SHA256SUMS.txt
+          generate_release_notes: true
+          # Tags with a suffix (v1.0.0-rc.1) are pre-releases.
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true

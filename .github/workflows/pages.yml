@@ -1,0 +1,60 @@
+name: Pages
+
+# Validate, build and deploy are separate jobs on purpose.
+# Uploading the Pages artifact and deploying it from the same job
+# can hit GitHub's "Found 0 artifact(s)" visibility transient;
+# the job handoff avoids it, and re-running a failed deploy never
+# uploads a second artifact. See docs/workflows.md.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    uses: ./.github/workflows/check.yml
+
+  build:
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v6
+      # Stage only site files (tools/build_site.py holds the
+      # allowlist). Uploading the repo root would also deploy
+      # .github/, tools/ and tests/.
+      - name: Stage site files
+        run: python3 tools/build_site.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

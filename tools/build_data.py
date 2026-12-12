@@ -1,0 +1,686 @@
+"""Build data/site_data.json from the canonical CSVs in data/.
+
+Derived fields (jobs per 100 resident workers, growth, both
+pay-vs-make-it ratios, ranks) are computed here from canonical inputs
+only -- never hand-typed. EPI-derived fields (budget + ratios) are
+CC BY-NC-SA 4.0; see data/LICENSE and data/NOTICE.
+Run with --check in CI to fail when committed JSON drifts.
+
+Usage (single line, PowerShell-safe):
+    python tools/build_data.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+
+# id: (label, perspective, unit, format, breaks, definition, basis,
+#      vintage, diverging, midpoint)
+METRIC_ROWS = {
+    "weekly_wage": (
+        "Average weekly wage (mean, per covered job located here)",
+        "workplace",
+        "$/week",
+        "currency_week",
+        [750, 900, 1050, 1250, 1500],
+        "Mean pay per covered job located here (QCEW, place of work, "
+        "includes part-time jobs and bonuses). A mean, not the typical job.",
+        "Place of work",
+        "QCEW 2025 annual",
+        False,
+        None,
+    ),
+    "jobs_per_100": (
+        "Covered jobs per 100 resident workers",
+        "workplace",
+        "jobs/100",
+        "number1",
+        [40, 60, 80, 100, 130],
+        "Covered jobs located here (QCEW 2025) per 100 resident "
+        "labor-force members (LAUS 2025 annual average). Above 100: a job "
+        "center importing commuters. Below: a bedroom locality exporting "
+        "them. Numerator excludes self-employed and military jobs.",
+        "Workplace jobs / residence workforce",
+        "QCEW + LAUS 2025",
+        False,
+        None,
+    ),
+    "emp_growth_5yr": (
+        "Covered employment growth, 2020-2025",
+        "workplace",
+        "%",
+        "pct_signed",
+        [-10, -5, 0, 5, 10],
+        "Change in covered jobs located here, QCEW annual average 2020 "
+        "to 2025. 2020 is the pandemic trough; see the panel for 1- and "
+        "10-year growth.",
+        "Place of work",
+        "QCEW 2020-2025",
+        True,
+        0,
+    ),
+    "federal_share": (
+        "Federal share of covered jobs",
+        "workplace",
+        "%",
+        "pct",
+        [1, 3, 6, 10, 20],
+        "Federal government share of covered jobs located here (QCEW "
+        "ownership). State, local, and private shares are in the panel.",
+        "Place of work",
+        "QCEW 2025 annual",
+        False,
+        None,
+    ),
+    "pay_ratio_qcew": (
+        "Mean pay per local job / one-adult budget",
+        "workplace",
+        "ratio",
+        "ratio",
+        [0.7, 0.85, 1.0, 1.15, 1.3],
+        "Average pay per job located here vs. one-adult budget: QCEW mean "
+        "annual pay per covered job (2025, place of work, includes "
+        "part-time jobs and bonuses) divided by the EPI one-adult family "
+        "budget (2025$). A mean, not the typical job.",
+        "Place of work vs residence budget",
+        "QCEW 2025 / EPI 2026 (2025$)",
+        True,
+        1,
+    ),
+    "unemployment": (
+        "Unemployment rate, annual average (residents)",
+        "residence",
+        "%",
+        "pct",
+        [2.5, 3, 3.5, 4.5, 6],
+        "LAUS unemployment rate for people who live here, 2025 annual "
+        "average (11 months: October 2025 is missing after the federal "
+        "lapse in appropriations). County LAUS is not seasonally "
+        "adjusted; the panel shows the latest preliminary month and "
+        "year-ago change.",
+        "Place of residence",
+        "LAUS 2025 annual average (11-month)",
+        False,
+        None,
+    ),
+    "median_earnings": (
+        "Median earnings, all workers (residents)",
+        "residence",
+        "$/year",
+        "currency",
+        [38000, 45000, 55000, 70000, 90000],
+        "Median earnings of workers who live here (ACS 2024 5-year, all "
+        "workers including part-time). Margins of error are in the panel.",
+        "Place of residence",
+        "ACS 2024 5-year",
+        False,
+        None,
+    ),
+    "lfpr": (
+        "Labor-force participation rate (residents)",
+        "residence",
+        "%",
+        "pct",
+        [45, 52, 58, 63, 68],
+        "Share of residents age 16+ in the labor force (ACS 2024 "
+        "5-year). Low values often mean an older population, not "
+        "necessarily a weak labor market.",
+        "Place of residence",
+        "ACS 2024 5-year",
+        False,
+        None,
+    ),
+    "ba_plus": (
+        "Bachelor's degree or higher share (residents)",
+        "residence",
+        "%",
+        "pct",
+        [15, 22, 30, 40, 52],
+        "Share of residents age 25+ with a bachelor's degree or higher (ACS 2024 5-year).",
+        "Place of residence",
+        "ACS 2024 5-year",
+        False,
+        None,
+    ),
+    "in_locality_share": (
+        "Share of resident job-holders working in home locality",
+        "residence",
+        "%",
+        "pct",
+        [15, 25, 35, 45, 55],
+        "Share of resident job-holders whose job is in the same locality "
+        "(LODES 2024, all jobs; jobs, not people; self-employed excluded).",
+        "Residence to workplace flow",
+        "LODES 2024",
+        False,
+        None,
+    ),
+    "mean_commute": (
+        "Mean commute, minutes (residents)",
+        "residence",
+        "minutes",
+        "minutes",
+        [20, 24, 28, 32, 37],
+        "Mean travel time to work for residents who commute (ACS 2024 "
+        "5-year; work-from-home share in the panel).",
+        "Place of residence",
+        "ACS 2024 5-year",
+        False,
+        None,
+    ),
+    "area_median_wage": (
+        "Median annual wage, all occupations (area)",
+        "area",
+        "$/year",
+        "currency",
+        [44000, 50000, 58000, 70000, 85000],
+        "OEWS median annual wage for all occupations in the named "
+        "labor-market area (May 2025) -- an area figure, not a locality "
+        "figure. LWDA values are Virginia Works LEWIS-modeled estimates, "
+        "not BLS-validated series.",
+        "Labor-market area",
+        "OEWS May 2025",
+        False,
+        None,
+    ),
+    "proj_growth": (
+        "Projected employment growth 2022-2032 (LWDA)",
+        "area",
+        "%",
+        "pct_signed",
+        [-2, 0, 2, 4, 6],
+        "Virginia Works long-term projected employment change 2022-2032 "
+        "for the Local Workforce Development Area. Projections are "
+        "published by LWDA only, not by locality or BLS metro area.",
+        "Labor-market area (LWDA)",
+        "Projections LT 2022-2032",
+        True,
+        0,
+    ),
+    "openings_per_1000": (
+        "Projected annual openings per 1,000 jobs (LWDA)",
+        "area",
+        "openings/1,000",
+        "number1",
+        [90, 105, 115, 125, 140],
+        "Projected average annual openings (growth plus replacements, "
+        "all occupations) per 1,000 base-year jobs, 2022-2032, by LWDA. "
+        "Most openings are replacements for workers leaving an "
+        "occupation, not new jobs.",
+        "Labor-market area (LWDA)",
+        "Projections LT 2022-2032",
+        False,
+        None,
+    ),
+}
+
+METRICS = {
+    metric_id: {
+        "label": row[0],
+        "perspective": row[1],
+        "unit": row[2],
+        "format": row[3],
+        "breaks": row[4],
+        "definition": row[5],
+        "basis": row[6],
+        "vintage": row[7],
+        "diverging": row[8],
+        "midpoint": row[9],
+    }
+    for metric_id, row in METRIC_ROWS.items()
+}
+
+INDUSTRY_LABELS = {
+    "ind_agriculture_mining_share": "Agriculture & mining",
+    "ind_construction_share": "Construction",
+    "ind_manufacturing_share": "Manufacturing",
+    "ind_wholesale_trade_share": "Wholesale trade",
+    "ind_retail_trade_share": "Retail trade",
+    "ind_transportation_utilities_share": "Transportation & utilities",
+    "ind_information_share": "Information",
+    "ind_finance_real_estate_share": "Finance & real estate",
+    "ind_professional_admin_share": "Professional & admin",
+    "ind_education_health_share": "Education & health",
+    "ind_arts_food_share": "Arts, food & hospitality",
+    "ind_other_services_share": "Other services",
+    "ind_public_administration_share": "Public administration",
+}
+
+
+def read_csv(name: str) -> list[dict]:
+    with (DATA / name).open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def num(value, digits=None):
+    if value is None or value == "":
+        return None
+    out = float(value)
+    if digits is not None:
+        out = round(out, digits)
+    return int(out) if out == int(out) and digits is None else out
+
+
+def by_fips(rows: list[dict]) -> dict:
+    return {row["fips"]: row for row in rows}
+
+
+def ranks(values: dict) -> dict:
+    """Rank 1 = highest value; None stays None. Ties share the rank."""
+    ordered = sorted(
+        ((fips, v) for fips, v in values.items() if v is not None),
+        key=lambda item: -item[1],
+    )
+    out = {fips: None for fips in values}
+    last_value, last_rank = None, 0
+    for index, (fips, value) in enumerate(ordered, start=1):
+        if value != last_value:
+            last_rank, last_value = index, value
+        out[fips] = last_rank
+    return out
+
+
+def build() -> dict:
+    localities = read_csv("localities.csv")
+    lwda_x = by_fips(read_csv("crosswalk_lwda.csv"))
+    msa_x = by_fips(read_csv("crosswalk_msa.csv"))
+    bea_x = by_fips(read_csv("crosswalk_bea.csv"))
+    qcew = by_fips(read_csv("qcew_locality.csv"))
+    quarterly = by_fips(read_csv("qcew_quarterly.csv"))
+    acs = by_fips(read_csv("acs_residents.csv"))
+    commute = by_fips(read_csv("commute_locality.csv"))
+    cbp = by_fips(read_csv("cbp_locality.csv"))
+    epi = by_fips(read_csv("epi_ratio.csv"))
+
+    history: dict[str, list] = {}
+    state_history = {}
+    for row in read_csv("qcew_history.csv"):
+        entry = [int(row["year"]), num(row["employment"]), num(row["avg_weekly_wage"])]
+        if row["fips"] == "51000":
+            state_history[int(row["year"])] = row
+        elif row["is_ghost"] != "1":
+            history.setdefault(row["fips"], []).append(entry)
+    for rows in history.values():
+        rows.sort()
+
+    sectors: dict[str, list] = {}
+    for row in read_csv("qcew_sectors.csv"):
+        sectors.setdefault(row["fips"], []).append(
+            {
+                "code": row["sector_code"],
+                "name": row["sector_name"],
+                "employment": num(row["employment"]),
+                "weekly_wage": num(row["avg_weekly_wage"]),
+                "suppressed": row["suppressed"] == "1",
+            }
+        )
+    for rows in sectors.values():
+        rows.sort(key=lambda s: -(s["employment"] or 0))
+
+    destinations: dict[str, dict] = {}
+    for row in read_csv("commute_destinations.csv"):
+        bucket = destinations.setdefault(row["fips"], {"destinations": [], "origins": []})
+        key = "destinations" if row["direction"] == "destination" else "origins"
+        bucket[key].append(
+            {
+                "name": row["other_name"],
+                "state": row["other_state"],
+                "count": num(row["count"]),
+                "share": num(row["share_pct"], 1),
+            }
+        )
+
+    laus: dict[str, dict] = {}
+    monthly: dict[str, list] = {}
+    for row in read_csv("laus_monthly.csv"):
+        if int(row["month"]) == 13:
+            laus.setdefault(row["fips"], {})[int(row["year"])] = row
+        else:
+            monthly.setdefault(row["fips"], []).append(row)
+    for rows in monthly.values():
+        rows.sort(key=lambda r: (int(r["year"]), int(r["month"])))
+
+    bea_areas = {row["bea_id"]: row for row in read_csv("bea_areas.csv")}
+    oews_areas = read_csv("oews_areas.csv")
+    lwda_areas = {r["area_id"]: r for r in oews_areas if r["area_system"] == "lwda"}
+    msa_partition = {
+        r["area_id"]: r for r in oews_areas if r["partition"] == "1" and r["area_system"] != "lwda"
+    }
+
+    def msa_record(fips: str) -> dict:
+        cross = msa_x[fips]
+        area_id = cross["msa_id"]
+        if cross["va_part"] == "1":
+            area_id = "S" + area_id[1:]
+        return msa_partition[area_id]
+
+    proj_total = {}
+    for row in read_csv("projections_lwda.csv"):
+        if row["occupation_code"] == "00-0000":
+            proj_total[row["proj_lwda_id"]] = row
+    openings_total = {}
+    top_growth: dict[str, list] = {}
+    for row in read_csv("projections_openings.csv"):
+        if row["occupation_code"] == "00-0000":
+            openings_total[row["proj_lwda_id"]] = row
+        elif row["kind"] == "top_growth" and row["base_emp"] and row["proj_emp"]:
+            top_growth.setdefault(row["proj_lwda_id"], []).append(
+                {
+                    "title": row["occupation_title"],
+                    "change_pct": round(
+                        (float(row["proj_emp"]) - float(row["base_emp"]))
+                        / float(row["base_emp"])
+                        * 100,
+                        1,
+                    ),
+                    "annual_openings": num(row["annual_openings"], 0),
+                }
+            )
+    for rows in top_growth.values():
+        rows.sort(key=lambda r: -(r["change_pct"] or 0))
+
+    def openings_per_1000(lwda_id: str):
+        total = openings_total.get(lwda_id)
+        if not total or not total["annual_openings"] or not total["base_emp"]:
+            return None
+        return round(float(total["annual_openings"]) / float(total["base_emp"]) * 1000, 1)
+
+    out_localities = []
+    metric_values: dict[str, dict] = {metric: {} for metric in METRICS}
+    for loc in localities:
+        fips = loc["fips"]
+        q, a, c = qcew[fips], acs[fips], commute[fips]
+        annual = laus[fips][2025]
+        jobs_per_100 = round(float(q["employment"]) / float(annual["labor_force"]) * 100, 1)
+        hist = {year: emp for year, emp, _wage in history[fips]}
+
+        def growth(years: int, hist=hist):
+            base = hist.get(2025 - years)
+            return round((hist[2025] - base) / base * 100, 1) if base else None
+
+        months = monthly[fips]
+        latest = months[-1]
+        year_ago = next(
+            (
+                r
+                for r in months
+                if int(r["year"]) == int(latest["year"]) - 1
+                and int(r["month"]) == int(latest["month"])
+            ),
+            None,
+        )
+        yoy = None
+        if year_ago and year_ago["missing"] != "1" and latest["missing"] != "1":
+            yoy = round(float(latest["rate"]) - float(year_ago["rate"]), 1)
+        recent = [
+            [
+                f"{r['year']}-{int(r['month']):02d}",
+                None if r["missing"] == "1" else num(r["rate"], 1),
+            ]
+            for r in months[-36:]
+        ]
+        lwda_id = lwda_x[fips]["lwda_id"]
+        lwda_median = num(lwda_areas[lwda_id]["median_wage"])
+        msa_rec = msa_record(fips)
+        epi_budget = num(epi[fips]["epi_budget_1adult"])
+        ratio_qcew = round(float(q["avg_annual_pay"]) / epi_budget, 2)
+        ratio_oews = round(lwda_median / epi_budget, 2)
+        proj = proj_total.get(lwda_id, {})
+        bea_row = bea_areas[bea_x[fips]["bea_id"]]
+        cbp_row = cbp[fips]
+
+        metrics = {
+            "weekly_wage": num(q["avg_weekly_wage"]),
+            "jobs_per_100": jobs_per_100,
+            "emp_growth_5yr": growth(5),
+            "federal_share": num(q["federal_share"], 1),
+            "pay_ratio_qcew": ratio_qcew,
+            "unemployment": num(annual["rate"], 1),
+            "median_earnings": num(a["median_earnings"]),
+            "lfpr": num(a["lfpr"], 1),
+            "ba_plus": num(a["ba_plus_share"], 1),
+            "in_locality_share": num(c["in_locality_share"], 1),
+            "mean_commute": num(a["mean_commute_min"], 1),
+            "area_median_wage": lwda_median,
+            "proj_growth": num(proj.get("change_pct"), 1),
+            "openings_per_1000": openings_per_1000(lwda_id),
+        }
+        for metric, value in metrics.items():
+            metric_values[metric][fips] = value
+
+        out_localities.append(
+            {
+                "fips": fips,
+                "slug": loc["slug"],
+                "name": loc["locality"],
+                "type": loc["locality_type"],
+                "region": loc.get("region", ""),
+                "lwda": {"id": lwda_id, "name": lwda_x[fips]["lwda_name"]},
+                "msa": {
+                    "id": msa_rec["area_id"],
+                    "name": msa_rec["area_name"],
+                    "va_part": msa_x[fips]["va_part"] == "1",
+                },
+                "metrics": metrics,
+                "ranks": {},
+                "workplace": {
+                    "employment": num(q["employment"]),
+                    "establishments": num(q["establishments"]),
+                    "weekly_wage": num(q["avg_weekly_wage"]),
+                    "annual_pay": num(q["avg_annual_pay"]),
+                    "jobs_per_100": jobs_per_100,
+                    "growth1": growth(1),
+                    "growth5": growth(5),
+                    "growth10": growth(10),
+                    "shares": {
+                        "federal": num(q["federal_share"], 1),
+                        "state": num(q["state_share"], 1),
+                        "local": num(q["local_share"], 1),
+                        "private": num(q["private_share"], 1),
+                    },
+                    "sectors": sectors[fips][:8],
+                    "suppressed_sector_count": sum(1 for s in sectors[fips] if s["suppressed"]),
+                    "sector_count": len(sectors[fips]),
+                    "quarterly": {
+                        "label": quarterly[fips]["quarter_label"],
+                        "employment": num(quarterly[fips]["employment"]),
+                        "weekly_wage": num(quarterly[fips]["avg_weekly_wage"]),
+                        "oty_emp_pct": num(quarterly[fips]["oty_emp_pct"], 1),
+                        "oty_wage_pct": num(quarterly[fips]["oty_wage_pct"], 1),
+                    },
+                    "history": history[fips],
+                    "cbp": {
+                        "year": num(cbp_row["year"]),
+                        "establishments": num(cbp_row["establishments"]),
+                        "employment_500plus_share": num(cbp_row["employment_500plus_share"], 1),
+                        "employment_500plus_share_min": num(
+                            cbp_row["employment_500plus_share_min"], 1
+                        ),
+                        "employment_500plus_share_max": num(
+                            cbp_row["employment_500plus_share_max"], 1
+                        ),
+                        "employment_500plus_share_state": cbp_row["employment_500plus_share_state"],
+                        "establishments_500plus": num(cbp_row["establishments_500plus"]),
+                    },
+                },
+                "residence": {
+                    "labor_force": num(annual["labor_force"]),
+                    "unemp_annual": num(annual["rate"], 1),
+                    "unemp_annual_label": "2025 annual average (11-month; Oct 2025 missing)",
+                    "unemp_latest": {
+                        "label": f"{latest['year']}-{int(latest['month']):02d}",
+                        "rate": num(latest["rate"], 1),
+                        "preliminary": latest["preliminary"] == "1",
+                    },
+                    "unemp_yoy_change": yoy,
+                    "laus_recent": recent,
+                    "median_earnings": num(a["median_earnings"]),
+                    "median_earnings_moe": num(a["median_earnings_moe"]),
+                    "ftyr_male": num(a["ftyr_male"]),
+                    "ftyr_female": num(a["ftyr_female"]),
+                    "lfpr": num(a["lfpr"], 1),
+                    "ba_plus": num(a["ba_plus_share"], 1),
+                    "wfh_share": num(a["wfh_share"], 1),
+                    "mean_commute_min": num(a["mean_commute_min"], 1),
+                    "hh_income": num(a["hh_income"]),
+                    "hh_income_moe": num(a["hh_income_moe"]),
+                    "acs_unemp_rate": num(a["acs_unemp_rate"], 1),
+                    "industry_mix": sorted(
+                        (
+                            {"name": label, "share": num(a[column], 1)}
+                            for column, label in INDUSTRY_LABELS.items()
+                        ),
+                        key=lambda item: -(item["share"] or 0),
+                    ),
+                },
+                "commute": {
+                    "resident_jobs": num(c["resident_jobs"]),
+                    "workplace_jobs": num(c["workplace_jobs"]),
+                    "in_locality_share": num(c["in_locality_share"], 1),
+                    "in_state_share": num(c["in_state_share"], 1),
+                    "wage_tier_gap_pp": num(c["wage_tier_gap_pp"], 1),
+                    "resident_top_tier_share": num(c["resident_top_tier_share"], 1),
+                    "workplace_top_tier_share": num(c["workplace_top_tier_share"], 1),
+                    "destinations": destinations[fips]["destinations"][:5],
+                    "origins": destinations[fips]["origins"][:5],
+                },
+                "area": {
+                    "lwda_median_wage": lwda_median,
+                    "msa_median_wage": num(msa_rec["median_wage"]),
+                    "proj_growth_pct": num(proj.get("change_pct"), 1),
+                    "openings_per_1000": openings_per_1000(lwda_id),
+                    "top_growth": top_growth.get(lwda_id, [])[:5],
+                },
+                "pay_vs_make_it": {
+                    "epi_budget": epi_budget,
+                    "ratio_qcew_mean": ratio_qcew,
+                    "ratio_oews_median": ratio_oews,
+                    "oews_area_name": lwda_x[fips]["lwda_name"],
+                },
+                "bea": {
+                    "id": bea_row["bea_id"],
+                    "name": bea_row["bea_name"],
+                    "member_count": num(bea_row["member_count"]),
+                    "per_capita_pi": num(bea_row["per_capita_pi"]),
+                    "transfer_share": num(bea_row["transfer_share"], 1),
+                    "proprietors_share": num(bea_row["proprietors_share"], 1),
+                    "residence_adjustment": num(bea_row["residence_adjustment"]),
+                    "net_earnings_share": num(bea_row["net_earnings_share"], 1),
+                },
+            }
+        )
+
+    metric_ranks = {m: ranks(v) for m, v in metric_values.items()}
+    for loc in out_localities:
+        loc["ranks"] = {m: metric_ranks[m][loc["fips"]] for m in METRICS}
+
+    lwda_members: dict[str, list] = {}
+    msa_members: dict[str, list] = {}
+    for loc in localities:
+        lwda_members.setdefault(lwda_x[loc["fips"]]["lwda_id"], []).append(loc["slug"])
+        msa_members.setdefault(msa_record(loc["fips"])["area_id"], []).append(loc["slug"])
+
+    areas = {
+        "lwda": [
+            {
+                "id": area_id,
+                "name": row["area_name"],
+                "member_slugs": sorted(lwda_members[area_id]),
+                "median_wage": num(row["median_wage"]),
+                "employment": num(row["employment"]),
+                "proj_growth_pct": num(proj_total.get(area_id, {}).get("change_pct"), 1),
+                "openings_per_1000": openings_per_1000(area_id),
+            }
+            for area_id, row in sorted(lwda_areas.items())
+        ],
+        "msa": [
+            {
+                "id": area_id,
+                "name": row["area_name"],
+                "va_part": row["va_part"] == "1",
+                "member_slugs": sorted(msa_members[area_id]),
+                "median_wage": num(row["median_wage"]),
+                "employment": num(row["employment"]),
+            }
+            for area_id, row in sorted(msa_partition.items())
+        ],
+    }
+    ghost = [
+        {
+            "fips": row["fips"],
+            "name": row["name"],
+            "state": row["state"],
+            "weekly_wage": num(row["qcew_avg_weekly_wage"]),
+            "employment": num(row["qcew_employment"]),
+            "unemp_annual": num(row["laus_annual_rate"], 1),
+            "unemp_latest_rate": num(row["laus_latest_rate"], 1),
+            "unemp_latest_label": row["laus_latest_label"],
+        }
+        for row in read_csv("ghost_counties.csv")
+    ]
+
+    state_row = state_history[2025]
+    state_oews = next(r for r in oews_areas if r["area_system"] == "state")
+    return {
+        "meta": {
+            "title": "Where Work Pays in Virginia",
+            "generated": "2026-12-11",
+            "vintages": {
+                "qcew": "2025 annual (quarterly 2026Q2 panel)",
+                "laus": "monthly through 2026-09 preliminary; 2025 annual average",
+                "acs": "2024 5-year",
+                "lodes": "2024",
+                "oews": "May 2025",
+                "projections": "LT 2022-2032 / ST 2025-2027",
+                "bea": "2025",
+                "cbp": "2023",
+                "epi": "2026 edition, 2025 dollars (one-adult budget)",
+            },
+            "state": {
+                "weekly_wage": num(state_row["avg_weekly_wage"]),
+                "employment": num(state_row["employment"]),
+                "annual_pay": num(state_row["avg_annual_pay"]),
+                "median_wage_oews": num(state_oews["median_wage"]),
+                "mean_wage_oews": num(state_oews["mean_wage"]),
+            },
+        },
+        "metrics": METRICS,
+        "localities": out_localities,
+        "areas": areas,
+        "ghost": ghost,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", action="store_true", help="fail if committed site_data.json drifts"
+    )
+    args = parser.parse_args(argv)
+    payload = build()
+    text = json.dumps(payload, separators=(",", ":")) + "\n"
+    output = DATA / "site_data.json"
+    if args.check:
+        if not output.exists() or output.read_text(encoding="utf-8") != text:
+            print("data/site_data.json is stale; run tools/build_data.py", file=sys.stderr)
+            return 1
+        print("data/site_data.json is in sync")
+        return 0
+    output.write_text(text, encoding="utf-8")
+    print(
+        f"Wrote {output.relative_to(ROOT)}: {output.stat().st_size:,} "
+        f"bytes, {len(payload['localities'])} localities, "
+        f"{len(payload['ghost'])} ghost counties"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

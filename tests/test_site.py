@@ -1,0 +1,124 @@
+"""Guards for the pages, theme picker, workflows, and identity."""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+import check_site  # noqa: E402
+
+
+def read(name):
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def test_check_site_passes():
+    assert check_site.check(ROOT) == []
+
+
+def test_both_pages_carry_theme_picker():
+    for name in ("index.html", "404.html"):
+        text = read(name)
+        assert "data-theme-picker" in text, name
+        assert text.count('role="menuitemradio"') == 8, name
+        for palette in ("slate", "ocean", "forest", "ember", "plum"):
+            assert f'data-palette-option="{palette}"' in text, name
+        assert 'data-palette="forest"' in text, name  # Forest default (D1)
+
+
+def test_prepaint_stores_mode_and_forest_default():
+    for name in ("index.html", "404.html"):
+        text = read(name)
+        assert "virginia-opportunities-map-theme-mode" in text, name
+        assert "virginia-opportunities-map-theme-palette" in text, name
+        assert '"forest"' in text, name
+
+
+def test_no_external_assets():
+    for name in ("index.html", "404.html"):
+        for ref in check_site.ASSET_REF.findall(read(name)):
+            assert not check_site._is_external(ref), (name, ref)
+
+
+def test_identity_and_attribution():
+    index = read("index.html")
+    assert "Where Work Pays in Virginia" in index
+    assert "Economic Policy Institute. 2026. Family Budget Calculator" in index
+    assert "creativecommons.org/licenses/by-nc-sa/4.0" in index
+    assert "github.com/sponsors" not in index
+    # Sibling links are allowed; template/make-it identity as THIS repo is not.
+    assert "enonymous1/virginia-opportunities-map" in index
+    readme = read("README.md")
+    assert "virginia-opportunities-map" in readme
+    assert "CC BY-NC-SA" in readme
+
+
+def test_perspective_and_explorer_controls_present():
+    index = read("index.html")
+    app = read("assets/js/app.js")
+    for marker in ("Jobs located here", "Workers who live here", "Labor-market area"):
+        assert marker in index or marker in app, marker
+    assert "15-1252" in app  # Software Developers default (D5)
+    assert "not published" in app
+    assert "outside Virginia" in app  # ghost-ring caption
+
+
+def test_scrollbar_styling_present():
+    css = read("assets/css/site.css")
+    assert "scrollbar-width" in css
+    assert "scrollbar-gutter" in css
+
+
+def _luminance(hex_color):
+    channels = [int(hex_color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def _contrast(foreground, background):
+    lum_fg, lum_bg = _luminance(foreground), _luminance(background)
+    lighter, darker = max(lum_fg, lum_bg), min(lum_fg, lum_bg)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def test_palette_tokens_aa_contrast():
+    css = read("assets/css/site.css")
+    blocks = re.findall(
+        r'html\[data-palette="(\w+)"\]\[data-theme="(\w+)"\]\s*\{(.*?)\}', css, flags=re.S
+    )
+    assert len(blocks) == 10, f"{len(blocks)} palette/theme blocks"
+    for palette, theme, body in blocks:
+        tokens = dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})", body))
+        for fg, bg in (("--text", "--bg"), ("--muted", "--bg"), ("--accent-text", "--accent")):
+            if fg in tokens and bg in tokens:
+                ratio = _contrast(tokens[fg], tokens[bg])
+                assert ratio >= 4.5, (palette, theme, fg, bg, ratio)
+
+
+def test_pages_workflow_split_jobs():
+    text = read(".github/workflows/pages.yml")
+    jobs = check_site._job_blocks(text)
+    assert {"validate", "build", "deploy"} <= set(jobs)
+    upload = {n for n, b in jobs.items() if "upload-pages-artifact" in b}
+    deploy = {n for n, b in jobs.items() if "deploy-pages" in b}
+    assert upload and deploy and not (upload & deploy)
+
+
+def test_asset_cache_bust_consistent():
+    index = read("index.html")
+    versions = set(re.findall(r"\?v=([0-9-]+)", index))
+    assert len(versions) == 1, versions
+
+
+def test_js_syntax():
+    result = subprocess.run(
+        ["node", "--check", "assets/js/app.js"], cwd=ROOT, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+    result = subprocess.run(
+        ["node", "--check", "assets/js/theme-picker.js"], cwd=ROOT, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr

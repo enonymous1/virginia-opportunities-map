@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # Grouped monthly so bumps arrive as one reviewable PR per ecosystem
+  # instead of a drip of single-dependency PRs; coupled actions (the
+  # Pages upload/deploy pair) must move together. Security updates are
+  # not on this schedule.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+  # Dev-only tools pinned in requirements-dev.txt (pytest, ruff). The
+  # site and tools/ scripts themselves are standard-library only.
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      dev-tools:
+        patterns:
+          - "*"

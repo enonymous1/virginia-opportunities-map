@@ -1,0 +1,83 @@
+name: Check external links
+
+# Weekly check that the official-source links in index.html,
+# README.md, the root docs, docs/*.md, and the generated data
+# payloads still resolve. The checker (tools/check_links.py,
+# stdlib only) probes each unique https URL once; bot-blocked
+# hosts on its documented allowlist (data.virginia.gov,
+# www.epi.org, www.bls.gov, download.bls.gov) are reported as
+# verify-by-hand, not breakage.
+#
+# It never edits anything. All links ok: green run with a step
+# summary. Broken links: opens or updates ONE tracking issue
+# (stable title, searched first; comments instead of duplicating).
+
+on:
+  schedule:
+    # Weekly on Mondays, offset from the monthly data checker.
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check external links
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run link checker
+        id: checker
+        run: |
+          set +e
+          python3 tools/check_links.py --output-md findings.md
+          code=$?
+          if [ ! -f findings.md ]; then
+            # Checker crashed before writing findings: still open
+            # the tracking issue instead of dying on cat.
+            printf '%s\n' "Checker crashed (exit $code) before writing findings; see the run log." > findings.md
+            if [ "$code" -eq 0 ]; then code=4; fi
+          fi
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          cat findings.md >> "$GITHUB_STEP_SUMMARY"
+          # 0 = all ok. 2/3 are handled by the issue step below;
+          # the automation itself succeeded, so do not fail the run.
+          exit 0
+
+      - name: Open or update tracking issue
+        if: steps.checker.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXIT_CODE: ${{ steps.checker.outputs.exit_code }}
+        run: |
+          title="External link check: action needed"
+          existing="$(gh issue list --state open \
+            --search "in:title \"$title\"" \
+            --json number,title \
+            --jq "[.[] | select(.title == \"$title\")][0].number // empty")"
+          {
+            echo "Automated check run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "Checker exit code: $EXIT_CODE (2 = broken links, 3 = extraction failure)"
+            echo
+            cat findings.md
+          } > issue-body.md
+          if [ -n "$existing" ]; then
+            echo "Updating existing issue #$existing"
+            gh issue comment "$existing" --body-file issue-body.md
+          else
+            echo "Creating tracking issue"
+            gh issue create --title "$title" --body-file issue-body.md
+          fi

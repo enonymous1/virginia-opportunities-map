@@ -1,0 +1,84 @@
+name: Check data updates
+
+# Monthly probe of the nine upstream data sources (LAUS CKAN + BLS
+# API, QCEW next period, OEWS/projections Virginia Works library
+# listing, ACS summary files, LODES version/sha, BEA zip dates,
+# County Business Patterns listing, EPI ratio-denominator file)
+# against the baselines in data/source_metadata.json.
+# The checker (tools/check_updates.py, stdlib only) never edits
+# data: changes or probe failures open or update ONE tracking
+# issue with the drift-review thresholds and the refresh runbook
+# pointer (docs/updating-data.md). Figures are only ever updated
+# by a human-reviewed commit.
+
+on:
+  schedule:
+    # Monthly on the 3rd: LAUS is the monthly source; the annual
+    # sources (OEWS, ACS, LODES, BEA, CBP, EPI) are probed on the
+    # same run because their probes are cheap HEAD/range requests.
+    - cron: "23 14 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-data-updates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check data updates
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run data checker
+        id: checker
+        run: |
+          set +e
+          python3 tools/check_updates.py --output-md findings.md
+          code=$?
+          if [ ! -f findings.md ]; then
+            # Checker crashed before writing findings: still open
+            # the tracking issue instead of dying on cat.
+            printf '%s\n' "Checker crashed (exit $code) before writing findings; see the run log." > findings.md
+            if [ "$code" -eq 0 ]; then code=4; fi
+          fi
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          cat findings.md >> "$GITHUB_STEP_SUMMARY"
+          # 0 = all ok. 2/3 are handled by the issue step below;
+          # the automation itself succeeded, so do not fail the run.
+          exit 0
+
+      - name: Open or update tracking issue
+        if: steps.checker.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXIT_CODE: ${{ steps.checker.outputs.exit_code }}
+        run: |
+          title="Data update check: action needed"
+          existing="$(gh issue list --state open \
+            --search "in:title \"$title\"" \
+            --json number,title \
+            --jq "[.[] | select(.title == \"$title\")][0].number // empty")"
+          {
+            echo "Automated check run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "Checker exit code: $EXIT_CODE (2 = changes detected, 3 = probe failure)"
+            echo
+            cat findings.md
+          } > issue-body.md
+          if [ -n "$existing" ]; then
+            echo "Updating existing issue #$existing"
+            gh issue comment "$existing" --body-file issue-body.md
+          else
+            echo "Creating tracking issue"
+            gh issue create --title "$title" --body-file issue-body.md
+          fi
