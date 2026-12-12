@@ -1,0 +1,591 @@
+{
+ "epi": {
+  "name": "EPI Family Budget Calculator, 1-adult (1p0c) budget per locality",
+  "url": "https://files.epi.org/uploads/fbc_data_2026.xlsx",
+  "vintage": "2026 edition, 2025 dollars",
+  "retrieved_at": "2026-12-12",
+  "upstream_files": [
+   {
+    "file": "/home/hatch/workspace/virginia-make-it-map/data/epi_budgets.csv",
+    "origin": "make-it sibling extract (reused)",
+    "bytes": 98183,
+    "sha256": "5d628b9faa8bcbc4c70134571ba19ded173ba188f72876740bb2533089202683",
+    "sibling_upstream": {
+     "name": "EPI Family Budget Calculator 2026 (County sheet, Virginia extract)",
+     "url": "https://files.epi.org/uploads/fbc_data_2026.xlsx",
+     "vintage": "2026 edition, 2025 dollars",
+     "upstream_bytes": 7969195,
+     "upstream_sha256": "eda46303451a8e0d1f1a60f268d7192933cbb463a939583cff6b38242bd62dc6"
+    }
+   }
+  ],
+  "upstream_bytes": 98183,
+  "extract_files": [
+   "data/epi_ratio.csv"
+  ],
+  "extract_rows": 133,
+  "license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); attribution: Economic Policy Institute, Family Budget Calculator. Non-commercial use only; this file and ratios derived from it must not be relicensed under MIT.",
+  "notes": "Denominator only; ratios computed in build_data with the two audit-section-8 labels, never blended. 1-adult budget is a household-cost denominator, not a wage standard.",
+  "checker_baseline": {
+   "rows": 133,
+   "samples": {
+    "51013": 77517,
+    "51177": 68678,
+    "51185": 40799,
+    "51590": 36221
+   }
+  }
+ },
+ "bea": {
+  "name": "BEA CAINC30 economic profile + CAINC91 gross flow of earnings",
+  "url": "https://apps.bea.gov/regional/zip/CAINC30.zip",
+  "also_url": "https://apps.bea.gov/regional/zip/CAINC91.zip",
+  "vintage": "CAINC through 2025",
+  "retrieved_at": "2026-12-12",
+  "upstream_files": [
+   {
+    "file": "CAINC30.zip",
+    "url": "https://apps.bea.gov/regional/zip/CAINC30.zip",
+    "origin": "audit-scratch",
+    "bytes": 23937196,
+    "sha256": "fe8f09be102aba1499627b93e014c9e434f55fd4b8304cb1a484026b1bf32eec",
+    "footer": "Last updated: December 2, 2026-- new statistics for 2025; revised statistics for 2009-2024.",
+    "suppressed_cells_used_lines": 0
+   },
+   {
+    "file": "CAINC91.zip",
+    "url": "https://apps.bea.gov/regional/zip/CAINC91.zip",
+    "origin": "audit-scratch",
+    "bytes": 2369457,
+    "sha256": "251e3ec983ed4bf6281897b7807c6521a88280033f3fb0d6eb350fff1efcc5d9",
+    "footer": "Last updated: December 2, 2026-- new statistics for 2025; revised statistics for 2013-2024.",
+    "suppressed_cells_used_lines": 0
+   }
+  ],
+  "upstream_bytes": 26306653,
+  "extract_files": [
+   "data/bea_areas.csv",
+   "data/crosswalk_bea.csv"
+  ],
+  "extract_rows": 238,
+  "license": "Public domain (U.S. Bureau of Economic Analysis).",
+  "notes": "105 areas = 82 standalone + 23 combined covering 51 localities; members partition 133/133. DEVIATION from audit/spec: the audit's '106 areas, 24 combined' counts the Virginia state row (51000) as an area; the file itself has 105 areas. Spec guard 2/9 numbers need coordinator correction to 105/23. bea_name generated from member localities (county suffix dropped in combined names, city suffix kept). Shares are percent of personal income (CAINC30 line 10): transfers 50, net earnings by residence 45, proprietors' income 210. Residence adjustment/inflow/outflow are CAINC91 lines 30/10/20 converted to dollars. Zero suppression cells in used lines (asserted). Proprietors' share can be negative (Norfolk City 2025: -4.086% of personal income). Panel-only layer: never a silent 133 choropleth. Earnings-per-job / proprietor employment (ended 2022) not used.",
+  "checker_baseline": {
+   "areas": 105,
+   "standalone": 82,
+   "combined": 23,
+   "combined_members": 51,
+   "crosswalk_rows": 133,
+   "suppressed_cells": 0,
+   "state_per_capita_pi": 80903,
+   "samples": {
+    "51013": {
+     "bea_id": "51013",
+     "bea_name": "Arlington County",
+     "member_fips": "51013",
+     "member_count": 1,
+     "year": 2025,
+     "per_capita_pi": 138563,
+     "transfer_share": 5.679,
+     "net_earnings_share": 71.833,
+     "proprietors_share": 9.417,
+     "residence_adjustment": -9292205000,
+     "earnings_inflow": 16124855000,
+     "earnings_outflow": 25417060000,
+     "population": 243931
+    },
+    "51185": {
+     "bea_id": "51185",
+     "bea_name": "Tazewell County",
+     "member_fips": "51185",
+     "member_count": 1,
+     "year": 2025,
+     "per_capita_pi": 52930,
+     "transfer_share": 38.189,
+     "net_earnings_share": 46.135,
+     "proprietors_share": 3.308,
+     "residence_adjustment": 99087000,
+     "earnings_inflow": 360956000,
+     "earnings_outflow": 261869000,
+     "population": 38635
+    },
+    "51939": {
+     "bea_id": "51939",
+     "bea_name": "Pittsylvania + Danville City",
+     "member_fips": "51143;51590",
+     "member_count": 2,
+     "year": 2025,
+     "per_capita_pi": 54379,
+     "transfer_share": 37.495,
+     "net_earnings_share": 48.417,
+     "proprietors_share": 2.368,
+     "residence_adjustment": 144902000,
+     "earnings_inflow": 576058000,
+     "earnings_outflow": 431156000,
+     "population": 101137
+    },
+    "51951": {
+     "bea_id": "51951",
+     "bea_name": "Spotsylvania + Fredericksburg City",
+     "member_fips": "51177;51630",
+     "member_count": 2,
+     "year": 2025,
+     "per_capita_pi": 70201,
+     "transfer_share": 18.897,
+     "net_earnings_share": 63.31,
+     "proprietors_share": 3.945,
+     "residence_adjustment": 3252983000,
+     "earnings_inflow": 4956202000,
+     "earnings_outflow": 1703219000,
+     "population": 185781
+    }
+   }
+  }
+ },
+ "cbp": {
+  "name": "County Business Patterns 2023, county file, all industries",
+  "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23co.zip",
+  "layout_url": "https://www2.census.gov/programs-surveys/cbp/technical-documentation/records-layouts/2020_record_layouts/county-layout-2020.txt",
+  "vintage": "CBP 2023 (released 2025-06-26)",
+  "retrieved_at": "2026-12-12",
+  "upstream_files": [
+   {
+    "file": "cbp23co.zip",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23co.zip",
+    "origin": "cache",
+    "bytes": 12919520,
+    "sha256": "e9539e96ceb91608ad44ab1cfc651d7c1ff9b88bddfe7a8ff64134ccde6e9603"
+   }
+  ],
+  "upstream_bytes": 12919520,
+  "extract_files": [
+   "data/cbp_locality.csv"
+  ],
+  "extract_rows": 133,
+  "license": "Public domain (U.S. Census Bureau).",
+  "notes": "Fields used: fipstate/fipscty/naics='------', est, emp + emp_nf, ap + ap_nf, and size-class establishment counts n<5..n1000. Employment by size class is NOT published in the county file, so employment_500plus_share is empty with state not_published_bounds_only (exact_zero where 500+ establishments are pinned to zero) and min/max bounds are enumerated over withheld ('N') size cells, each 0-2 establishments (every published Virginia size cell is >=3; inferred withholding rule, residual check asserted per locality). Noise flags: G 0-<2%, H 2-<5%, J >=5% noise on employment/payroll. Private employer establishments with paid employees; most government/agriculture excluded. fipscty=999 county-not-allocated row excluded (recorded in checker_baseline). Panel label must say bounds, e.g. 'at least X% of CBP employment is in 500+ establishments (employment by size class not published)'.",
+  "checker_baseline": {
+   "rows": 133,
+   "establishments_500plus_states": {
+    "bounded_withheld": 65,
+    "residual_exact": 49,
+    "published": 19
+   },
+   "employment_share_states": {
+    "not_published_bounds_only": 118,
+    "exact_zero": 15
+   },
+   "employment_noise_flags": {
+    "H": 11,
+    "G": 122
+   },
+   "unallocated_999": {
+    "establishments": 1001,
+    "employment": 86731
+   },
+   "samples": {
+    "51013": {
+     "fips": "51013",
+     "year": 2023,
+     "establishments": 6334,
+     "employment": 159716,
+     "employment_noise_flag": "G",
+     "annual_payroll_1000": 18145558,
+     "annual_payroll_noise_flag": "G",
+     "establishments_500plus": 35,
+     "establishments_500plus_min": 35,
+     "establishments_500plus_max": 35,
+     "establishments_500plus_state": "published",
+     "employment_500plus_share": "",
+     "employment_500plus_share_min": 14.714,
+     "employment_500plus_share_max": 48.73,
+     "employment_500plus_share_state": "not_published_bounds_only",
+     "withheld_size_cells": 0
+    },
+    "51177": {
+     "fips": "51177",
+     "year": 2023,
+     "establishments": 2811,
+     "employment": 34160,
+     "employment_noise_flag": "G",
+     "annual_payroll_1000": 1635904,
+     "annual_payroll_noise_flag": "G",
+     "establishments_500plus": 1,
+     "establishments_500plus_min": 1,
+     "establishments_500plus_max": 1,
+     "establishments_500plus_state": "residual_exact",
+     "employment_500plus_share": "",
+     "employment_500plus_share_min": 1.464,
+     "employment_500plus_share_max": 30.398,
+     "employment_500plus_share_state": "not_published_bounds_only",
+     "withheld_size_cells": 2
+    },
+    "51185": {
+     "fips": "51185",
+     "year": 2023,
+     "establishments": 895,
+     "employment": 11435,
+     "employment_noise_flag": "G",
+     "annual_payroll_1000": 492135,
+     "annual_payroll_noise_flag": "G",
+     "establishments_500plus": 0,
+     "establishments_500plus_min": 0,
+     "establishments_500plus_max": 0,
+     "establishments_500plus_state": "residual_exact",
+     "employment_500plus_share": 0.0,
+     "employment_500plus_share_min": 0.0,
+     "employment_500plus_share_max": 0.0,
+     "employment_500plus_share_state": "exact_zero",
+     "withheld_size_cells": 2
+    },
+    "51590": {
+     "fips": "51590",
+     "year": 2023,
+     "establishments": 1227,
+     "employment": 23835,
+     "employment_noise_flag": "G",
+     "annual_payroll_1000": 1049178,
+     "annual_payroll_noise_flag": "G",
+     "establishments_500plus": 3,
+     "establishments_500plus_min": 3,
+     "establishments_500plus_max": 3,
+     "establishments_500plus_state": "residual_exact",
+     "employment_500plus_share": "",
+     "employment_500plus_share_min": 8.391,
+     "employment_500plus_share_max": 40.692,
+     "employment_500plus_share_state": "not_published_bounds_only",
+     "withheld_size_cells": 2
+    }
+   }
+  }
+ },
+ "acs": {
+  "name": "ACS 2024 5-year table-based summary files (residence backbone)",
+  "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+  "vintage": "ACS 2024 5-year (2020-2024 pooled)",
+  "retrieved_at": "2026-12-12",
+  "upstream_files": [
+   {
+    "file": "acsdt5y2024-b08013.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08013.dat",
+    "origin": "audit-scratch",
+    "bytes": 15207821,
+    "sha256": "6939fdfa046fd5bb829ec8da9549e66298cc740f6a3f5dd60e1920a08e3083fb",
+    "sentinel_cells_filtered": 0
+   },
+   {
+    "file": "acsdt5y2024-b08301.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat",
+    "origin": "audit-scratch",
+    "bytes": 88492616,
+    "sha256": "552b24c135b6e7c566910914a861cda6fc798ba0cd47801b1eb64295a128c2ee",
+    "sentinel_cells_filtered": 0
+   },
+   {
+    "file": "acsdt5y2024-b15003.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat",
+    "origin": "audit-scratch",
+    "bytes": 92292840,
+    "sha256": "d0c8609e958022459215c8a31d7452ef7528ee8dd70fbb6f9a99de0f491f42d7",
+    "sentinel_cells_filtered": 0
+   },
+   {
+    "file": "acsdt5y2024-b20017.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b20017.dat",
+    "origin": "audit-scratch",
+    "bytes": 62408381,
+    "sha256": "ca532647ec2c0e61d9e5a25ab8f2e0bd29425bf236c875a711181d17fea713e9",
+    "sentinel_cells_filtered": 22
+   },
+   {
+    "file": "acsdt5y2024-b23025.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat",
+    "origin": "audit-scratch",
+    "bytes": 39968046,
+    "sha256": "264a5bd9367c5f58d9773fa4966fa94fe1e02f9c7106bc2ab39168d6de7c3e4a",
+    "sentinel_cells_filtered": 0
+   },
+   {
+    "file": "acsdt5y2024-c24030.dat",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c24030.dat",
+    "origin": "audit-scratch",
+    "bytes": 187723733,
+    "sha256": "66a2799a71a5fc36f0e3bc22767fe5bdd8f96eb29e85b91311e990d35cc14114",
+    "sentinel_cells_filtered": 0
+   }
+  ],
+  "upstream_bytes": 486093437,
+  "extract_files": [
+   "data/acs_residents.csv"
+  ],
+  "extract_rows": 133,
+  "license": "Public domain (U.S. Census Bureau).",
+  "notes": "Tables B20017/B23025/B15003/B08301/B08013/C24030 filtered to GEO_ID 0500000US51xxx, joined 133/133. Census API not used (key-gated). reused make-it extract /home/hatch/workspace/virginia-make-it-map/data/acs_context.csv (B19013/B25064, same vintage). No both-sexes FTYR median exists in detailed tables: median_earnings is all workers (B20017_001), ftyr_male/female are the sex-specific FTYR medians. lfpr = B23025 labor force / population 16+; acs_unemp_rate = unemployed / civilian labor force (reference-week, pooled; never mix with LAUS). ba_plus = B15003 bachelor's+master's+professional+doctorate / population 25+. wfh_share = B08301 worked-from-home / workers 16+. mean_commute_min = B08013 aggregate minutes / (workers - worked-from-home). Resident industry shares are C24030 male+female major groups / civilian employed 16+; groups: ind_agriculture_mining_share=Agriculture, forestry, fishing, hunting and mining; ind_construction_share=Construction; ind_manufacturing_share=Manufacturing; ind_wholesale_trade_share=Wholesale trade; ind_retail_trade_share=Retail trade; ind_transportation_utilities_share=Transportation, warehousing and utilities; ind_information_share=Information; ind_finance_real_estate_share=Finance, insurance, real estate and leasing; ind_professional_admin_share=Professional, scientific, management and admin services; ind_education_health_share=Educational services, health care and social assistance; ind_arts_food_share=Arts, entertainment, recreation, accommodation and food; ind_other_services_share=Other services, except public administration; ind_public_administration_share=Public administration. Derived MOEs use the Census ratio approximation; MOEs are 90% confidence level. Sentinel (negative) cells filtered to empty and counted per file; never zero-filled. Cache order: --cache-dir, audit scratch (/home/hatch/workspace/.scratch/va-opp-audit/acs-lodes-bea), then download; --offline forbids download.",
+  "checker_baseline": {
+   "rows": 133,
+   "sentinel_count": 22,
+   "samples": {
+    "51013": {
+     "median_earnings": 91259,
+     "lfpr": 77.262,
+     "ba_plus_share": 77.079,
+     "wfh_share": 35.272,
+     "mean_commute_min": 26.23,
+     "hh_income": 142114
+    },
+    "51177": {
+     "median_earnings": 52856,
+     "lfpr": 67.822,
+     "ba_plus_share": 34.946,
+     "wfh_share": 16.349,
+     "mean_commute_min": 37.68,
+     "hh_income": 112738
+    },
+    "51185": {
+     "median_earnings": 39214,
+     "lfpr": 44.908,
+     "ba_plus_share": 16.597,
+     "wfh_share": 6.979,
+     "mean_commute_min": 27.07,
+     "hh_income": 47313
+    },
+    "51590": {
+     "median_earnings": 34557,
+     "lfpr": 54.061,
+     "ba_plus_share": 19.638,
+     "wfh_share": 8.809,
+     "mean_commute_min": 20.35,
+     "hh_income": 44423
+    }
+   }
+  }
+ },
+ "lodes": {
+  "name": "LEHD LODES8 origin-destination / RAC / WAC, JT00 all jobs",
+  "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/",
+  "vintage": "LODES8 2024 (VA vintage in file createdate)",
+  "retrieved_at": "2026-12-12",
+  "upstream_files": [
+   {
+    "file": "va_od_main_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_main_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 18606242,
+    "sha256": "b15b86b7c4fa77a4386ec8f98c887b5d31cc4b7803bdf61d21891380ee3e88ad",
+    "sha256_verification": "verified",
+    "upstream_sha256": "dc9b205db30ba790eb73fd2378d1c1106ee01667e6526dad605ac01ff2e60b1a"
+   },
+   {
+    "file": "va_od_aux_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/od/va_od_aux_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 2408797,
+    "sha256": "312f9209edc14004d05f47de3a1cc65869fe2a2ffd74272805f9902bb9902434",
+    "sha256_verification": "verified",
+    "upstream_sha256": "c69b708285bc8b7f461168501194c01172226c835423ea922db41c36d1daef78"
+   },
+   {
+    "file": "va_rac_S000_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/rac/va_rac_S000_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 3127462,
+    "sha256": "39d9f84c6bd7441d220fb8c8e13759e4d28a55bc4adf96f66e45bfcfce54aeb3",
+    "sha256_verification": "verified",
+    "upstream_sha256": "852dad640a5513e2de167eea90f5ffac562c6cb15b54757b100fd7a490cc1654"
+   },
+   {
+    "file": "va_wac_S000_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/va/wac/va_wac_S000_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 1356318,
+    "sha256": "e131faac86e95903a9ff127fd9ce5974751bba59910907789b046f9d1e773a6b",
+    "sha256_verification": "verified",
+    "upstream_sha256": "21b613104f4240e963f7da5ac4cd8f4d86649677f5f1febb6b341a9060d81026"
+   },
+   {
+    "file": "dc_od_aux_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/dc/od/dc_od_aux_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 2352768,
+    "sha256": "d4416347bd9a7f5efb9fbfa5d73621680eaad5b81d26dd43ab1081e727925f85",
+    "sha256_verification": "verified",
+    "upstream_sha256": "c0923572c737825c07efd7c22cce84a0e88bdf4217c0cee167f1be469cdcb083"
+   },
+   {
+    "file": "md_od_aux_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/md/od/md_od_aux_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 2139355,
+    "sha256": "a364283ec2960067164069354fef3c17604f189a5c18a935aef12e32ed7782c5",
+    "sha256_verification": "verified",
+    "upstream_sha256": "9022cbab2c15ea9b2c05b7ae41efa7413dca8e018fbfddf44a087e5794526888"
+   },
+   {
+    "file": "nc_od_aux_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/nc/od/nc_od_aux_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 1715316,
+    "sha256": "cf09435fdaab7464a367f2f32349f1ba158924c286cff539e962181a6bca537f",
+    "sha256_verification": "verified",
+    "upstream_sha256": "11b902903546a5487f2a4fcd5eb03f0b89d0d0e5e3cd7d677ad1a000a6206c94"
+   },
+   {
+    "file": "tn_od_aux_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/tn/od/tn_od_aux_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 1711713,
+    "sha256": "9ca6ae0118256596b9361f62bfc51fba18a37d9f12d9d0566fec8776f2a11ab8",
+    "sha256_verification": "verified",
+    "upstream_sha256": "a9cb7c7fe13831070f45a3daaeed1bb5c93bacb8565c7fa462999f067f2f47d4"
+   },
+   {
+    "file": "wv_od_aux_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/wv/od/wv_od_aux_JT00_2024.csv.gz",
+    "origin": "audit-scratch",
+    "bytes": 619881,
+    "sha256": "1a5b1b9ac02fc395c247100c643fe322ebe0778d04cbe56998f7a1ba50241370",
+    "sha256_verification": "verified",
+    "upstream_sha256": "ff50207e8b083e91d02f78bfd6f85ace4d981741f38e30d7e065bd782072502f"
+   },
+   {
+    "file": "ky_od_aux_JT00_2024.csv.gz",
+    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ky/od/ky_od_aux_JT00_2024.csv.gz",
+    "origin": "downloaded",
+    "bytes": 1238207,
+    "sha256": "ced995952227ebc5f330605556a0d3e22479c6367e28447341af6c81be6a5fe8",
+    "sha256_verification": "verified",
+    "upstream_sha256": "d7a9c98674ffa640ca7503eb083774e21d8efdff3165d1d662626665e8ed16bd"
+   }
+  ],
+  "upstream_bytes": 35276059,
+  "gazetteer": {
+   "file": "2024_Gaz_counties_national.zip",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_counties_national.zip",
+   "origin": "downloaded",
+   "bytes": 141679,
+   "sha256": "3c337402b5c6e8d5aa26b4278ccf4edc8989f2683765b3ffbf22296cdb2df3a0",
+   "counties": 3222
+  },
+  "extract_files": [
+   "data/commute_locality.csv",
+   "data/commute_destinations.csv"
+  ],
+  "extract_rows": 2261,
+  "license": "Public domain (U.S. Census Bureau LEHD).",
+  "notes": "JT00 all jobs (secondary jobs counted; self-employed excluded; jobs not people). resident_jobs = RAC total, workplace_jobs = WAC total; shares use those denominators. Destinations from VA OD main + neighbor aux (DC/MD/NC/TN/WV/KY; KY added beyond the audit's five neighbors). Residents working in states beyond those six are in resident_jobs but in no destination row: rac_gap_count per locality, statewide gap in checker_baseline. Origins from VA OD main+aux are complete (reconcile to WAC exactly). Top-tier = earnings >$3,333/month (CE03), fixed nominal threshold, within-year comparison only. Out-of-state county names from the Census 2024 Gazetteer. Cache order: --cache-dir, audit scratch, then download.",
+  "checker_baseline": {
+   "wac_total": 3957886,
+   "od_main_plus_aux": 3957886,
+   "rac_total": 3983748,
+   "od_destination_covered": 3936490,
+   "rac_gap_beyond_neighbors": 47258,
+   "od_file_totals": {
+    "va_od_main_JT00_2024.csv.gz": 3608652,
+    "va_od_aux_JT00_2024.csv.gz": 349234,
+    "dc_od_aux_JT00_2024.csv.gz": 449264,
+    "md_od_aux_JT00_2024.csv.gz": 309267,
+    "nc_od_aux_JT00_2024.csv.gz": 222320,
+    "tn_od_aux_JT00_2024.csv.gz": 240383,
+    "wv_od_aux_JT00_2024.csv.gz": 91409,
+    "ky_od_aux_JT00_2024.csv.gz": 178990
+   },
+   "spotsylvania": {
+    "fips": "51177",
+    "resident_jobs": 63925,
+    "workplace_jobs": 41272,
+    "in_locality_count": 16409,
+    "in_locality_share": 25.669,
+    "in_state_count": 59946,
+    "in_state_share": 93.776,
+    "od_destination_total": 63019,
+    "rac_gap_count": 906,
+    "resident_top_tier_share": 58.594,
+    "workplace_top_tier_share": 48.961,
+    "wage_tier_gap_pp": 9.633
+   },
+   "spotsylvania_destinations": [
+    {
+     "fips": "51177",
+     "direction": "destination",
+     "rank": 1,
+     "other_fips": "51177",
+     "other_name": "Spotsylvania County",
+     "other_state": "VA",
+     "count": 16409,
+     "share_pct": 25.669
+    },
+    {
+     "fips": "51177",
+     "direction": "destination",
+     "rank": 2,
+     "other_fips": "51059",
+     "other_name": "Fairfax County",
+     "other_state": "VA",
+     "count": 8356,
+     "share_pct": 13.072
+    },
+    {
+     "fips": "51177",
+     "direction": "destination",
+     "rank": 3,
+     "other_fips": "51630",
+     "other_name": "Fredericksburg City",
+     "other_state": "VA",
+     "count": 6794,
+     "share_pct": 10.628
+    },
+    {
+     "fips": "51177",
+     "direction": "destination",
+     "rank": 4,
+     "other_fips": "51179",
+     "other_name": "Stafford County",
+     "other_state": "VA",
+     "count": 6681,
+     "share_pct": 10.451
+    },
+    {
+     "fips": "51177",
+     "direction": "destination",
+     "rank": 5,
+     "other_fips": "51153",
+     "other_name": "Prince William County",
+     "other_state": "VA",
+     "count": 4421,
+     "share_pct": 6.916
+    },
+    {
+     "fips": "51177",
+     "direction": "destination",
+     "rank": 6,
+     "other_fips": "51107",
+     "other_name": "Loudoun County",
+     "other_state": "VA",
+     "count": 1763,
+     "share_pct": 2.758
+    },
+    {
+     "fips": "51177",
+     "direction": "destination",
+     "rank": 7,
+     "other_fips": "11001",
+     "other_name": "District of Columbia",
+     "other_state": "DC",
+     "count": 1681,
+     "share_pct": 2.63
+    },
+    {
+     "fips": "51177",
+     "direction": "destination",
+     "rank": 8,
+     "other_fips": "51013",
+     "other_name": "Arlington County",
+     "other_state": "VA",
+     "count": 1191,
+     "share_pct": 1.863
+    }
+   ],
+   "sha256_all_verified": true
+  }
+ }
+}

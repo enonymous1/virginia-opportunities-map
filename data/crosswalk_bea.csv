@@ -1,0 +1,134 @@
+fips,slug,bea_id,bea_name
+51001,accomack-county,51001,Accomack County
+51003,albemarle-county,51901,Albemarle + Charlottesville City
+51005,alleghany-county,51903,Alleghany + Covington City
+51007,amelia-county,51007,Amelia County
+51009,amherst-county,51009,Amherst County
+51011,appomattox-county,51011,Appomattox County
+51013,arlington-county,51013,Arlington County
+51015,augusta-county,51907,Augusta + Staunton City + Waynesboro City
+51017,bath-county,51017,Bath County
+51019,bedford-county,51019,Bedford County
+51021,bland-county,51021,Bland County
+51023,botetourt-county,51023,Botetourt County
+51025,brunswick-county,51025,Brunswick County
+51027,buchanan-county,51027,Buchanan County
+51029,buckingham-county,51029,Buckingham County
+51031,campbell-county,51911,Campbell + Lynchburg City
+51033,caroline-county,51033,Caroline County
+51035,carroll-county,51913,Carroll + Galax City
+51036,charles-city-county,51036,Charles City County
+51037,charlotte-county,51037,Charlotte County
+51041,chesterfield-county,51041,Chesterfield County
+51043,clarke-county,51043,Clarke County
+51045,craig-county,51045,Craig County
+51047,culpeper-county,51047,Culpeper County
+51049,cumberland-county,51049,Cumberland County
+51051,dickenson-county,51051,Dickenson County
+51053,dinwiddie-county,51918,Dinwiddie + Colonial Heights City + Petersburg City
+51057,essex-county,51057,Essex County
+51059,fairfax-county,51919,Fairfax + Fairfax City + Falls Church City
+51061,fauquier-county,51061,Fauquier County
+51063,floyd-county,51063,Floyd County
+51065,fluvanna-county,51065,Fluvanna County
+51067,franklin-county,51067,Franklin County
+51069,frederick-county,51921,Frederick + Winchester City
+51071,giles-county,51071,Giles County
+51073,gloucester-county,51073,Gloucester County
+51075,goochland-county,51075,Goochland County
+51077,grayson-county,51077,Grayson County
+51079,greene-county,51079,Greene County
+51081,greensville-county,51923,Greensville + Emporia City
+51083,halifax-county,51083,Halifax County
+51085,hanover-county,51085,Hanover County
+51087,henrico-county,51087,Henrico County
+51089,henry-county,51929,Henry + Martinsville City
+51091,highland-county,51091,Highland County
+51093,isle-of-wight-county,51093,Isle of Wight County
+51095,james-city-county,51931,James City + Williamsburg City
+51097,king-and-queen-county,51097,King and Queen County
+51099,king-george-county,51099,King George County
+51101,king-william-county,51101,King William County
+51103,lancaster-county,51103,Lancaster County
+51105,lee-county,51105,Lee County
+51107,loudoun-county,51107,Loudoun County
+51109,louisa-county,51109,Louisa County
+51111,lunenburg-county,51111,Lunenburg County
+51113,madison-county,51113,Madison County
+51115,mathews-county,51115,Mathews County
+51117,mecklenburg-county,51117,Mecklenburg County
+51119,middlesex-county,51119,Middlesex County
+51121,montgomery-county,51933,Montgomery + Radford City
+51125,nelson-county,51125,Nelson County
+51127,new-kent-county,51127,New Kent County
+51131,northampton-county,51131,Northampton County
+51133,northumberland-county,51133,Northumberland County
+51135,nottoway-county,51135,Nottoway County
+51137,orange-county,51137,Orange County
+51139,page-county,51139,Page County
+51141,patrick-county,51141,Patrick County
+51143,pittsylvania-county,51939,Pittsylvania + Danville City
+51145,powhatan-county,51145,Powhatan County
+51147,prince-edward-county,51147,Prince Edward County
+51149,prince-george-county,51941,Prince George + Hopewell City
+51153,prince-william-county,51942,Prince William + Manassas City + Manassas Park City
+51155,pulaski-county,51155,Pulaski County
+51157,rappahannock-county,51157,Rappahannock County
+51159,richmond-county,51159,Richmond County
+51161,roanoke-county,51944,Roanoke + Salem City
+51163,rockbridge-county,51945,Rockbridge + Buena Vista City + Lexington City
+51165,rockingham-county,51947,Rockingham + Harrisonburg City
+51167,russell-county,51167,Russell County
+51169,scott-county,51169,Scott County
+51171,shenandoah-county,51171,Shenandoah County
+51173,smyth-county,51173,Smyth County
+51175,southampton-county,51949,Southampton + Franklin City
+51177,spotsylvania-county,51951,Spotsylvania + Fredericksburg City
+51179,stafford-county,51179,Stafford County
+51181,surry-county,51181,Surry County
+51183,sussex-county,51183,Sussex County
+51185,tazewell-county,51185,Tazewell County
+51187,warren-county,51187,Warren County
+51191,washington-county,51953,Washington + Bristol City
+51193,westmoreland-county,51193,Westmoreland County
+51195,wise-county,51955,Wise + Norton City
+51197,wythe-county,51197,Wythe County
+51199,york-county,51958,York + Poquoson City
+51510,alexandria-city,51510,Alexandria City
+51520,bristol-city,51953,Washington + Bristol City
+51530,buena-vista-city,51945,Rockbridge + Buena Vista City + Lexington City
+51540,charlottesville-city,51901,Albemarle + Charlottesville City
+51550,chesapeake-city,51550,Chesapeake City
+51570,colonial-heights-city,51918,Dinwiddie + Colonial Heights City + Petersburg City
+51580,covington-city,51903,Alleghany + Covington City
+51590,danville-city,51939,Pittsylvania + Danville City
+51595,emporia-city,51923,Greensville + Emporia City
+51600,fairfax-city,51919,Fairfax + Fairfax City + Falls Church City
+51610,falls-church-city,51919,Fairfax + Fairfax City + Falls Church City
+51620,franklin-city,51949,Southampton + Franklin City
+51630,fredericksburg-city,51951,Spotsylvania + Fredericksburg City
+51640,galax-city,51913,Carroll + Galax City
+51650,hampton-city,51650,Hampton City
+51660,harrisonburg-city,51947,Rockingham + Harrisonburg City
+51670,hopewell-city,51941,Prince George + Hopewell City
+51678,lexington-city,51945,Rockbridge + Buena Vista City + Lexington City
+51680,lynchburg-city,51911,Campbell + Lynchburg City
+51683,manassas-city,51942,Prince William + Manassas City + Manassas Park City
+51685,manassas-park-city,51942,Prince William + Manassas City + Manassas Park City
+51690,martinsville-city,51929,Henry + Martinsville City
+51700,newport-news-city,51700,Newport News City
+51710,norfolk-city,51710,Norfolk City
+51720,norton-city,51955,Wise + Norton City
+51730,petersburg-city,51918,Dinwiddie + Colonial Heights City + Petersburg City
+51735,poquoson-city,51958,York + Poquoson City
+51740,portsmouth-city,51740,Portsmouth City
+51750,radford-city,51933,Montgomery + Radford City
+51760,richmond-city,51760,Richmond City
+51770,roanoke-city,51770,Roanoke City
+51775,salem-city,51944,Roanoke + Salem City
+51790,staunton-city,51907,Augusta + Staunton City + Waynesboro City
+51800,suffolk-city,51800,Suffolk City
+51810,virginia-beach-city,51810,Virginia Beach City
+51820,waynesboro-city,51907,Augusta + Staunton City + Waynesboro City
+51830,williamsburg-city,51931,James City + Williamsburg City
+51840,winchester-city,51921,Frederick + Winchester City
