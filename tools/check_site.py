@@ -216,10 +216,14 @@ PAYLOAD_FILES = [
     "data/map_paths.json",
     "data/ghost_paths.json",
 ]
-# Measured 220,828 gzip bytes after the pre-push review fixes
-# (ACS MOEs + rank objects shipped in site_data.json). Budget =
-# 224 KiB. Raising it requires a stated reason in the commit.
-PAYLOAD_BUDGET_GZIP = 224 * 1024
+# Measured 228,529 gzip bytes after the plain-language pass,
+# then 236,072 after Bundle B added the readability charts
+# (per-metric distribution histogram, pay-vs-budget dumbbell,
+# commute/ownership stacks, industry/destination bars, explorer
+# wage ranges -- hand-rolled divs, no chart library). Budget
+# raised 224 -> 256 KiB for those charts; the next raise needs
+# its own stated reason in the commit.
+PAYLOAD_BUDGET_GZIP = 256 * 1024
 # Occupation explorer payload is lazy-loaded; capped separately.
 EXPLORER_FILE = "data/oews_occupations.json"
 EXPLORER_BUDGET_GZIP = 320 * 1024

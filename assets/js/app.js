@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-02";
+  var VERSION = "20261212-03";
   var PERSPECTIVES = {
     workplace: {
       label: "Jobs located here",
@@ -887,6 +887,10 @@
         state.metric === "area_median_wage");
     var sel = $("metric-select");
     if (sel.value !== state.metric) { sel.value = state.metric; }
+    /* Under the map, so it never pushes the map below the fold;
+       re-rendered on every metric/perspective/locality/compare
+       change because paintMap runs on each refresh. */
+    renderHistogram();
   }
 
   function sparkline(points, label, format) {
@@ -923,6 +927,500 @@
           : '<circle cx="' + s[0].split(",")[0] + '" cy="' +
             s[0].split(",")[1] + '" r="2"/>';
       }).join("") + "</svg>";
+  }
+
+  /* ---- Charts (Bundle B): hand-rolled divs, no library.
+     Every chart is a figure with role="img" and an aria-label
+     carrying the takeaway numbers; the kv rows / data tables
+     stay in place, so charts supplement, never replace, exact
+     values. Colors come from the palette/ramp CSS variables, so
+     dark/light and all five palettes work unchanged. Updates
+     are instant swaps (no transitions to reduce). The pure
+     *Model functions are exported for the chart-honesty guard
+     tests, which recompute from the shipped data. ---- */
+  function quantile(sorted, p) {
+    var i = (sorted.length - 1) * p, lo = Math.floor(i);
+    var hi = Math.min(lo + 1, sorted.length - 1);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
+  }
+  /* Distribution bins for one metric. A long tail is never
+     silently truncated: a very skewed positive metric (federal
+     share, max/min in the hundreds) gets a log axis; otherwise
+     an IQR-fence cap is applied per side only when it really
+     shrinks the axis, and the values beyond it are grouped
+     into the edge bar and annotated by the caller (under/over
+     counts + true min/max ride along in the model). */
+  function distributionModel(values, binCount) {
+    var vals = values.map(num).filter(function (v) { return v !== null; })
+      .sort(function (x, y) { return x - y; });
+    if (!vals.length) { return null; }
+    var min = vals[0], max = vals[vals.length - 1];
+    var log = min > 0 && max / min >= 50;
+    var lo = min, hi = max, under = 0, over = 0;
+    if (!log && vals.length >= 8 && max > min) {
+      var q1 = quantile(vals, 0.25), q3 = quantile(vals, 0.75);
+      var iqr = q3 - q1, range = max - min;
+      var lf = q1 - 1.5 * iqr, uf = q3 + 1.5 * iqr;
+      var nUnder = vals.filter(function (v) { return v < lf; }).length;
+      var nOver = vals.filter(function (v) { return v > uf; }).length;
+      if (nUnder >= 2 && (lf - min) / range >= 0.1) {
+        lo = lf; under = nUnder;
+      }
+      if (nOver >= 2 && (max - uf) / range >= 0.1) {
+        hi = uf; over = nOver;
+      }
+    }
+    if (hi <= lo) { hi = lo + 1; }
+    function t(v) { return log ? Math.log10(Math.max(v, 1e-9)) : v; }
+    var tlo = t(lo), thi = t(hi), bins = [], i;
+    for (i = 0; i < binCount; i += 1) { bins.push(0); }
+    vals.forEach(function (v) {
+      if (v < lo || v > hi) { return; } /* edge bars, see caller */
+      var idx = Math.floor((t(v) - tlo) / (thi - tlo) * binCount);
+      bins[Math.max(0, Math.min(binCount - 1, idx))] += 1;
+    });
+    return { n: vals.length, missing: values.length - vals.length,
+             min: min, max: max, lo: lo, hi: hi, under: under,
+             over: over, log: log, bins: bins,
+             median: quantile(vals, 0.5) };
+  }
+  function distributionPos(model, v) {
+    function t(x) { return model.log ? Math.log10(Math.max(x, 1e-9)) : x; }
+    var p = (t(v) - t(model.lo)) / (t(model.hi) - t(model.lo)) * 100;
+    return Math.max(0, Math.min(100, p));
+  }
+  var AREA_FIELDS = { area_median_wage: "median_wage",
+                      proj_growth: "proj_growth_pct",
+                      openings_per_1000: "openings_per_1000" };
+  /* The values a metric's histogram counts. Area metrics count
+     AREAS once each (14 workforce regions / 15 metro areas),
+     never the 133 localities repeating their region's value. */
+  function metricDistribution(data, metric, areaSystem) {
+    var raw = (data.metrics && data.metrics[metric]) || {};
+    var perspective = normalizePerspective(raw.perspective, metric);
+    if (perspective === "area") {
+      var system = metric === "area_median_wage" ? areaSystem : "lwda";
+      var areas = (data.areas && data.areas[system]) || [];
+      return { values: areas.map(function (a) {
+                 return a[AREA_FIELDS[metric]];
+               }),
+               label: areas.length + (system === "msa"
+                 ? " metro/nonmetro areas" : " workforce regions"),
+               unit: system === "msa" ? "areas" : "regions",
+               system: system };
+    }
+    return { values: data.localities.map(function (loc) {
+               return get(loc.metrics, metric);
+             }),
+             label: data.localities.length + " localities",
+             unit: "localities", system: null };
+  }
+  /* Statewide value for the histogram line, only where the data
+     build ships one; never derived in JS from other layers. */
+  function stateValueFor(metric) {
+    var s = (state.data.meta && state.data.meta.state) || {};
+    if (metric === "weekly_wage") { return num(s.weekly_wage); }
+    if (metric === "area_median_wage") { return num(s.median_wage_oews); }
+    return null;
+  }
+  function chartFigure(title, aria, body, caption) {
+    return '<figure class="chart" role="img" aria-label="' + esc(aria) +
+      '"><figcaption class="chart-title">' + esc(title) +
+      "</figcaption>" + body +
+      (caption ? '<p class="chart-caption">' + esc(caption) + "</p>" : "") +
+      "</figure>";
+  }
+  function renderHistogram() {
+    var box = $("metric-chart");
+    if (!box || !state.data) { return; }
+    var meta = metricMeta(state.metric);
+    var dist = metricDistribution(state.data, state.metric,
+                                  state.areaSystem);
+    var model = distributionModel(dist.values,
+      dist.unit === "localities" ? 14 : 9);
+    if (!model) { box.innerHTML = ""; return; }
+    var markers = [];
+    function addMarker(slug, prefix, cls) {
+      var loc = slug && state.bySlug[slug];
+      if (!loc) { return; }
+      var v = currentValue(loc);
+      if (v === null) { return; }
+      markers.push({ label: prefix + loc.name, value: v, cls: cls,
+                     pos: distributionPos(model, v) });
+    }
+    addMarker(state.selected, "Selected: ", "marker-selected");
+    addMarker(state.compareA, "Compare A: ", "marker-compare-a");
+    addMarker(state.compareB, "Compare B: ", "marker-compare-b");
+    var stateVal = stateValueFor(state.metric);
+    if (stateVal !== null) {
+      markers.push({ label: "Virginia", value: stateVal,
+                     cls: "marker-state",
+                     pos: distributionPos(model, stateVal) });
+    }
+    /* Marker labels sit in a legend row above the plot (chips
+       positioned on the lines overlapped on mobile); each line
+       style matches its legend swatch. */
+    var maxBin = Math.max.apply(null,
+      model.bins.concat([model.under, model.over, 1]));
+    function bar(count, overflow) {
+      return '<div class="hist-col"><span class="hist-count">' +
+        (count || "") + '</span><div class="hist-bar' +
+        (overflow ? " hist-overflow" : "") + '" style="height:' +
+        (count / maxBin * 100).toFixed(1) + '%"></div></div>';
+    }
+    var bars = (model.under ? bar(model.under, true) : "") +
+      model.bins.map(function (count) { return bar(count, false); })
+        .join("") +
+      (model.over ? bar(model.over, true) : "");
+    var legend = markers.length
+      ? '<ul class="chart-labels hist-legend">' + markers.map(function (m) {
+          return '<li><span class="hist-swatch ' + m.cls + '"></span>' +
+            esc(m.label) + " <strong>" +
+            esc(fmtValue(m.value, meta.format)) + "</strong></li>";
+        }).join("") + "</ul>"
+      : "";
+    var lines = markers.map(function (m) {
+      return '<span class="hist-line ' + m.cls + '" style="left:' +
+        m.pos.toFixed(1) + '%"></span>';
+    }).join("");
+    var ticks = [{ v: model.lo, text: (model.under ? "\u2264" : "") +
+                   fmtBreak(model.lo, meta.format) },
+                 { v: model.hi, text: (model.over ? "\u2265" : "") +
+                   fmtBreak(model.hi, meta.format) }];
+    if (model.log) {
+      [1, 10].forEach(function (v) {
+        if (v > model.lo && v < model.hi) {
+          ticks.push({ v: v, text: fmtBreak(v, meta.format) });
+        }
+      });
+    } else {
+      var mid = (model.lo + model.hi) / 2;
+      ticks.push({ v: mid, text: fmtBreak(mid, meta.format) });
+    }
+    var axis = ticks.map(function (tick) {
+      var pos = distributionPos(model, tick.v);
+      var cls = pos < 8 ? " tick-left" : pos > 92 ? " tick-right" : "";
+      return '<span class="hist-tick' + cls + '" style="left:' +
+        pos.toFixed(1) + '%">' + esc(tick.text) + "</span>";
+    }).join("");
+    var notes = [];
+    if (model.log) {
+      notes.push("Log scale: equal steps multiply by 10, so the " +
+        "long tail stays visible instead of crushing the rest.");
+    }
+    if (model.under) {
+      notes.push(model.under + " " + dist.unit + " below " +
+        fmtValue(model.lo, meta.format) + " (down to " +
+        fmtValue(model.min, meta.format) +
+        ") are grouped in the left bar.");
+    }
+    if (model.over) {
+      notes.push(model.over + " " + dist.unit + " above " +
+        fmtValue(model.hi, meta.format) + " (up to " +
+        fmtValue(model.max, meta.format) +
+        ") are grouped in the right bar.");
+    }
+    if (model.missing) {
+      notes.push(model.missing + " " + dist.unit +
+        " not published and not counted.");
+    }
+    var caption = "Each bar counts " + dist.unit +
+      " in that range; " + dist.label + " in all" +
+      (dist.unit === "localities" ? "" :
+        ", each region counted once, not once per locality") +
+      ". " + meta.basis + (meta.period ? ", " + meta.period : "") +
+      "." + (notes.length ? " " + notes.join(" ") : "");
+    var aria = "Distribution of " + meta.label + " across " +
+      dist.label + ": range " + fmtValue(model.min, meta.format) +
+      " to " + fmtValue(model.max, meta.format) +
+      ", middle value " + fmtValue(model.median, meta.format) + ". " +
+      markers.map(function (m) {
+        return m.label + " " + fmtValue(m.value, meta.format);
+      }).join("; ") + (markers.length ? ". " : "") + caption;
+    box.innerHTML = chartFigure(
+      "How " + dist.label + " compare: " + meta.label, aria,
+      legend + '<div class="hist-plot">' + lines +
+        '<div class="hist-bars">' + bars + "</div>" +
+        '<div class="hist-axis">' + axis + "</div></div>",
+      caption);
+  }
+
+  /* 100% stack: segment widths normalized to the shipped total
+     (rounding), labels show the shipped shares themselves. */
+  function stackModel(parts) {
+    var clean = parts.filter(function (p) { return num(p.value) !== null; });
+    var total = clean.reduce(function (s, p) { return s + num(p.value); }, 0);
+    return clean.map(function (p) {
+      return { label: p.label, cls: p.cls, value: num(p.value),
+               width: total > 0 ? num(p.value) / total * 100 : 0 };
+    });
+  }
+  function stackChart(title, parts, caption) {
+    var segs = stackModel(parts);
+    if (!segs.length) { return ""; }
+    var aria = title + ": " + segs.map(function (s) {
+      return s.label + " " + fmtValue(s.value, "pct");
+    }).join(", ") + ". " + caption;
+    var bar = '<div class="stack-bar chart-stack">' + segs.map(function (s) {
+      return '<span class="seg ' + s.cls + '" style="width:' +
+        s.width.toFixed(1) + '%">' +
+        (s.width >= 13 ? esc(fmtValue(s.value, "pct")) : "") + "</span>";
+    }).join("") + "</div>";
+    var labels = '<ul class="chart-labels">' + segs.map(function (s) {
+      return '<li><span class="chart-swatch ' + s.cls + '"></span>' +
+        esc(s.label) + " <strong>" + esc(fmtValue(s.value, "pct")) +
+        "</strong></li>";
+    }).join("") + "</ul>";
+    return chartFigure(title, aria, bar + labels, caption);
+  }
+  function commuteSegments(c) {
+    if (num(c.in_locality_share) === null ||
+        num(c.in_state_share) === null) { return []; }
+    return [
+      { label: "Home locality", cls: "seg-a",
+        value: num(c.in_locality_share) },
+      { label: "Elsewhere in Virginia", cls: "seg-b",
+        value: Math.round((c.in_state_share - c.in_locality_share) * 10) / 10 },
+      { label: "Out of state", cls: "seg-c",
+        value: Math.round((100 - c.in_state_share) * 10) / 10 }
+    ];
+  }
+  function ownershipSegments(shares) {
+    return [
+      { label: "Federal", cls: "seg-c", value: shares.federal },
+      { label: "State government", cls: "seg-b", value: shares.state },
+      { label: "Local government", cls: "seg-d", value: shares.local },
+      { label: "Private", cls: "seg-a", value: shares.private }
+    ];
+  }
+  /* Horizontal share bars; width is share of the largest row,
+     the printed value is the share itself. */
+  function hbarChart(title, rows, caption) {
+    var clean = rows.filter(function (r) { return num(r.value) !== null; });
+    if (!clean.length) { return ""; }
+    var max = Math.max.apply(null, clean.map(function (r) {
+      return num(r.value);
+    }).concat([0.1]));
+    var aria = title + ": " + clean.map(function (r) {
+      return r.label + " " + fmtValue(r.value, "pct");
+    }).join(", ") + ". " + caption;
+    var body = clean.map(function (r) {
+      return '<div class="hbar-row"><span class="hbar-label">' +
+        esc(r.label) + '</span><span class="hbar-track">' +
+        '<span class="hbar' + (r.cls ? " " + r.cls : "") +
+        '" style="width:' + (num(r.value) / max * 100).toFixed(1) +
+        '%"></span></span><span class="hbar-val">' +
+        esc(fmtValue(r.value, "pct")) + "</span></div>";
+    }).join("");
+    return chartFigure(title, aria, body, caption);
+  }
+  function destinationRows(c) {
+    var dests = (c.destinations || []).slice(0, 5);
+    var rows = dests.map(function (d) {
+      return { label: d.name + (d.state && d.state !== "VA"
+                 ? ", " + d.state : ""),
+               value: num(d.share) };
+    });
+    var shown = rows.reduce(function (s, r) {
+      return s + (r.value || 0);
+    }, 0);
+    if (rows.length) {
+      rows.push({ label: "All other places", cls: "hbar-other",
+                  value: Math.round((100 - shown) * 10) / 10 });
+    }
+    return rows;
+  }
+  function industryRows(mix) {
+    var sorted = (mix || []).slice().sort(function (x, y) {
+      return (num(y.share) || 0) - (num(x.share) || 0);
+    });
+    var rows = sorted.slice(0, 8).map(function (m) {
+      return { label: m.name, value: num(m.share) };
+    });
+    var rest = sorted.slice(8).reduce(function (s, m) {
+      return s + (num(m.share) || 0);
+    }, 0);
+    if (sorted.length > 8) {
+      rows.push({ label: "All other industries", cls: "hbar-other",
+                  value: Math.round(rest * 10) / 10 });
+    }
+    return rows;
+  }
+
+  /* Pay-vs-budget dumbbell: two separate markers on a 0-2x
+     scale, never blended. A ratio past 2x is pinned at the edge
+     and labeled off scale, never silently clipped. */
+  function dumbbellModel(p, annualPay, regionMedian, regionName) {
+    function marker(key, label, ratio, pay) {
+      var r = num(ratio);
+      return { key: key, label: label, ratio: r, pay: num(pay),
+               pos: r === null ? null
+                 : Math.max(0, Math.min(100, r / 2 * 100)),
+               offScale: r !== null && r > 2 };
+    }
+    return { budget: num(p.epi_budget), markers: [
+      marker("mean", "Average (mean) pay per job located here",
+             p.ratio_qcew_mean, annualPay),
+      marker("median", "Typical (median) pay, " + regionName,
+             p.ratio_oews_median, regionMedian)
+    ] };
+  }
+  function dumbbellChart(loc, p, annualPay, regionMedian, regionName) {
+    var model = dumbbellModel(p, annualPay, regionMedian, regionName);
+    if (model.budget === null ||
+        model.markers.some(function (m) { return m.ratio === null; })) {
+      return "";
+    }
+    var caption = "Each marker is that pay divided by the EPI " +
+      "one-adult budget for " + loc.name + " (" +
+      fmtValue(model.budget, "currency") +
+      " = 1.00\u00D7). The two markers measure different " +
+      "geographies and are never blended or averaged.";
+    var aria = "Pay compared with a basic one-adult budget in " +
+      loc.name + ": " + model.markers.map(function (m) {
+        return m.label + " " + fmtValue(m.pay, "currency") +
+          ", " + fmtValue(m.ratio, "ratio") + " the budget";
+      }).join("; ") + ". " + caption;
+    var legend = '<ul class="chart-labels dumbbell-labels">' +
+      '<li><span class="dumbbell-budget-swatch"></span>Budget: ' +
+      "<strong>" + esc(fmtValue(model.budget, "currency")) +
+      " = 1.00\u00D7</strong></li>" +
+      model.markers.map(function (m) {
+        return '<li><span class="dumbbell-dot dot-' + m.key +
+          '"></span>' + esc(m.label) + ": <strong>" +
+          esc(fmtValue(m.pay, "currency")) + " \u00B7 " +
+          esc(fmtValue(m.ratio, "ratio")) + "</strong>" +
+          (m.offScale ? " (past the 2.00\u00D7 edge of this scale)" : "") +
+          "</li>";
+      }).join("") + "</ul>";
+    var track = '<div class="dumbbell-track">' +
+      '<span class="dumbbell-budget" style="left:50%"></span>' +
+      model.markers.map(function (m) {
+        return '<span class="dumbbell-marker dot-' + m.key +
+          '" data-ratio="' + m.ratio + '" style="left:' +
+          m.pos.toFixed(1) + '%"></span>';
+      }).join("") + "</div>" +
+      '<div class="dumbbell-axis">' +
+      ["0", "0.50\u00D7", "1.00\u00D7 budget", "1.50\u00D7",
+       "2.00\u00D7"]
+        .map(function (tick, i) {
+          return '<span style="left:' + (i * 25) + '%">' +
+            esc(tick) + "</span>";
+        }).join("") + "</div>";
+    return chartFigure("Two pay markers against the budget",
+                       aria, legend + track, caption);
+  }
+
+  /* Explorer wage ranges: regions sorted by median, the band is
+     the middle half (25th-75th percentile), the dot the median.
+     Not-published regions are text rows with no band at all. */
+  function rangeModel(areas, occ, system) {
+    var rows = areas.map(function (area) {
+      var cell = occCellFor(occ, system, area.id);
+      var published = !cell.status && num(cell.median) !== null;
+      return { name: area.name, vaPart: !!area.va_part,
+               published: published,
+               p25: published ? num(cell.p25) : null,
+               median: published ? num(cell.median) : null,
+               p75: published ? num(cell.p75) : null };
+    });
+    rows.sort(function (x, y) {
+      if (x.published && y.published) { return y.median - x.median; }
+      if (x.published) { return -1; }
+      if (y.published) { return 1; }
+      return x.name.localeCompare(y.name);
+    });
+    return rows;
+  }
+  function shortRegionName(name) {
+    return String(name || "")
+      .replace(/\s*\(LWDA [IVX]+\)$/, "")
+      .replace(/ Metropolitan Statistical Area( VA Part)?$/,
+               function (m, part) { return part ? " (Virginia part)" : ""; })
+      .replace(/, VA$/, "");
+  }
+  function rangeChart(occ, areas, systemLabel, period) {
+    var rows = rangeModel(areas, occ, state.explorerSystem);
+    var st = occ.state || {};
+    var published = rows.filter(function (r) { return r.published; });
+    if (!published.length) { return ""; }
+    var lows = published.map(function (r) { return r.p25; })
+      .concat(num(st.p25) !== null ? [num(st.p25)] : []);
+    var highs = published.map(function (r) { return r.p75; })
+      .concat(num(st.p75) !== null ? [num(st.p75)] : []);
+    var lo = Math.min.apply(null, lows), hi = Math.max.apply(null, highs);
+    var pad = (hi - lo) * 0.04 || 1000;
+    lo -= pad; hi += pad;
+    function pos(v) {
+      return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+    }
+    function band(p25, median, p75, cls) {
+      var html = "";
+      if (num(st.p25) !== null && num(st.p75) !== null && cls) {
+        html += '<span class="range-state-band" style="left:' +
+          pos(st.p25).toFixed(1) + "%;width:" +
+          (pos(st.p75) - pos(st.p25)).toFixed(1) + '%"></span>';
+      }
+      if (p25 !== null && p75 !== null) {
+        html += '<span class="range-band' + (cls ? " " + cls : "") +
+          '" style="left:' + pos(p25).toFixed(1) + "%;width:" +
+          Math.max(0.8, pos(p75) - pos(p25)).toFixed(1) + '%"></span>';
+      }
+      if (num(st.median) !== null && cls) {
+        html += '<span class="range-state-line" style="left:' +
+          pos(st.median).toFixed(1) + '%"></span>';
+      }
+      return html + '<span class="range-dot" style="left:' +
+        pos(median).toFixed(1) + '%"></span>';
+    }
+    var missing = rows.length - published.length;
+    var caption = "Band = the middle half of workers (25th to " +
+      "75th percentile); dot = typical (median) pay. Dashed " +
+      "outline = Virginia's middle half, dashed line = Virginia " +
+      "median (" + fmtValue(st.median, "currency") + "). " +
+      systemLabel + (period ? ", " + period : "") +
+      ". Not published means withheld for privacy or too few " +
+      "jobs to report \u2014 never zero.";
+    var aria = occ.title + " pay by region, sorted by typical " +
+      "(median) pay: highest " + published[0].name + " " +
+      fmtValue(published[0].median, "currency") + ", lowest " +
+      published[published.length - 1].name + " " +
+      fmtValue(published[published.length - 1].median, "currency") +
+      "; Virginia median " + fmtValue(st.median, "currency") +
+      ", middle half " + fmtValue(st.p25, "currency") + " to " +
+      fmtValue(st.p75, "currency") + ". " + missing +
+      " regions not published. " + caption;
+    var body = '<div class="range-row range-state-row">' +
+      '<span class="range-name">Virginia (statewide)</span>' +
+      '<span class="range-track">' +
+      band(num(st.p25), num(st.median), num(st.p75), "") +
+      '</span><span class="range-val">' +
+      esc(fmtValue(st.median, "currency")) + "</span></div>" +
+      rows.map(function (r) {
+        if (!r.published) {
+          return '<div class="range-row range-missing">' +
+            '<span class="range-name">' +
+            esc(shortRegionName(r.name)) +
+            (r.vaPart && r.name.indexOf("VA Part") === -1
+              ? " (Virginia part)" : "") +
+            '</span><span class="range-notpub">not published</span>' +
+            '<span class="range-val"></span></div>';
+        }
+        return '<div class="range-row"><span class="range-name">' +
+          esc(shortRegionName(r.name)) +
+          '</span><span class="range-track">' +
+          band(r.p25, r.median, r.p75, "range-region") +
+          '</span><span class="range-val">' +
+          esc(fmtValue(r.median, "currency")) + "</span></div>";
+      }).join("") +
+      '<div class="range-row range-axis"><span></span>' +
+      '<span class="range-ticks">' +
+      [lo + pad, (lo + hi) / 2, hi - pad].map(function (v, i) {
+        return '<span style="left:' + (i * 50) + '%">' +
+          esc(fmtBreak(v, "currency")) + "</span>";
+      }).join("") + "</span><span></span></div>";
+    return chartFigure(
+      "Typical pay and the middle half, by region", aria, body, caption);
   }
 
   /* Row labels are plain text (escaped) unless wrapped as
@@ -1018,7 +1516,13 @@
       return [String(row[0]), row[1]];
     });
     html += '<div class="detail-block"><h4>Jobs located here' +
-      esc(periodOf("qcew")) + "</h4>" + kv([
+      esc(periodOf("qcew")) + "</h4>" +
+      stackChart("Who the employers are (share of covered jobs here)",
+        ownershipSegments(shares),
+        "Place of work, federal job count (QCEW)" +
+        periodOf("qcew") + ". Shares of covered jobs located in " +
+        loc.name + "; exact shares are in the table below.") +
+      kv([
       [{ html: termButton("covered-jobs", "Covered jobs") +
           " located here" }, fmtInt(w.employment)],
       ["Workplaces (establishments)", fmtInt(w.establishments)],
@@ -1142,6 +1646,11 @@
       ? [[null, "Industries residents work in (largest shares)"]]
           .concat(mix)
       : [])) +
+    hbarChart("Industries residents work in (share of resident workers)",
+      industryRows(r.industry_mix),
+      "Place of residence: shares of workers who live in " +
+      loc.name + ", wherever their job is (resident survey, ACS" +
+      periodOf("acs") + ") \u2014 not shares of jobs located here.") +
     (lausPts.length > 1
       ? '<p class="cite-line">Monthly unemployment, recent ' +
         sparkline(lausPts, "Monthly unemployment rate in " + loc.name, "pct") +
@@ -1176,6 +1685,17 @@
     ].concat(flowRows(c.destinations)).concat([
       [null, "Top origins of workers here"]
     ]).concat(flowRows(c.origins))) +
+    stackChart("Where residents' jobs are", commuteSegments(c),
+      "Census job flows (LODES)" + periodOf("lodes") +
+      ": jobs, not people; self-employment excluded. Shares " +
+      "are out of all resident job-holders in " + loc.name + ".") +
+    hbarChart("Top work destinations for residents",
+      destinationRows(c),
+      "Share of resident job-holders by where the job sits; " +
+      "\u201Call other places\u201D is everyone outside the top " +
+      "five, so the shares add to 100%. Jobs, not people; " +
+      "self-employment excluded (Census job flows, LODES" +
+      periodOf("lodes") + ").") +
     '<p class="cite-line">Census job flows (LODES): jobs, not ' +
     "people; self-employment excluded; this layer runs older " +
     "than the pay layers. Shares are out of all resident " +
@@ -1223,6 +1743,8 @@
       '<p class="cite-line">How to read the ratios: 1.00\u00D7 ' +
       "means pay exactly equals the budget; 0.79\u00D7 means pay " +
       "covers 79% of it.</p>" +
+      dumbbellChart(loc, p, w.annual_pay, a.lwda_median_wage,
+                    lwdaName) +
       '<div class="ratio-card"><span class="ratio-value">' +
       fmtValue(p.ratio_qcew_mean, "ratio") + "</span>" +
       "<p><strong>Average pay per job located here vs. one-adult " +
@@ -1827,7 +2349,10 @@
     return null;
   }
   function occCell(occ, areaId) {
-    var dict = occ ? occ[state.explorerSystem] : null;
+    return occCellFor(occ, state.explorerSystem, areaId);
+  }
+  function occCellFor(occ, system, areaId) {
+    var dict = occ ? occ[system] : null;
     var cell = dict ? dict[String(areaId)] : null;
     if (!cell || cell.status === "suppressed" ||
         cell.status === "absent") {
@@ -2084,6 +2609,10 @@
       ") by " + systemLabel + (period ? ", " + period : "") +
       ". \u201CNot published\u201D means withheld for privacy or " +
       "too few jobs to report \u2014 never zero.";
+    var rangeBox = $("explorer-range");
+    if (rangeBox) {
+      rangeBox.innerHTML = rangeChart(occ, areas, systemLabel, period);
+    }
     var input = $("occupation-search");
     var want = occ.title + " (" + occ.code + ")";
     if (document.activeElement !== input) { input.value = want; }
@@ -2588,7 +3117,15 @@
     module.exports = { fmtValue: fmtValue, binIndex: binIndex,
                        FALLBACK: FALLBACK, GLOSSARY: GLOSSARY,
                        GLOSSARY_ORDER: GLOSSARY_ORDER,
-                       termButton: termButton };
+                       termButton: termButton,
+                       distributionModel: distributionModel,
+                       metricDistribution: metricDistribution,
+                       commuteSegments: commuteSegments,
+                       ownershipSegments: ownershipSegments,
+                       destinationRows: destinationRows,
+                       industryRows: industryRows,
+                       dumbbellModel: dumbbellModel,
+                       rangeModel: rangeModel };
   }
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", init);

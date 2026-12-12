@@ -312,3 +312,127 @@ def test_glossary_coverage_and_banned_jargon():
     # Definitions accordion renders from the same object.
     assert 'id="glossary-list"' in index
     assert "GLOSSARY_ORDER.map" in app
+
+
+def test_chart_data_honesty():
+    """Bundle B guard (audit section 4 item 4): chart models
+    recompute from the shipped data -- area histograms count
+    14/15 areas (never 133 duplicated locality values), dumbbell
+    markers equal the shipped ratios (themselves recomputed
+    from pay / budget), commute/ownership/destination/industry
+    shares sum to 100 within rounding, and not-published
+    explorer regions carry no band values at all."""
+    script = """
+const fs = require("fs");
+const m = require("./assets/js/app.js");
+const data = JSON.parse(fs.readFileSync("data/site_data.json", "utf8"));
+const occ = JSON.parse(
+  fs.readFileSync("data/oews_occupations.json", "utf8"));
+function assert(cond, msg) { if (!cond) { throw new Error(msg); } }
+function near(a, b, tol, msg) {
+  assert(Math.abs(a - b) <= tol, msg + ": " + a + " vs " + b);
+}
+// Histogram denominators: areas once each, localities 133.
+for (const metric of ["area_median_wage", "proj_growth",
+                      "openings_per_1000"]) {
+  const d = m.metricDistribution(data, metric, "lwda");
+  assert(d.values.length === 14, metric + " lwda " + d.values.length);
+  assert(d.label === "14 workforce regions", d.label);
+}
+const msa = m.metricDistribution(data, "area_median_wage", "msa");
+assert(msa.values.length === 15, "msa " + msa.values.length);
+assert(msa.label === "15 metro/nonmetro areas", msa.label);
+// Projections stay on the workforce-region scheme even when the
+// toggle says metro: never relabeled, denominator stays 14.
+assert(m.metricDistribution(data, "proj_growth", "msa")
+  .values.length === 14, "proj msa denominator");
+const loc = m.metricDistribution(data, "weekly_wage", "lwda");
+assert(loc.values.length === 133, "locality denominator");
+// Skew handling is explicit: federal share log, weekly pay and
+// area median wage capped with annotated overflow, bins total n.
+const fed = m.distributionModel(
+  m.metricDistribution(data, "federal_share", "lwda").values, 14);
+assert(fed.log && fed.bins.reduce((a, b) => a + b, 0) === 133,
+       "federal log bins");
+const weekly = m.distributionModel(loc.values, 14);
+assert(weekly.over > 0 && weekly.max > weekly.hi,
+       "weekly overflow annotated");
+assert(weekly.bins.reduce((a, b) => a + b, 0) + weekly.over === 133,
+       "weekly bins + overflow");
+const areaWage = m.distributionModel(msa.values, 9);
+assert(areaWage.n === 15 && areaWage.over === 2 &&
+       areaWage.bins.reduce((a, b) => a + b, 0) + areaWage.over === 15,
+       "area bins + overflow");
+for (const place of data.localities) {
+  const p = place.pay_vs_make_it;
+  const model = m.dumbbellModel(p, place.workplace.annual_pay,
+    place.area.lwda_median_wage, place.lwda.name);
+  // Markers equal the shipped ratios exactly...
+  assert(model.markers[0].ratio === p.ratio_qcew_mean, place.slug);
+  assert(model.markers[1].ratio === p.ratio_oews_median, place.slug);
+  // ...and the shipped ratios recompute from pay / budget.
+  near(place.workplace.annual_pay / p.epi_budget,
+       p.ratio_qcew_mean, 0.01, place.slug + " mean ratio");
+  near(place.area.lwda_median_wage / p.epi_budget,
+       p.ratio_oews_median, 0.01, place.slug + " median ratio");
+  for (const marker of model.markers) {
+    near(marker.pos, Math.min(100, marker.ratio / 2 * 100), 1e-9,
+         place.slug + " marker position");
+    assert(marker.offScale === (marker.ratio > 2),
+           place.slug + " off-scale flag");
+  }
+  // Stacks and share bars sum to 100 within rounding.
+  const sum = (rows) => rows.reduce((s, r) => s + r.value, 0);
+  near(sum(m.commuteSegments(place.commute)), 100, 0.15,
+       place.slug + " commute stack");
+  near(sum(m.ownershipSegments(place.workplace.shares)), 100, 0.15,
+       place.slug + " ownership stack");
+  const dests = m.destinationRows(place.commute);
+  assert(dests[dests.length - 1].label === "All other places",
+         place.slug + " destination remainder");
+  near(sum(dests), 100, 0.15, place.slug + " destinations");
+  near(sum(m.industryRows(place.residence.industry_mix)), 100, 0.3,
+       place.slug + " industry mix");
+}
+// Explorer ranges: sorted by median, not-published = no band.
+for (const system of ["lwda", "msa"]) {
+  const areas = occ.areas[system].filter((a) => a.partition !== false);
+  assert(areas.length === (system === "lwda" ? 14 : 15), system);
+  for (const occupation of occ.occupations) {
+    const rows = m.rangeModel(areas, occupation, system);
+    assert(rows.length === areas.length, occupation.code);
+    let lastMedian = Infinity;
+    for (const row of rows) {
+      if (row.published) {
+        assert(row.median <= lastMedian,
+               occupation.code + " sort order");
+        lastMedian = row.median;
+        assert(row.p25 <= row.median && row.median <= row.p75,
+               occupation.code + " band order");
+      } else {
+        // Never a zero-length band: no values to draw one from.
+        assert(row.p25 === null && row.median === null &&
+               row.p75 === null,
+               occupation.code + " not-published band");
+      }
+    }
+  }
+}
+console.log("chart honesty ok");
+"""
+    result = subprocess.run(["node", "-e", script], cwd=ROOT, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert "chart honesty ok" in result.stdout
+    # Markup contract: containers exist, charts carry role="img"
+    # with an aria-label, and the not-published explorer row is a
+    # text row (no range-band element in that branch).
+    index = read("index.html")
+    assert 'id="metric-chart"' in index
+    assert 'id="explorer-range"' in index
+    # Histogram sits under the map: it cannot push the map down.
+    assert index.index('id="va-map"') < index.index('id="metric-chart"')
+    app = read("assets/js/app.js")
+    assert 'role="img" aria-label="' in app
+    missing_branch = app.split("range-missing", 1)[1].split("}", 1)[0]
+    assert "not published" in missing_branch
+    assert "range-band" not in missing_branch
