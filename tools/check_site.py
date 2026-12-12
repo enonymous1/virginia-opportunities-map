@@ -216,9 +216,9 @@ PAYLOAD_FILES = [
     "data/map_paths.json",
     "data/ghost_paths.json",
 ]
-# Measured 209,461 gzip bytes at v1 build (14 metrics x 133 localities
-# with three-geography detail panels + ghost ring). Budget = measured
-# + ~7% headroom. Raising it requires a stated reason in the commit.
+# Measured 220,828 gzip bytes after the pre-push review fixes
+# (ACS MOEs + rank objects shipped in site_data.json). Budget =
+# 224 KiB. Raising it requires a stated reason in the commit.
 PAYLOAD_BUDGET_GZIP = 224 * 1024
 # Occupation explorer payload is lazy-loaded; capped separately.
 EXPLORER_FILE = "data/oews_occupations.json"

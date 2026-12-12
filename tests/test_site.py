@@ -150,3 +150,16 @@ def test_js_syntax():
         ["node", "--check", "assets/js/theme-picker.js"], cwd=ROOT, capture_output=True, text=True
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_readme_payload_figures_match_measured():
+    """README payload numbers are recomputed, not hand-typed: a data
+    or asset change that moves the payload must update the README
+    in the same commit."""
+    import gzip
+
+    total = sum(len(gzip.compress((ROOT / name).read_bytes())) for name in check_site.PAYLOAD_FILES)
+    explorer = len(gzip.compress((ROOT / check_site.EXPLORER_FILE).read_bytes()))
+    readme = read("README.md")
+    assert f"{total:,} bytes gzip" in readme
+    assert f"{explorer:,} bytes gzip" in readme
