@@ -85,7 +85,7 @@ Spotsylvania + Fredericksburg area (BEA CAINC, 2025). Any single
   per covered job (place of work; includes part-time jobs and bonuses).
 - The statewide OEWS median annual wage for all occupations was
   **$55,690** in May 2025 (mean $74,040/year).
-- Initial page payload is **249,361 bytes gzip** for HTML, CSS,
+- Initial page payload is **249,674 bytes gzip** for HTML, CSS,
   JavaScript, site data, and map geometry; the occupation explorer's
   lazy-loaded data adds **259,883 bytes gzip** only when opened.
 <!-- /GENERATED:stats -->
@@ -234,27 +234,22 @@ build → deploy as separate jobs; only staged site files are
 published). See [docs/workflows.md](docs/workflows.md) for every
 workflow and action used, with vendor, link, and typical usage.
 
-First-push / deployment checklist:
+Deployment state: the repository and the Pages site are live
+(Pages source: **GitHub Actions**; pushing to `main` deploys).
+Remaining setup:
 
-1. Create the empty GitHub repository, extract the delivery zip
-   fresh, and push `main`. Until the repo exists, the CI/Pages
-   badges at the top of this README do not resolve.
-2. In the GitHub repo settings, set the Pages source to
-   **GitHub Actions**. Until Pages is enabled and the first deploy
-   finishes, the live-site link above does not resolve.
-3. Enable **private vulnerability reporting** (repo **Security**
+1. Enable **private vulnerability reporting** (repo **Security**
    tab → **Report a vulnerability** setup), so the reporting route
    in [SECURITY.md](SECURITY.md) actually works.
-4. Set the repository description and topics (single line,
-   PowerShell-safe):
+2. Keep the repository description, homepage, and topics in
+   sync (single line, PowerShell-safe):
 
    ```powershell
-   gh repo edit enonymous1/virginia-opportunities-map --description "Where Work Pays in Virginia: jobs, pay, unemployment, commuting, and projected growth across 133 counties and independent cities" --add-topic virginia --add-topic labor-market --add-topic open-data --add-topic choropleth --add-topic qcew
+   gh repo edit enonymous1/virginia-opportunities-map --description "Where Work Pays in Virginia — interactive map of jobs, pay, unemployment, commuting, occupations, and projected growth across 133 localities, in workplace, residence, and wider-region views. Plain-language definitions, charts, open data; not a job board." --homepage "https://enonymous1.github.io/virginia-opportunities-map/" --add-topic virginia --add-topic labor-market --add-topic jobs --add-topic wages --add-topic unemployment --add-topic commuting --add-topic open-data --add-topic choropleth --add-topic data-visualization --add-topic civic-tech --add-topic accessibility --add-topic github-pages
    ```
 
-5. Confirm the badges and the live link resolve after the first CI
-   and Pages runs complete, then tag `v1.0.0-rc.1`, verify the
-   release assets, and tag `v1.0.0` on the same commit.
+3. Tag `v1.0.0-rc.1`, verify the release assets, and tag
+   `v1.0.0` on the same commit.
 
 ## Project layout
 

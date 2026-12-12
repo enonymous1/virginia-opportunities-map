@@ -1031,6 +1031,9 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   overflow: hidden; white-space: nowrap;
 }
 .chart-stack .seg-b { color: var(--text); }
+/* --div-2 is mid-tone in both themes: --bg text on it is
+   4.27:1 (axe color-contrast, 2026-12-12); black is 4.95:1. */
+.chart-stack .seg-c { color: #000; }
 .chart .hbar { display: block; background: var(--ramp-5); }
 .chart .hbar-other {
   background: repeating-linear-gradient(45deg,

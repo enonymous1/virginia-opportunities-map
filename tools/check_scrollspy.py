@@ -15,11 +15,18 @@ shorter than the viewport -- so the bottom rule slipped the
 pill to Sources. Geometrically that landing is identical to a
 manual scroll to the bottom, so app.js locks the pill to the
 clicked section until the reader scrolls away from the
-landing, and drops the trigger to 40% of viewport height in
+landing, and drops the trigger to 36% of viewport height in
 the last viewportful. The tall-viewport scenario below is the
 regression test: cold/repeated/from-Sources Methodology clicks
 settle on Methodology, manual bottom is Sources, and scrolling
 up from the bottom through Methodology lights Methodology.
+36% (not the original 40%) is the centre of the measured
+window at 1920x1080 -- explainers heading at viewport top 364
+after up-300 from the Methodology landing, Sources heading at
+412 (DejaVu, the CI font) after up-300 from the bottom; 40%
+= 432 failed the second case in CI only (2026-12-12). The
+tall scenario asserts >= 15px clearance on both sides of the
+trigger so font drift is caught before it flips a pill.
 
 Method mirrors check_map_fold.py: stage _site, serve locally,
 drive headless Chrome over the DevTools pipe at exact desktop,
@@ -203,7 +210,7 @@ class Probe:
             self.expect(f"{name} click {label}", state, label)
         # Boundary scrolls: heading just below the trigger line
         # keeps the previous pill; just past it flips. Within the
-        # last viewportful the trigger drops to 40% of viewport
+        # last viewportful the trigger drops to 36% of viewport
         # height (tail headings cannot reach the header line).
         for index in range(1, len(NAV)):
             label, section = NAV[index]
@@ -211,7 +218,7 @@ class Probe:
             state = self.state()
             trigger = state["headerBottom"] + 20
             doc_top = state["tops"][section]["docTop"]
-            tail_trigger = max(trigger, height * 0.4)
+            tail_trigger = max(trigger, height * 0.36)
             if state["maxScroll"] - (doc_top - tail_trigger) < height:
                 trigger = tail_trigger
             self.ev(f"scrollTo(0, {doc_top - trigger - 40})")
@@ -279,12 +286,38 @@ class Probe:
         # bottom is Sources, up again is Methodology, and
         # clicking Methodology from there (hash already
         # #explainers) re-locks it.
+        trigger = height * 0.36
         self.ev("scrollTo(0, scrollY - 300)")
-        self.expect(f"{name} manual scroll up 300", self.settle(), "Methodology")
+        state = self.settle()
+        self.expect(f"{name} manual scroll up 300", state, "Methodology")
+        top = state["tops"]["explainers"]["top"]
+        print(
+            f"check_scrollspy: {name} up-300 explainersTop={top} "
+            f"trigger={trigger:.0f} clearance={trigger - top:.0f}"
+        )
+        if trigger - top < 15:
+            self.errors.append(
+                f"{name} manual scroll up 300: explainers heading "
+                f"at {top}px is within 15px of the {trigger:.0f}px "
+                "tail trigger; font drift could flip the pill"
+            )
         self.ev("scrollTo(0, document.documentElement.scrollHeight)")
         self.expect(f"{name} manual scroll bottom", self.settle(), "Sources")
         self.ev("scrollTo(0, scrollY - 300)")
-        self.expect(f"{name} manual scroll up from bottom", self.settle(), "Methodology")
+        state = self.settle()
+        self.expect(f"{name} manual scroll up from bottom", state, "Methodology")
+        top = state["tops"]["sources"]["top"]
+        print(
+            f"check_scrollspy: {name} up-from-bottom sourcesTop={top} "
+            f"trigger={trigger:.0f} clearance={top - trigger:.0f}"
+        )
+        if top - trigger < 15:
+            self.errors.append(
+                f"{name} manual scroll up from bottom: sources "
+                f"heading at {top}px is within 15px of the "
+                f"{trigger:.0f}px tail trigger; font drift could "
+                "flip the pill to Sources"
+            )
         state = self.click_nav("Methodology")
         self.expect(f"{name} click Methodology after manual scroll", state, "Methodology")
         # Accordion states: expand all, then the same clicks.

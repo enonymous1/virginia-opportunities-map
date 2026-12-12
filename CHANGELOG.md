@@ -18,7 +18,7 @@ Semantic Versioning where the project is versioned.
   landing clamps to max scroll, which slipped the pill to
   Sources; a click now locks the pill to the clicked section
   until the reader scrolls away from the landing, and the
-  trigger line drops to 40% of viewport height in the last
+  trigger line drops to 36% of viewport height in the last
   viewportful. Guarded by `tools/check_scrollspy.py`
   (desktop, mobile, and tall viewports).
 

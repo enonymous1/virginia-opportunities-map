@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-07";
+  var VERSION = "20261212-08";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -3308,9 +3308,19 @@
      from the landing position (>8px), which releases the lock
      and hands back to scroll math. And within the last
      viewportful, where tail headings can never reach the
-     header trigger line, the trigger drops to 40% of the
+     header trigger line, the trigger drops to 36% of the
      viewport height so scrolling up from the bottom through
-     Methodology lights Methodology, not Occupations. */
+     Methodology lights Methodology, not Occupations. 36% is
+     the centre of the measured window at 1920x1080: after
+     scrolling up 300px from the Methodology landing the
+     explainers heading sits at viewport top 364 (both the
+     local font and DejaVu Sans, the GitHub Actions
+     system-ui), so the trigger must be >= 364; after
+     scrolling up 300px from the bottom the Sources heading
+     sits at 412 with DejaVu (463 locally), so it must be
+     < 412. 40% (432) failed the second case in CI only
+     (2026-12-12); 36% is 389, leaving ~24px clearance on
+     both sides under DejaVu and more locally. */
   var SPY_SECTIONS = ["map-section", "detail-card", "compare-section",
                       "explorer-section", "explainers", "sources"];
   /* Click intent: {id, y, waiting}. y is the landing scrollY;
@@ -3360,8 +3370,9 @@
     if (maxScroll > 0 && maxScroll - window.scrollY <
         window.innerHeight) {
       /* Last viewportful: tail headings may never reach the
-         header line, so read at 40% of the viewport. */
-      trigger = Math.max(trigger, window.innerHeight * 0.4);
+         header line, so read at 36% of the viewport (see
+         the measured-window note above). */
+      trigger = Math.max(trigger, window.innerHeight * 0.36);
     }
     var current = SPY_SECTIONS[0];
     SPY_SECTIONS.forEach(function (id) {
