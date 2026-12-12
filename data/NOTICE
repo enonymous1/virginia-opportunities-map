@@ -1,0 +1,65 @@
+Attribution and provenance for the data in this directory.
+See source_metadata.json for URLs, vintages, retrieval dates, and hashes.
+
+Economic Policy Institute (pay-vs-make-it denominator only)
+-----------------------------------------------------------
+Economic Policy Institute. 2026. Family Budget Calculator.
+https://www.epi.org/resources/budget/
+
+epi_ratio.csv carries the one-adult EPI budget (2025 dollars) for each
+Virginia locality, extracted via the companion virginia-make-it-map
+project, and site_data.json carries that budget plus two derived
+pay-vs-make-it ratios. Changes from the original: Virginia rows only,
+one household type, ratio fields derived by this project. Licensed
+CC BY-NC-SA 4.0 (see LICENSE in this directory), per EPI's published
+terms for non-commercial use with attribution. This site is
+non-commercial: no ads, paywall, or sponsor solicitation.
+
+U.S. Bureau of Labor Statistics (QCEW, LAUS, OEWS)
+---------------------------------------------------
+Quarterly Census of Employment and Wages, Local Area Unemployment
+Statistics, and Occupational Employment and Wage Statistics.
+BLS material is in the public domain; citation requested.
+https://www.bls.gov/
+
+Virginia Works (OEWS sub-state estimates, projections)
+------------------------------------------------------
+Virginia Department of Workforce Development and Advancement
+(Virginia Works), Economic Information & Analytics: IOWage
+occupational wage file (including LEWIS-modeled Local Workforce
+Development Area estimates, which are not BLS-validated and are not
+official BLS series), industry/occupation projections, and Community
+Profile reports. Republished with attribution.
+https://virginiaworks.gov/
+
+U.S. Census Bureau (ACS, LEHD LODES, County Business Patterns)
+--------------------------------------------------------------
+American Community Survey 2024 5-year estimates (with margins of
+error), Longitudinal Employer-Household Dynamics Origin-Destination
+Employment Statistics (LODES8), and County Business Patterns.
+Public domain; citation requested.
+https://www.census.gov/
+
+U.S. Bureau of Economic Analysis (CAINC)
+-----------------------------------------
+Regional Economic Accounts, county personal income (CAINC30/CAINC91).
+BEA combines some independent cities with surrounding counties into
+combined areas (105 areas for Virginia's 133 localities: 82
+standalone plus 23 combined areas covering 51 localities); combined
+areas are always named as such on the site. Public domain.
+https://www.bea.gov/
+
+Virginia Open Data (LAUS bulk file)
+-----------------------------------
+Virginia labor force and unemployment estimates by month by county,
+via data.virginia.gov; underlying data are BLS LAUS.
+https://data.virginia.gov/
+
+Boundaries
+----------
+virginia-localities.geojson and map_paths.json are U.S. Census Bureau
+county-equivalent boundaries (public domain), reused via the companion
+virginia-sales-tax-map project, same author. ghost_paths.json adds
+bordering out-of-state counties from the same Census boundary source,
+for context only. Acknowledgment to the Census Bureau for the boundary
+geography and to the companion project for the derived map paths.

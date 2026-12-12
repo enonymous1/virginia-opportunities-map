@@ -1,0 +1,15 @@
+proj_lwda_id,proj_lwda_name,lwda_id,lwda_name,note
+000441,Southwestern Virginia LWIA I,000441,Southwest Region (LWDA I),same boundary in old 15-area and current 14-area schemes
+000442,New River/Mt. Rogers LWIA II,000442,New River/Mt. Rogers Region (LWDA II),same boundary in old 15-area and current 14-area schemes
+000443,Western Virginia LWIA III,000443,Greater Roanoke Region (LWDA III),same boundary in old 15-area and current 14-area schemes
+000444,Shenandoah Valley LWIA IV,000444,Shenandoah Valley Region (LWDA IV),same boundary in old 15-area and current 14-area schemes
+000446,Piedmont Workforce Network LWIA VI,000446,Piedmont Region (LWDA VI),same boundary in old 15-area and current 14-area schemes
+000447,Region 2000/Central VA LWIA VII,000447,Central Region (LWDA VII),same boundary in old 15-area and current 14-area schemes
+000448,South Central LWIA VIII,000448,South Central Region (LWDA VIII),same boundary in old 15-area and current 14-area schemes
+000449,Capital Region Workforce Partnership LWIA IX,000449,Capital Region (LWDA IX),same boundary in old 15-area and current 14-area schemes
+000451,Northern Virginia LWIA XI,000451,Northern Region (LWDA XI),same boundary in old 15-area and current 14-area schemes
+000452,Alexandria/Arlington LWIA XII,000452,Alexandria/Arlington Region (LWDA XII),same boundary in old 15-area and current 14-area schemes
+000453,Bay Consortium LWIA XIII,000453,Bay Consortium Region (LWDA XIII),same boundary in old 15-area and current 14-area schemes
+000455,Crater Area LWIA XV,000455,Crater Region (LWDA V),renumbered LWDA XV -> V in the 14-area scheme; boundary unchanged
+000456,Hampton Roads LWIA XVI,000456,Hampton Roads (LWDA XIV),Hampton Roads merged area (former Greater Peninsula XIV + Hampton Roads XVI) in both the 14-area OEWS scheme and projections period 32; stale separate Peninsula profile PDF (period 30) excluded
+000457,West Piedmont LWIA XVII,000457,West Piedmont Region (LWDA X),renumbered LWDA XVII -> X in the 14-area scheme; boundary unchanged

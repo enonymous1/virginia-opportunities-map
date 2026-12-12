@@ -1,0 +1,134 @@
+fips,slug,msa_id,msa_name,va_part
+51001,accomack-county,000003,Northeast Virginia nonmetropolitan area,0
+51003,albemarle-county,016820,"Charlottesville, VA",0
+51510,alexandria-city,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51005,alleghany-county,000004,Northwest Virginia nonmetropolitan area,0
+51007,amelia-county,040060,"Richmond, VA",0
+51009,amherst-county,031340,"Lynchburg, VA",0
+51011,appomattox-county,031340,"Lynchburg, VA",0
+51013,arlington-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51015,augusta-county,044420,"Staunton-Stuarts Draft, VA",0
+51017,bath-county,000004,Northwest Virginia nonmetropolitan area,0
+51019,bedford-county,031340,"Lynchburg, VA",0
+51021,bland-county,000001,Southwest Virginia nonmetropolitan area,0
+51023,botetourt-county,040220,"Roanoke, VA",0
+51520,bristol-city,028700,"Kingsport-Bristol, TN-VA",1
+51025,brunswick-county,000002,Southside Virginia nonmetropolitan area,0
+51027,buchanan-county,000001,Southwest Virginia nonmetropolitan area,0
+51029,buckingham-county,000002,Southside Virginia nonmetropolitan area,0
+51530,buena-vista-city,000004,Northwest Virginia nonmetropolitan area,0
+51031,campbell-county,031340,"Lynchburg, VA",0
+51033,caroline-county,000003,Northeast Virginia nonmetropolitan area,0
+51035,carroll-county,000001,Southwest Virginia nonmetropolitan area,0
+51036,charles-city-county,040060,"Richmond, VA",0
+51037,charlotte-county,000002,Southside Virginia nonmetropolitan area,0
+51540,charlottesville-city,016820,"Charlottesville, VA",0
+51550,chesapeake-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51041,chesterfield-county,040060,"Richmond, VA",0
+51043,clarke-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51570,colonial-heights-city,040060,"Richmond, VA",0
+51580,covington-city,000004,Northwest Virginia nonmetropolitan area,0
+51045,craig-county,040220,"Roanoke, VA",0
+51047,culpeper-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51049,cumberland-county,000002,Southside Virginia nonmetropolitan area,0
+51590,danville-city,000002,Southside Virginia nonmetropolitan area,0
+51051,dickenson-county,000001,Southwest Virginia nonmetropolitan area,0
+51053,dinwiddie-county,040060,"Richmond, VA",0
+51595,emporia-city,000002,Southside Virginia nonmetropolitan area,0
+51057,essex-county,000003,Northeast Virginia nonmetropolitan area,0
+51600,fairfax-city,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51059,fairfax-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51610,falls-church-city,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51061,fauquier-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51063,floyd-county,013980,"Blacksburg-Christiansburg-Radford, VA",0
+51065,fluvanna-county,016820,"Charlottesville, VA",0
+51620,franklin-city,000002,Southside Virginia nonmetropolitan area,0
+51067,franklin-county,040220,"Roanoke, VA",0
+51069,frederick-county,049020,"Winchester, VA-WV",1
+51630,fredericksburg-city,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51640,galax-city,000001,Southwest Virginia nonmetropolitan area,0
+51071,giles-county,013980,"Blacksburg-Christiansburg-Radford, VA",0
+51073,gloucester-county,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51075,goochland-county,040060,"Richmond, VA",0
+51077,grayson-county,000001,Southwest Virginia nonmetropolitan area,0
+51079,greene-county,016820,"Charlottesville, VA",0
+51081,greensville-county,000002,Southside Virginia nonmetropolitan area,0
+51083,halifax-county,000002,Southside Virginia nonmetropolitan area,0
+51650,hampton-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51085,hanover-county,040060,"Richmond, VA",0
+51660,harrisonburg-city,025500,"Harrisonburg, VA",0
+51087,henrico-county,040060,"Richmond, VA",0
+51089,henry-county,000001,Southwest Virginia nonmetropolitan area,0
+51091,highland-county,000004,Northwest Virginia nonmetropolitan area,0
+51670,hopewell-city,040060,"Richmond, VA",0
+51093,isle-of-wight-county,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51095,james-city-county,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51099,king-george-county,000003,Northeast Virginia nonmetropolitan area,0
+51101,king-william-county,040060,"Richmond, VA",0
+51097,king-and-queen-county,040060,"Richmond, VA",0
+51103,lancaster-county,000003,Northeast Virginia nonmetropolitan area,0
+51105,lee-county,000001,Southwest Virginia nonmetropolitan area,0
+51678,lexington-city,000004,Northwest Virginia nonmetropolitan area,0
+51107,loudoun-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51109,louisa-county,000004,Northwest Virginia nonmetropolitan area,0
+51111,lunenburg-county,000002,Southside Virginia nonmetropolitan area,0
+51680,lynchburg-city,031340,"Lynchburg, VA",0
+51113,madison-county,000004,Northwest Virginia nonmetropolitan area,0
+51683,manassas-city,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51685,manassas-park-city,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51690,martinsville-city,000001,Southwest Virginia nonmetropolitan area,0
+51115,mathews-county,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51117,mecklenburg-county,000002,Southside Virginia nonmetropolitan area,0
+51119,middlesex-county,000003,Northeast Virginia nonmetropolitan area,0
+51121,montgomery-county,013980,"Blacksburg-Christiansburg-Radford, VA",0
+51125,nelson-county,016820,"Charlottesville, VA",0
+51127,new-kent-county,040060,"Richmond, VA",0
+51700,newport-news-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51710,norfolk-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51131,northampton-county,000003,Northeast Virginia nonmetropolitan area,0
+51133,northumberland-county,000003,Northeast Virginia nonmetropolitan area,0
+51720,norton-city,000001,Southwest Virginia nonmetropolitan area,0
+51135,nottoway-county,000002,Southside Virginia nonmetropolitan area,0
+51137,orange-county,000004,Northwest Virginia nonmetropolitan area,0
+51139,page-county,000004,Northwest Virginia nonmetropolitan area,0
+51141,patrick-county,000001,Southwest Virginia nonmetropolitan area,0
+51730,petersburg-city,040060,"Richmond, VA",0
+51143,pittsylvania-county,000002,Southside Virginia nonmetropolitan area,0
+51735,poquoson-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51740,portsmouth-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51145,powhatan-county,040060,"Richmond, VA",0
+51147,prince-edward-county,000002,Southside Virginia nonmetropolitan area,0
+51149,prince-george-county,040060,"Richmond, VA",0
+51153,prince-william-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51155,pulaski-county,013980,"Blacksburg-Christiansburg-Radford, VA",0
+51750,radford-city,013980,"Blacksburg-Christiansburg-Radford, VA",0
+51157,rappahannock-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51760,richmond-city,040060,"Richmond, VA",0
+51159,richmond-county,000003,Northeast Virginia nonmetropolitan area,0
+51770,roanoke-city,040220,"Roanoke, VA",0
+51161,roanoke-county,040220,"Roanoke, VA",0
+51163,rockbridge-county,000004,Northwest Virginia nonmetropolitan area,0
+51165,rockingham-county,025500,"Harrisonburg, VA",0
+51167,russell-county,000001,Southwest Virginia nonmetropolitan area,0
+51775,salem-city,040220,"Roanoke, VA",0
+51169,scott-county,028700,"Kingsport-Bristol, TN-VA",1
+51171,shenandoah-county,000004,Northwest Virginia nonmetropolitan area,0
+51173,smyth-county,000001,Southwest Virginia nonmetropolitan area,0
+51175,southampton-county,000002,Southside Virginia nonmetropolitan area,0
+51177,spotsylvania-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51179,stafford-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51790,staunton-city,044420,"Staunton-Stuarts Draft, VA",0
+51800,suffolk-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51181,surry-county,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51183,sussex-county,040060,"Richmond, VA",0
+51185,tazewell-county,000001,Southwest Virginia nonmetropolitan area,0
+51810,virginia-beach-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51187,warren-county,047900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",1
+51191,washington-county,028700,"Kingsport-Bristol, TN-VA",1
+51820,waynesboro-city,044420,"Staunton-Stuarts Draft, VA",0
+51193,westmoreland-county,000003,Northeast Virginia nonmetropolitan area,0
+51830,williamsburg-city,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1
+51840,winchester-city,049020,"Winchester, VA-WV",1
+51195,wise-county,000001,Southwest Virginia nonmetropolitan area,0
+51197,wythe-county,000001,Southwest Virginia nonmetropolitan area,0
+51199,york-county,047260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",1

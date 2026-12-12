@@ -1,0 +1,6 @@
+# Dev-only tools. The site and tools/ scripts have zero runtime
+# dependencies (vanilla JS + Python standard library). Pinned exactly
+# so an upstream release cannot turn CI red on an unrelated change;
+# Dependabot proposes grouped monthly bumps (see .github/dependabot.yml).
+pytest==9.2.0
+ruff==0.17.6

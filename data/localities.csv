@@ -1,0 +1,134 @@
+fips,locality,locality_type,slug,region
+51001,Accomack County,county,accomack-county,general
+51003,Albemarle County,county,albemarle-county,general
+51510,Alexandria City,city,alexandria-city,northern-virginia
+51005,Alleghany County,county,alleghany-county,general
+51007,Amelia County,county,amelia-county,general
+51009,Amherst County,county,amherst-county,general
+51011,Appomattox County,county,appomattox-county,general
+51013,Arlington County,county,arlington-county,northern-virginia
+51015,Augusta County,county,augusta-county,general
+51017,Bath County,county,bath-county,general
+51019,Bedford County,county,bedford-county,general
+51021,Bland County,county,bland-county,general
+51023,Botetourt County,county,botetourt-county,general
+51520,Bristol City,city,bristol-city,general
+51025,Brunswick County,county,brunswick-county,general
+51027,Buchanan County,county,buchanan-county,general
+51029,Buckingham County,county,buckingham-county,general
+51530,Buena Vista City,city,buena-vista-city,general
+51031,Campbell County,county,campbell-county,general
+51033,Caroline County,county,caroline-county,general
+51035,Carroll County,county,carroll-county,general
+51036,Charles City County,county,charles-city-county,central-virginia
+51037,Charlotte County,county,charlotte-county,additional-local
+51540,Charlottesville City,city,charlottesville-city,general
+51550,Chesapeake City,city,chesapeake-city,hampton-roads
+51041,Chesterfield County,county,chesterfield-county,central-virginia
+51043,Clarke County,county,clarke-county,general
+51570,Colonial Heights City,city,colonial-heights-city,general
+51580,Covington City,city,covington-city,general
+51045,Craig County,county,craig-county,general
+51047,Culpeper County,county,culpeper-county,general
+51049,Cumberland County,county,cumberland-county,general
+51590,Danville City,city,danville-city,additional-local
+51051,Dickenson County,county,dickenson-county,general
+51053,Dinwiddie County,county,dinwiddie-county,general
+51595,Emporia City,city,emporia-city,general
+51057,Essex County,county,essex-county,general
+51600,Fairfax City,city,fairfax-city,northern-virginia
+51059,Fairfax County,county,fairfax-county,northern-virginia
+51610,Falls Church City,city,falls-church-city,northern-virginia
+51061,Fauquier County,county,fauquier-county,general
+51063,Floyd County,county,floyd-county,general
+51065,Fluvanna County,county,fluvanna-county,general
+51620,Franklin City,city,franklin-city,hampton-roads
+51067,Franklin County,county,franklin-county,general
+51069,Frederick County,county,frederick-county,general
+51630,Fredericksburg City,city,fredericksburg-city,general
+51640,Galax City,city,galax-city,general
+51071,Giles County,county,giles-county,general
+51073,Gloucester County,county,gloucester-county,additional-local
+51075,Goochland County,county,goochland-county,central-virginia
+51077,Grayson County,county,grayson-county,general
+51079,Greene County,county,greene-county,general
+51081,Greensville County,county,greensville-county,general
+51083,Halifax County,county,halifax-county,additional-local
+51650,Hampton City,city,hampton-city,hampton-roads
+51085,Hanover County,county,hanover-county,central-virginia
+51660,Harrisonburg City,city,harrisonburg-city,general
+51087,Henrico County,county,henrico-county,central-virginia
+51089,Henry County,county,henry-county,additional-local
+51091,Highland County,county,highland-county,general
+51670,Hopewell City,city,hopewell-city,general
+51093,Isle of Wight County,county,isle-of-wight-county,hampton-roads
+51095,James City County,county,james-city-county,historic-triangle
+51099,King George County,county,king-george-county,general
+51101,King William County,county,king-william-county,general
+51097,King and Queen County,county,king-and-queen-county,general
+51103,Lancaster County,county,lancaster-county,general
+51105,Lee County,county,lee-county,general
+51678,Lexington City,city,lexington-city,general
+51107,Loudoun County,county,loudoun-county,northern-virginia
+51109,Louisa County,county,louisa-county,general
+51111,Lunenburg County,county,lunenburg-county,general
+51680,Lynchburg City,city,lynchburg-city,general
+51113,Madison County,county,madison-county,general
+51683,Manassas City,city,manassas-city,northern-virginia
+51685,Manassas Park City,city,manassas-park-city,northern-virginia
+51690,Martinsville City,city,martinsville-city,general
+51115,Mathews County,county,mathews-county,general
+51117,Mecklenburg County,county,mecklenburg-county,general
+51119,Middlesex County,county,middlesex-county,general
+51121,Montgomery County,county,montgomery-county,general
+51125,Nelson County,county,nelson-county,general
+51127,New Kent County,county,new-kent-county,central-virginia
+51700,Newport News City,city,newport-news-city,hampton-roads
+51710,Norfolk City,city,norfolk-city,hampton-roads
+51131,Northampton County,county,northampton-county,additional-local
+51133,Northumberland County,county,northumberland-county,general
+51720,Norton City,city,norton-city,general
+51135,Nottoway County,county,nottoway-county,general
+51137,Orange County,county,orange-county,general
+51139,Page County,county,page-county,general
+51141,Patrick County,county,patrick-county,additional-local
+51730,Petersburg City,city,petersburg-city,general
+51143,Pittsylvania County,county,pittsylvania-county,additional-local
+51735,Poquoson City,city,poquoson-city,hampton-roads
+51740,Portsmouth City,city,portsmouth-city,hampton-roads
+51145,Powhatan County,county,powhatan-county,central-virginia
+51147,Prince Edward County,county,prince-edward-county,general
+51149,Prince George County,county,prince-george-county,general
+51153,Prince William County,county,prince-william-county,northern-virginia
+51155,Pulaski County,county,pulaski-county,general
+51750,Radford City,city,radford-city,general
+51157,Rappahannock County,county,rappahannock-county,general
+51760,Richmond City,city,richmond-city,central-virginia
+51159,Richmond County,county,richmond-county,general
+51770,Roanoke City,city,roanoke-city,general
+51161,Roanoke County,county,roanoke-county,general
+51163,Rockbridge County,county,rockbridge-county,general
+51165,Rockingham County,county,rockingham-county,general
+51167,Russell County,county,russell-county,general
+51775,Salem City,city,salem-city,general
+51169,Scott County,county,scott-county,general
+51171,Shenandoah County,county,shenandoah-county,general
+51173,Smyth County,county,smyth-county,general
+51175,Southampton County,county,southampton-county,hampton-roads
+51177,Spotsylvania County,county,spotsylvania-county,general
+51179,Stafford County,county,stafford-county,general
+51790,Staunton City,city,staunton-city,general
+51800,Suffolk City,city,suffolk-city,hampton-roads
+51181,Surry County,county,surry-county,general
+51183,Sussex County,county,sussex-county,general
+51185,Tazewell County,county,tazewell-county,general
+51810,Virginia Beach City,city,virginia-beach-city,hampton-roads
+51187,Warren County,county,warren-county,general
+51191,Washington County,county,washington-county,general
+51820,Waynesboro City,city,waynesboro-city,general
+51193,Westmoreland County,county,westmoreland-county,general
+51830,Williamsburg City,city,williamsburg-city,historic-triangle
+51840,Winchester City,city,winchester-city,general
+51195,Wise County,county,wise-county,general
+51197,Wythe County,county,wythe-county,general
+51199,York County,county,york-county,historic-triangle

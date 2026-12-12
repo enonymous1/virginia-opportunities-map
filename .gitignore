@@ -1,0 +1,19 @@
+# Build output (staged by tools/build_site.py, deployed by Pages)
+_site/
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw upstream downloads (never committed)
+.cache/
+raw/
