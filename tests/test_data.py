@@ -263,3 +263,40 @@ def test_readme_and_methodology_figures_recomputed():
     bay = openings[lwda_x["51177"]["lwda_id"]]
     share = float(bay["replacements"]) / float(bay["total_openings"]) * 100
     assert f"{share:.1f}% of total openings in the Bay" in flat_methodology
+
+
+def test_road_paths_shape_and_provenance():
+    """Orientation geometry: interstate/U.S. routes, tiered
+    shields, 133 label anchors, provenance in source_metadata.
+    State routes are intentionally absent (numbers repeat across
+    bordering states; the primary-roads subset would read as a
+    complete network)."""
+    roads = json.loads((DATA / "road_paths.json").read_text(encoding="utf-8"))
+    assert roads["view_box"] == [960, 510]
+    interstate = {row[0] for row in roads["interstate"]}
+    for route in ("64", "66", "73", "74", "77", "81", "85", "95"):
+        assert route in interstate, route
+    for route in ("195", "264", "295", "395", "464", "495", "564", "581", "664"):
+        assert route in interstate, route
+    assert len(interstate) == 32
+    assert all(row[1].startswith("M") for row in roads["interstate"])
+    us = {row[0] for row in roads["us"]}
+    assert {"1", "13", "29", "58", "460"} <= us
+    assert len(us) == 27
+    shields = roads["shields"]
+    assert len(shields) == 34
+    tiers = {tier: [s for s in shields if s[3] == tier] for tier in (1, 2, 3)}
+    assert {s[0] for s in tiers[1]} == {"64", "66", "77", "81", "85", "95"}
+    assert all(0 <= s[1] <= 960 and 0 <= s[2] <= 510 for s in shields)
+    labels = roads["labels"]
+    assert len(labels) == 133
+    slugs = {row["slug"] for row in read_csv("localities.csv")}
+    assert {row[0] for row in labels} == slugs
+    assert all(0 <= row[1] <= 960 and 0 <= row[2] <= 510 for row in labels)
+    metadata = json.loads((DATA / "source_metadata.json").read_text(encoding="utf-8"))
+    entry = metadata["roads"]
+    assert "tl_2025_us_primaryroads" in entry["url"]
+    assert len(entry["upstream_sha256"]) == 64
+    assert entry["extract_files"] == ["data/road_paths.json"]
+    assert "public domain" in entry["license"]
+    assert entry["checker_baseline"]["shields"] == 34

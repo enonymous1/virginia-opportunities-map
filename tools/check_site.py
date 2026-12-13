@@ -36,6 +36,7 @@ REQUIRED_FILES = [
     "data/site_data.json",
     "data/map_paths.json",
     "data/ghost_paths.json",
+    "data/road_paths.json",
     "data/oews_occupations.json",
     "data/source_metadata.json",
     "data/localities.csv",
@@ -230,6 +231,12 @@ PAYLOAD_BUDGET_GZIP = 256 * 1024
 # Occupation explorer payload is lazy-loaded; capped separately.
 EXPLORER_FILE = "data/oews_occupations.json"
 EXPLORER_BUDGET_GZIP = 320 * 1024
+# Orientation geometry (interstates/U.S. routes/shields/label
+# anchors) is lazy-loaded after first paint, default on, so it
+# stays out of the initial budget above; capped separately.
+# Measured 14,096 gzip bytes at introduction (2026-12-12).
+ROADS_FILE = "data/road_paths.json"
+ROADS_BUDGET_GZIP = 20 * 1024
 
 
 def check_payload(root: Path, errors: list[str]) -> None:
@@ -267,6 +274,11 @@ def check_attribution(root: Path, errors: list[str]) -> None:
             errors.append(
                 f"explorer payload budget: {size} gzip bytes exceeds {EXPLORER_BUDGET_GZIP}"
             )
+    roads = root / ROADS_FILE
+    if roads.is_file():
+        size = len(gzip.compress(roads.read_bytes()))
+        if size > ROADS_BUDGET_GZIP:
+            errors.append(f"roads payload budget: {size} gzip bytes exceeds {ROADS_BUDGET_GZIP}")
 
 
 def check(root: Path) -> list[str]:

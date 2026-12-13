@@ -28,6 +28,7 @@ are explicit states in the canonical files, never zero-filled.
 | County Business Patterns | Establishment size concentration | Workplace (private), 133/133 | 2023 | Public domain |
 | EPI Family Budget Calculator | One-adult budget — ratio denominator only | Residence locality, 133/133 | 2026 edition, 2025 dollars | **CC BY-NC-SA 4.0** |
 | Census cartographic boundaries | Locality and ghost-ring geometry | — | 2025 boundary file | Public domain |
+| Census TIGER/Line primary roads | Interstate/U.S.-route orientation layer, shields, label anchors | — (orientation only) | tl_2025_us_primaryroads | Public domain with acknowledgment |
 
 ## BLS QCEW — workplace foundation
 
@@ -182,6 +183,26 @@ are explicit states in the canonical files, never zero-filled.
   ratios wherever they appear (`data/LICENSE`, attribution in
   `data/NOTICE`). The site is non-commercial and carries no
   sponsor solicitation; the combined dataset is never MIT.
+
+## Roads (orientation only)
+
+- Route: `https://www2.census.gov/geo/tiger/TIGER2025/PRIMARYROADS/tl_2025_us_primaryroads.zip`
+  (38,379,400 bytes upstream; SHA-256 in `source_metadata.json`).
+- Canonical: `road_paths.json`, built by `tools/build_roads.py`.
+  Interstate routes are `RTTYP I` with plain `I-<number>` names
+  (business/HOV variants excluded); U.S. routes `RTTYP U`; named
+  duplicates of the same corridors (`RTTYP M`) and state routes
+  are not shipped — state numbers repeat across bordering states
+  and the primary-roads subset would read as a complete network.
+- Geometry is projected with the same Virginia Albers/viewBox as
+  the locality paths, clipped to the 960x510 frame (corridors
+  cross the ghost ring), and Douglas-Peucker simplified in
+  viewBox pixels (0.55px interstate, 0.7px U.S.). Shield anchors
+  are curated lon/lat snapped to their route at build time (fail
+  loud past 12px); locality label anchors are largest-polygon
+  centroids. Lazy-loaded after first paint, default on.
+- No figure is derived from roads; they imply nothing about why
+  a value is high or low.
 
 ## Boundaries and crosswalks
 

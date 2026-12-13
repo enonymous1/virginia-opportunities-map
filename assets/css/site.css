@@ -364,6 +364,9 @@ html[data-theme="light"] {
   --ghost: #d8d8d2; --ghost-stroke: #b9b9b0; --nodata: #e3e3dd;
   --map-stroke: #ffffff;
   --selected-stroke: #b45309;
+  --road-casing: rgba(255, 255, 255, 0.85); --road-line: #5b6b7f;
+  --us-road-line: #8a97a8;
+  --shield-bg: #334155; --shield-text: #ffffff;
 }
 html[data-theme="dark"] {
   --ramp-1: #16281a; --ramp-2: #1e3a24; --ramp-3: #2a5231;
@@ -375,6 +378,9 @@ html[data-theme="dark"] {
   --ghost: #2b2e2a; --ghost-stroke: #454a44; --nodata: #26292a;
   --map-stroke: #12161b;
   --selected-stroke: #f59e0b;
+  --road-casing: rgba(10, 14, 18, 0.55); --road-line: #93a7bc;
+  --us-road-line: #64788c;
+  --shield-bg: #e8ecf1; --shield-text: #1a1d21;
 }
 
 .visually-hidden {
@@ -719,7 +725,7 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   * { transition: none !important; animation: none !important; }
 }
 @media print {
-  .site-header, .controls, .zoom-controls, .accordion-tools,
+  .site-header, .controls, .zoom-controls, #roads-toggle, .accordion-tools,
   .detail-actions, .map-hint, .skip-link { display: none !important; }
   details.explainer { break-inside: avoid; }
 }
@@ -783,11 +789,12 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 }
 #va-map circle.tiny-marker.selected { stroke: var(--selected-stroke); stroke-width: 2.2; }
 #va-map text.area-label, #explorer-map text.area-label {
-  fill: var(--text); font-size: 10px; font-weight: 650;
+  fill: var(--text); font-weight: 650;
   text-anchor: middle; pointer-events: none;
   paint-order: stroke; stroke: var(--bg); stroke-width: 3px;
   stroke-linejoin: round;
 }
+#explorer-map text.area-label { font-size: 10px; }
 #explorer-map { width: 100%; height: auto; display: block; max-width: 1050px; margin: 0 auto; touch-action: pan-y; }
 #explorer-map path.locality { stroke: var(--map-stroke); stroke-width: 0.7; }
 .ghost-caption { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0 0; }
@@ -795,6 +802,59 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 .legend-item .swatch.ghost-swatch { background: var(--ghost); }
 .legend-item .swatch.nodata-swatch {
   background: repeating-linear-gradient(45deg, var(--nodata) 0 3px, var(--bg) 3px 6px);
+}
+/* Orientation layer: thin muted roads with a subtle casing,
+   never competing with the choropleth. Non-scaling stroke keeps
+   screen width constant across zoom; labels/shields are
+   counter-scaled in JS for the same reason. Everything here is
+   pointer-events none so clicks/hover hit localities. */
+#road-layer, #locality-labels, #shield-layer { pointer-events: none; }
+#road-layer path {
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+#road-layer path.road-casing { stroke: var(--road-casing); stroke-width: 3.2; }
+#road-layer path.interstate-route.road-line {
+  stroke: var(--road-line); stroke-width: 1.6;
+}
+#road-layer path.us-route.road-casing { stroke-width: 2.4; }
+#road-layer path.us-route.road-line {
+  stroke: var(--us-road-line); stroke-width: 1.1;
+}
+.road-shield rect {
+  fill: var(--shield-bg); stroke: var(--bg); stroke-width: 1;
+}
+.road-shield text {
+  fill: var(--shield-text); font-size: 9.5px; font-weight: 700;
+  text-anchor: middle;
+}
+#locality-labels text {
+  fill: var(--text); text-anchor: middle; pointer-events: none;
+  paint-order: stroke; stroke: var(--bg); stroke-width: 3px;
+  stroke-linejoin: round;
+}
+#locality-labels .locality-label-name { font-weight: 650; }
+#locality-labels .locality-label-value {
+  font-weight: 550; font-variant-numeric: tabular-nums;
+}
+.legend-item .road-swatch {
+  display: inline-block; width: 1.1rem; height: 0; flex: none;
+  border-top: 2px solid var(--road-line); vertical-align: middle;
+}
+/* Toggle sits top-left over the ghost ring, not in the zoom
+   cluster: on mobile the combined cluster covered most of the
+   map's width and hid Hampton Roads. */
+#roads-toggle {
+  position: absolute; left: 0.5rem; top: 0.5rem; z-index: 5;
+  padding: 0.35rem 0.6rem; font: inherit; font-size: 0.85rem;
+  font-weight: 600; cursor: pointer;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 0.55rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+#roads-toggle[aria-pressed="true"] {
+  background: var(--accent); color: var(--accent-text);
+  border-color: var(--accent);
 }
 .detail-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
 .detail-block { min-width: 0; }
@@ -870,7 +930,9 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 @media (max-width: 40rem) {
   .perspective-control { display: flex; width: 100%; }
   .perspective-control button { flex: 1 1 0; padding: 0.45rem 0.4rem; font-size: 0.88rem; }
-  #va-map text.area-label, #explorer-map text.area-label { font-size: 13px; }
+  /* Main-map area labels are counter-scaled in JS (screen-px
+     target); only the explorer keeps a fixed size. */
+  #explorer-map text.area-label { font-size: 13px; }
 }
 @media print {
   .perspective-control, .segmented, .locality-index,
@@ -1334,7 +1396,7 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   margin: 0.35rem 0 0; min-height: 5.6em; max-width: 62rem;
 }
 #metric-definition::before { content: none; }
-.ghost-caption { min-height: 1.5em; }
+.ghost-caption { min-height: 3em; }
 #metric-chart .chart-title { min-height: 1.55em; }
 #metric-chart .hist-legend {
   min-height: calc(2 * 1.55em + 0.25rem); align-content: flex-start;
@@ -1382,7 +1444,7 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
     font-size: 0.85rem; line-height: 1.35;
     min-height: calc(10 * 1.35em);
   }
-  .ghost-caption { min-height: calc(3 * 1.5em); }
+  .ghost-caption { min-height: calc(4 * 1.5em); }
   #metric-chart .chart-title { min-height: calc(3 * 1.55em); }
   #metric-chart .hist-legend {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

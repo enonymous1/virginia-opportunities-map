@@ -172,10 +172,12 @@ def test_metadata_fragment_baselines():
         (DATA / "metadata_fragments" / "qcew_laus.json").read_text(encoding="utf-8")
     )
     sources = fragment["sources"]
-    assert set(sources) == {"crosswalks", "qcew", "laus", "boundaries"}
+    assert set(sources) == {"crosswalks", "qcew", "laus", "boundaries", "roads"}
     assert sources["qcew"]["checker_baseline"]["sector_suppressed"] == 986
     assert sources["qcew"]["checker_baseline"]["total_suppressed"] == 0
     assert sources["laus"]["checker_baseline"]["missing_rows"] == 133
     assert sources["boundaries"]["checker_baseline"]["va_bbox_max_error_px"] == 0.0
+    assert sources["roads"]["checker_baseline"]["interstate_routes"] == 32
+    assert sources["roads"]["checker_baseline"]["shields"] == 34
     for entry in sources.values():
         assert entry["url"] and entry["vintage"] and entry["license"]

@@ -6,6 +6,29 @@ Semantic Versioning where the project is versioned.
 
 ## [Unreleased]
 
+### Added
+
+- Interstates + zoom labels: interstate routes (Census
+  TIGER/Line 2025 primary roads, public domain) drawn thin and
+  muted with a subtle casing over the ghost ring, default on
+  with an aria-pressed toggle (deep link `roads=0`), shield
+  labels tiered by zoom (primary I-64/66/77/81/85/95 at state
+  view, auxiliaries and neighboring-state primaries as room
+  allows), and U.S. routes at deep zoom. State routes are not
+  shipped: their numbers repeat across bordering states and the
+  primary-roads file carries only a selected subset. Zooming
+  in adds collision-checked locality names (larger localities
+  and independent cities first, selected/compare always), then
+  the current layer's value under each name — omitted on
+  wider-region layers, "not published" where withheld, never
+  zero. Labels/shields are counter-scaled to screen pixels and
+  pointer-events none. Orientation geometry lazy-loads after
+  first paint (14,096 bytes gzip, own budget cap), so the
+  initial payload stays under its 256 KiB budget. Captioned
+  "Interstates shown for orientation" in the map card,
+  How-to-read, Methodology, and Sources; no figure is derived
+  from roads.
+
 ### Changed
 
 - Card header bands: every top-level card (map, locality

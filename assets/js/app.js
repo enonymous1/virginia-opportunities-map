@@ -1,7 +1,9 @@
 /* Where Work Pays in Virginia — map application.
  *
  * Consumes ONLY data/site_data.json + data/map_paths.json +
- * data/ghost_paths.json (optional) + data/oews_occupations.json
+ * data/ghost_paths.json (optional) + data/road_paths.json
+ * (lazy, interstate/U.S.-route orientation layer + zoom label
+ * anchors) + data/oews_occupations.json
  * (lazy, occupation explorer), per the build contract. Metric
  * labels/breaks/definitions/counted-where/data-period come from site_data
  * metrics meta; the FALLBACK table below only fills gaps so a
@@ -12,7 +14,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-12";
+  var VERSION = "20261212-13";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -77,6 +79,8 @@
     areaSystem: "lwda", view: [0, 0, 960, 510],
     occupation: "15-1252", explorerSystem: "lwda",
     explorerMeasure: "median", occData: null, occLoading: false,
+    roads: true, roadData: null, roadLoading: false,
+    labelAnchors: {},
     explorerPaths: {}, explorerView: [0, 0, 960, 510]
   };
 
@@ -588,6 +592,47 @@
       " (" + meta.basis +
       (meta.period ? ", " + meta.period : "") + ")";
   }
+
+  /* ---------- Zoom-tier orientation labels ----------
+   * State view: no locality names. Mid zoom: names where they
+   * fit. Deep zoom: name + current metric value (area metrics
+   * omit the value -- an area figure under a locality name
+   * would read as the locality's own). Pure helpers exported
+   * for the Node guard tests. */
+  function labelTier(viewWidth) {
+    if (viewWidth > 560) return "state";
+    if (viewWidth > 300) return "mid";
+    return "deep";
+  }
+
+  function shortLocalityName(name) {
+    return name.replace(/ County$/, " Co.").replace(/ City$/, " city");
+  }
+
+  /* Greedy collision placement: candidates carry x/y anchor,
+   * w/h box (viewBox units), priority, and optional force
+   * (selected/compare always label). Returns placed candidates
+   * in priority order; boxes may not overlap (pad included in
+   * w/h by the caller). */
+  function selectLabels(candidates, view) {
+    var sorted = candidates.slice().sort(function (a, b) {
+      if (!!a.force !== !!b.force) return a.force ? -1 : 1;
+      return b.priority - a.priority;
+    });
+    var placed = [];
+    sorted.forEach(function (cand) {
+      var left = cand.x - cand.w / 2, right = cand.x + cand.w / 2;
+      var top = cand.y - cand.h / 2, bottom = cand.y + cand.h / 2;
+      if (right < view[0] || left > view[0] + view[2] ||
+          bottom < view[1] || top > view[1] + view[3]) return;
+      var collides = placed.some(function (other) {
+        return left < other.x + other.w / 2 && right > other.x - other.w / 2 &&
+          top < other.y + other.h / 2 && bottom > other.y - other.h / 2;
+      });
+      if (!collides) placed.push(cand);
+    });
+    return placed;
+  }
   function rankFlagged(entry, loc, id) {
     function truthy(v) {
       if (v === true) { return true; }
@@ -681,6 +726,7 @@
         state.areaSystem !== "lwda") {
       p.set("explorer-system", state.explorerSystem);
     }
+    if (!state.roads) { p.set("roads", "0"); }
     var q = p.toString();
     /* Preserve the section hash: replacing it away left the URL
        naming no section while the nav pill highlighted one. */
@@ -786,7 +832,11 @@
     }
     if (state.ghostPaths.length) {
       html += '<span class="legend-item"><span class="swatch ghost-swatch" ' +
-        'aria-hidden="true"></span>outside Virginia \u2014 context only</span>';
+        'aria-hidden="true"></span>outside Virginia</span>';
+    }
+    if (state.roads) {
+      html += '<span class="legend-item"><span class="road-swatch" ' +
+        'aria-hidden="true"></span>interstates</span>';
     }
     var legend = $("legend");
     legend.innerHTML = html;
@@ -807,11 +857,144 @@
     $("ghost-caption").hidden = !state.ghostPaths.length;
   }
 
+  /* Counter-scaling: label/shield sizes are specified in screen
+   * pixels and converted to viewBox units, so zooming reveals
+   * more labels instead of inflating the ones already shown. */
+  function mapUnitsPerPx() {
+    var svg = $("va-map");
+    var width = svg && svg.clientWidth ? svg.clientWidth : 1050;
+    return state.view[2] / width;
+  }
+
+  function renderOrientation() {
+    var tier = labelTier(state.view[2]);
+    var upp = mapUnitsPerPx();
+    var svg = $("va-map");
+    var narrow = svg && svg.clientWidth && svg.clientWidth < 560;
+    /* Roads + shields visibility by tier. */
+    var roadsLayer = $("road-layer");
+    if (roadsLayer) {
+      roadsLayer.style.display = state.roads && state.roadData ? "" : "none";
+      var usLayer = $("us-road-layer");
+      if (usLayer) { usLayer.style.display = tier === "deep" ? "" : "none"; }
+    }
+    var shieldLayer = $("shield-layer");
+    if (shieldLayer) {
+      shieldLayer.innerHTML = "";
+      if (state.roads && state.roadData) {
+        var maxTier = tier === "state" ? 1 : tier === "mid" ? 2 : 3;
+        var ns = "http://www.w3.org/2000/svg";
+        var shieldScale = (narrow ? 0.82 : 1) * upp;
+        state.roadData.shields.forEach(function (shield) {
+          var route = shield[0], x = shield[1], y = shield[2], sTier = shield[3];
+          if (sTier > maxTier) { return; }
+          if (x < state.view[0] || x > state.view[0] + state.view[2] ||
+              y < state.view[1] || y > state.view[1] + state.view[3]) { return; }
+          var g = document.createElementNS(ns, "g");
+          g.setAttribute("class", "road-shield");
+          g.setAttribute("data-route", route);
+          g.setAttribute("transform",
+            "translate(" + x + " " + y + ") scale(" + shieldScale.toFixed(3) + ")");
+          var w = route.length > 2 ? 34 : 28;
+          var rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("x", -w / 2); rect.setAttribute("y", -9);
+          rect.setAttribute("width", w); rect.setAttribute("height", 18);
+          rect.setAttribute("rx", 5);
+          g.appendChild(rect);
+          var text = document.createElementNS(ns, "text");
+          text.setAttribute("y", 3.5);
+          text.textContent = "I-" + route;
+          g.appendChild(text);
+          shieldLayer.appendChild(g);
+        });
+      }
+    }
+    /* Locality labels: names at mid zoom, name + value at deep
+     * zoom (value omitted for area metrics). Collision-checked
+     * greedy placement, larger localities and independent
+     * cities first; selected/compare always label. */
+    var labelLayer = $("locality-labels");
+    if (!labelLayer) { return; }
+    labelLayer.innerHTML = "";
+    if (tier === "state" || !state.roadData) { return; }
+    var meta = metricMeta(state.metric);
+    var showValue = tier === "deep" && state.perspective !== "area";
+    var namePx = narrow ? 9.5 : 11;
+    var valuePx = narrow ? 8.5 : 10;
+    var nameUnits = namePx * upp, valueUnits = valuePx * upp;
+    var candidates = [];
+    state.data.localities.forEach(function (loc) {
+      var anchor = state.labelAnchors[loc.slug];
+      if (!anchor) { return; }
+      var name = shortLocalityName(loc.name);
+      var value = showValue ? fmtValue(currentValue(loc), meta.format) : "";
+      var w = Math.max(name.length * 0.58 * nameUnits,
+        value.length * 0.55 * valueUnits) + 5 * upp;
+      var h = (value ? nameUnits + valueUnits + 4 * upp : nameUnits + 4 * upp);
+      var bbox = state.bboxes && state.bboxes[loc.slug];
+      var area = bbox ? (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]) : 0;
+      var scale = Math.max(
+        num(get(loc.metrics, "employment")) || 0,
+        num(get(loc.metrics, "labor_force")) || 0);
+      candidates.push({
+        slug: loc.slug, name: name, value: value,
+        x: anchor[0], y: anchor[1], w: w, h: h,
+        force: loc.slug === state.selected ||
+          loc.slug === state.compareA || loc.slug === state.compareB,
+        priority: Math.log10(scale + 1) * 100 + Math.sqrt(area) * 2 +
+          (loc.type === "city" ? 80 : 0)
+      });
+    });
+    var ns2 = "http://www.w3.org/2000/svg";
+    selectLabels(candidates, state.view).forEach(function (cand) {
+      var g = document.createElementNS(ns2, "g");
+      g.setAttribute("class", "locality-label");
+      g.setAttribute("data-slug", cand.slug);
+      var nameText = document.createElementNS(ns2, "text");
+      nameText.setAttribute("class", "locality-label-name");
+      nameText.setAttribute("x", cand.x.toFixed(1));
+      nameText.setAttribute("y",
+        (cand.y + (cand.value ? -1 * upp : nameUnits * 0.36)).toFixed(1));
+      nameText.setAttribute("font-size", nameUnits.toFixed(2));
+      nameText.style.strokeWidth = (nameUnits * 0.3).toFixed(2) + "px";
+      nameText.textContent = cand.name;
+      g.appendChild(nameText);
+      if (cand.value) {
+        var valueText = document.createElementNS(ns2, "text");
+        valueText.setAttribute("class", "locality-label-value");
+        valueText.setAttribute("x", cand.x.toFixed(1));
+        valueText.setAttribute("y", (cand.y + valueUnits + 2 * upp).toFixed(1));
+        valueText.setAttribute("font-size", valueUnits.toFixed(2));
+        valueText.style.strokeWidth = (valueUnits * 0.3).toFixed(2) + "px";
+        valueText.textContent = cand.value;
+        g.appendChild(valueText);
+      }
+      labelLayer.appendChild(g);
+    });
+  }
+
+  function syncRoadsToggle() {
+    var button = $("roads-toggle");
+    if (button) {
+      button.setAttribute("aria-pressed", state.roads ? "true" : "false");
+    }
+    var caption = $("roads-caption");
+    if (caption) {
+      caption.textContent = state.roads
+        ? "Interstates shown for orientation; zoom in for locality " +
+          "names and U.S. routes."
+        : "Interstates hidden; zoom in for locality names.";
+    }
+  }
+
   function renderAreaLabels() {
     var layer = $("area-labels");
     if (!layer) { return; }
     layer.innerHTML = "";
     if (state.perspective !== "area") { return; }
+    /* Deep zoom labels localities instead; area names would
+       duplicate and clutter. */
+    if (labelTier(state.view[2]) === "deep") { return; }
     var system = areaSystemForMetric();
     var list = (state.data.areas && state.data.areas[system]) || [];
     var ns = "http://www.w3.org/2000/svg";
@@ -828,6 +1011,11 @@
       t.setAttribute("x", (x / pts.length).toFixed(1));
       t.setAttribute("y", (y / pts.length).toFixed(1));
       t.setAttribute("class", "area-label");
+      var svg = $("va-map");
+      var narrow = svg && svg.clientWidth && svg.clientWidth < 560;
+      var areaUnits = (narrow ? 7.5 : 10) * mapUnitsPerPx();
+      t.setAttribute("font-size", areaUnits.toFixed(2));
+      t.style.strokeWidth = (areaUnits * 0.3).toFixed(2) + "px";
       t.textContent = shortAreaName(area.name);
       layer.appendChild(t);
     });
@@ -865,6 +1053,7 @@
       }
     });
     renderAreaLabels();
+    renderOrientation();
     renderLegend();
     /* Counted-where / gloss / source line above the map. Plain
        bold label, never a pill: the old bordered tag looked like
@@ -2643,6 +2832,11 @@
         return "<li><strong>" + esc(o[1]) + "</strong> \u2014 " +
           "data period " + esc(String(v[o[0]])) + "</li>";
       });
+    items.push("<li><strong>Census TIGER/Line primary roads " +
+      "(2025)</strong> \u2014 interstate and U.S. routes shown " +
+      "for orientation only; no figure is derived from roads. " +
+      "Simplified and clipped to the map frame; public domain " +
+      "with acknowledgment.</li>");
     if (meta.generated) {
       items.push("<li>Site data generated " + esc(String(meta.generated)) +
         "; per-source URLs, hashes, and licenses are in " +
@@ -2751,13 +2945,14 @@
 
   /* Pan/zoom (sibling pattern): plain wheel/touch scrolls the
      page; Ctrl-wheel and pinch zoom; drag pans when zoomed. */
-  function attachZoom(svg, viewKey, onTap) {
+  function attachZoom(svg, viewKey, onTap, onChange) {
     var W = state.viewBox[0], H = state.viewBox[1];
     function apply() {
       svg.setAttribute("viewBox", state[viewKey].join(" "));
       /* Zoomed: one-finger drag pans the map (touch-action none).
          At reset, plain touch scrolls the page again (pan-y). */
       svg.style.touchAction = state[viewKey][2] < W ? "none" : "pan-y";
+      if (onChange) { onChange(); }
     }
     function zoom(factor, cx, cy) {
       var v = state[viewKey].slice();
@@ -2908,10 +3103,32 @@
       }
     });
     svg.appendChild(markerLayer);
+    /* Orientation layer over the ghost ring and localities:
+       U.S. routes (deep zoom), interstates, locality labels,
+       area labels, shields. Every layer is pointer-events none
+       (CSS) so clicks/hover still hit the locality beneath. */
+    var roadLayer = document.createElementNS(ns, "g");
+    roadLayer.setAttribute("id", "road-layer");
+    roadLayer.setAttribute("aria-hidden", "true");
+    var usLayer = document.createElementNS(ns, "g");
+    usLayer.setAttribute("id", "us-road-layer");
+    roadLayer.appendChild(usLayer);
+    var interstateLayer = document.createElementNS(ns, "g");
+    interstateLayer.setAttribute("id", "interstate-layer");
+    roadLayer.appendChild(interstateLayer);
+    svg.appendChild(roadLayer);
+    var localityLabelLayer = document.createElementNS(ns, "g");
+    localityLabelLayer.setAttribute("id", "locality-labels");
+    localityLabelLayer.setAttribute("aria-hidden", "true");
+    svg.appendChild(localityLabelLayer);
     var labelLayer = document.createElementNS(ns, "g");
     labelLayer.setAttribute("id", "area-labels");
     labelLayer.setAttribute("aria-hidden", "true");
     svg.appendChild(labelLayer);
+    var shieldLayer = document.createElementNS(ns, "g");
+    shieldLayer.setAttribute("id", "shield-layer");
+    shieldLayer.setAttribute("aria-hidden", "true");
+    svg.appendChild(shieldLayer);
 
     var tooltip = $("map-tooltip");
     function ghostLabel(p) {
@@ -2980,10 +3197,56 @@
     svg.addEventListener("focusout", function () {
       tooltip.hidden = true;
     });
-    var zoomer = attachZoom(svg, "view", function (slug) { select(slug); });
+    var zoomer = attachZoom(svg, "view", function (slug) { select(slug); },
+      function () { renderAreaLabels(); renderOrientation(); });
     $("zoom-in").addEventListener("click", function () { zoomer.zoom(0.7); });
     $("zoom-out").addEventListener("click", function () { zoomer.zoom(1.4); });
     $("zoom-reset").addEventListener("click", zoomer.reset);
+  }
+
+  /* ---- Orientation layer (lazy-loaded payload) ----
+   * Fetched after first paint so the initial payload stays in
+   * budget; interstates default ON once it lands. Failure
+   * degrades to no roads/labels, never a broken map. */
+  function loadRoads() {
+    if (state.roadData || state.roadLoading) { return; }
+    state.roadLoading = true;
+    fetch("data/road_paths.json?v=" + VERSION)
+      .then(function (r) {
+        if (!r.ok) { throw new Error("road_paths " + r.status); }
+        return r.json();
+      })
+      .then(function (data) {
+        state.roadData = data;
+        state.roadLoading = false;
+        (data.labels || []).forEach(function (row) {
+          state.labelAnchors[row[0]] = [row[1], row[2]];
+        });
+        var ns = "http://www.w3.org/2000/svg";
+        function addRoutes(layerId, rows, cls) {
+          var layer = $(layerId);
+          if (!layer) { return; }
+          ["casing", "line"].forEach(function (part) {
+            (rows || []).forEach(function (row) {
+              var p = document.createElementNS(ns, "path");
+              p.setAttribute("d", row[1]);
+              p.setAttribute("class", cls + " road-" + part);
+              p.dataset.route = row[0];
+              layer.appendChild(p);
+            });
+          });
+        }
+        addRoutes("us-road-layer", data.us, "us-route");
+        addRoutes("interstate-layer", data.interstate, "interstate-route");
+        syncRoadsToggle();
+        renderOrientation();
+      })
+      .catch(function () {
+        state.roadLoading = false;
+        state.roads = false;
+        syncRoadsToggle();
+        renderLegend();
+      });
   }
 
   /* ---- Occupation explorer (lazy-loaded payload) ---- */
@@ -3517,6 +3780,15 @@
 
   function buildControls() {
     buildMetricOptions();
+    syncRoadsToggle();
+    $("roads-toggle").addEventListener("click", function () {
+      state.roads = !state.roads;
+      if (state.roads) { loadRoads(); }
+      syncRoadsToggle();
+      renderOrientation();
+      renderLegend();
+      syncUrl();
+    });
     $("metric-select").addEventListener("change", function (e) {
       state.metric = e.target.value; refresh();
     });
@@ -3813,6 +4085,8 @@
     window.addEventListener("resize", function () {
       refreshScrollspyAfterLayout();
       queueScrollspy();
+      renderAreaLabels();
+      renderOrientation();
     });
     /* A reader gesture while a below-explorer jump is waiting
        cancels the pending jump instead of yanking the page
@@ -3918,6 +4192,13 @@
             "Software Developers (15-1252) instead.");
         }
       }
+      var roads = params.get("roads");
+      if (roads === "0") {
+        state.roads = false;
+      } else if (roads !== null && roads !== "1") {
+        notices.push("We couldn\u2019t use the roads setting \u201C" +
+          roads + "\u201D \u2014 showing interstates instead.");
+      }
       var loc = params.get("locality");
       state.selected = state.bySlug[loc] ? loc : null;
       if (params.has("locality") && !state.bySlug[loc]) {
@@ -3991,6 +4272,13 @@
       /* A deep link naming an occupation is an explicit request:
          load the explorer now instead of waiting for scroll. */
       if (params.has("occupation")) { loadExplorer(); }
+      /* Orientation geometry lazy-loads after first paint
+         (labels need it even when interstates are toggled off). */
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(loadRoads, { timeout: 1500 });
+      } else {
+        setTimeout(loadRoads, 0);
+      }
       /* The browser's anchor jump happened before the data
          rendered (and before the explorer lazy-loads), so it
          lands short on deep links below the fold; re-land on
@@ -4028,7 +4316,10 @@
                        beaModel: beaModel,
                        compareModel: compareModel,
                        wageTierModel: wageTierModel,
-                       growthModel: growthModel };
+                       growthModel: growthModel,
+                       labelTier: labelTier,
+                       selectLabels: selectLabels,
+                       shortLocalityName: shortLocalityName };
   }
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", init);

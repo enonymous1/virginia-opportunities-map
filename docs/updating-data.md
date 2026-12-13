@@ -164,6 +164,11 @@ Baseline fields the checker reads, per source:
   is not published in the county file, so keep the bounded-range
   presentation (never a point share) plus the private-only, lag,
   and noise/withholding labels with the figure.
+- **Roads:** annual TIGER/Line primary-roads vintage; rerun
+  `tools/build_roads.py` (shield anchors snap to their routes
+  and fail loud past 12px, so a renumbering surfaces), then
+  `tools/build_metadata.py`. Orientation only — the monthly
+  checker does not probe it.
 - **EPI:** denominator only. Refresh after the companion budget
   map, re-derive both ratios, and keep the CC BY-NC-SA attribution
   and changes note current. No monetization change rides along

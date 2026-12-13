@@ -85,9 +85,12 @@ Spotsylvania + Fredericksburg area (BEA CAINC, 2025). Any single
   per covered job (place of work; includes part-time jobs and bonuses).
 - The statewide OEWS median annual wage for all occupations was
   **$55,690** in May 2025 (mean $74,040/year).
-- Initial page payload is **253,159 bytes gzip** for HTML, CSS,
+- Initial page payload is **257,947 bytes gzip** for HTML, CSS,
   JavaScript, site data, and map geometry; the occupation explorer's
-  lazy-loaded data adds **259,883 bytes gzip** only when opened.
+  lazy-loaded data adds **259,883 bytes gzip** only when opened,
+  and the lazy-loaded orientation geometry (interstates, U.S.
+  routes, shields, label anchors) adds **14,096 bytes gzip** after
+  first paint.
 <!-- /GENERATED:stats -->
 
 ## What the map shows
@@ -95,8 +98,16 @@ Spotsylvania + Fredericksburg area (BEA CAINC, 2025). Any single
 - **Choropleth of all 133 localities** for the workplace and
   residence metrics, with fixed legend breaks per metric (switching
   locality or perspective never silently re-scales color meaning),
-  plus a muted ghost ring of bordering out-of-state counties on the
-  QCEW/LAUS layers — context only, hover values, no ratio.
+  plus a muted ghost ring of bordering out-of-state counties on
+  every layer — context only, hover values on the weekly-pay and
+  unemployment layers, no ratio.
+- **Interstates for orientation** (default on, toggle to hide;
+  Census TIGER/Line 2025 primary roads, lazy-loaded) with shield
+  labels tiered by zoom and U.S. routes at deep zoom. Zooming in
+  adds collision-checked locality names, then the current layer's
+  value under each name (omitted on wider-region layers, where the
+  figure belongs to the region; "not published" is never zero).
+  Roads are not a data layer and explain none of the values.
 - **Locality detail panel** — the three-geography profile: jobs
   located here (employment, establishments, mean pay, growth,
   ownership and sector mix with suppressed cells shown as
@@ -141,7 +152,8 @@ never zero-filled:
   `crosswalk_lwda.csv`, `crosswalk_msa.csv`, `crosswalk_bea.csv`,
   `crosswalk_projections_lwda.csv`, boundaries
   (`virginia-localities.geojson`, `map_paths.json`,
-  `ghost_paths.json`), provenance (`source_metadata.json`)
+  `ghost_paths.json`, `road_paths.json`), provenance
+  (`source_metadata.json`)
 - Ratio denominator (CC BY-NC-SA 4.0): `epi_ratio.csv`
 
 `data/site_data.json` is generated from the canonical CSVs;

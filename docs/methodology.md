@@ -179,12 +179,34 @@ the three into one number.
 
 ## Ghost ring and area layers
 
-Bordering DC/MD/WV/NC/TN/KY counties appear in muted grey on the
-QCEW/LAUS layers with hover values and an "outside Virginia —
-context only" caption. They carry no ratio and no rank. Area
+Bordering DC/MD/WV/NC/TN/KY counties appear in muted grey on
+every layer with an "outside Virginia — context only" caption;
+hover values are claimed only on the weekly-pay and
+unemployment layers. They carry no ratio and no rank. Area
 metrics are drawn by grouping member locality paths, so combined
 or area geographies are visually merged and labeled rather than
 painted as if each locality had its own value.
+
+## Interstates and zoom labels (orientation only)
+
+Interstates shown for orientation: Census TIGER/Line 2025
+primary roads, simplified to map scale and clipped to the map
+frame, default on with a toggle (`roads=0` deep link). Shield
+labels tier by zoom — primary Virginia routes at state view,
+auxiliaries and neighboring-state primaries at mid zoom, short
+urban auxiliaries at deep zoom, where U.S. routes also appear.
+State routes are not shipped (numbers repeat across bordering
+states; the source subset would read as a complete network).
+Locality labels appear by zoom tier with greedy
+collision-checked placement (larger localities and independent
+cities first; selected/compare always label): names at mid
+zoom, name + current-layer value at deep zoom, formatted as in
+the legend. Wider-region layers omit the value under locality
+names rather than paint an area figure as a locality's;
+withheld/unpublished values read "not published", never zero.
+Labels and shields are counter-scaled to screen pixels and are
+pointer-events none. No figure is derived from roads, and road
+presence implies nothing about why a value is high or low.
 
 ## Validation guards
 

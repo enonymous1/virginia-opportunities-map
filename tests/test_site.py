@@ -213,9 +213,11 @@ def test_readme_payload_figures_match_measured():
 
     total = sum(len(gzip.compress((ROOT / name).read_bytes())) for name in check_site.PAYLOAD_FILES)
     explorer = len(gzip.compress((ROOT / check_site.EXPLORER_FILE).read_bytes()))
+    roads = len(gzip.compress((ROOT / check_site.ROADS_FILE).read_bytes()))
     readme = read("README.md")
     assert f"{total:,} bytes gzip" in readme
     assert f"{explorer:,} bytes gzip" in readme
+    assert f"{roads:,} bytes gzip" in readme
 
 
 def test_map_fold_structure():
@@ -296,6 +298,30 @@ def test_map_card_does_not_jump_between_views():
     if browser is None:
         pytest.skip("no Chrome/Chromium available for the card probe")
     assert check_card_stability.check(ROOT, browser) == []
+
+
+def test_orientation_layer_toggle_and_zoom_tiers():
+    """Measured guard (tools/check_map_orientation.py): real
+    clicks flip the Interstates toggle aria-pressed and hide/show
+    roads + shields; state view has primary shields and no
+    locality names; mid zoom adds names without values; deep
+    zoom adds values and U.S. routes; drag pans, plain wheel
+    never zooms, Ctrl+wheel zooms, Reset restores; clicking
+    through a label selects the locality beneath. Skips only
+    where the probe cannot run."""
+    import os
+
+    import pytest
+
+    import capture_screenshots
+    import check_map_orientation
+
+    if os.name != "posix":
+        pytest.skip("DevTools pipe transport is POSIX-only")
+    browser = capture_screenshots.find_browser()
+    if browser is None:
+        pytest.skip("no Chrome/Chromium available for the orientation probe")
+    assert check_map_orientation.check(ROOT, browser, None, None) == []
 
 
 def test_hero_static_card_heading_structure():
@@ -909,3 +935,53 @@ def test_card_header_bands():
     # Print: bands do not flood dark.
     print_block = css.rsplit("@media print", 1)[1]
     assert ".card-header" in print_block and "background: #fff" in print_block
+
+
+def test_orientation_label_tier_logic():
+    """Pure label-tier/collision logic (Node): tier thresholds,
+    greedy collision placement with priority + forced
+    selected/compare, out-of-view culling, short names, and the
+    toggle markup contract (real button, aria-pressed)."""
+    script = r"""
+const m = require("./assets/js/app.js");
+function assert(cond, msg) { if (!cond) throw new Error(msg); }
+assert(m.labelTier(960) === "state", "state tier");
+assert(m.labelTier(561) === "state", "state boundary");
+assert(m.labelTier(560) === "mid", "mid boundary");
+assert(m.labelTier(470) === "mid", "two zoom clicks = mid");
+assert(m.labelTier(301) === "mid", "mid lower boundary");
+assert(m.labelTier(300) === "deep", "deep boundary");
+assert(m.labelTier(230) === "deep", "four zoom clicks = deep");
+assert(m.shortLocalityName("Spotsylvania County") ===
+       "Spotsylvania Co.", "county short name");
+assert(m.shortLocalityName("Richmond City") === "Richmond city",
+       "city short name keeps city marker");
+const view = [0, 0, 400, 220];
+const cands = [
+  {slug: "big", x: 100, y: 100, w: 80, h: 20, priority: 500},
+  {slug: "overlap", x: 110, y: 105, w: 80, h: 20, priority: 400},
+  {slug: "far", x: 300, y: 100, w: 80, h: 20, priority: 300},
+  {slug: "outside", x: 900, y: 100, w: 80, h: 20, priority: 999},
+  {slug: "forced", x: 105, y: 102, w: 80, h: 20, priority: 1,
+   force: true},
+];
+const placed = m.selectLabels(cands, view).map((c) => c.slug);
+assert(placed[0] === "forced", "forced labels first");
+assert(!placed.includes("big"), "forced wins its collision");
+assert(!placed.includes("overlap"), "overlap culled");
+assert(placed.includes("far"), "non-overlap placed");
+assert(!placed.includes("outside"), "out of view culled");
+console.log("orientation logic ok");
+"""
+    result = subprocess.run(["node", "-e", script], cwd=ROOT, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert "orientation logic ok" in result.stdout
+    index = read("index.html")
+    assert 'id="roads-toggle" aria-pressed="true"' in index
+    assert "Interstates shown for orientation" in index
+    app = read("assets/js/app.js")
+    assert "data/road_paths.json?v=" in app
+    assert '"roads", "0"' in app  # deep-link param, off only
+    css = read("assets/css/site.css")
+    assert "#road-layer, #locality-labels, #shield-layer { pointer-events: none; }" in css
+    assert "vector-effect: non-scaling-stroke" in css

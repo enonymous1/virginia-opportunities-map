@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
   <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=20261212-12" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261212-12">
+  <link rel="icon" href="favicon.svg?v=20261212-13" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261212-13">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored value is the MODE
@@ -142,6 +142,8 @@
           <div class="legend" id="legend" role="group" aria-label="Map legend"></div>
         </div>
         <div class="map-wrap" id="map-wrap">
+          <button type="button" id="roads-toggle" aria-pressed="true"
+            aria-label="Show interstate routes for orientation">Interstates</button>
           <div class="zoom-controls" role="group" aria-label="Map zoom">
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
@@ -155,11 +157,14 @@
         <p class="ghost-caption" id="ghost-caption" hidden>Grey
           counties: outside Virginia, context only. Their
           unemployment data is Oct 2026; Virginia&rsquo;s here is
-          Sep 2026.</p>
+          Sep 2026. <span id="roads-caption">Interstates shown for
+          orientation; zoom in for locality names and U.S.
+          routes.</span></p>
         <div id="metric-chart"></div>
         <p class="map-hint">Click a locality, or Tab to it and use the arrow
           keys, then Enter. Plain scroll moves the page; Ctrl+scroll or
-          pinch zooms the map. Drag to pan when zoomed. Small independent
+          pinch zooms the map. Drag to pan when zoomed; zooming in
+          adds locality names, then values. Small independent
           cities also get a round marker so they stay clickable.</p>
         <details class="locality-index">
           <summary>All 133 localities (A&ndash;Z)</summary>
@@ -170,7 +175,8 @@
           (QCEW). Unemployment where people live: BLS resident
           unemployment program (LAUS). Pay by occupation and region:
           BLS occupation pay survey (OEWS) via Virginia Works.
-          Boundaries: U.S. Census Bureau. Full references under
+          Boundaries and interstate routes: U.S. Census Bureau.
+          Full references under
           <a href="#sources">Sources</a>.</p>
         </div>
       </div>
@@ -366,11 +372,22 @@
             legend range is outlined and tagged; a compared locality gets
             a dashed outline and its own tag, so the highlight never relies
             on color alone.</p>
-          <p>On the weekly-pay and unemployment layers, grey counties
-            just outside Virginia are drawn for context, captioned
-            &ldquo;outside Virginia &mdash; context only.&rdquo; They carry
-            hover values from the same federal source but enter no
-            Virginia figure, rank, or ratio.</p>
+          <p>Grey counties just outside Virginia are drawn on every
+            layer for context, captioned &ldquo;outside Virginia
+            &mdash; context only.&rdquo; On the weekly-pay and
+            unemployment layers they carry hover values from the same
+            federal source; on other layers they claim no value.
+            They enter no Virginia figure, rank, or ratio.</p>
+          <p><strong>Interstates shown for orientation</strong> (the
+            toggle on the map hides them; U.S. routes join at deep
+            zoom). Roads are not a data layer and explain none of
+            the values. Zooming in adds locality names where they
+            fit, then the current layer&rsquo;s value under each
+            name; on wider-region layers the value is omitted rather
+            than printed under a locality name, because it belongs
+            to the region. &ldquo;Not published&rdquo; under a name
+            means the figure is withheld or unpublished, never
+            zero.</p>
           <p>The downloadable CSVs carry the exact, unrounded values
             behind every rounded display figure. Display rounding:
             weekly pay to the nearest $10, yearly amounts to the
@@ -487,6 +504,21 @@
             area; that split is already merged in the data, so
             projections use the same 14 workforce regions as the
             rest of this page.</p>
+          <p><strong>Interstates shown for orientation.</strong>
+            Interstate and U.S. routes come from the Census
+            TIGER/Line 2025 primary-roads file (public domain),
+            simplified to map scale and clipped to the map frame so
+            corridors cross the grey neighbor ring and stop at the
+            edge. Shield labels are tiered by zoom (primary routes
+            first, auxiliaries as room allows). Locality labels
+            appear by zoom tier with collision-checked placement,
+            larger localities and independent cities first; the
+            selected and compared localities always label. Label
+            values are the current layer&rsquo;s figures, formatted
+            as in the legend; wider-region layers omit the value
+            under locality names. No figure is derived from roads,
+            and their presence implies nothing about why a value is
+            high or low.</p>
           <p>This site is descriptive. It carries no live postings, no
             posting counts, no employer ratings, and no composite
             opportunity score.</p>
@@ -526,6 +558,7 @@
             <li><a href="data/epi_ratio.csv">epi_ratio.csv</a> &mdash; Economic Policy Institute (EPI) one-adult budgets (CC BY-NC-SA 4.0)</li>
             <li><a href="data/ghost_counties.csv">ghost_counties.csv</a> &mdash; out-of-state neighboring counties (context only)</li>
             <li><a href="data/virginia-localities.geojson">virginia-localities.geojson</a> &mdash; boundaries</li>
+            <li><a href="data/road_paths.json">road_paths.json</a> &mdash; interstate/U.S.-route orientation geometry, shield anchors, locality label anchors (Census TIGER/Line 2025)</li>
             <li><a href="data/source_metadata.json">source_metadata.json</a> &mdash; provenance, data periods, and hashes</li>
           </ul>
         </div>
@@ -565,7 +598,7 @@
       not a ranking of places to work.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261212-12"></script>
-  <script src="assets/js/app.js?v=20261212-12"></script>
+  <script src="assets/js/theme-picker.js?v=20261212-13"></script>
+  <script src="assets/js/app.js?v=20261212-13"></script>
 </body>
 </html>
