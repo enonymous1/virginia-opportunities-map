@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-13";
+  var VERSION = "20261212-14";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -3601,42 +3601,49 @@
     return state.occPromise;
   }
 
-  /* Scrollspy: the active nav pill is the LAST section whose top
-     has passed a trigger line just under the sticky header (so a
-     clicked section, landing at its 4rem scroll-margin, counts as
-     current), defaulting to Map at the top and to Sources at the
-     page bottom. The previous IntersectionObserver version picked
-     the FIRST section still overlapping the viewport and omitted
-     Sources entirely, so clicking Methodology or Locality left
-     the previous pill lit (2026-12-12). Deterministic scroll
-     math, rAF-throttled, replaces it; exactly one aria-current
-     at all times. Guard: tools/check_scrollspy.py.
+  /* Scrollspy: the active nav pill is the LAST section whose
+     heading has passed ONE reading line -- 18% of viewport
+     height, never above the sticky header + 20px -- defaulting
+     to Map at the top and to Sources at the page bottom.
+     Boundaries are section headings: the #explainers heading
+     is the Methodology boundary, the #sources summary is the
+     Sources boundary. Deterministic scroll math,
+     rAF-throttled; exactly one aria-current at all times.
+     Guard: tools/check_scrollspy.py.
 
-     Two refinements for tall viewports (2026-12-12, the
-     Methodology->Sources slip): at 1920x1080 and up, the
-     Methodology landing clamps to max scroll (the tail of the
-     page is shorter than the viewport), so the bottom rule
-     forced Sources even though the reader clicked Methodology
-     -- geometrically identical to a manual scroll to the
-     bottom, so only click intent can tell them apart. A nav
-     click (or hash target) therefore locks the pill to the
-     clicked section until the reader actually scrolls away
-     from the landing position (>8px), which releases the lock
-     and hands back to scroll math. And within the last
-     1.25 viewportfuls, where tail headings can never reach
-     the header trigger line, the trigger drops to 29% of the
-     viewport height so scrolling up from the bottom through
-     Methodology lights Methodology, not Sources. Measured
-     window at 1920x1080 (2026-12-12 clarity pass, after the
-     Methodology accordion started opening and the Sources
-     list grew): after scrolling up 300px from the Methodology
-     landing the explainers heading sits at viewport top 26
-     (both the local font and DejaVu Sans, the GitHub Actions
-     system-ui), and after scrolling up 300px from the bottom
-     the Sources heading sits at 338 with DejaVu (388 locally),
-     so the trigger must be < 338 with clearance. The earlier
-     36% (389) failed that second case; 29% is 313, leaving
-     25px clearance under DejaVu and 75px locally. */
+     Why one line everywhere (2026-12-12, third geometry-tuned
+     CI failure): earlier versions read at header+20px, with
+     the trigger dropping to 29%/36%/40% of viewport height
+     inside a "tail zone" near the page bottom. Every content
+     addition (card header bands, longer Sources list, roads
+     caption) shifted the tail geometry and broke the tuned
+     constant or the zone edge: in CI at 1920x1080, scrolling
+     up 300px from the Methodology landing left 1,426px below
+     -- just outside the 1.25-viewportful tail zone -- so the
+     trigger collapsed to header+20 (~84px), the explainers
+     heading at viewport top 104 had not crossed it, and
+     Occupations lit with the Methodology heading on screen;
+     up 300px from the bottom, the Sources heading at 287 had
+     crossed the 313px tail trigger and Sources stayed lit.
+     A single reading line has no zone edge to fall off.
+     18% centres the measured CI window at 1920x1080: the
+     trigger (194px) must be > 104 (explainers heading after
+     up-300 from the Methodology landing; 105 locally) and
+     < 287 (Sources heading after up-300 from the bottom;
+     336 locally), leaving ~90px clearance on both sides in
+     CI geometry. At 2560x1440 the window is 104..672 and
+     18% is 259px. The guard asserts >= 15px clearance and
+     scrolls headings to trigger +/- 60px, so content growth
+     fails with a diagnosis instead of flipping a pill.
+
+     Click intent (the Methodology->Sources slip): at tall
+     viewports a nav landing can clamp to max scroll, where
+     the bottom rule would force Sources even though the
+     reader clicked Methodology -- geometrically identical to
+     a manual scroll to the bottom, so only intent can tell
+     them apart. A nav click (or hash target) locks the pill
+     to the clicked section until the reader actually scrolls
+     away from the landing position (>8px). */
   var SPY_SECTIONS = ["map-section", "detail-card", "compare-section",
                       "explorer-section", "explainers", "sources"];
   /* The Methodology nav link targets the #methodology details
@@ -3689,24 +3696,13 @@
   function updateScrollspy() {
     if (spyIntent) { setActiveNav(spyIntent.id); return; }
     var header = document.querySelector(".site-header");
-    var trigger = (header
-      ? header.getBoundingClientRect().bottom : 0) + 20;
+    /* One reading line everywhere: 18% of viewport height,
+       never above the sticky header + 20px (see note above). */
+    var trigger = Math.max(
+      (header ? header.getBoundingClientRect().bottom : 0) + 20,
+      window.innerHeight * 0.18);
     var maxScroll = document.documentElement.scrollHeight -
       window.innerHeight;
-    if (maxScroll > 0 && maxScroll - window.scrollY <
-        window.innerHeight * 1.25) {
-      /* Tail zone (last 1.25 viewportfuls): tail headings may
-         never reach the header line, so read at 29% of the
-         viewport (see the measured-window note above). The
-         zone is wider than one viewportful because the open
-         Methodology accordion lengthens the tail: at
-         1920x1080 with DejaVu, scrolling up 300px from the
-         Methodology landing leaves the explainers heading at
-         viewport top 105 with 1187px still below (2026-12-12
-         card-header bands), outside a one-viewportful zone
-         but inside 1.25 (1350px, 163px clearance). */
-      trigger = Math.max(trigger, window.innerHeight * 0.29);
-    }
     var current = SPY_SECTIONS[0];
     SPY_SECTIONS.forEach(function (id) {
       var el = $(id);

@@ -15,19 +15,27 @@ shorter than the viewport -- so the bottom rule slipped the
 pill to Sources. Geometrically that landing is identical to a
 manual scroll to the bottom, so app.js locks the pill to the
 clicked section until the reader scrolls away from the
-landing, and drops the trigger to 29% of viewport height in
-the last 1.25 viewportfuls. The tall-viewport scenario below is the
-regression test: cold/repeated/from-Sources Methodology clicks
-settle on Methodology, manual bottom is Sources, and scrolling
-up from the bottom through Methodology lights Methodology.
-29% is inside the measured window at 1920x1080 (2026-12-12
-clarity pass, Methodology accordion opening + longer Sources
-list): explainers heading at viewport top 26 after up-300
-from the Methodology landing, Sources heading at 338
-(DejaVu, the CI font; 388 locally) after up-300 from the
-bottom; the earlier 36% = 389 failed the second case. The
-tall scenario asserts >= 15px clearance on both sides of the
-trigger so font drift is caught before it flips a pill.
+landing. The tall-viewport scenario below is the regression
+test: cold/repeated/from-Sources Methodology clicks settle on
+Methodology, manual bottom is Sources, and scrolling up from
+the bottom through Methodology lights Methodology.
+
+Third geometry failure, same day (CI at f478d76): the spy
+read at header+20px with the trigger dropping to a tuned
+percentage inside a tail zone near the bottom, and every
+content addition shifted the tail until the constants broke
+-- up-300 from the Methodology landing fell just outside the
+tail zone (Occupations lit, Methodology heading on screen)
+and up-300 from the bottom left Sources past the tail
+trigger. The fix is one reading line everywhere: 18% of
+viewport height, never above header+20px, boundaries at
+section headings. 18% centres the measured CI window at
+1920x1080 (explainers heading 104 after up-300 from the
+landing, Sources heading 287 after up-300 from the bottom;
+194px trigger, ~90px clearance both sides). The scenarios
+below assert >= 15px clearance in the fixed-300 positions
+and scroll headings to trigger +/- 60px, so content growth
+fails with a diagnosis instead of flipping a pill.
 
 Third bug, same day: the Methodology nav link pointed at the
 #explainers section heading and opened nothing, while Sources
@@ -236,26 +244,20 @@ class Probe:
             self.expect(f"{name} click {label}", state, label)
             if label in ("Methodology", "Sources"):
                 self.expect_open(f"{name} click {label}", state, label.lower())
-        # Boundary scrolls: heading just below the trigger line
-        # keeps the previous pill; just past it flips. Within the
-        # last 1.25 viewportfuls the trigger drops to 29% of
-        # viewport height (tail headings cannot reach the header
-        # line; zone widened 2026-12-12 card-header bands, when
-        # DejaVu geometry put the up-300 explainers heading
-        # 1187px above the bottom at 1920x1080).
+        # Boundary scrolls: heading 60px below the reading line
+        # keeps the previous pill; 60px past it flips. The line
+        # is one rule everywhere (18% of viewport height, never
+        # above header+20px) -- mirror of app.js updateScrollspy.
         for index in range(1, len(NAV)):
             label, section = NAV[index]
             previous = NAV[index - 1][0]
             state = self.state()
-            trigger = state["headerBottom"] + 20
+            trigger = max(state["headerBottom"] + 20, height * 0.18)
             doc_top = state["tops"][section]["docTop"]
-            tail_trigger = max(trigger, height * 0.29)
-            if state["maxScroll"] - (doc_top - tail_trigger) < height * 1.25:
-                trigger = tail_trigger
-            self.ev(f"scrollTo(0, {doc_top - trigger - 40})")
+            self.ev(f"scrollTo(0, {doc_top - trigger - 60})")
             state = self.settle()
             self.expect(f"{name} scroll above {label}", state, previous)
-            self.ev(f"scrollTo(0, {doc_top - trigger + 40})")
+            self.ev(f"scrollTo(0, {doc_top - trigger + 60})")
             state = self.settle()
             self.expect(f"{name} scroll past {label}", state, label)
         self.ev("scrollTo(0, document.documentElement.scrollHeight)")
@@ -328,7 +330,8 @@ class Probe:
         # bottom is Sources, up again is Methodology, and
         # clicking Methodology from there (hash already
         # #methodology) re-locks it.
-        trigger = height * 0.29
+        state = self.state()
+        trigger = max(state["headerBottom"] + 20, height * 0.18)
         self.ev("scrollTo(0, scrollY - 300)")
         state = self.settle()
         self.expect(f"{name} manual scroll up 300", state, "Methodology")
@@ -341,7 +344,7 @@ class Probe:
             self.errors.append(
                 f"{name} manual scroll up 300: explainers heading "
                 f"at {top}px is within 15px of the {trigger:.0f}px "
-                "tail trigger; font drift could flip the pill"
+                "reading line; font drift could flip the pill"
             )
         self.ev("scrollTo(0, document.documentElement.scrollHeight)")
         self.expect(f"{name} manual scroll bottom", self.settle(), "Sources")
@@ -357,9 +360,37 @@ class Probe:
             self.errors.append(
                 f"{name} manual scroll up from bottom: sources "
                 f"heading at {top}px is within 15px of the "
-                f"{trigger:.0f}px tail trigger; font drift could "
+                f"{trigger:.0f}px reading line; font drift could "
                 "flip the pill to Sources"
             )
+        # Boundary-derived positions (in addition to the fixed
+        # 300px scenarios above): scroll each tail heading to
+        # reading-line +/- 60px and assert the pill flips there,
+        # so the boundary rule itself -- not a tuned scroll
+        # distance -- is what is guarded. The Sources "above"
+        # position is unreachable when it would clamp to the
+        # bottom (tall-1440: bottom rule owns that position);
+        # say so instead of asserting the impossible.
+        for label, section, previous in [
+            ("Methodology", "explainers", "Occupations"),
+            ("Sources", "sources", "Methodology"),
+        ]:
+            state = self.state()
+            doc_top = state["tops"][section]["docTop"]
+            above_y = doc_top - trigger - 60
+            if above_y <= state["maxScroll"] - 2:
+                self.ev(f"scrollTo(0, {above_y})")
+                state = self.settle()
+                self.expect(f"{name} boundary above {label}", state, previous)
+            else:
+                print(
+                    f"check_scrollspy: {name} boundary above {label}: "
+                    f"unreachable (would clamp to bottom, "
+                    f"maxScroll={state['maxScroll']})"
+                )
+            self.ev(f"scrollTo(0, {doc_top - trigger + 60})")
+            state = self.settle()
+            self.expect(f"{name} boundary past {label}", state, label)
         state = self.click_nav("Methodology")
         self.expect(f"{name} click Methodology after manual scroll", state, "Methodology")
         # Accordion states: expand all, then the same clicks.

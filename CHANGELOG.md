@@ -62,6 +62,16 @@ Semantic Versioning where the project is versioned.
 
 ### Fixed
 
+- Scrollspy reading line is now one rule everywhere (18% of
+  viewport height, never above the sticky header + 20px),
+  replacing the header line plus tuned tail-zone percentages
+  (40%/36%/29%) that broke in CI three times as content
+  shifted the page tail. At 1920×1080 in CI geometry the
+  194px line centres the measured window (explainers heading
+  104 after scrolling up from the Methodology landing,
+  Sources heading 287 after scrolling up from the bottom),
+  with ~90px clearance both sides; the guard also scrolls
+  headings to line ± 60px.
 - Methodology nav link now opens the Methodology accordion
   (it pointed at the section heading and opened nothing,
   while Sources opened its accordion). The scrollspy pill
@@ -79,9 +89,8 @@ Semantic Versioning where the project is versioned.
   At tall viewports (1920×1080 and up) the Methodology
   landing clamps to max scroll, which slipped the pill to
   Sources; a click now locks the pill to the clicked section
-  until the reader scrolls away from the landing, and the
-  trigger line drops to 36% of viewport height in the last
-  viewportful. Guarded by `tools/check_scrollspy.py`
+  until the reader scrolls away from the landing.
+  Guarded by `tools/check_scrollspy.py`
   (desktop, mobile, and tall viewports).
 
 - Map card no longer jumps when switching perspective or
