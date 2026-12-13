@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-14";
+  var VERSION = "20261212-15";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -854,7 +854,6 @@
     });
     legend.setAttribute("aria-label", "Map legend: " + meta.label +
       (notes.length ? ". " + notes.join(". ") + "." : ""));
-    $("ghost-caption").hidden = !state.ghostPaths.length;
   }
 
   /* Counter-scaling: label/shield sizes are specified in screen
@@ -1086,12 +1085,30 @@
       basisDetail = "employer is the federal government; " +
         "contractors count as private";
     }
+    /* Grey-county context rides on this line (it used to sit
+       below the map, split from the orientation caption):
+       dynamic per metric -- ghost values exist only on the
+       weekly-pay and unemployment layers, with the
+       unemployment vintage mismatch named; every other layer
+       says no value here. Short copy is measured: desktop
+       stays in the 2-line reserve, mobile in 5 lines. */
+    var ghostContext = "";
+    if (state.ghostPaths.length) {
+      ghostContext = state.metric === "unemployment"
+        ? "Grey = outside Virginia, context only (theirs " +
+          "Oct 2026; Virginia Sep 2026)"
+        : state.metric === "weekly_wage"
+          ? "Grey = outside Virginia, context only (hover: " +
+            "same 2025 count)"
+          : "Grey = outside Virginia, context only (no value here)";
+    }
     $("basis-line").innerHTML =
       '<strong class="basis-label">Counted where:</strong> ' +
       esc(countedWhere) +
       (basisDetail ? " \u00B7 " + esc(basisDetail) : "") +
       (meta.period ? " \u00B7 Source: " + esc(meta.period) : "") +
-      (meta.unit ? " \u00B7 " + esc(meta.unit) : "");
+      (meta.unit ? " \u00B7 " + esc(meta.unit) : "") +
+      (ghostContext ? " \u00B7 " + esc(ghostContext) : "");
     /* First "covered" in the definition line is a term-button;
        the rest of the line stays plain escaped text. */
     $("metric-definition").innerHTML = esc(meta.definition || "")
@@ -2835,8 +2852,8 @@
     items.push("<li><strong>Census TIGER/Line primary roads " +
       "(2025)</strong> \u2014 interstate and U.S. routes shown " +
       "for orientation only; no figure is derived from roads. " +
-      "Simplified and clipped to the map frame; public domain " +
-      "with acknowledgment.</li>");
+      "Simplified and clipped to the drawn geography; " +
+      "public domain with acknowledgment.</li>");
     if (meta.generated) {
       items.push("<li>Site data generated " + esc(String(meta.generated)) +
         "; per-source URLs, hashes, and licenses are in " +

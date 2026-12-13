@@ -978,10 +978,17 @@ console.log("orientation logic ok");
     assert "orientation logic ok" in result.stdout
     index = read("index.html")
     assert 'id="roads-toggle" aria-pressed="true"' in index
+    # Eye / crossed-eye state icons: decorative, label kept, the
+    # accessible name still starts with the visible text.
+    assert 'class="roads-eye roads-eye-on" aria-hidden="true"' in index
+    assert 'class="roads-eye roads-eye-off" aria-hidden="true"' in index
+    assert 'aria-label="Interstates: show routes for orientation"' in index
     assert "Interstates shown for orientation" in index
     app = read("assets/js/app.js")
     assert "data/road_paths.json?v=" in app
     assert '"roads", "0"' in app  # deep-link param, off only
     css = read("assets/css/site.css")
     assert "#road-layer, #locality-labels, #shield-layer { pointer-events: none; }" in css
+    assert '#roads-toggle[aria-pressed="true"] .roads-eye-off' in css
+    assert '#roads-toggle[aria-pressed="false"] .roads-eye-on' in css
     assert "vector-effect: non-scaling-stroke" in css

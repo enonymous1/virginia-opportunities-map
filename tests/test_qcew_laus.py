@@ -177,7 +177,9 @@ def test_metadata_fragment_baselines():
     assert sources["qcew"]["checker_baseline"]["total_suppressed"] == 0
     assert sources["laus"]["checker_baseline"]["missing_rows"] == 133
     assert sources["boundaries"]["checker_baseline"]["va_bbox_max_error_px"] == 0.0
-    assert sources["roads"]["checker_baseline"]["interstate_routes"] == 32
-    assert sources["roads"]["checker_baseline"]["shields"] == 34
+    # 25/29 after the drawn-geography clip (routes/shields
+    # wholly outside Virginia + ghost ring drop out).
+    assert sources["roads"]["checker_baseline"]["interstate_routes"] == 25
+    assert sources["roads"]["checker_baseline"]["shields"] == 29
     for entry in sources.values():
         assert entry["url"] and entry["vintage"] and entry["license"]

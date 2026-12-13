@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
   <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=20261212-14" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261212-14">
+  <link rel="icon" href="favicon.svg?v=20261212-15" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261212-15">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored value is the MODE
@@ -143,7 +143,17 @@
         </div>
         <div class="map-wrap" id="map-wrap">
           <button type="button" id="roads-toggle" aria-pressed="true"
-            aria-label="Interstates: show routes for orientation">Interstates</button>
+            aria-label="Interstates: show routes for orientation"><svg
+              class="roads-eye roads-eye-on" aria-hidden="true" focusable="false"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path
+              d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle
+              cx="12" cy="12" r="3"/></svg><svg
+              class="roads-eye roads-eye-off" aria-hidden="true" focusable="false"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path
+              d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line
+              x1="1" y1="1" x2="23" y2="23"/></svg>Interstates</button>
           <div class="zoom-controls" role="group" aria-label="Map zoom">
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
@@ -153,13 +163,15 @@
                aria-label="Map of Virginia localities"></svg>
           <div class="map-tooltip" id="map-tooltip" hidden></div>
         </div>
+        <!-- Orientation caption sits directly under the map
+             (stationary, like the map); the grey-county context
+             half of the old combined caption joined the
+             "Counted where" line above the legend, dynamic per
+             metric. The dynamic definition/histogram follow. -->
+        <p class="roads-caption" id="roads-caption">Interstates
+          shown for orientation; zoom in for locality names and
+          U.S. routes.</p>
         <p class="metric-definition" id="metric-definition"></p>
-        <p class="ghost-caption" id="ghost-caption" hidden>Grey
-          counties: outside Virginia, context only. Their
-          unemployment data is Oct 2026; Virginia&rsquo;s here is
-          Sep 2026. <span id="roads-caption">Interstates shown for
-          orientation; zoom in for locality names and U.S.
-          routes.</span></p>
         <div id="metric-chart"></div>
         <p class="map-hint">Click a locality, or Tab to it and use the arrow
           keys, then Enter. Plain scroll moves the page; Ctrl+scroll or
@@ -507,9 +519,10 @@
           <p><strong>Interstates shown for orientation.</strong>
             Interstate and U.S. routes come from the Census
             TIGER/Line 2025 primary-roads file (public domain),
-            simplified to map scale and clipped to the map frame so
-            corridors cross the grey neighbor ring and stop at the
-            edge. Shield labels are tiered by zoom (primary routes
+            simplified to map scale and clipped to the drawn
+            geography, so corridors cross the grey neighbor ring
+            and end at its edge instead of wandering over the
+            empty background. Shield labels are tiered by zoom (primary routes
             first, auxiliaries as room allows). Locality labels
             appear by zoom tier with collision-checked placement,
             larger localities and independent cities first; the
@@ -598,7 +611,7 @@
       not a ranking of places to work.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261212-14"></script>
-  <script src="assets/js/app.js?v=20261212-14"></script>
+  <script src="assets/js/theme-picker.js?v=20261212-15"></script>
+  <script src="assets/js/app.js?v=20261212-15"></script>
 </body>
 </html>

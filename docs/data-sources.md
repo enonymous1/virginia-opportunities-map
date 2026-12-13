@@ -195,8 +195,11 @@ are explicit states in the canonical files, never zero-filled.
   are not shipped — state numbers repeat across bordering states
   and the primary-roads subset would read as a complete network.
 - Geometry is projected with the same Virginia Albers/viewBox as
-  the locality paths, clipped to the 960x510 frame (corridors
-  cross the ghost ring), and Douglas-Peucker simplified in
+  the locality paths, clipped at build time to the drawn
+  geography (133 localities + 45 ghost counties, parsed from
+  the shipped path files; corridors cross the ghost ring and
+  end at its edge, routes wholly outside drop out), and
+  Douglas-Peucker simplified in
   viewBox pixels (0.55px interstate, 0.7px U.S.). Shield anchors
   are curated lon/lat snapped to their route at build time (fail
   loud past 12px); locality label anchors are largest-polygon

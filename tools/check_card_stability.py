@@ -79,7 +79,18 @@ MEASURE_EXPR = """
       ghostLabel: ghost ? ghost.getAttribute('aria-label') : '',
       legendGhost: document.getElementById('legend')
         .textContent.includes('outside Virginia'),
-      captionHidden: document.getElementById('ghost-caption').hidden,
+      basisContext: document.getElementById('basis-line')
+        .textContent.includes('Grey = outside Virginia, context only'),
+      roadsCaptionUnderMap: (() => {
+        const cap = document.getElementById('roads-caption');
+        const def = document.getElementById('metric-definition');
+        const wrap = document.getElementById('map-wrap');
+        return !!(cap && def && wrap) &&
+          (wrap.compareDocumentPosition(cap) &
+            Node.DOCUMENT_POSITION_FOLLOWING) !== 0 &&
+          (cap.compareDocumentPosition(def) &
+            Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+      })(),
     });
   }
   for (const persp of ['workplace', 'residence', 'area']) {
@@ -152,10 +163,15 @@ def check(root: Path, browser: str) -> list[str]:
                         f"absent: {sorted(ghost_counts)}"
                     )
                 for r in rows:
-                    if not r["legendGhost"] or r["captionHidden"]:
+                    if (
+                        not r["legendGhost"]
+                        or not r["basisContext"]
+                        or not r["roadsCaptionUnderMap"]
+                    ):
                         errors.append(
                             f"{where}: {r['persp']}/{r['metric']} lacks the "
-                            "ghost legend item or caption"
+                            "ghost legend item, basis-line grey context, or "
+                            "orientation caption directly under the map"
                         )
                         break
                 for r in rows:

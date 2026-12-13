@@ -6,7 +6,11 @@ with check_map_fold.py) at desktop and mobile sizes and checks,
 with real mouse clicks:
 
   * interstates load lazy, default ON, toggle aria-pressed
-    flips and hides/shows roads + shields;
+    flips and hides/shows roads + shields, eye / crossed-eye
+    icon swaps with it, and a roads=0 deep link starts hidden
+    with the crossed eye;
+  * road geometry is clipped to the drawn geography (sampled
+    points inside Virginia + ghost ring, state and deep zoom);
   * state view: primary shields only, no locality names;
   * mid zoom (two zoom-in clicks): locality names appear,
     no values yet, auxiliary shields join;
@@ -73,7 +77,20 @@ STATE_EXPR = """
       ".locality-label-name")].map((t) => t.textContent),
     selected: (document.querySelector("path.locality.selected")
       || {}).dataset?.slug || null,
-    caption: document.querySelector("#roads-caption").textContent
+    caption: document.querySelector("#roads-caption").textContent,
+    basis: document.querySelector("#basis-line").textContent,
+    captionUnderMap: (() => {
+      const cap = document.querySelector("#roads-caption");
+      const def = document.querySelector("#metric-definition");
+      const wrap = document.querySelector("#map-wrap");
+      return (wrap.compareDocumentPosition(cap) &
+                Node.DOCUMENT_POSITION_FOLLOWING) !== 0 &&
+             (cap.compareDocumentPosition(def) &
+                Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    })(),
+    eyeOn: visible("#roads-toggle .roads-eye-on"),
+    eyeOff: visible("#roads-toggle .roads-eye-off"),
+    toggleText: document.querySelector("#roads-toggle").textContent.trim()
   });
 })()
 """
@@ -127,13 +144,13 @@ class Probe:
     def state(self) -> dict:
         return json.loads(self.evaluate(STATE_EXPR))
 
-    def navigate(self, width: int, height: int) -> None:
+    def navigate(self, width: int, height: int, suffix: str = "") -> None:
         self.cdp.call(
             "Emulation.setDeviceMetricsOverride",
             {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": False},
             session=self.session,
         )
-        self.cdp.call("Page.navigate", {"url": self.url}, session=self.session)
+        self.cdp.call("Page.navigate", {"url": self.url + suffix}, session=self.session)
         deadline = time.time() + 30
         while time.time() < deadline:
             try:
@@ -141,7 +158,7 @@ class Probe:
             except Exception:
                 time.sleep(0.2)
                 continue
-            if state["roadPaths"] > 0 and state["shields"]:
+            if state["roadPaths"] > 0 and (state["shields"] or suffix):
                 return
             time.sleep(0.2)
         raise TimeoutError("orientation layer never loaded")
@@ -174,6 +191,51 @@ class Probe:
         path.write_bytes(base64.b64decode(shot["data"]))
 
 
+CLIP_EXPR = """
+(() => {
+  const svg = document.querySelector("#va-map");
+  const drawn = [...document.querySelectorAll("path.locality, path.ghost")];
+  const boxes = drawn.map((el) => el.getBBox());
+  const pt = svg.createSVGPoint();
+  const inside = (x, y) => {
+    pt.x = x; pt.y = y;
+    for (let i = 0; i < drawn.length; i += 1) {
+      const b = boxes[i];
+      if (x < b.x || x > b.x + b.width || y < b.y || y > b.y + b.height) {
+        continue;
+      }
+      if (drawn[i].isPointInFill(pt)) { return true; }
+    }
+    return false;
+  };
+  let sampled = 0;
+  let outside = 0;
+  const offenders = [];
+  document.querySelectorAll("#road-layer path.road-line").forEach((path) => {
+    const total = path.getTotalLength();
+    for (let d = 0; d <= total; d += 4) {
+      const p = path.getPointAtLength(d);
+      sampled += 1;
+      if (inside(p.x, p.y)) { continue; }
+      /* 3 viewBox px tolerance: path rounding at the boundary
+         and bridge stubs over water notches. */
+      const near = [[3, 0], [-3, 0], [0, 3], [0, -3],
+                    [2.1, 2.1], [-2.1, 2.1], [2.1, -2.1], [-2.1, -2.1]]
+        .some(([dx, dy]) => inside(p.x + dx, p.y + dy));
+      if (!near) {
+        outside += 1;
+        if (offenders.length < 5) {
+          offenders.push(path.dataset.route + "@" +
+            p.x.toFixed(0) + "," + p.y.toFixed(0));
+        }
+      }
+    }
+  });
+  return JSON.stringify({sampled, outside, offenders});
+})()
+"""
+
+
 def check(root: Path, browser: str, shots: Path | None, theme: str | None) -> list[str]:
     errors: list[str] = []
     probe = Probe(root, browser, theme)
@@ -188,6 +250,15 @@ def check(root: Path, browser: str, shots: Path | None, theme: str | None) -> li
             )
             if state["pressed"] != "true" or not state["roadsVisible"]:
                 errors.append(f"{name}: interstates not default-on")
+            if not state["eyeOn"] or state["eyeOff"] or state["toggleText"] != "Interstates":
+                errors.append(f"{name}: eye icon/label wrong when on: {state}")
+            clip = json.loads(probe.evaluate(CLIP_EXPR))
+            print(
+                f"check_map_orientation: {name} clip: {clip['sampled']} sampled, "
+                f"{clip['outside']} outside drawn geography"
+            )
+            if clip["sampled"] < 1000 or clip["outside"]:
+                errors.append(f"{name}: road geometry outside drawn geography: {clip}")
             if state["labels"] != 0:
                 errors.append(f"{name}: locality names at state view")
             if state["usVisible"]:
@@ -197,6 +268,10 @@ def check(root: Path, browser: str, shots: Path | None, theme: str | None) -> li
                     errors.append(f"{name}: primary shield I-{route} missing")
             if "orientation" not in state["caption"]:
                 errors.append(f"{name}: orientation caption missing")
+            if not state["captionUnderMap"]:
+                errors.append(f"{name}: orientation caption not directly under map")
+            if "Grey = outside Virginia, context only" not in state["basis"]:
+                errors.append(f"{name}: grey context missing from basis line: {state['basis']}")
             if shots:
                 probe.screenshot(shots / f"{name}-state.png")
 
@@ -204,10 +279,14 @@ def check(root: Path, browser: str, shots: Path | None, theme: str | None) -> li
             state = probe.state()
             if state["pressed"] != "false" or state["roadsVisible"] or state["shields"]:
                 errors.append(f"{name}: toggle off did not hide roads/shields")
+            if state["eyeOn"] or not state["eyeOff"]:
+                errors.append(f"{name}: crossed eye not shown when off")
             probe.click("#roads-toggle")
             state = probe.state()
             if state["pressed"] != "true" or not state["roadsVisible"]:
                 errors.append(f"{name}: toggle on did not restore roads")
+            if not state["eyeOn"] or state["eyeOff"]:
+                errors.append(f"{name}: eye not restored when on")
 
             probe.click("#zoom-in")
             probe.click("#zoom-in")
@@ -394,10 +473,26 @@ def check(root: Path, browser: str, shots: Path | None, theme: str | None) -> li
             if probe.state()["view"][2] >= before[2]:
                 errors.append(f"{name}: Ctrl+wheel did not zoom")
 
+            clip = json.loads(probe.evaluate(CLIP_EXPR))
+            if clip["outside"]:
+                errors.append(f"{name}: deep-zoom road geometry outside drawn geography: {clip}")
+
             probe.click("#zoom-reset")
             state = probe.state()
             if state["view"] != [0, 0, 960, 510] or state["labels"] != 0:
                 errors.append(f"{name}: reset did not restore state view")
+
+            # roads=0 deep link: hidden + crossed eye from the start.
+            probe.navigate(width, height, "?roads=0")
+            state = probe.state()
+            if state["pressed"] != "false" or state["roadsVisible"] or state["shields"]:
+                errors.append(f"{name}: roads=0 deep link not hidden: {state}")
+            if state["eyeOn"] or not state["eyeOff"]:
+                errors.append(f"{name}: roads=0 deep link eye wrong: {state}")
+            probe.click("#roads-toggle")
+            state = probe.state()
+            if state["pressed"] != "true" or not state["roadsVisible"] or not state["eyeOn"]:
+                errors.append(f"{name}: roads=0 toggle on did not restore")
     finally:
         probe.close()
     return errors

@@ -797,7 +797,7 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 #explorer-map text.area-label { font-size: 10px; }
 #explorer-map { width: 100%; height: auto; display: block; max-width: 1050px; margin: 0 auto; touch-action: pan-y; }
 #explorer-map path.locality { stroke: var(--map-stroke); stroke-width: 0.7; }
-.ghost-caption { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0 0; }
+.roads-caption { color: var(--muted); font-size: 0.88rem; margin: 0.25rem 0 0; }
 .legend-note { color: var(--muted); font-size: 0.85rem; align-self: center; }
 .legend-item .swatch.ghost-swatch { background: var(--ghost); }
 .legend-item .swatch.nodata-swatch {
@@ -856,6 +856,16 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   background: var(--accent); color: var(--accent-text);
   border-color: var(--accent);
 }
+/* Eye / crossed-eye state icon, decorative (aria-hidden in the
+   markup; aria-pressed carries the state). Swapped purely by
+   aria-pressed so a roads=0 deep link paints the crossed eye
+   as soon as syncRoadsToggle runs. */
+#roads-toggle .roads-eye {
+  width: 1.05em; height: 1.05em; vertical-align: -0.18em;
+  margin-right: 0.35em;
+}
+#roads-toggle[aria-pressed="true"] .roads-eye-off,
+#roads-toggle[aria-pressed="false"] .roads-eye-on { display: none; }
 .detail-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
 .detail-block { min-width: 0; }
 .detail-block h4 { margin: 0.9rem 0 0.4rem; }
@@ -1396,7 +1406,9 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   margin: 0.35rem 0 0; min-height: 5.6em; max-width: 62rem;
 }
 #metric-definition::before { content: none; }
-.ghost-caption { min-height: 3em; }
+/* Orientation caption under the map: one line at desktop
+   width in both toggle states. */
+.roads-caption { min-height: 1.5em; }
 #metric-chart .chart-title { min-height: 1.55em; }
 #metric-chart .hist-legend {
   min-height: calc(2 * 1.55em + 0.25rem); align-content: flex-start;
@@ -1432,11 +1444,12 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
     flex: 1 1 0; font-size: 0.78rem; padding: 0.35rem 0.3rem;
     min-height: 2.5rem;
   }
-  /* Basis wraps to at most 4 lines at 390px (measured, both
-     fonts, after the clarity-pass source expansions); em here
-     is the .79rem basis size, not the root. */
+  /* Basis wraps to at most 5 lines at 390px (measured, both
+     fonts, all 14 metrics, after the grey-county context
+     joined the line); em here is the .79rem basis size, not
+     the root. Map top lands ~692px, inside the 700 budget. */
   .definition-lines {
-    font-size: 0.79rem; min-height: calc(4 * 1.28em + 2px);
+    font-size: 0.79rem; min-height: calc(5 * 1.28em + 2px);
   }
   #basis-line { font-size: 0.79rem; line-height: 1.28; }
   .legend { min-height: 7.7rem; }
@@ -1444,7 +1457,8 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
     font-size: 0.85rem; line-height: 1.35;
     min-height: calc(10 * 1.35em);
   }
-  .ghost-caption { min-height: calc(4 * 1.5em); }
+    /* Orientation caption wraps to two lines at 390px. */
+  .roads-caption { min-height: calc(2 * 1.5em); }
   #metric-chart .chart-title { min-height: calc(3 * 1.55em); }
   #metric-chart .hist-legend {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

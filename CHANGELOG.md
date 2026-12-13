@@ -23,11 +23,14 @@ Semantic Versioning where the project is versioned.
   wider-region layers, "not published" where withheld, never
   zero. Labels/shields are counter-scaled to screen pixels and
   pointer-events none. Orientation geometry lazy-loads after
-  first paint (14,096 bytes gzip, own budget cap), so the
+  first paint (9,991 bytes gzip, own budget cap), so the
   initial payload stays under its 256 KiB budget. Captioned
   "Interstates shown for orientation" in the map card,
   How-to-read, Methodology, and Sources; no figure is derived
-  from roads.
+  from roads. Road lines are clipped at build time to the
+  drawn geography (Virginia + grey neighbor ring), so they end
+  at the ring's edge instead of wandering over empty
+  background; the toggle carries an eye / crossed-eye icon.
 
 ### Changed
 

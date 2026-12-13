@@ -585,24 +585,24 @@
     "name": "Census TIGER/Line primary roads (interstate/U.S. orientation layer)",
     "url": "https://www2.census.gov/geo/tiger/TIGER2025/PRIMARYROADS/tl_2025_us_primaryroads.zip",
     "vintage": "tl_2025_us_primaryroads (TIGER/Line 2025)",
-    "retrieved_at": "2026-12-13T03:40:57+00:00",
+    "retrieved_at": "2026-12-13T04:30:51+00:00",
     "upstream_bytes": 38379400,
     "upstream_sha256": "400453e97b9e6693dfecb7362ce7a6cf260d27050f7d84d2a024ba0710b94c07",
     "extract_files": [
       "data/road_paths.json"
     ],
     "extract_rows": {
-      "interstate_routes": 32,
-      "us_routes": 27,
-      "shields": 34,
+      "interstate_routes": 25,
+      "us_routes": 20,
+      "shields": 29,
       "label_anchors": 133
     },
     "license": "Census Bureau public domain with acknowledgment",
-    "notes": "Orientation only; no figure is derived from roads. Interstate routes are RTTYP I with plain I-<number> names (business/HOV variants excluded); U.S. routes RTTYP U; named duplicates (RTTYP M) and state routes are not shipped. Clipped to the 960x510 viewBox (corridors cross the ghost ring), simplified at 0.55px (interstate) / 0.7px (U.S.) Douglas-Peucker in viewBox pixels. Shield anchors are curated lon/lat snapped to the route at build time (fail loud past 12px). Locality label anchors are largest-polygon centroids from virginia-localities.geojson. Lazy-loaded by the page, default on, toggleable; not in the initial payload.",
+    "notes": "Orientation only; no figure is derived from roads. Interstate routes are RTTYP I with plain I-<number> names (business/HOV variants excluded); U.S. routes RTTYP U; named duplicates (RTTYP M) and state routes are not shipped. Clipped to the drawn geography (Virginia + ghost ring; corridors cross the ring and end at its edge), simplified at 0.55px (interstate) / 0.7px (U.S.) Douglas-Peucker in viewBox pixels. Shield anchors are curated lon/lat snapped to the route at build time (fail loud past 12px). Locality label anchors are largest-polygon centroids from virginia-localities.geojson. Lazy-loaded by the page, default on, toggleable; not in the initial payload.",
     "checker_baseline": {
-      "interstate_routes": 32,
-      "us_routes": 27,
-      "shields": 34,
+      "interstate_routes": 25,
+      "us_routes": 20,
+      "shields": 29,
       "view_box": [
         960,
         510

@@ -190,10 +190,13 @@ painted as if each locality had its own value.
 ## Interstates and zoom labels (orientation only)
 
 Interstates shown for orientation: Census TIGER/Line 2025
-primary roads, simplified to map scale and clipped to the map
-frame, default on with a toggle (`roads=0` deep link). Shield
+primary roads, simplified to map scale and clipped at build
+time to the drawn geography (Virginia plus the grey neighbor
+ring, so lines end at the ring's edge), default on with a
+toggle (`roads=0` deep link). Shield
 labels tier by zoom — primary Virginia routes at state view,
-auxiliaries and neighboring-state primaries at mid zoom, short
+auxiliaries and neighboring-state primaries that enter the
+ring at mid zoom, short
 urban auxiliaries at deep zoom, where U.S. routes also appear.
 State routes are not shipped (numbers repeat across bordering
 states; the source subset would read as a complete network).

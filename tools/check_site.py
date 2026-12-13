@@ -234,7 +234,8 @@ EXPLORER_BUDGET_GZIP = 320 * 1024
 # Orientation geometry (interstates/U.S. routes/shields/label
 # anchors) is lazy-loaded after first paint, default on, so it
 # stays out of the initial budget above; capped separately.
-# Measured 14,096 gzip bytes at introduction (2026-12-12).
+# Measured 14,096 gzip bytes at introduction (2026-12-12);
+# 9,991 after the drawn-geography clip the same day.
 ROADS_FILE = "data/road_paths.json"
 ROADS_BUDGET_GZIP = 20 * 1024
 

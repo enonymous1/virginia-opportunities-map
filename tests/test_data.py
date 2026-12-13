@@ -274,17 +274,23 @@ def test_road_paths_shape_and_provenance():
     roads = json.loads((DATA / "road_paths.json").read_text(encoding="utf-8"))
     assert roads["view_box"] == [960, 510]
     interstate = {row[0] for row in roads["interstate"]}
-    for route in ("64", "66", "73", "74", "77", "81", "85", "95"):
+    for route in ("64", "66", "74", "77", "81", "85", "95"):
         assert route in interstate, route
     for route in ("195", "264", "295", "395", "464", "495", "564", "581", "664"):
         assert route in interstate, route
-    assert len(interstate) == 32
+    # Clipped to the drawn geography: routes that never enter
+    # Virginia + ghost ring (I-71/73/79/83/97/795/895) drop out.
+    assert len(interstate) == 25
+    assert not ({"71", "73", "79", "83", "97", "795", "895"} & interstate)
     assert all(row[1].startswith("M") for row in roads["interstate"])
     us = {row[0] for row in roads["us"]}
     assert {"1", "13", "29", "58", "460"} <= us
-    assert len(us) == 27
+    assert len(us) == 20
     shields = roads["shields"]
-    assert len(shields) == 34
+    # 29: anchors outside the drawn geography (I-68/73/79/83/695)
+    # removed with the union clip; I-664 stays (on its line over
+    # Hampton Roads water, ~2px from the nearest polygon).
+    assert len(shields) == 29
     tiers = {tier: [s for s in shields if s[3] == tier] for tier in (1, 2, 3)}
     assert {s[0] for s in tiers[1]} == {"64", "66", "77", "81", "85", "95"}
     assert all(0 <= s[1] <= 960 and 0 <= s[2] <= 510 for s in shields)
@@ -298,5 +304,41 @@ def test_road_paths_shape_and_provenance():
     assert "tl_2025_us_primaryroads" in entry["url"]
     assert len(entry["upstream_sha256"]) == 64
     assert entry["extract_files"] == ["data/road_paths.json"]
+    # Clip invariant: sampled road points lie inside the drawn
+    # union (133 localities + 45 ghost), allowing 3 viewBox px
+    # for 0.1px path rounding at the boundary and bridge stubs
+    # over water notches between polygons (I-64 Hampton Roads).
+    import build_roads
+
+    union = build_roads.DrawnUnion()
+    outside = 0
+    sampled = 0
+    for kind in ("interstate", "us"):
+        for _route, d in roads[kind]:
+            for line in build_roads.parse_drawn_path(d):
+                for a, b in zip(line, line[1:], strict=False):
+                    steps = max(1, int(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5 // 4))
+                    for i in range(steps + 1):
+                        point = (a[0] + (b[0] - a[0]) * i / steps, a[1] + (b[1] - a[1]) * i / steps)
+                        sampled += 1
+                        if union.contains(point):
+                            continue
+                        near = any(
+                            union.contains((point[0] + dx, point[1] + dy))
+                            for dx, dy in (
+                                (3, 0),
+                                (-3, 0),
+                                (0, 3),
+                                (0, -3),
+                                (2.1, 2.1),
+                                (-2.1, 2.1),
+                                (2.1, -2.1),
+                                (-2.1, -2.1),
+                            )
+                        )
+                        if not near:
+                            outside += 1
+    assert sampled > 1000
+    assert outside == 0, f"{outside} sampled road points outside the drawn union"
     assert "public domain" in entry["license"]
-    assert entry["checker_baseline"]["shields"] == 34
+    assert entry["checker_baseline"]["shields"] == 29

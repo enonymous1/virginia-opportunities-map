@@ -12,9 +12,17 @@ so a state layer would read as a complete network when it is not).
 
 Geometry is projected with the same Virginia-tuned Albers into
 the 960x510 viewBox as map_paths/ghost_paths, clipped to that
-viewBox (roads cross the ghost ring and stop at the map frame),
-Douglas-Peucker simplified in viewBox pixels, and emitted as
-relative-delta paths. Shield anchors are curated approximate
+viewBox, Douglas-Peucker simplified in viewBox pixels, then
+clipped at build time to the drawn geography -- the union of
+the 133 locality polygons and the 45 ghost-ring polygons, parsed
+from the shipped map_paths/ghost_paths so lines end exactly at
+the visible edge (corridors still cross the ghost ring: I-95
+through DC/Maryland, I-81 into Tennessee; nothing wanders over
+the empty background beyond the ring). Build-time clipping was
+chosen over a runtime SVG clipPath: it shrinks the lazy payload
+(routes wholly outside the ring drop out entirely) and avoids
+re-clipping against 178 polygons on every zoom repaint.
+Emitted as relative-delta paths. Shield anchors are curated approximate
 lon/lat points snapped to the nearest point on their route at
 build time (a snap farther than 12 viewBox px fails loud, so a
 route renumbering cannot silently misplace a shield). Locality
@@ -69,7 +77,6 @@ US_ROUTE_TOLERANCE = 0.7
 SHIELDS: dict[str, list[tuple[float, float, int]]] = {
     "64": [(-79.85, 37.8, 1), (-76.95, 37.42, 1), (-78.55, 38.02, 2)],
     "66": [(-78.05, 38.88, 1)],
-    "73": [(-79.85, 36.15, 2)],
     "74": [(-80.62, 36.48, 2)],
     "77": [(-81.05, 36.95, 1), (-81.08, 37.22, 2)],
     "81": [(-81.85, 36.85, 1), (-78.3, 39.05, 1), (-80.45, 37.15, 2)],
@@ -84,15 +91,14 @@ SHIELDS: dict[str, list[tuple[float, float, int]]] = {
     "564": [(-76.3, 36.92, 3)],
     "581": [(-79.97, 37.29, 2)],
     "664": [(-76.4, 36.95, 3)],
-    # Neighboring-state primaries visible across the ghost ring.
+    # Neighboring-state primaries whose route enters the ghost
+    # ring. Anchors outside the drawn geography (I-68/73/79/83/
+    # 695) were removed with the union clip: their lines no
+    # longer render there, so a shield would float on background.
     "26": [(-82.55, 36.55, 3)],
-    "68": [(-78.85, 39.65, 3)],
     "70": [(-77.72, 39.62, 2)],
-    "79": [(-80.25, 39.38, 3)],
-    "83": [(-76.68, 39.45, 3)],
     "270": [(-77.28, 39.12, 3)],
     "381": [(-82.2, 36.62, 3)],
-    "695": [(-76.58, 39.35, 3)],
 }
 
 
@@ -230,6 +236,134 @@ def clip_line(line: list[tuple[float, float]]) -> list[list[tuple[float, float]]
     return out
 
 
+def parse_drawn_path(d: str) -> list[list[tuple[float, float]]]:
+    """Parse a shipped map_paths/ghost_paths ``d`` (absolute M,
+    relative l deltas, Z) back into polygon rings."""
+    rings = []
+    for chunk in d.split("M"):
+        chunk = chunk.strip().rstrip("Z")
+        if not chunk:
+            continue
+        head, _, deltas = chunk.partition("l")
+        x_str, y_str = head.split(",")
+        x, y = float(x_str), float(y_str)
+        ring = [(x, y)]
+        for pair in deltas.split():
+            dx, dy = pair.split(",")
+            x, y = x + float(dx), y + float(dy)
+            ring.append((x, y))
+        rings.append(ring)
+    return rings
+
+
+class DrawnUnion:
+    """The drawn geography: 133 locality + 45 ghost polygons,
+    parsed from the shipped path files so the road clip ends
+    exactly at the visible edge. Point-in-union is per-feature
+    even-odd (holes handled, shared borders never cancel)."""
+
+    def __init__(self) -> None:
+        self.features: list[
+            tuple[list[list[tuple[float, float]]], tuple[float, float, float, float]]
+        ] = []
+        for filename, d_index in (("map_paths.json", 1), ("ghost_paths.json", 3)):
+            payload = json.loads((DATA / filename).read_text("utf-8"))
+            for row in payload["rows"]:
+                rings = parse_drawn_path(row[d_index])
+                xs = [p[0] for ring in rings for p in ring]
+                ys = [p[1] for ring in rings for p in ring]
+                self.features.append((rings, (min(xs), min(ys), max(xs), max(ys))))
+        if len(self.features) != 178:
+            raise SystemExit(f"drawn union: {len(self.features)} features != 133 + 45")
+        # Edge grid (40px cells) so segment clipping only tests
+        # polygon edges near the segment.
+        self.cell = 40.0
+        self.edge_grid: dict[
+            tuple[int, int], list[tuple[tuple[float, float], tuple[float, float]]]
+        ] = {}
+        for rings, _bbox in self.features:
+            for ring in rings:
+                for a, b in zip(ring, ring[1:] + ring[:1], strict=False):
+                    for cx in range(
+                        int(min(a[0], b[0]) // self.cell), int(max(a[0], b[0]) // self.cell) + 1
+                    ):
+                        for cy in range(
+                            int(min(a[1], b[1]) // self.cell), int(max(a[1], b[1]) // self.cell) + 1
+                        ):
+                            self.edge_grid.setdefault((cx, cy), []).append((a, b))
+
+    def contains(self, point: tuple[float, float]) -> bool:
+        x, y = point
+        for rings, bbox in self.features:
+            if not (bbox[0] <= x <= bbox[2] and bbox[1] <= y <= bbox[3]):
+                continue
+            inside = False
+            for ring in rings:
+                for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1], strict=False):
+                    if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                        inside = not inside
+            if inside:
+                return True
+        return False
+
+    def clip_line(self, line: list[tuple[float, float]]) -> list[list[tuple[float, float]]]:
+        """Keep the sub-segments inside the union. Every polygon
+        edge crossing splits the segment; each piece is kept by
+        its midpoint, so endpoints land on the drawn boundary."""
+        out: list[list[tuple[float, float]]] = []
+        current: list[tuple[float, float]] = []
+
+        def flush() -> None:
+            nonlocal current
+            if len(current) > 1:
+                out.append(current)
+            current = []
+
+        for a, b in zip(line, line[1:], strict=False):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            cuts = {0.0, 1.0}
+            seen: set[tuple[tuple[float, float], tuple[float, float]]] = set()
+            for cx in range(
+                int(min(a[0], b[0]) // self.cell), int(max(a[0], b[0]) // self.cell) + 1
+            ):
+                for cy in range(
+                    int(min(a[1], b[1]) // self.cell), int(max(a[1], b[1]) // self.cell) + 1
+                ):
+                    for edge in self.edge_grid.get((cx, cy), []):
+                        if edge in seen:
+                            continue
+                        seen.add(edge)
+                        (x1, y1), (x2, y2) = edge
+                        ex, ey = x2 - x1, y2 - y1
+                        denom = dx * ey - dy * ex
+                        if denom == 0:
+                            continue
+                        t = ((x1 - a[0]) * ey - (y1 - a[1]) * ex) / denom
+                        u = ((x1 - a[0]) * dy - (y1 - a[1]) * dx) / denom
+                        if 0.0 < t < 1.0 and 0.0 <= u <= 1.0:
+                            cuts.add(t)
+            ordered = sorted(cuts)
+            for t0, t1 in zip(ordered, ordered[1:], strict=False):
+                if t1 - t0 < 1e-9:
+                    continue
+                mid = (a[0] + dx * (t0 + t1) / 2, a[1] + dy * (t0 + t1) / 2)
+                if not self.contains(mid):
+                    flush()
+                    continue
+                start = (a[0] + dx * t0, a[1] + dy * t0)
+                end = (a[0] + dx * t1, a[1] + dy * t1)
+                if (
+                    current
+                    and math.hypot(current[-1][0] - start[0], current[-1][1] - start[1]) < 1e-6
+                ):
+                    current.append(end)
+                else:
+                    flush()
+                    current = [start, end]
+        flush()
+        return out
+
+
 def line_path(points: list[tuple[float, float]]) -> str:
     rounded: list[tuple[float, float]] = []
     for x, y in points:
@@ -336,6 +470,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"dbf/shp row mismatch {len(rows)} vs {len(shapes)}")
 
     scale, offset_x, offset_y = projection()
+    union = DrawnUnion()
 
     def to_view(lon: float, lat: float) -> tuple[float, float]:
         x, y = project(lon, lat)
@@ -369,15 +504,20 @@ def main(argv: list[str] | None = None) -> int:
         point_count = 0
         for route in sorted(by_route, key=int):
             paths = []
+            kept_lines = []
             for line in by_route[route]:
                 simplified = simplify_line(line, tolerance)
-                point_count += len(simplified)
-                path = line_path(simplified)
-                if path:
-                    paths.append(path)
+                for kept in union.clip_line(simplified):
+                    point_count += len(kept)
+                    path = line_path(kept)
+                    if path:
+                        paths.append(path)
+                        kept_lines.append(kept)
+            if not paths:
+                continue  # route never enters the drawn geography
             route_rows.append([route, " ".join(paths)])
             if kind == "interstate":
-                route_lines[route] = by_route[route]
+                route_lines[route] = kept_lines
         payload_routes[kind] = route_rows
         counts[kind] = {
             "routes": len(route_rows),
@@ -407,8 +547,9 @@ def main(argv: list[str] | None = None) -> int:
             "scale, and relative-delta encoding as map_paths.json), generated "
             "by tools/build_roads.py from Census TIGER/Line 2025 primary "
             "roads; do not edit. Interstate and U.S. routes clipped to the "
-            "viewBox, shield anchors snapped to their routes, and locality "
-            "label anchors (largest-polygon centroids). Orientation only: "
+            "drawn geography (Virginia + ghost ring), shield anchors "
+            "snapped to their routes, and locality label anchors "
+            "(largest-polygon centroids). Orientation only: "
             "no figure on the site is derived from roads."
         ),
         "view_box": [VIEW_W, VIEW_H],
@@ -453,7 +594,8 @@ def main(argv: list[str] | None = None) -> int:
                 "routes are RTTYP I with plain I-<number> names (business/HOV "
                 "variants excluded); U.S. routes RTTYP U; named duplicates "
                 "(RTTYP M) and state routes are not shipped. Clipped to the "
-                "960x510 viewBox (corridors cross the ghost ring), simplified "
+                "drawn geography (Virginia + ghost ring; corridors cross the "
+                "ring and end at its edge), simplified "
                 f"at {INTERSTATE_TOLERANCE}px (interstate) / "
                 f"{US_ROUTE_TOLERANCE}px (U.S.) Douglas-Peucker in viewBox "
                 "pixels. Shield anchors are curated lon/lat snapped to the "
