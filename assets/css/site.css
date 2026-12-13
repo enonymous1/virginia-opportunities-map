@@ -14,6 +14,7 @@
 html[data-theme="light"] {
   --bg: #ffffff;
   --surface: #f6f7f9;
+  --card-header-bg: #e8ecf1;
   --text: #1a1d21;
   --muted: #5b6470;
   --border: #d9dee5;
@@ -26,6 +27,7 @@ html[data-theme="light"] {
 html[data-theme="dark"] {
   --bg: #12161b;
   --surface: #1b2129;
+  --card-header-bg: #232c37;
   --text: #e8ecf1;
   --muted: #9aa7b5;
   --border: #2c3540;
@@ -1418,4 +1420,67 @@ html[data-theme="dark"] .control select {
 @media (max-width: 40rem) {
   .control select, .map-card .control select { padding-right: 2.3rem; }
   .legend-tag { padding: 0; }
+}
+
+/* --- Card header bands (2026-12-12, owner's pick) ---
+   AdminLTE card-header pattern adapted to this stack: every
+   top-level card (map, locality detail, compare, occupation
+   explorer, definitions/methodology/sources) opens with a
+   full-bleed header band -- raised surface, bottom border,
+   top corners matching the card radius -- carrying the card
+   identity (heading + muted description) and its view switch
+   where one exists (perspective toggle; expand/collapse
+   tools). Inputs stay in the card body. Header text contrast
+   on --card-header-bg is computed in tests (text/muted/accent
+   all >= 4.5:1 both themes). */
+.card-shell {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 0.7rem; padding: 0;
+}
+.section-card { padding: 0; margin: 1.25rem 0; }
+.card-header {
+  background: var(--card-header-bg);
+  border-bottom: 1px solid var(--border);
+  border-radius: calc(0.7rem - 1px) calc(0.7rem - 1px) 0 0;
+  padding: 0.65rem 0.9rem 0.55rem;
+}
+.card-body { padding: 0.75rem 0.9rem 0.9rem; }
+.card-header-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.45rem 1rem;
+}
+.card-header h2, .card-header h3 {
+  font-size: 1.25rem; line-height: 1.25; margin: 0;
+}
+.card-header .perspective-definition { margin: 0.35rem 0 0; }
+.card-header .perspective-control { margin: 0; }
+.card-body > .controls:first-child { margin-top: 0; }
+.card-header .detail-sub { margin: 0.2rem 0 0; }
+.card-header .detail-head { align-items: center; }
+.card-header .detail-headline { margin: 0; }
+.card-header .accordion-tools { margin: 0; }
+.card-body .stat-strip { margin-top: 0; }
+.card-body .stat-strip .stat { background: var(--bg); }
+.card-body details.explainer { background: var(--bg); }
+.card-body details.explainer:last-child { margin-bottom: 0; }
+@media (max-width: 40rem) {
+  /* Tighter than desktop: the band must not push the mobile
+     map down the fold (measured map top in addendum). */
+  .card-header { padding: 0.45rem 0.6rem 0.4rem; }
+  .card-body { padding: 0.4rem 0.6rem 0.65rem; }
+  .map-card .card-header-row {
+    flex-direction: column; align-items: stretch; gap: 0.35rem;
+  }
+  .card-header .perspective-definition { margin-top: 0.25rem; }
+  .card-header h2, .card-header h3 { font-size: 1.05rem; }
+  .card-header .detail-headline { text-align: left; }
+  .section-card { margin: 1rem 0; }
+}
+@media print {
+  .card-shell { border-color: #999; }
+  .card-header {
+    background: #fff; color: #000; border-bottom-color: #999;
+  }
+  .card-header .perspective-definition,
+  .card-header .detail-sub { color: #333; }
 }

@@ -8,6 +8,18 @@ Semantic Versioning where the project is versioned.
 
 ### Changed
 
+- Card header bands: every top-level card (map, locality
+  detail, compare, occupation explorer, and
+  definitions/methodology/sources) now opens with a full-bleed
+  header band carrying its heading, muted description, and
+  view switch where one exists (the perspective toggle sits
+  right of the map heading on desktop); inputs stay in the
+  card body. Compare, explorer, and explainers became cards
+  to match. Header text contrast is computed in tests, card
+  stability stays 0.0px across perspectives/metrics in both
+  fonts, and the desktop map top improves while the mobile
+  fold budget still holds.
+
 - Clarity pass on the map card: the bordered "Place of work"
   pill (which looked like a button and was not one) is now a
   plain "Counted where:" label, and legend Compare/Selected

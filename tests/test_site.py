@@ -146,6 +146,11 @@ def test_slate_tokens_aa_contrast():
         ("--accent", "--bg"),
         ("--accent", "--surface"),
         ("--accent-text", "--accent"),
+        # Card header band: heading, description, and the
+        # focus-ring accent on the raised header surface.
+        ("--text", "--card-header-bg"),
+        ("--muted", "--card-header-bg"),
+        ("--accent", "--card-header-bg"),
     )
     for theme, body in blocks:
         tokens = dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})", body))
@@ -219,7 +224,7 @@ def test_map_fold_structure():
     The measured budget itself is asserted by
     test_map_above_the_fold below."""
     index = read("index.html")
-    assert index.index('class="map-card"') < index.index('class="hero-notes"')
+    assert index.index('class="map-card card-shell"') < index.index('class="hero-notes"')
     assert index.index('class="hero-notes"') < index.index('id="detail-card"')
     assert index.index('id="map-wrap"') < index.index('class="zoom-controls"')
     assert index.index('class="zoom-controls"') < index.index('id="va-map"')
@@ -301,7 +306,7 @@ def test_hero_static_card_heading_structure():
     hero = index[index.index('<section class="hero">') : index.index("</section>")]
     assert hero.count("<h1>") == 1
     assert "Three views of work" in hero
-    card = index.index('class="map-card"')
+    card = index.index('class="map-card card-shell"')
     heading = index.index('id="map-heading"')
     toggle = index.index('class="perspective-control"')
     assert card < heading < toggle
@@ -855,3 +860,52 @@ console.log("bundle c honesty ok");
         "starts at the 2020 pandemic trough",
     ):
         assert phrase in app, phrase
+
+
+def test_card_header_bands():
+    """Card header bands (2026-12-12): every top-level card
+    opens with a .card-header band (identity + view switch)
+    over a .card-body; inputs stay in the body. The map
+    heading/toggle/description sit in the band, compare and
+    explorer selects in the body, explainers tools in the
+    band over the accordions."""
+    index = read("index.html")
+    assert index.count('class="card-header"') == 5
+    assert index.count('class="card-body"') == 5
+    # Map: heading < toggle < description < body controls.
+    order = [
+        index.index('class="map-card card-shell"'),
+        index.index('id="map-heading"'),
+        index.index('class="perspective-control"'),
+        index.index('id="perspective-definition"'),
+        index.index('class="card-body"'),
+        index.index('id="metric-select"'),
+        index.index('id="locality-search"'),
+    ]
+    assert order == sorted(order)
+    # Detail: both header states in the band, bodies below.
+    assert index.index('id="detail-placeholder-head"') < index.index('id="detail-placeholder"')
+    assert index.index('id="detail-head"') < index.index('id="detail-body"')
+    # Compare/explorer are cards; their inputs are body content.
+    for section, control in (
+        ("compare-section", "compare-a"),
+        ("explorer-section", "occupation-search"),
+    ):
+        start = index.index(f'id="{section}"')
+        header = index.index('class="card-header"', start)
+        body = index.index('class="card-body"', start)
+        assert start < header < body < index.index(f'id="{control}"', start)
+    # Explainers: expand/collapse tools in the band, accordions
+    # (own summary styling) in the body.
+    start = index.index('id="explainers"')
+    assert (
+        index.index('id="expand-all"', start)
+        < index.index('class="card-body"', start)
+        < index.index('id="how-to-read"', start)
+    )
+    css = read("assets/css/site.css")
+    assert "--card-header-bg:" in css
+    assert ".card-header {" in css and ".card-body {" in css
+    # Print: bands do not flood dark.
+    print_block = css.rsplit("@media print", 1)[1]
+    assert ".card-header" in print_block and "background: #fff" in print_block

@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
   <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=20261212-10" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261212-10">
+  <link rel="icon" href="favicon.svg?v=20261212-11" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261212-11">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored value is the MODE
@@ -91,15 +91,20 @@
 
     <section id="map-section" class="section" aria-labelledby="map-heading">
       <p id="deep-link-notice" class="deep-link-notice" role="status" hidden></p>
-      <div class="map-card">
-        <h2 id="map-heading" class="perspective-heading">Where the jobs are</h2>
-        <div class="perspective-control" role="radiogroup" aria-label="Perspective: which geography the map measures">
-          <button type="button" role="radio" data-perspective="workplace" aria-checked="true" tabindex="0">Jobs located here</button>
-          <button type="button" role="radio" data-perspective="residence" aria-checked="false" tabindex="-1">Workers who live here</button>
-          <button type="button" role="radio" data-perspective="area" aria-checked="false" tabindex="-1">Wider region</button>
+      <div class="map-card card-shell">
+        <div class="card-header">
+          <div class="card-header-row">
+            <h2 id="map-heading" class="perspective-heading">Where the jobs are</h2>
+            <div class="perspective-control" role="radiogroup" aria-label="Perspective: which geography the map measures">
+              <button type="button" role="radio" data-perspective="workplace" aria-checked="true" tabindex="0">Jobs located here</button>
+              <button type="button" role="radio" data-perspective="residence" aria-checked="false" tabindex="-1">Workers who live here</button>
+              <button type="button" role="radio" data-perspective="area" aria-checked="false" tabindex="-1">Wider region</button>
+            </div>
+          </div>
+          <p class="perspective-definition" id="perspective-definition"
+             aria-live="polite" aria-atomic="true"></p>
         </div>
-        <p class="perspective-definition" id="perspective-definition"
-           aria-live="polite" aria-atomic="true"></p>
+        <div class="card-body">
         <div class="controls" role="group" aria-label="Map controls">
           <label class="control">
             <span>Map shows</span>
@@ -167,6 +172,7 @@
           BLS occupation pay survey (OEWS) via Virginia Works.
           Boundaries: U.S. Census Bureau. Full references under
           <a href="#sources">Sources</a>.</p>
+        </div>
       </div>
 
       <div class="hero-notes">
@@ -184,19 +190,18 @@
         <p class="freshness-line" id="freshness-line">Loading data periods&hellip;</p>
       </div>
 
-      <article class="detail-card" id="detail-card" aria-labelledby="detail-name">
-        <div id="detail-placeholder">
-          <h3 id="detail-placeholder-heading">Pick a locality</h3>
-          <p class="detail-sub">Select a county or city on the map, in
-            search, or in the A&ndash;Z index. This card fills with its
-            three-geography profile: jobs located there, workers who live
-            there, commuting, its wider region, and pay compared with
-            a basic one-adult budget there. Until then, the statewide
-            picture:</p>
-          <div class="stat-strip" id="stat-strip" aria-label="Statewide summary"></div>
-        </div>
-        <div id="detail-body" hidden>
-          <div class="detail-head">
+      <article class="detail-card card-shell" id="detail-card" aria-labelledby="detail-name">
+        <div class="card-header">
+          <div id="detail-placeholder-head">
+            <h3 id="detail-placeholder-heading">Pick a locality</h3>
+            <p class="detail-sub" id="detail-placeholder-sub">Select a county or city on the map, in
+              search, or in the A&ndash;Z index. This card fills with its
+              three-geography profile: jobs located there, workers who live
+              there, commuting, its wider region, and pay compared with
+              a basic one-adult budget there. Until then, the statewide
+              picture:</p>
+          </div>
+          <div class="detail-head" id="detail-head" hidden>
             <div>
               <h3 id="detail-name" tabindex="-1"></h3>
               <p class="detail-sub" id="detail-sub"></p>
@@ -204,22 +209,32 @@
             <p class="detail-headline"><span id="detail-total"></span>
               <span class="detail-hourly" id="detail-hourly"></span></p>
           </div>
-          <div id="detail-blocks"></div>
-          <p class="detail-actions">
-            <button type="button" id="compare-add">Compare this locality</button>
-            <a class="button button-secondary" id="make-it-link" href="https://enonymous1.github.io/virginia-make-it-map/" target="_blank" rel="noopener noreferrer">Cost of making it here<span class="visually-hidden"> (opens in new tab)</span></a>
-          </p>
         </div>
-        <p class="visually-hidden" role="status" id="detail-live"></p>
+        <div class="card-body">
+          <div id="detail-placeholder">
+            <div class="stat-strip" id="stat-strip" aria-label="Statewide summary"></div>
+          </div>
+          <div id="detail-body" hidden>
+            <div id="detail-blocks"></div>
+            <p class="detail-actions">
+              <button type="button" id="compare-add">Compare this locality</button>
+              <a class="button button-secondary" id="make-it-link" href="https://enonymous1.github.io/virginia-make-it-map/" target="_blank" rel="noopener noreferrer">Cost of making it here<span class="visually-hidden"> (opens in new tab)</span></a>
+            </p>
+          </div>
+          <p class="visually-hidden" role="status" id="detail-live"></p>
+        </div>
       </article>
     </section>
 
-    <section id="compare-section" class="section" aria-labelledby="compare-heading">
-      <h2 id="compare-heading" tabindex="-1">Compare two localities</h2>
-      <p class="perspective-definition">Each row says where it is
-        counted: a figure for jobs located here is never quietly set
-        against a figure for workers who live here as if they
-        measured the same thing.</p>
+    <section id="compare-section" class="section section-card card-shell" aria-labelledby="compare-heading">
+      <div class="card-header">
+        <h2 id="compare-heading" tabindex="-1">Compare two localities</h2>
+        <p class="perspective-definition">Each row says where it is
+          counted: a figure for jobs located here is never quietly set
+          against a figure for workers who live here as if they
+          measured the same thing.</p>
+      </div>
+      <div class="card-body">
       <div class="controls">
         <label class="control"><span>First</span>
           <select id="compare-a"></select></label>
@@ -233,17 +248,21 @@
           <thead></thead><tbody></tbody>
         </table>
       </div>
+      </div>
     </section>
 
-    <section id="explorer-section" class="section" aria-labelledby="explorer-heading">
-      <h2 id="explorer-heading" tabindex="-1">Pay by occupation</h2>
-      <p class="perspective-definition">Pay by occupation is
+    <section id="explorer-section" class="section section-card card-shell" aria-labelledby="explorer-heading">
+      <div class="card-header">
+        <h2 id="explorer-heading" tabindex="-1">Pay by occupation</h2>
+        <p class="perspective-definition">Pay by occupation is
         published for <strong>regions</strong>, not counties. Pick an
         occupation to see typical (median) pay and job counts in
         each region, with the statewide figure for scale.
         &ldquo;Not published&rdquo; means too few jobs to report or
         <button type="button" class="term" data-term="suppressed" aria-expanded="false">withheld for privacy</button>
         &mdash; never zero jobs and never zero pay.</p>
+      </div>
+      <div class="card-body">
       <div class="controls explorer-controls">
         <label class="control occupation-search">
           <span>Occupation (search by name or occupation code)</span>
@@ -297,14 +316,20 @@
           is the official board; this site deliberately carries no posting
           counts.</p>
       </div>
+      </div>
     </section>
 
-    <section id="explainers" class="section" aria-labelledby="explainers-heading">
-      <h2 id="explainers-heading">Definitions, methodology, and sources</h2>
-      <div class="accordion-tools">
-        <button type="button" id="expand-all">Expand all</button>
-        <button type="button" id="collapse-all">Collapse all</button>
+    <section id="explainers" class="section section-card card-shell" aria-labelledby="explainers-heading">
+      <div class="card-header">
+        <div class="card-header-row">
+          <h2 id="explainers-heading">Definitions, methodology, and sources</h2>
+          <div class="accordion-tools">
+            <button type="button" id="expand-all">Expand all</button>
+            <button type="button" id="collapse-all">Collapse all</button>
+          </div>
+        </div>
       </div>
+      <div class="card-body">
 
       <details class="explainer" id="how-to-read">
         <summary>How to read this map <span class="summary-note">three geographies · fixed color ranges</span></summary>
@@ -518,6 +543,7 @@
           </ul>
         </div>
       </details>
+      </div>
     </section>
   </main>
 
@@ -539,7 +565,7 @@
       not a ranking of places to work.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261212-10"></script>
-  <script src="assets/js/app.js?v=20261212-10"></script>
+  <script src="assets/js/theme-picker.js?v=20261212-11"></script>
+  <script src="assets/js/app.js?v=20261212-11"></script>
 </body>
 </html>

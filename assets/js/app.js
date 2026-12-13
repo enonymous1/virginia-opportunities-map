@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-10";
+  var VERSION = "20261212-11";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -2074,7 +2074,9 @@
   function renderDetail() {
     var loc = state.bySlug[state.selected];
     $("detail-placeholder").hidden = !!loc;
+    $("detail-placeholder-head").hidden = !!loc;
     $("detail-body").hidden = !loc;
+    $("detail-head").hidden = !loc;
     if (!loc) { renderStats(); return; }
     var meta = metricMeta(state.metric);
     $("detail-name").textContent = loc.name;
@@ -3989,10 +3991,11 @@
          the nav pill from the real position. */
       restoreHashTarget();
     }).catch(function (err) {
-      $("detail-placeholder").innerHTML =
-        "<h3>Data failed to load</h3><p class=\"detail-sub\">" +
-        esc(err.message) + ". The downloadable CSVs below still " +
-        "work.</p>";
+      $("detail-placeholder-heading").textContent =
+        "Data failed to load";
+      $("detail-placeholder-sub").textContent =
+        err.message + ". The downloadable CSVs below still work.";
+      $("detail-placeholder").innerHTML = "";
       $("freshness-line").textContent =
         "Data failed to load (" + err.message + ").";
       $("explorer-status").textContent =
