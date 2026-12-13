@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://enonymous1.github.io/virginia-opportunities-map/">
   <meta property="og:image" content="https://enonymous1.github.io/virginia-opportunities-map/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg?v=20261212-15" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261212-15">
+  <link rel="icon" href="favicon.svg?v=20261212-16" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261212-16">
   <script>
     // Pre-paint theme resolution: runs before first paint so the page
     // never flashes the wrong theme. The stored value is the MODE
@@ -142,6 +142,10 @@
           <div class="legend" id="legend" role="group" aria-label="Map legend"></div>
         </div>
         <div class="map-wrap" id="map-wrap">
+          <!-- One control stack, top-left over the empty
+               northwest background: Interstates toggle, joined
+               zoom +/-, reset. DOM order is the focus order. -->
+          <div class="map-controls">
           <button type="button" id="roads-toggle" aria-pressed="true"
             aria-label="Interstates: show routes for orientation"><svg
               class="roads-eye roads-eye-on" aria-hidden="true" focusable="false"
@@ -157,7 +161,14 @@
           <div class="zoom-controls" role="group" aria-label="Map zoom">
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
-            <button type="button" id="zoom-reset">Reset</button>
+          </div>
+          <button type="button" id="zoom-reset" aria-label="Reset zoom"
+            title="Reset zoom"><svg class="reset-icon" aria-hidden="true"
+              focusable="false" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round"><path
+              d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path
+              d="M3 3v5h5"/></svg></button>
           </div>
           <svg id="va-map" viewBox="0 0 960 510" role="group"
                aria-label="Map of Virginia localities"></svg>
@@ -611,7 +622,7 @@
       not a ranking of places to work.</p>
   </footer>
 
-  <script src="assets/js/theme-picker.js?v=20261212-15"></script>
-  <script src="assets/js/app.js?v=20261212-15"></script>
+  <script src="assets/js/theme-picker.js?v=20261212-16"></script>
+  <script src="assets/js/app.js?v=20261212-16"></script>
 </body>
 </html>

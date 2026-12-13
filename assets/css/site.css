@@ -530,7 +530,7 @@ button:focus-visible, summary:focus-visible, a:focus-visible {
   text-underline-offset: 0.15em;
 }
 .legend-tag-selected { color: var(--selected-stroke); }
-.zoom-controls { display: flex; gap: 0.35rem; }
+.zoom-controls { display: flex; }
 .zoom-controls button, .accordion-tools button, .detail-actions button {
   font: inherit; cursor: pointer; color: var(--text);
   background: var(--bg); border: 1px solid var(--border);
@@ -706,26 +706,19 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   }
   .deep-link-notice { padding: 0.5rem 0.7rem; margin-bottom: 0.5rem; }
   .map-card, .detail-card { padding: 0.6rem; }
-  /* Zoom buttons sit in reserved space at the legend's right
-     instead of taking a row of their own; the legend wraps clear
-     of them. DOM/AT order is unchanged. */
   .map-toolbar { position: relative; gap: 0.5rem; }
-  .legend { padding-right: 7.4rem; }
-  .zoom-controls { position: absolute; right: 0; bottom: 0; }
   .legend { font-size: 0.66rem; gap: 0.15rem 0.4rem; line-height: 1.3; }
   .legend .swatch {
     width: 0.75rem; height: 0.75rem; margin-right: 0.2rem;
     vertical-align: -0.12rem;
   }
-  .zoom-controls { gap: 0.25rem; flex-shrink: 0; }
-  .zoom-controls button { padding: 0.3rem 0.45rem; font-size: 0.9rem; }
   .index-grid { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
 @media print {
-  .site-header, .controls, .zoom-controls, #roads-toggle, .accordion-tools,
+  .site-header, .controls, .map-controls, .accordion-tools,
   .detail-actions, .map-hint, .skip-link { display: none !important; }
   details.explainer { break-inside: avoid; }
 }
@@ -841,16 +834,71 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   display: inline-block; width: 1.1rem; height: 0; flex: none;
   border-top: 2px solid var(--road-line); vertical-align: middle;
 }
-/* Toggle sits top-left over the ghost ring, not in the zoom
-   cluster: on mobile the combined cluster covered most of the
-   map's width and hid Hampton Roads. */
-#roads-toggle {
+/* One control stack top-left over the empty northwest
+   background (2026-12-12): Interstates toggle, joined vertical
+   zoom +/-, reset below. Zoom/reset form a narrow column so
+   the stack's lower half stays clear of the southwest
+   localities; only the toggle is wide, and it sits over ghost
+   counties/background. DOM order = focus order. */
+.map-controls {
   position: absolute; left: 0.5rem; top: 0.5rem; z-index: 5;
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 0.45rem;
+}
+#roads-toggle {
+  display: inline-flex; align-items: center; min-height: 2.5rem;
   padding: 0.35rem 0.6rem; font: inherit; font-size: 0.85rem;
   font-weight: 600; cursor: pointer;
   background: var(--surface); color: var(--text);
   border: 1px solid var(--border); border-radius: 0.55rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.zoom-controls {
+  display: flex; flex-direction: column; gap: 0;
+  border-radius: 0.55rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.zoom-controls button, #zoom-reset {
+  width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0;
+  font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); position: relative;
+}
+.zoom-controls button:first-child { border-radius: 0.55rem 0.55rem 0 0; }
+.zoom-controls button:last-child {
+  border-radius: 0 0 0.55rem 0.55rem; margin-top: -1px;
+}
+.zoom-controls button:hover, #zoom-reset:hover { border-color: var(--muted); }
+.zoom-controls button:focus-visible, #zoom-reset:focus-visible,
+#roads-toggle:focus-visible { z-index: 2; }
+#zoom-reset {
+  display: grid; place-items: center; border-radius: 0.55rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+#zoom-reset .reset-icon { width: 1.15rem; height: 1.15rem; }
+/* Mobile map is ~178px tall: the desktop vertical stack
+   (147px even at 34px targets) covers the southwest tip
+   (Lee/Wise/Scott). Measured alternative: toggle on top, then
+   a joined horizontal zoom +/- with reset beside it — 76px
+   tall, 36px targets, zero locality boxes underneath.
+   Pinch/drag remain the primary zoom gestures. */
+@media (max-width: 40rem) {
+  .map-controls {
+    left: 0.35rem; top: 0.35rem; gap: 0.3rem;
+    flex-direction: row; flex-wrap: wrap; width: 7.6rem;
+  }
+  #roads-toggle {
+    min-height: 2.25rem; padding: 0.25rem 0.5rem; font-size: 0.8rem;
+  }
+  .zoom-controls { flex-direction: row; }
+  .zoom-controls button, #zoom-reset {
+    width: 2.25rem; height: 2.25rem; min-height: 2.25rem;
+    font-size: 1.1rem;
+  }
+  .zoom-controls button:first-child { border-radius: 0.55rem 0 0 0.55rem; }
+  .zoom-controls button:last-child {
+    border-radius: 0 0.55rem 0.55rem 0; margin-top: 0; margin-left: -1px;
+  }
+  #zoom-reset .reset-icon { width: 1rem; height: 1rem; }
 }
 #roads-toggle[aria-pressed="true"] {
   background: var(--accent); color: var(--accent-text);
@@ -960,8 +1008,8 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
    lede; the three-geographies standard line and the data-periods
    line moved below the map card (.hero-notes, nothing deleted).
    Map controls use inline labels, the basis + metric definitions
-   flow as one paragraph, and zoom overlays the map's empty
-   bottom-right (ocean) corner instead of taking a toolbar row.
+   flow as one paragraph, and the control stack overlays the
+   map's empty top-left corner instead of taking a toolbar row.
    Guard: tools/check_map_fold.py asserts the map-top budget. */
 .site-header { padding: 0.3rem 1.25rem; }
 .site-nav a { padding: 0.35rem 0.8rem; min-height: 2.5rem; }
@@ -997,12 +1045,6 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
 .map-toolbar { margin: 0.1rem 0 0.35rem; }
 .legend { font-size: 0.82rem; gap: 0.25rem 0.4rem; }
 .legend-item { padding: 0.08rem 0.35rem; }
-.zoom-controls {
-  position: absolute; right: 0.5rem; bottom: 0.5rem; z-index: 5;
-  padding: 0.25rem; background: var(--surface);
-  border: 1px solid var(--border); border-radius: 0.55rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-}
 .hero-notes { margin: 0.8rem 0 0; }
 .hero-notes .standard-line, .hero-notes .freshness-line { margin: 0.3rem 0; }
 
@@ -1071,8 +1113,6 @@ details.explainer[open] summary::before { transform: rotate(90deg); }
   .legend-item { min-width: 0; padding: 0 0.28rem; }
   .legend-tag { font-size: 0.6rem; padding: 0 0.25rem; }
   .legend .swatch { width: 0.7rem; height: 0.7rem; }
-  .zoom-controls { right: 0.35rem; bottom: 0.35rem; }
-  .zoom-controls button { padding: 0.3rem 0.5rem; }
 }
 
 /* --- Charts (Bundle B): hand-rolled divs in Slate/ramp

@@ -34,6 +34,15 @@ Semantic Versioning where the project is versioned.
 
 ### Changed
 
+- Map controls are one top-left stack: Interstates toggle,
+  joined vertical zoom +/-, and an icon reset (accessible name
+  "Reset zoom") below, instead of zoom/reset in the
+  bottom-right corner. On the short mobile map the vertical
+  stack would cover the southwest tip, so mobile puts a
+  joined horizontal zoom +/- and reset in a row under the
+  toggle (36px targets, no locality underneath); desktop
+  targets stay 44px.
+
 - Card header bands: every top-level card (map, locality
   detail, compare, occupation explorer, and
   definitions/methodology/sources) now opens with a full-bleed

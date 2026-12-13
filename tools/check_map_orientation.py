@@ -20,7 +20,10 @@ with real mouse clicks:
     (page scroll rule); Ctrl+wheel zooms; Reset restores the
     state view;
   * labels are pointer-events none: clicking through a label
-    still selects the locality beneath.
+    still selects the locality beneath;
+  * one control stack top-left (Interstates, joined zoom +/-,
+    reset below, in focus order), bottom-right empty, stack
+    clear of the southwest localities at state view.
 
 --shots DIR also writes state/mid/deep screenshots per viewport
 for eyeballing collision sanity (not part of the standard
@@ -90,7 +93,55 @@ STATE_EXPR = """
     })(),
     eyeOn: visible("#roads-toggle .roads-eye-on"),
     eyeOff: visible("#roads-toggle .roads-eye-off"),
-    toggleText: document.querySelector("#roads-toggle").textContent.trim()
+    toggleText: document.querySelector("#roads-toggle").textContent.trim(),
+    controls: (() => {
+      const wrap = document.querySelector("#map-wrap")
+        .getBoundingClientRect();
+      const rect = (sel) => {
+        const r = document.querySelector(sel).getBoundingClientRect();
+        return {left: r.left - wrap.left, top: r.top - wrap.top,
+                right: r.right - wrap.left, bottom: r.bottom - wrap.top,
+                width: r.width, height: r.height};
+      };
+      const order = [...document.querySelectorAll(
+        ".map-controls button")].map((b) => b.id);
+      /* Southwest localities must not sit under the stack:
+         their rendered boxes stay clear of every control. */
+      const sw = ["lee-county", "wise-county", "scott-county"]
+        .map((slug) => {
+          const el = document.querySelector(
+            `path.locality[data-slug="${slug}"]`);
+          const r = el.getBoundingClientRect();
+          return {slug, left: r.left - wrap.left, top: r.top - wrap.top,
+                  right: r.right - wrap.left,
+                  bottom: r.bottom - wrap.top};
+        });
+      const buttons = ["#roads-toggle", "#zoom-in", "#zoom-out",
+                       "#zoom-reset"].map(rect);
+      const localityHits = [];
+      document.querySelectorAll("path.locality").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const box = {left: r.left - wrap.left, top: r.top - wrap.top,
+                     right: r.right - wrap.left,
+                     bottom: r.bottom - wrap.top};
+        for (const b of buttons) {
+          const ox = Math.min(box.right, b.right) -
+                     Math.max(box.left, b.left);
+          const oy = Math.min(box.bottom, b.bottom) -
+                     Math.max(box.top, b.top);
+          if (ox > 2 && oy > 2) {
+            localityHits.push(el.dataset.slug);
+            break;
+          }
+        }
+      });
+      return {mapWidth: wrap.width, mapHeight: wrap.height, order,
+              toggle: rect("#roads-toggle"), zoomIn: rect("#zoom-in"),
+              zoomOut: rect("#zoom-out"), reset: rect("#zoom-reset"),
+              stack: rect(".map-controls"), sw, localityHits,
+              resetLabel: document.querySelector("#zoom-reset")
+                .getAttribute("aria-label")};
+    })()
   });
 })()
 """
@@ -272,8 +323,100 @@ def check(root: Path, browser: str, shots: Path | None, theme: str | None) -> li
                 errors.append(f"{name}: orientation caption not directly under map")
             if "Grey = outside Virginia, context only" not in state["basis"]:
                 errors.append(f"{name}: grey context missing from basis line: {state['basis']}")
+            ctl = state["controls"]
+            print(
+                f"check_map_orientation: {name} control stack "
+                f"{ctl['stack']['width']:.0f}x{ctl['stack']['height']:.0f}px "
+                f"on {ctl['mapWidth']:.0f}x{ctl['mapHeight']:.0f}px map; "
+                f"targets toggle {ctl['toggle']['height']:.0f}px, "
+                f"zoom {ctl['zoomIn']['width']:.0f}x"
+                f"{ctl['zoomIn']['height']:.0f}px, "
+                f"reset {ctl['reset']['width']:.0f}x"
+                f"{ctl['reset']['height']:.0f}px"
+            )
+            if ctl["order"] != ["roads-toggle", "zoom-in", "zoom-out", "zoom-reset"]:
+                errors.append(f"{name}: control focus order wrong: {ctl['order']}")
+            if ctl["resetLabel"] != "Reset zoom":
+                errors.append(f"{name}: reset accessible name wrong: {ctl['resetLabel']}")
+            # Top-left cluster: stack hugs the corner. Desktop
+            # descends toggle -> zoom in -> zoom out -> reset
+            # with the zoom pair joined vertically; mobile (map
+            # ~178px tall, vertical stack would cover the
+            # southwest tip) puts a joined horizontal zoom +/-
+            # and reset in a row under the toggle.
+            if ctl["stack"]["left"] > 16 or ctl["stack"]["top"] > 16:
+                errors.append(f"{name}: control stack not top-left: {ctl['stack']}")
+            chain = [ctl["toggle"], ctl["zoomIn"], ctl["zoomOut"], ctl["reset"]]
+            if name == "desktop":
+                if any(b["top"] < a["bottom"] - 1 for a, b in zip(chain, chain[1:])):
+                    errors.append(f"{name}: control stack order/geometry wrong: {chain}")
+                if abs(ctl["zoomOut"]["top"] - ctl["zoomIn"]["bottom"]) > 1.5:
+                    errors.append(f"{name}: zoom +/- not joined: {chain}")
+            else:
+                row = chain[1:]
+                if any(b["top"] < ctl["toggle"]["bottom"] - 1 for b in row):
+                    errors.append(f"{name}: zoom row not under toggle: {chain}")
+                if max(b["top"] for b in row) - min(b["top"] for b in row) > 1.5:
+                    errors.append(f"{name}: zoom/reset not one row: {chain}")
+                if abs(ctl["zoomOut"]["left"] - ctl["zoomIn"]["right"]) > 1.5:
+                    errors.append(f"{name}: zoom +/- not joined: {chain}")
+                if ctl["reset"]["left"] < ctl["zoomOut"]["right"]:
+                    errors.append(f"{name}: reset not beside zoom: {chain}")
+            # Bottom-right empty: every control ends left of the
+            # map centre and above the bottom quarter.
+            if any(
+                b["right"] > ctl["mapWidth"] / 2 or b["bottom"] > ctl["mapHeight"] * 0.85
+                for b in chain
+            ):
+                errors.append(f"{name}: controls stray from top-left: {chain}")
+            if ctl["stack"]["height"] > ctl["mapHeight"] * 0.85:
+                errors.append(
+                    f"{name}: control stack {ctl['stack']['height']:.0f}px "
+                    f"swallows {ctl['mapHeight']:.0f}px map"
+                )
+            if ctl["localityHits"]:
+                errors.append(f"{name}: controls cover localities {ctl['localityHits']}")
+            for county in ctl["sw"]:
+                for button in chain:
+                    overlap_x = min(county["right"], button["right"]) - max(
+                        county["left"], button["left"]
+                    )
+                    overlap_y = min(county["bottom"], button["bottom"]) - max(
+                        county["top"], button["top"]
+                    )
+                    if overlap_x > 2 and overlap_y > 2:
+                        errors.append(
+                            f"{name}: control covers {county['slug']} "
+                            f"by {overlap_x:.0f}x{overlap_y:.0f}px"
+                        )
             if shots:
                 probe.screenshot(shots / f"{name}-state.png")
+
+            # Keyboard: Tab walks toggle -> zoom in -> zoom out
+            # -> reset, with a visible focus outline.
+            probe.evaluate('document.querySelector("#roads-toggle").focus()')
+            walked = []
+            for _ in range(3):
+                for kind in ("keyDown", "keyUp"):
+                    probe.cdp.call(
+                        "Input.dispatchKeyEvent",
+                        {"type": kind, "key": "Tab", "code": "Tab", "windowsVirtualKeyCode": 9},
+                        session=probe.session,
+                    )
+                time.sleep(0.1)
+                walked.append(
+                    json.loads(
+                        probe.evaluate(
+                            """JSON.stringify({id: document.activeElement.id,
+                              outline: getComputedStyle(document.activeElement)
+                                .outlineStyle})"""
+                        )
+                    )
+                )
+            if [w["id"] for w in walked] != ["zoom-in", "zoom-out", "zoom-reset"]:
+                errors.append(f"{name}: Tab order wrong: {walked}")
+            if any(w["outline"] in ("none", "") for w in walked):
+                errors.append(f"{name}: focus outline not visible: {walked}")
 
             probe.click("#roads-toggle")
             state = probe.state()

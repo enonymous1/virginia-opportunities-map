@@ -228,11 +228,17 @@ def test_map_fold_structure():
     index = read("index.html")
     assert index.index('class="map-card card-shell"') < index.index('class="hero-notes"')
     assert index.index('class="hero-notes"') < index.index('id="detail-card"')
-    assert index.index('id="map-wrap"') < index.index('class="zoom-controls"')
-    assert index.index('class="zoom-controls"') < index.index('id="va-map"')
+    assert index.index('id="map-wrap"') < index.index('class="map-controls"')
+    assert index.index('class="map-controls"') < index.index('id="roads-toggle"')
+    assert index.index('id="roads-toggle"') < index.index('class="zoom-controls"')
+    assert index.index('class="zoom-controls"') < index.index('id="zoom-reset"')
+    assert index.index('id="zoom-reset"') < index.index('id="va-map"')
+    assert 'id="zoom-reset" aria-label="Reset zoom"' in index
     assert 'class="definition-lines"' in index
     css = read("assets/css/site.css")
-    assert ".zoom-controls {" in css and "position: absolute" in css
+    assert ".map-controls {" in css and "position: absolute" in css
+    assert "right: 0.5rem; bottom: 0.5rem" not in css  # no bottom-right cluster
+    assert "right: 0.35rem; bottom: 0.35rem" not in css
 
 
 def test_map_above_the_fold():

@@ -85,7 +85,7 @@ Spotsylvania + Fredericksburg area (BEA CAINC, 2025). Any single
   per covered job (place of work; includes part-time jobs and bonuses).
 - The statewide OEWS median annual wage for all occupations was
   **$55,690** in May 2025 (mean $74,040/year).
-- Initial page payload is **258,729 bytes gzip** for HTML, CSS,
+- Initial page payload is **259,257 bytes gzip** for HTML, CSS,
   JavaScript, site data, and map geometry; the occupation explorer's
   lazy-loaded data adds **259,883 bytes gzip** only when opened,
   and the lazy-loaded orientation geometry (interstates, U.S.

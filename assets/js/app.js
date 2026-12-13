@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-15";
+  var VERSION = "20261212-16";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
