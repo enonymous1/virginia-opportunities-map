@@ -16,7 +16,7 @@ pill to Sources. Geometrically that landing is identical to a
 manual scroll to the bottom, so app.js locks the pill to the
 clicked section until the reader scrolls away from the
 landing, and drops the trigger to 29% of viewport height in
-the last viewportful. The tall-viewport scenario below is the
+the last 1.25 viewportfuls. The tall-viewport scenario below is the
 regression test: cold/repeated/from-Sources Methodology clicks
 settle on Methodology, manual bottom is Sources, and scrolling
 up from the bottom through Methodology lights Methodology.
@@ -238,8 +238,11 @@ class Probe:
                 self.expect_open(f"{name} click {label}", state, label.lower())
         # Boundary scrolls: heading just below the trigger line
         # keeps the previous pill; just past it flips. Within the
-        # last viewportful the trigger drops to 29% of viewport
-        # height (tail headings cannot reach the header line).
+        # last 1.25 viewportfuls the trigger drops to 29% of
+        # viewport height (tail headings cannot reach the header
+        # line; zone widened 2026-12-12 card-header bands, when
+        # DejaVu geometry put the up-300 explainers heading
+        # 1187px above the bottom at 1920x1080).
         for index in range(1, len(NAV)):
             label, section = NAV[index]
             previous = NAV[index - 1][0]
@@ -247,7 +250,7 @@ class Probe:
             trigger = state["headerBottom"] + 20
             doc_top = state["tops"][section]["docTop"]
             tail_trigger = max(trigger, height * 0.29)
-            if state["maxScroll"] - (doc_top - tail_trigger) < height:
+            if state["maxScroll"] - (doc_top - tail_trigger) < height * 1.25:
                 trigger = tail_trigger
             self.ev(f"scrollTo(0, {doc_top - trigger - 40})")
             state = self.settle()

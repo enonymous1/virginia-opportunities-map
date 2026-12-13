@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-11";
+  var VERSION = "20261212-12";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -3360,8 +3360,8 @@
      clicked section until the reader actually scrolls away
      from the landing position (>8px), which releases the lock
      and hands back to scroll math. And within the last
-     viewportful, where tail headings can never reach the
-     header trigger line, the trigger drops to 29% of the
+     1.25 viewportfuls, where tail headings can never reach
+     the header trigger line, the trigger drops to 29% of the
      viewport height so scrolling up from the bottom through
      Methodology lights Methodology, not Sources. Measured
      window at 1920x1080 (2026-12-12 clarity pass, after the
@@ -3431,10 +3431,17 @@
     var maxScroll = document.documentElement.scrollHeight -
       window.innerHeight;
     if (maxScroll > 0 && maxScroll - window.scrollY <
-        window.innerHeight) {
-      /* Last viewportful: tail headings may never reach the
-         header line, so read at 29% of the viewport (see
-         the measured-window note above). */
+        window.innerHeight * 1.25) {
+      /* Tail zone (last 1.25 viewportfuls): tail headings may
+         never reach the header line, so read at 29% of the
+         viewport (see the measured-window note above). The
+         zone is wider than one viewportful because the open
+         Methodology accordion lengthens the tail: at
+         1920x1080 with DejaVu, scrolling up 300px from the
+         Methodology landing leaves the explainers heading at
+         viewport top 105 with 1187px still below (2026-12-12
+         card-header bands), outside a one-viewportful zone
+         but inside 1.25 (1350px, 163px clearance). */
       trigger = Math.max(trigger, window.innerHeight * 0.29);
     }
     var current = SPY_SECTIONS[0];
