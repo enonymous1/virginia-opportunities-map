@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "20261212-16";
+  var VERSION = "20261212-17";
   /* heading/description render INSIDE the map card, under the
      static hero: switching perspective must not rewrite text
      above/outside the card the toggle lives in (2026-12-12). */
@@ -1105,10 +1105,10 @@
     $("basis-line").innerHTML =
       '<strong class="basis-label">Counted where:</strong> ' +
       esc(countedWhere) +
-      (basisDetail ? " \u00B7 " + esc(basisDetail) : "") +
-      (meta.period ? " \u00B7 Source: " + esc(meta.period) : "") +
-      (meta.unit ? " \u00B7 " + esc(meta.unit) : "") +
-      (ghostContext ? " \u00B7 " + esc(ghostContext) : "");
+      (basisDetail ? " | " + esc(basisDetail) : "") +
+      (meta.period ? " | Source: " + esc(meta.period) : "") +
+      (meta.unit ? " | " + esc(meta.unit) : "") +
+      (ghostContext ? " | " + esc(ghostContext) : "");
     /* First "covered" in the definition line is a term-button;
        the rest of the line stays plain escaped text. */
     $("metric-definition").innerHTML = esc(meta.definition || "")
@@ -1506,7 +1506,7 @@
       model.markers.map(function (m) {
         return '<li><span class="dumbbell-dot dot-' + m.key +
           '"></span>' + esc(m.label) + ": <strong>" +
-          esc(fmtValue(m.pay, "currency")) + " \u00B7 " +
+          esc(fmtValue(m.pay, "currency")) + " | " +
           esc(fmtValue(m.ratio, "ratio")) + "</strong>" +
           (m.offScale ? " (past the 2.00\u00D7 edge of this scale)" : "") +
           "</li>";
@@ -1705,7 +1705,7 @@
         '<span class="hbar-track"><span class="hbar" style="width:' +
         r.width.toFixed(1) + '%"></span></span>' +
         '<span class="hbar-val">' + esc(fmtInt(r.employment)) +
-        " jobs \u00B7 " +
+        " jobs | " +
         esc(fmtValue(r.weeklyWage, "currency_week")) +
         "</span></div>";
     }).join("") + model.withheld.map(function (r) {
@@ -1718,7 +1718,7 @@
         '<span class="hbar-val"></span></div>';
     }).join("");
     return chartFigure(
-      "Largest published private industries (jobs \u00B7 average " +
+      "Largest published private industries (jobs | average " +
       "weekly pay)", aria, body, caption, "chart-caption-strong");
   }
 
@@ -2295,11 +2295,11 @@
       sub.push(esc(loc.msa.name +
         (loc.msa.va_part ? " (Virginia part)" : "")));
     }
-    $("detail-sub").innerHTML = sub.join(" \u00B7 ");
+    $("detail-sub").innerHTML = sub.join(" | ");
     $("detail-total").textContent = fmtValue(currentValue(loc), meta.format);
     var rank = rankText(loc, state.metric);
     $("detail-hourly").textContent = meta.label +
-      (rank ? " \u00B7 " + rank : "");
+      (rank ? " | " + rank : "");
     $("make-it-link").href =
       "https://enonymous1.github.io/virginia-make-it-map/?locality=" +
       encodeURIComponent(loc.slug);
@@ -2316,7 +2316,7 @@
     var sectorRows = sectors.slice(0, 8).map(function (s) {
       return [s.name, s.suppressed
         ? "withheld (privacy)"
-        : fmtInt(s.employment) + " jobs \u00B7 " +
+        : fmtInt(s.employment) + " jobs | " +
           fmtValue(s.weekly_wage, "currency_week")];
     });
     var suppressedCount = num(w.suppressed_sector_count);
@@ -2356,7 +2356,7 @@
       ["State government", fmtValue(shares.state, "pct")],
       ["Local government", fmtValue(shares.local, "pct")],
       ["Private", fmtValue(shares.private, "pct")],
-      [null, "Largest private industries (jobs \u00B7 average weekly pay)"]
+      [null, "Largest private industries (jobs | average weekly pay)"]
     ].concat(sectorRows).concat([
       [{ html: "Industries " +
           termButton("suppressed", "withheld for privacy") },
@@ -2366,9 +2366,9 @@
         "where figures are missing"],
       w.quarterly ? ["Latest quarter (" +
         quarterLabel(w.quarterly.label) + ", vs a year earlier)",
-        fmtInt(w.quarterly.employment) + " jobs \u00B7 " +
+        fmtInt(w.quarterly.employment) + " jobs | " +
         fmtValue(w.quarterly.weekly_wage, "currency_week") +
-        " \u00B7 jobs " + fmtValue(w.quarterly.oty_emp_pct, "pct_signed") +
+        " | jobs " + fmtValue(w.quarterly.oty_emp_pct, "pct_signed") +
         ", pay " + fmtValue(w.quarterly.oty_wage_pct, "pct_signed") +
         " vs a year earlier"] : ["Latest quarter", "\u2014"],
       w.cbp ? ["Jobs at large employers (500+ employees)" +
@@ -2387,7 +2387,7 @@
             fmtValue(w.cbp.employment_500plus_share_max, "pct") +
             " \u2014 the exact share is not published.") +
         (num(w.cbp.establishments) !== null
-          ? " \u00B7 " + fmtInt(w.cbp.establishments) + " workplaces"
+          ? " | " + fmtInt(w.cbp.establishments) + " workplaces"
           : "")] : ["Jobs at large employers (500+ employees)",
                       "\u2014"]
     ])) +
@@ -2534,7 +2534,7 @@
       ["High-pay job gap: residents vs jobs here " +
         "(share of jobs paying over $3,333/month)",
         fmtValue(c.wage_tier_gap_pp, "pp_signed") +
-        " \u00B7 resident " + fmtValue(c.resident_top_tier_share, "pct") +
+        " | resident " + fmtValue(c.resident_top_tier_share, "pct") +
         " vs workplace " + fmtValue(c.workplace_top_tier_share, "pct")],
       [null, "Top work destinations for residents"]
     ].concat(flowRows(c.destinations)).concat([
@@ -2565,8 +2565,8 @@
     var topGrowth = (a.top_growth || []).slice(0, 5).map(function (t) {
       return [t.title, fmtValue(t.change_pct, "pct_signed") +
         (num(t.annual_openings) !== null
-          ? " \u00B7 " + fmtInt(t.annual_openings) + " openings/year"
-          : " \u00B7 openings not published")];
+          ? " | " + fmtInt(t.annual_openings) + " openings/year"
+          : " | openings not published")];
     });
     html += '<div class="detail-block"><h4>Your wider region ' +
       "&amp; outlook</h4>" + kv([
@@ -2866,7 +2866,7 @@
     var parts = order.filter(function (o) { return v[o[0]]; })
       .map(function (o) { return o[2] + " " + v[o[0]]; });
     $("freshness-line").textContent = parts.length
-      ? "Data periods: " + parts.join(" \u00B7 ") +
+      ? "Data periods: " + parts.join(" | ") +
         ". Descriptive only \u2014 not a job board."
       : "Descriptive only \u2014 not a job board.";
 
@@ -3365,10 +3365,10 @@
     $("explorer-badge").hidden = !occ.high_demand;
     $("explorer-basis").innerHTML =
       '<strong class="basis-label">Counted where:</strong> region ' +
-      "\u00B7 " + esc(systemLabel) +
-      (period ? " \u00B7 Source: pay by occupation (OEWS), " +
+      "| " + esc(systemLabel) +
+      (period ? " | Source: pay by occupation (OEWS), " +
         esc(String(period)) : "") +
-      " \u00B7 " + (state.explorerMeasure === "median"
+      " | " + (state.explorerMeasure === "median"
         ? "typical (median) yearly pay" : "jobs") +
       ". Region figures, not locality figures.";
     var areas = explorerAreas();

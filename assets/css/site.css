@@ -89,9 +89,20 @@ a {
 }
 
 .brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
   font-weight: 700; font-size: 1.05rem; white-space: nowrap;
   color: var(--text);
   text-decoration: none;
+  min-width: 0;
+}
+/* Definite size: an unsized SVG <img> contributes nothing to its
+   flex parent's intrinsic width and shoves the visible group. */
+.brand-mark {
+  width: 1.75rem; height: 1.75rem; flex: none;
+  border-radius: 0.45rem;
+}
+.brand-text {
+  overflow: hidden; text-overflow: ellipsis; min-width: 0;
 }
 
 /* Navbar as a joined pill group (AdminLTE v4 / Bootstrap

@@ -194,6 +194,32 @@ def test_asset_cache_bust_consistent():
         assert set(re.findall(r"\?v=([0-9-]+)", text)) == {version}, name
 
 
+def test_header_mark_and_pipe_meta_separators():
+    """Header carries the favicon mark left of the title on both
+    pages (owner's pick 2026-12-12): definite CSS size (an unsized
+    SVG img contributes nothing to flex intrinsic width),
+    decorative alt. Meta lines use " | " separators site-wide;
+    no middle-dot meta separator remains in the shipped UI.
+    Exceptions: none in UI copy -- every former middle dot was a
+    meta separator. (Docs/README prose is out of scope.)"""
+    for name in ("index.html", "404.html"):
+        text = read(name)
+        assert 'class="brand-mark"' in text, name
+        assert 'src="favicon.svg?v=' in text, name
+        assert 'alt=""' in text, name
+        assert "·" not in text, name
+        assert "&middot;" not in text, name
+    css = read("assets/css/site.css")
+    assert ".brand-mark {" in css
+    assert "width: 1.75rem; height: 1.75rem" in css
+    app = read("assets/js/app.js")
+    assert "\\u00B7" not in app
+    assert "·" not in app
+    assert '" | "' in app  # counted-where / detail-sub joins
+    index = read("index.html")
+    assert "three geographies | fixed color ranges" in index
+
+
 def test_js_syntax():
     result = subprocess.run(
         ["node", "--check", "assets/js/app.js"], cwd=ROOT, capture_output=True, text=True

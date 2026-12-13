@@ -69,7 +69,21 @@ MEASURE_EXPR = """
     };
   };
   const map = rect("#va-map");
+  const mark = document.querySelector(".brand-mark");
+  const brandText = document.querySelector(".brand-text");
+  const markRect = mark ? mark.getBoundingClientRect() : null;
+  const textRect = brandText ? brandText.getBoundingClientRect() : null;
   return JSON.stringify({
+    brand: {
+      markW: markRect ? Math.round(markRect.width) : 0,
+      markH: markRect ? Math.round(markRect.height) : 0,
+      markLeftOfText: !!(markRect && textRect &&
+        markRect.right <= textRect.left + 1),
+      textTruncated: brandText
+        ? brandText.scrollWidth > brandText.clientWidth + 1 : true,
+      pageHScroll: document.documentElement.scrollWidth >
+        window.innerWidth + 1
+    },
     ready: true,
     viewportW: window.innerWidth,
     viewportH: window.innerHeight,
@@ -246,6 +260,24 @@ def check(root: Path, browser: str) -> list[str]:
         for key in ("standard", "freshness"):
             if got[key]["top"] < got["map"]["bottom"]:
                 errors.append(f"{name}: {key} line is back above the map")
+        # Header brand mark (2026-12-12): favicon image left of the
+        # title at definite size, title not truncated, no page
+        # horizontal scroll from the wider brand group.
+        brand = got["brand"]
+        print(
+            f"check_map_fold: {name} brand mark {brand['markW']}x"
+            f"{brand['markH']}px left-of-title={brand['markLeftOfText']} "
+            f"title-truncated={brand['textTruncated']} "
+            f"h-scroll={brand['pageHScroll']}"
+        )
+        if brand["markW"] < 20 or brand["markH"] < 20:
+            errors.append(f"{name}: brand mark missing or unsized {brand}")
+        if not brand["markLeftOfText"]:
+            errors.append(f"{name}: brand mark is not left of the title")
+        if brand["textTruncated"]:
+            errors.append(f"{name}: brand title is truncated")
+        if brand["pageHScroll"]:
+            errors.append(f"{name}: page scrolls horizontally")
     return errors
 
 

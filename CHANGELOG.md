@@ -34,6 +34,14 @@ Semantic Versioning where the project is versioned.
 
 ### Changed
 
+- Header brand carries the favicon mark left of the title on
+  both pages (definite 28px size, decorative), and meta lines
+  use pipe separators site-wide ("Counted where: place of
+  work | Source: ... | $/week | Grey = ...") instead of
+  middle dots, which nearly vanished at small size in dark
+  mode. Fold (452px desktop / 692px mobile) and 0.0px card
+  stability unchanged in both fonts.
+
 - Map controls are one top-left stack: Interstates toggle,
   joined vertical zoom +/-, and an icon reset (accessible name
   "Reset zoom") below, instead of zoom/reset in the
